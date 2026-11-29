@@ -1,0 +1,303 @@
+\section{A uniform bounded-support positivity theorem}
+\label{sec:uniform-bounded-support}
+
+The local folding identities do not, by themselves, prove nonnegativity of
+the complete Weil form: its scalar normalization and signed pole term must
+also be controlled.  We do this explicitly on a fixed support interval for
+the entire family of unramified anticyclotomic characters of order three
+over imaginary quadratic fields.  No Riemann hypothesis is used in the proof.
+
+\subsection{The exact normalization}
+
+Retain the family $F_D(s)=L(s,\operatorname{End}\rho)$, with $K$ of
+fundamental discriminant $-D$ and $\chi$ an unramified ideal-class
+character of order three.  We use its conductor $D^2$, gamma factor
+$\Gamma_{\mathbb C}(s)^2$, and simple endpoint poles, where
+\[
+ \Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s).
+\]
+Define the local logarithmic coefficients by
+\[
+ -\frac{F_D'}{F_D}(s)
+ =\sum_{p,m\geq1}b_D(p,m)(\log p)p^{-ms},\qquad\Re s>1.
+\]
+The arithmetic description gives $0\leq b_D(p,m)\leq4$ at every prime,
+including ramified primes.  At an unramified prime they are
+$|\operatorname{tr}\rho(\operatorname{Frob}_p^m)|^2$.
+
+For $L>0$ put $I=(-L,L)$, extend $G\in C_c^\infty(I;\mathbb C)$ by zero
+to $\mathbb R$, and use the conventions
+\[
+ \widehat G(\tau)=\int_{\mathbb R}G(u)e^{-i\tau u}\,du,
+ \qquad (S_tG)(u)=G(u-t),\qquad q_t(G)=\|G-S_tG\|_2^2.
+\]
+Set
+\[
+ k(t)=\operatorname{csch}(t/2),\quad
+ w_{p,m}=b_D(p,m)(\log p)p^{-m/2},\quad
+ h_e(u)=\sqrt2\cosh(u/2),\quad h_o(u)=\sqrt2\sinh(u/2).
+\]
+In this normalization the complete centered Weil form is
+\cite{lagarias}
+\begin{align}
+ Q_{D,L}(G)={}&\int_0^{2L}k(t)q_t(G)\,dt
+ +\sum_{m\log p\leq2L}w_{p,m}q_{m\log p}(G)
+ +C_{D,L}\|G\|_2^2\notag\\
+ &+|\langle G,h_e\rangle|^2-|\langle G,h_o\rangle|^2,
+ \label{eq:support-full-form}\\
+ C_{D,L}={}&c_D-4\log\tanh(L/2)
+            -2\sum_{m\log p\leq2L}w_{p,m},
+ \label{eq:support-scalar}\\
+ c_D={}&2\log D-4\gamma_E-12\log2-4\log\pi.
+ \label{eq:support-cD}
+\end{align}
+All finite-place factors are included.
+
+For completeness, the spectral conductor and gamma multiplier is
+\[
+ 2\log D-4\log(2\pi)+4\Re\psi(1/2+i\tau).
+\]
+The digamma difference identity
+\[
+ \Re\psi(1/2+i\tau)-\psi(1/2)
+ =\int_0^\infty\frac{e^{-t/2}}{1-e^{-t}}(1-\cos\tau t)\,dt
+\]
+and $\psi(1/2)=-\gamma_E-2\log2$ give $c_D$ and the full energy
+$\int_0^\infty k(t)q_t(G)\,dt$.  Its tail is scalar, since
+$q_t(G)=2\|G\|_2^2$ for $t\geq2L$:
+\[
+ 2\int_{2L}^{\infty}k(t)\,dt=-4\log\tanh(L/2).
+\]
+Finally, each symmetric prime term is
+$-2w\Re\langle G,S_tG\rangle=wq_t(G)-2w\|G\|_2^2$.
+This verifies every scalar and sign in
+\eqref{eq:support-full-form}--\eqref{eq:support-cD}.
+
+\subsection{Statement and proof}
+
+Define
+\begin{align*}
+ T&=\operatorname{arsinh}(1),& L_1&=\tfrac12\log3,&
+ w_2&=\frac{\log2}{\sqrt2},\\
+ c(L)&=c_{23}-4\log\tanh(L/4)+8\sinh(L/2),
+\end{align*}
+and, for $0<L\leq L_1$, put
+\begin{equation}
+ d(L)=
+ \begin{cases}
+ 0,&2L\leq T,\\[2pt]
+ \displaystyle 2\int_T^{2L}
+       \bigl(2\cosh(t/2)-\operatorname{csch}(t/2)\bigr)\,dt,
+       &2L>T.
+ \end{cases}
+ \label{eq:support-dL}
+\end{equation}
+When $2L>T$, direct integration gives
+\begin{equation}
+ d(L)=8\bigl(\sinh L-\sinh(T/2)\bigr)
+       -4\log\frac{\tanh(L/2)}{\tanh(T/4)}.
+ \label{eq:support-dL-closed}
+\end{equation}
+The universal constant in the theorem is
+\begin{equation}
+ \kappa_1=c(L_1)-d(L_1)-w_2.
+ \label{eq:support-kappa}
+\end{equation}
+
+\begin{theorem}[Uniform full-form positivity on bounded support]
+\label{thm:uniform-order-three-support}
+For every imaginary quadratic field $K$ and every nontrivial unramified
+ideal-class character $\chi$ of order three, the complete form
+\eqref{eq:support-full-form} satisfies
+\[
+ Q_{D,L}(G)\geq\kappa_1\|G\|_2^2,
+ \qquad \kappa_1>0.635,
+ \qquad 0<L\leq\frac{\log3}{2},\quad
+ G\in C_c^\infty(-L,L).
+\]
+More precisely,
+\[
+ 0.6352426850078<\kappa_1<0.6352426850079.
+\]
+The same lower bound holds on the closure of the form.
+\end{theorem}
+
+\begin{proof}
+For $0<t<2L$, write
+\[
+ D_t(G)=\int_{-L+t}^{L}|G(u)-G(u-t)|^2\,du,
+\]
+and define
+\[
+ \kappa_L(u)=\int_{L-u}^{2L}k(t)\,dt+
+             \int_{L+u}^{2L}k(t)\,dt.
+\]
+Zero extension gives the exact decomposition
+\begin{equation}
+ \int_0^{2L}k(t)q_t(G)\,dt
+ =\int_0^{2L}k(t)D_t(G)\,dt
+   +\int_I\kappa_L(u)|G(u)|^2\,du.
+ \label{eq:support-killing}
+\end{equation}
+The pole term has integral kernel $2\cosh((u-v)/2)$, and therefore equals
+\begin{equation}
+ 8\sinh(L/2)\int_I\cosh(u/2)|G(u)|^2\,du
+ -\int_0^{2L}2\cosh(t/2)D_t(G)\,dt.
+ \label{eq:support-pole-decomp}
+\end{equation}
+Because $k$ decreases, the even function $\kappa_L$ is minimized at zero:
+for $u>0$ its derivative is $k(L-u)-k(L+u)\geq0$.  Thus
+\begin{equation}
+ \kappa_L(u)\geq2\int_L^{2L}k(t)\,dt.
+ \label{eq:support-killing-min}
+\end{equation}
+
+The combined interior kernel
+$j(t)=k(t)-2\cosh(t/2)$ is nonnegative for $t\leq T$ and negative
+for $t>T$, since $j(t)\geq0$ is equivalent to $\sinh t\leq1$.
+Here $L\leq L_1<T$.  Every negative jump therefore has $t>L$.
+For such a jump the intervals $(-L+t,L)$ and $(-L,L-t)$ are disjoint,
+so $|a-b|^2\leq2|a|^2+2|b|^2$ gives
+\[
+ D_t(G)\leq2\|G\|_2^2.
+\]
+It follows that
+\begin{equation}
+ \int_0^{2L}j(t)D_t(G)\,dt\geq-d(L)\|G\|_2^2.
+ \label{eq:support-negative-part}
+\end{equation}
+
+Since $2L\leq\log3$, only the prime power $2$ can contribute a nonzero
+prime correlation.  At the endpoint $2L=\log3$, the correlation at
+$\log3$ vanishes and its energy and scalar terms cancel exactly.
+Put $\beta_D=b_D(2,1)$.  If the shift $t=\log2$ is present, then
+$t>L_1\geq L$, so the same disjointness and
+$2\Re(a\overline b)\leq|a|^2+|b|^2$ imply
+\[
+ q_{\log2}(G)\geq\|G\|_2^2.
+\]
+Its net contribution is consequently at least
+$-\beta_Dw_2\|G\|_2^2$.  If it is absent, the same lower bound
+remains valid because $\beta_D\geq0$.
+
+Combining \eqref{eq:support-scalar} and
+\eqref{eq:support-killing}--\eqref{eq:support-negative-part}, and
+using $\cosh(u/2)\geq1$, yields
+\begin{align}
+ Q_{D,L}(G)
+ &\geq\bigl(c(L)-d(L)+2\log(D/23)-\beta_Dw_2\bigr)\|G\|_2^2.
+ \label{eq:support-pre-family-bound}
+\end{align}
+In this simplification the tail in $C_{D,L}$ and the minimum killing
+potential combine to
+$2\int_L^\infty k(t)\,dt=-4\log\tanh(L/4)$.
+
+The function $d$ is nondecreasing, and
+\[
+ c'(L)=-2\operatorname{csch}(L/2)+4\cosh(L/2)<0
+ \qquad(0<L<T).
+\]
+Hence \eqref{eq:support-pre-family-bound} gives the useful explicit
+field-dependent estimate
+\begin{equation}
+ Q_{D,L}(G)\geq
+ \left(\kappa_1+2\log(D/23)-(\beta_D-1)w_2\right)\|G\|_2^2.
+ \label{eq:support-field-bound}
+\end{equation}
+For $D\geq49$, use $\beta_D\leq4$ and
+\[
+ 2\log(49/23)-3w_2>0.0422649491601>0.
+\]
+This gives the asserted bound by $\kappa_1$.
+
+For completeness, the fundamental discriminants with $3\leq D<49$
+and their class numbers are
+\[
+\begin{array}{c|rrrrrrrr}
+ D&3&4&7&8&11&15&19&20\\\hline
+ h(-D)&1&1&1&1&1&2&1&2
+\end{array}
+\qquad
+\begin{array}{c|rrrrrrrr}
+ D&23&24&31&35&39&40&43&47\\\hline
+ h(-D)&3&2&3&2&4&2&1&5.
+\end{array}
+\]
+This is a finite reduced-form enumeration: use
+$|b|\leq a\leq c$, $b^2-4ac=-D$, $\gcd(a,b,c)=1$ and
+$a\leq\sqrt{D/3}$, with $b\geq0$ on the usual boundary cases.
+An order-three class character can occur only for $D=23,31$.
+In both cases $-D\equiv1\pmod8$, so $2$ splits.  A prime above $2$
+cannot be principal: an integral generator of norm $2$ would have the form
+$x+y(1+\sqrt{-D})/2$, with
+\[
+ N\left(x+y\frac{1+\sqrt{-D}}2\right)
+ =\left(x+\frac y2\right)^2+\frac D4y^2=2.
+\]
+Since $D/4>2$, this forces $y=0$ and then $x^2=2$, a contradiction.
+The class group has order three, so the two primes above $2$ have
+character values $\omega,\omega^2$ for a primitive cube root $\omega$.
+Their trace is $-1$ and $\beta_D=1$.  Equation
+\eqref{eq:support-field-bound} now proves the same lower bound for
+$D=23,31$.
+
+The exact rational bounds for $\kappa_1$ are certified below; in
+particular $\kappa_1>0.635$.  Finally the inequality passes to the
+closed form by approximation.
+\end{proof}
+
+\subsection{Exact certification and a stronger shorter-support bound}
+
+The accompanying script \texttt{s3\_support\_certificate.py} certifies
+all numerical inequalities in the proof using exact rational arithmetic.
+Square roots use integer bounds.  Logarithms are reduced to $1\leq x\leq2$
+and evaluated by
+\[
+ \log x=2\sum_{j=0}^{n-1}\frac{z^{2j+1}}{2j+1}+R_n,
+ \quad z=\frac{x-1}{x+1},\quad
+ 0\leq R_n\leq\frac{2z^{2n+1}}{(2n+1)(1-z^2)}.
+\]
+The constant $\pi$ is enclosed by Machin's identity and alternating
+arctangent series.  For Euler's constant, with $n=100$, the script uses
+\[
+ A_n<\gamma_E<A_n+\frac1{252n^6},\qquad
+ A_n=H_n-\log n-\frac1{2n}+\frac1{12n^2}-\frac1{120n^4}.
+\]
+The error sign and bound are the positive-real digamma remainder bound
+in DLMF \S5.11(ii)~\cite{dlmf}.  Every hyperbolic value in
+\eqref{eq:support-kappa} is algebraic before applying logarithms:
+\[
+\begin{gathered}
+ \sinh L_1=1/\sqrt3,\qquad
+ \sinh(L_1/2)=\tfrac12(3^{1/4}-3^{-1/4}),\\
+ \tanh(L_1/2)=2-\sqrt3,\qquad
+ \tanh(L_1/4)=\frac{3^{1/4}-1}{3^{1/4}+1},\\
+ \sinh(T/2)=\sqrt{(\sqrt2-1)/2},\qquad
+ \cosh(T/2)=\sqrt{(\sqrt2+1)/2},\qquad
+ \tanh(T/4)=\frac{\sinh(T/2)}{\cosh(T/2)+1}.
+\end{gathered}
+\]
+The script also certifies the comparison at $D=49$ and exhausts the
+reduced forms of all fundamental negative discriminants with $D<49$.
+
+For the discriminant $-23$ example, let $L_0=T/2$.  The same proof has
+$d(L)=0$ for $L\leq L_0$, and gives the stronger bound
+\[
+ Q_{23,L}(G)\geq\kappa_0\|G\|_2^2,
+ \qquad \kappa_0=c(L_0)-w_2,
+ \qquad 0<L\leq\tfrac12\operatorname{arsinh}1,
+\]
+where the certificate proves
+\[
+ 1.1913557514153<\kappa_0<1.1913557514155.
+\]
+
+\begin{remark}
+The theorem concerns the complete scalar-normalized form, so it supplies a
+lower bound for its lowest eigenvalue, not merely a positive eigenfunction.
+Its support restriction is essential to the proof: beyond this interval
+further prime correlations enter, and the current bounds lose the needed
+balance with the scalar and pole terms.  Weil's positivity criterion
+requires nonnegativity for every support.  No all-support positivity or
+new Riemann-hypothesis case follows from the bounded-support theorem alone.
+\end{remark}

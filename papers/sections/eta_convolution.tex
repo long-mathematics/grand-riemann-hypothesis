@@ -1,0 +1,365 @@
+% Requires amsmath, amssymb, amsthm; theorem environments:
+% proposition, lemma, remark. Bibliography keys used:
+% bookerthorne, savitt, edrei.
+\section{An exact eta convolution and its limitations}
+\label{sec:eta-convolution}
+
+Throughout this section the Fourier-transform convention is
+\[
+ \widehat{\phi}(z)=\int_{\mathbb R}\phi(t)e^{izt}\,dt.
+\]
+The completed functions below are defined with their full normalizing
+constants. No unspecified positive scalar is suppressed.
+
+\subsection{The Dirichlet input and the level-23 target}
+
+Let \(\chi_{12}\) be the primitive even Dirichlet character of conductor
+\(12\), with values \(1\) on \(1,11\bmod 12\), values \(-1\) on
+\(5,7\bmod 12\), and zero elsewhere. Set
+\[
+ \Lambda_{12}(s)=
+ \left(\frac{12}{\pi}\right)^{s/2}
+ \Gamma(s/2)L(s,\chi_{12}),
+ \qquad
+ \phi_\eta(t)=e^{t/4}\eta(ie^t).
+\]
+
+\begin{proposition}[Exact Dirichlet transform]
+\label{prop:eta-dirichlet-transform}
+The function \(\phi_\eta\) is positive, even, and smooth on
+\(\mathbb R\), and has double-exponential decay at both ends. Its Fourier
+transform is the entire function
+\begin{equation}
+ \widehat{\phi_\eta}(z)
+ =\Lambda_{12}\!\left(\frac12+2iz\right).
+ \label{eq:eta-dirichlet-transform}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The product
+\[
+ \eta(iy)=e^{-\pi y/12}
+          \prod_{n\ge1}(1-e^{-2\pi ny})
+ \qquad(y>0)
+\]
+is positive. The transformation
+\(\eta(i/y)=\sqrt y\,\eta(iy)\) gives
+\(\phi_\eta(-t)=\phi_\eta(t)\).
+As \(t\to+\infty\),
+\[
+ \phi_\eta(t)=e^{t/4-\pi e^t/12}
+       \bigl(1+O(e^{-2\pi e^t})\bigr);
+\]
+evenness supplies the other tail. These estimates imply that the
+Fourier transform is entire.
+
+Euler's pentagonal identity, with the terms indexed by positive
+integers, reads
+\[
+ \eta(iy)=\sum_{n\ge1}\chi_{12}(n)e^{-\pi n^2y/12}.
+\]
+Termwise Mellin integration for \(\operatorname{Re}s>1/2\) gives
+\[
+ \int_0^\infty\eta(iy)y^{s-1}\,dy
+ =\Gamma(s)\left(\frac{12}{\pi}\right)^s L(2s,\chi_{12}).
+\]
+The change of variables \(y=e^t\), followed by analytic continuation,
+now gives \eqref{eq:eta-dirichlet-transform}.
+\end{proof}
+
+For \(a\in\mathbb R\) define
+\begin{equation}
+ \Phi_a(t)=\phi_\eta(t-a)\phi_\eta(t+a),
+ \qquad
+ C_a(z)=\int_{\mathbb R}\Phi_a(t)e^{izt}\,dt.
+ \label{eq:eta-correlation}
+\end{equation}
+Every \(\Phi_a\) is positive, even, and has double-exponential decay;
+in particular every \(C_a\) is real, even, and entire.
+
+Put
+\[
+ f_{23}(\tau)=\eta(\tau)\eta(23\tau)
+            =\sum_{n\ge1}a_nq^n,\qquad q=e^{2\pi i\tau},
+\]
+and normalize its completed \(L\)-function by
+\begin{equation}
+ \Lambda_{23}(s)=
+ \left(\frac{\sqrt{23}}{2\pi}\right)^s
+ \Gamma(s)L(s,f_{23}),\qquad
+ \Xi_{23}(z)=\Lambda_{23}\!\left(\frac12+iz\right).
+ \label{eq:eta23-completion}
+\end{equation}
+This is the normalized weight-one eigenform associated to the
+nontrivial class characters of \(\mathbb Q(\sqrt{-23})\).
+
+\begin{proposition}[Exact target correlation]
+\label{prop:eta23-correlation}
+For \(a_{23}=\frac12\log23\) one has
+\begin{equation}
+ \Phi_{a_{23}}(t)
+ =e^{t/2}f_{23}\!\left(\frac{ie^t}{\sqrt{23}}\right),
+ \qquad
+ C_{a_{23}}(z)=\Xi_{23}(z).
+ \label{eq:eta23-correlation}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The two eta arguments on the left are
+\(ie^t/\sqrt{23}\) and \(i\sqrt{23}\,e^t\), and the exponential
+prefactors multiply to \(e^{t/2}\). If \(s=1/2+iz\), the substitution
+\(y=e^t/\sqrt{23}\) therefore gives
+\[
+ C_{a_{23}}(z)
+ =23^{s/2}\int_0^\infty f_{23}(iy)y^{s-1}\,dy
+ =\left(\frac{\sqrt{23}}{2\pi}\right)^s
+     \Gamma(s)L(s,f_{23}).
+\]
+The Mellin identity holds first where the Dirichlet series converges
+absolutely and then everywhere, since the cusp decay at zero and
+infinity makes the integral entire.
+\end{proof}
+
+Thus the announced Dirichlet GRH supplies the real-zero property for
+the input \(\widehat{\phi_\eta}\), whereas the desired new RH is the
+real-zero property for the specific correlation \(C_{a_{23}}\).
+This is an exact reduction, rather than a formal analogy between
+two kernels.
+
+Writing \(H(z)=\widehat{\phi_\eta}(z)\), the equivalent Fourier-side
+identity is
+\begin{equation}
+ C_a(z)=\frac{e^{-iaz}}{2\pi}
+        \int_{\mathbb R} e^{2iau}H(u)H(z-u)\,du.
+ \label{eq:eta-fourier-convolution}
+\end{equation}
+It follows from the Fourier product formula on the real axis and
+then by analytic continuation. The integral converges locally
+uniformly in \(z\), by the gamma-factor decay of \(H\) on horizontal
+strips. The oscillatory factor \(e^{2iau}\) is part of the identity
+and cannot be discarded in a positivity argument.
+
+\subsection{What positivity does prove}
+
+\begin{lemma}[Real-axis nonvanishing and strict log-concavity]
+\label{lem:eta-positive}
+For every real \(s\), \(\Lambda_{23}(s)>0\). In particular,
+\(L(s,f_{23})\) has no real zero in \(0<s<1\).
+Moreover, \(\phi_\eta\) and every \(\Phi_a\) are strictly log-concave
+on \(\mathbb R\).
+\end{lemma}
+
+\begin{proof}
+The eta product is strictly positive on the positive imaginary axis.
+The eta transformation gives
+\[
+ f_{23}\!\left(\frac{i}{23y}\right)
+ =\sqrt{23}\,y\,f_{23}(iy).
+\]
+This identity and exponential decay at infinity imply exponential
+decay at zero after multiplication by a fixed power of \(y\).
+Consequently
+\[
+ \Lambda_{23}(s)=23^{s/2}
+     \int_0^\infty f_{23}(iy)y^{s-1}\,dy>0
+ \qquad(s\in\mathbb R).
+\]
+This concerns the completed function; the uncompleted \(L\)-function
+still has its usual trivial zeros.
+
+For log-concavity, differentiate the locally uniformly convergent
+logarithmic eta product. With \(x_n=2\pi ne^t\),
+\[
+ \frac{d^2}{dt^2}\log\phi_\eta(t)
+ =-\frac{\pi e^t}{12}
+  +\sum_{n\ge1}
+    \frac{x_n\bigl(e^{x_n}(1-x_n)-1\bigr)}
+         {(e^{x_n}-1)^2}<0.
+\]
+Indeed \(e^x(1-x)-1<0\) for every \(x>0\), since it vanishes at
+zero and has derivative \(-xe^x\). The logarithm of \(\Phi_a\) is
+the sum of two translates of \(\log\phi_\eta\), proving the last
+assertion.
+\end{proof}
+
+\subsection{Two obstructions to a general convolution theorem}
+
+The real-zero property of a positive kernel's Fourier transform
+is not preserved by symmetric shifted products, even under
+log-concavity.
+
+\begin{proposition}[An elementary counterexample]
+\label{prop:gaussian-shift-counterexample}
+Let \(\phi_0(t)=e^{-t^2/2}\cosh t\). Its Fourier transform has only
+real zeros, but the Fourier transform of
+\(\phi_0(t-a)\phi_0(t+a)\) has nonreal zeros whenever
+\(\cosh(2a)>e\).
+\end{proposition}
+
+\begin{proof}
+Gaussian integration gives the exact formulas
+\[
+ \widehat{\phi_0}(z)
+ =\sqrt{2\pi}\,e^{(1-z^2)/2}\cos z
+\]
+and
+\[
+ \widehat{\phi_0(\,\cdot-a)\phi_0(\,\cdot+a)}(z)
+ =\frac{\sqrt\pi}{2}e^{-a^2-z^2/4}
+       \bigl(e\cos z+\cosh(2a)\bigr).
+\]
+For the second identity use
+\[
+ \phi_0(t-a)\phi_0(t+a)
+ =\tfrac12e^{-t^2-a^2}
+       \bigl(\cosh(2t)+\cosh(2a)\bigr).
+\]
+If \(r=\cosh(2a)/e>1\), the second transform vanishes at
+\[
+ z=(2k+1)\pi\pm i\,\operatorname{arcosh}r
+ \qquad(k\in\mathbb Z).
+\]
+Finally,
+\((\log\phi_0)''=-1+\operatorname{sech}^2t\le0\), so the
+counterexample is positive, even, smooth, and log-concave.
+\end{proof}
+
+There is a stronger obstruction involving the \emph{same eta kernel}
+as the proposed level-\(23\) argument.
+
+\begin{proposition}[Failure within the eta-correlation family]
+\label{prop:eta95-counterexample}
+Let \(b=\frac12\log(19/5)\). Then \(C_b\), as defined in
+\eqref{eq:eta-correlation}, has nonreal zeros. In fact its associated
+completed Mellin transform has a zero in \(\operatorname{Re}s>1\).
+\end{proposition}
+
+\begin{proof}
+Consider
+\[
+ g(\tau)=\eta(5\tau)\eta(19\tau)
+        =q-q^6-q^{11}+O(q^{20}).
+\]
+Newman's eta-quotient criterion
+\cite[Theorem~1.1 and Remark~1.2]{savitt} gives
+\[
+ g\in S_1(\Gamma_0(95),\chi_{-95}).
+\]
+Here the weight is \(1\), both required congruence sums are
+\[
+ 5+19=24,\qquad 95/5+95/19=24,
+\]
+and the character is \(\chi_{-95}(d)=(-95/d)\).
+For completeness, the cusp-order formula
+\[
+ \operatorname{ord}_{1/c}(g)
+ =\frac{95}{24\gcd(c,95/c)c}
+     \left(\frac{\gcd(c,5)^2}{5}
+           +\frac{\gcd(c,19)^2}{19}\right),
+ \qquad c\mid95,
+\]
+gives respectively \(1,4,4,1\) for \(c=1,5,19,95\).
+All cusp orders are positive.
+
+Write \(g=\sum_{n\ge1}b_nq^n\). Then
+\[
+ b_1=1,\qquad b_2=b_3=0,\qquad b_6=-1.
+\]
+If \(g\) were a \(T_2\)-eigenfunction, its eigenvalue would be
+\(b_2=0\), by the coefficient of \(q\). However, the coefficient
+of \(q^3\) in \(T_2g\) is \(b_6=-1\), since \(2\nmid3\).
+Thus \(g\) is not a \(T_2\)-eigenfunction; \(2\nmid95\).
+
+Theorem~1.1 of Booker--Thorne \cite{bookerthorne}, in its
+corrected version, states that a cusp form of weight \(k\) on
+\(\Gamma_1(N)\) whose completed \(L\)-function is nonvanishing
+for \(\operatorname{Re}s>(k+1)/2\) must be a \(T_p\)-eigenfunction
+for every \(p\nmid N\). Its contrapositive shows that
+\[
+ \Lambda_g(s)=95^{s/2}
+       \int_0^\infty g(iy)y^{s-1}\,dy
+       =\left(\frac{\sqrt{95}}{2\pi}\right)^s
+          \Gamma(s)L(s,g)
+\]
+has a zero with \(\operatorname{Re}s>1\).
+
+On the other hand, directly from the two eta arguments,
+\[
+ e^{t/2}g\!\left(\frac{ie^t}{\sqrt{95}}\right)
+ =\phi_\eta(t-b)\phi_\eta(t+b).
+\]
+The same change of variables as in
+Proposition~\ref{prop:eta23-correlation} gives
+\[
+ C_b(z)=\Lambda_g\!\left(\frac12+iz\right).
+\]
+A zero with \(\operatorname{Re}s>1\) corresponds to a nonreal
+\(z\), proving the proposition.
+\end{proof}
+
+Therefore an argument based only on positivity, strict log-concavity,
+the eta transformation, and the real-zero property of the Dirichlet
+input cannot establish the target. All of these kernel properties
+are also present at the shift in
+Proposition~\ref{prop:eta95-counterexample}. A successful argument
+must use additional information specific to the Hecke eigenform at
+level \(23\), or an equivalent arithmetic property.
+
+\subsection{A concrete equivalent target, not a proved positivity lemma}
+
+One possible way to make the remaining analytic assertion testable is
+to retain the factorial normalization of the even moments. Define
+\[
+ \mu_{2n}=\int_{\mathbb R}t^{2n}\Phi_{a_{23}}(t)\,dt,
+ \qquad
+ A_n=\frac{\mu_{2n}}{\mu_0(2n)!},\qquad
+ A_n=0\quad(n<0).
+\]
+Then
+\[
+ \frac{\Xi_{23}(i\sqrt w)}{\Xi_{23}(0)}
+ =\sum_{n\ge0}A_nw^n=:H_{23}(w).
+\]
+The expression on the left is single-valued because \(\Xi_{23}\)
+is even. The double-exponential kernel bound gives
+\(\log\max_{|z|\le r}|\Xi_{23}(z)|=O(r\log(2+r))\), and therefore
+\(H_{23}\) has order at most \(1/2\).
+
+The Schoenberg--Edrei characterization \cite{edrei} implies
+the following exact equivalence:
+\begin{equation}
+ \mathrm{RH}(f_{23})
+ \quad\Longleftrightarrow\quad
+ \det\!\left[A_{j_\nu-i_\mu}\right]_{\mu,\nu=1}^r\ge0
+ \quad\hbox{for all }r,\,
+ 0\le i_1<\cdots<i_r,\,
+ 0\le j_1<\cdots<j_r.
+ \label{eq:eta-toeplitz-target}
+\end{equation}
+Indeed, an entire generating function of a one-sided totally
+nonnegative sequence has the form
+\(Ce^{\gamma w}\prod_\nu(1+\alpha_\nu w)\), with
+\(\gamma,\alpha_\nu\ge0\) and \(\sum_\nu\alpha_\nu<\infty\);
+the order bound excludes a nonconstant exponential factor.
+Conversely, if the zeros of \(H_{23}\) are negative, its
+order less than one gives such a genus-zero product.
+The zeros of \(H_{23}\) are negative precisely when the zeros
+of \(\Xi_{23}\) are real.
+
+Equation~\eqref{eq:eta-toeplitz-target} is an equivalent target;
+its inequalities have not been proved here. It identifies the
+particular minors that an arithmetic or Hecke-compatible
+factorization would have to control. Ordinary moment Hankel
+matrices are already positive:
+\[
+ \sum_{i,j}c_i\overline{c_j}\,\mu_{2i+2j}
+ =\int_{\mathbb R}
+    \left|\sum_i c_it^{2i}\right|^2
+    \Phi_{a_{23}}(t)\,dt\ge0.
+\]
+They are not the factorially normalized Toeplitz matrices in
+\eqref{eq:eta-toeplitz-target}. The level-\(95\) example likewise
+has positive moment Hankel matrices, while at least one of its
+corresponding Toeplitz minors must fail.

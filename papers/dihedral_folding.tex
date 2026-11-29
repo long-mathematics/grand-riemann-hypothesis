@@ -1,0 +1,459 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black,
+  pdftitle={Dihedral folding: a bounded-support theorem and the remaining RH obstruction},
+  pdfauthor={Research working note prepared with ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Rea}{Re}
+
+\title{Dihedral folding:\\a bounded-support theorem and the remaining RH obstruction}
+\author{Research working note prepared with ChatGPT}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We examine the Riemann hypothesis for the Hecke $L$-functions of nontrivial
+unramified order-three class characters over imaginary quadratic fields.
+Their two-dimensional induced Artin representations have noncentral complex
+conjugation and lead to non-CM cubic fields, outside the stated scopes of
+the Alp\"oge--Anthropic and Swaminathan--Axiom results inspected here.
+The self-convolution retains the target factor and has a completely positive
+local realization, including inertia at ramified primes.  We prove a uniform
+coercivity constant greater than $0.635$ for its complete centered Weil form
+when $G$ is supported in $(-\frac12\log3,\frac12\log3)$, with an exact
+rational certificate.  At discriminant $-23$ we also obtain an exact
+shifted-eta-kernel reduction to a Dirichlet $L$-function.  Explicit
+counterexamples rule out universal shifted-product closure, even for the
+same eta kernel; other propositions rule out simple positive comparison and
+formal tensor amplification.  These are reductions and bounded-support
+results.  This note does not prove a new case of RH.
+\end{abstract}
+
+\tableofcontents
+
+\section{The family, the target, and the scope of the attempt}
+\label{sec:family}
+
+Let $K$ be an imaginary quadratic field of fundamental discriminant $-D$,
+and let
+\[
+ \chi:\Cl(K)\longrightarrow\mu_3
+\]
+be nontrivial.  We regard $\chi$ as an unramified finite-order Hecke
+character, and put $\rho=\Ind_{G_K}^{G_{\mathbb Q}}\chi$ and
+$\epsilon=\epsilon_K$.  Conjugation inverts ideal classes, so
+$\chi^c=\chi^{-1}$.  The cyclic cubic extension $H/K$ cut out by $\chi$
+is Galois over $\mathbb Q$, with group $S_3$.  Complex conjugation is a
+transposition.  If $E$ is the fixed field of a transposition, then $E$ has
+signature $(1,1)$ and discriminant $-D$.
+
+The Hecke realization gives analytic continuation and holomorphy of
+$L(s,\rho)=L_K(s,\chi)$ without an Artin holomorphy conjecture.  Artin
+formalism yields
+\begin{equation}
+ \zeta_E(s)=\zeta(s)L_K(s,\chi),\qquad
+ \zeta_H(s)=\zeta_K(s)L_K(s,\chi)^2.
+ \label{eq:field-factorizations}
+\end{equation}
+Thus the target is the assertion that the nontrivial zeros of
+$L_K(s,\chi)$ have real part $1/2$.
+
+The specific smallest example is
+\[
+ K=\mathbb Q(\sqrt{-23}),\quad \Cl(K)\simeq C_3,
+ \qquad E=\mathbb Q(\alpha),\quad \alpha^3-\alpha-1=0.
+\]
+Its Hecke eigenform is
+\begin{equation}
+ f(\tau)=\eta(\tau)\eta(23\tau),\qquad L(s,f)=L_K(s,\chi).
+ \label{eq:eta23}
+\end{equation}
+This is the classical discriminant-$-23$ weight-one example; see
+Zagier~\cite{zagier} and the field and representation records~\cite{lmfdb}.
+
+\subsection{Why this is outside the stated coverage}
+
+The inspected Anthropic repository states RH for the Riemann zeta function
+and GRH for Dirichlet $L$-functions~\cite{anthropic}.  The inspected Axiom
+repository states results for totally real fields, uniform-sign finite
+characters over them, and norm-composed Dirichlet twists over totally real
+or CM fields, conditional on three stated literature inputs~\cite{axiom}.
+We use these descriptions to identify scope; we have not independently
+recompiled or audited those formal proofs.  None of the proved estimates
+in this note assumes either announced RH result.
+
+Here $E$ is neither totally real nor CM.  The normal closure $H$ is not CM
+either: a Galois CM field has central complex conjugation, whereas a
+transposition in $S_3$ is noncentral.  This also prevents embedding $E$ or
+$H$ into a larger CM field.  Indeed, in the CM Galois closure of such a
+larger field, central conjugation shows that every subfield is totally real
+or CM.  More explicitly, for a subgroup $J$, either conjugation lies in
+$J$ and its fixed field is totally real, or it acts on that field with a
+totally real fixed field of index two.
+
+Finally $\chi$ is not a norm-composed Dirichlet character: such a character
+is invariant under conjugation, while here conjugation sends $\chi$ to the
+distinct character $\chi^{-1}$.  These observations establish exclusion
+from the stated hypotheses and elementary CM embedding reductions, not
+logical independence from the announced theorems.
+
+\section{The self-convolution retains the unknown factor}
+\label{sec:fold}
+
+The standard $S_3$ character has values $(2,0,-1)$ on the identity,
+transpositions and three-cycles.  Its tensor square gives
+\begin{equation}
+ \End\rho=\rho\otimes\rho^\vee
+ =1\oplus\epsilon\oplus\rho.
+ \label{eq:end-decomposition}
+\end{equation}
+Consequently the degree-four Rankin--Selberg fold is
+\begin{equation}
+ F_D(s):=L(s,\End\rho)
+   =\zeta(s)L(s,\epsilon)L_K(s,\chi)
+   =\zeta_K(s)L_K(s,\chi).
+ \label{eq:fold}
+\end{equation}
+Its conductor is $D^2$, gamma factor is $\Gamma_{\mathbb C}(s)^2$,
+and its completion
+\[
+ D^s\Gamma_{\mathbb C}(s)^2F_D(s),\qquad
+ \Gamma_{\mathbb C}(s)=2(2\pi)^{-s}\Gamma(s),
+\]
+has simple poles at $0$ and $1$.  The conductor statement follows from
+the conductor-discriminant formula for induction of an unramified
+character.  At infinity $\rho(c)$ has eigenvalues $1,-1$, so $\End\rho$
+has two even and two odd parameters.  Thus
+$\Gamma_{\mathbb R}(s)^2\Gamma_{\mathbb R}(s+1)^2
+=\Gamma_{\mathbb C}(s)^2$.  The root number is $+1$, also evident from
+the field factorizations.
+
+An RH theorem for $F_D$ would give the desired RH for $L_K(s,\chi)$,
+since its zeros cannot cancel against poles of $\zeta_K$ inside the
+critical strip.  Conversely, given RH for $\zeta_K$, the two assertions
+are equivalent.  Thus the fold preserves the mathematical difficulty;
+it does put its finite local coefficients into a useful positive form.
+
+\begin{proposition}[Complete positivity including ramification]
+\label{prop:cp}
+Let $V$ be a finite-image Artin representation, equipped with an invariant
+Hermitian metric.  If $I_p$ is the finite inertia image and $f_p$ a
+Frobenius lift, the map on $\End V$
+\[
+ \Phi_{p,m}=\Ad(\rho(f_p)^m)\circ E_{I_p},\qquad
+ E_{I_p}(X)=\frac1{|I_p|}\sum_{h\in I_p}\rho(h)X\rho(h)^*
+\]
+is completely positive, and its superoperator trace is exactly the
+logarithmic local coefficient of $L(s,\End V)$:
+\begin{equation}
+ b(p,m)=\Tr(f_p^m\mid(\End V)^{I_p})
+ =\frac1{|I_p|}\sum_{h\in I_p}
+       |\tr\rho(f_p^m h)|^2\geq0.
+ \label{eq:cp-coeff}
+\end{equation}
+Moreover $b(p,m)\leq(\dim V)^2$.
+\end{proposition}
+
+\begin{proof}
+The map $E_{I_p}$ is the orthogonal projection onto $(\End V)^{I_p}$.
+Frobenius normalizes inertia and hence commutes with this projection.
+The operators $\rho(f_p^m h)/\sqrt{|I_p|}$ are Kraus operators for
+$\Phi_{p,m}$.  On matrix units the trace of $X\mapsto AXA^*$ equals
+$|\tr A|^2$, proving the equality and positivity.  The bound follows
+from unitarity.  The projection must be taken on $\End V$; replacing it
+by $\End(V^{I_p})$ would give the wrong bad-prime coefficients.
+\end{proof}
+
+For the chosen family the coefficients are particularly simple:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Local type & $b_D(p,m)$ & Folded local factor, $x=p^{-s}$\\
+\midrule
+Identity Frobenius & $4$ & $(1-x)^{-4}$\\
+Transposition & $0$ for odd $m$, $4$ for even $m$ & $(1-x^2)^{-2}$\\
+Three-cycle & $1$ if $3\nmid m$, $4$ if $3\mid m$ & $((1-x)(1-x^3))^{-1}$\\
+Ramified $p\mid D$ & $2$ & $(1-x)^{-2}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the final row, $H/K$ is unramified, so inertia over $\mathbb Q$ has
+order two.  Its normalizer in $S_3$ is itself, so its decomposition group
+is the same $C_2$.  The average in \eqref{eq:cp-coeff} is $(4+0)/2$.
+This includes a possible ramified prime $2$.
+
+\subsection{The same fold over the CM base}
+
+There is an exact version of the construction over $K$.  Put
+$W=1\oplus\chi$.  Since conjugation preserves ideal norms,
+$L_K(s,\chi)=L_K(s,\chi^{-1})$, and
+\begin{equation}
+ \End W=2\cdot1\oplus\chi\oplus\chi^{-1},\qquad
+ L_K(s,\End W)=F_D(s)^2.
+ \label{eq:cm-base-fold}
+\end{equation}
+For a unitary class translation $U$ its positive block is
+$(I+U)^*(I+U)=2I+U+U^{-1}$.  For order-three values its eigenvalue
+$|1+\chi(\mathfrak a)|^2$ is $4$ on the principal class and $1$ on
+the other two character values.
+
+This target retention is special for the ordinary two-dimensional
+self-convolution.  For a general anticyclotomic character $\theta$,
+\[
+ \End(\Ind\theta)=1\oplus\epsilon\oplus\Ind(\theta^2).
+\]
+The last factor need not equal $\Ind\theta$.  For order four it splits
+into one-dimensional factors and loses the original target.  Formula
+\eqref{eq:cm-base-fold}, with $1\oplus\theta$, remains a way to retain it.
+
+\section{An actual finite theta insertion and Rankin--Selberg period}
+\label{sec:theta}
+
+At discriminant $-23$, the two conjugate nontrivial class characters have
+the same theta lift $f$ in \eqref{eq:eta23}.  If $\Theta$ denotes this
+lift and all three class translations $U_c$ are retained, the map
+\[
+ Ju=(\Theta U_cu)_{c\in C_3}
+\]
+has coefficient matrix, in the two character lines,
+\[
+ V=\begin{pmatrix}1&1\\\omega&\omega^2\\\omega^2&\omega\end{pmatrix},
+ \qquad V^*V=3I_2,\qquad VV^*=3I_3-\boldsymbol1\boldsymbol1^*.
+\]
+Thus $V$ is a split integral embedding onto the sum-zero submodule over
+$\mathbb Z[\omega,1/3]$, with inverse $V^*/3$.  Every $2\times2$ minor
+is a unit times $\omega-\omega^2$.  Class inversion exchanges the two
+source lines and inverts the three retained labels; it intertwines $J$
+because the two theta lifts agree.  The translations and inversion
+therefore give the full standard $S_3$ action.  Tensoring $J$ with its
+conjugate realizes $\End\rho$ on actual retained theta labels, and
+Proposition~\ref{prop:cp} supplies the bad-prime averaging.
+
+This proves a finite arithmetic insertion statement.  Its integral
+denominators occur only at $3$.  It supplies no growing supply of forced
+good-prime factors in a varying determinant.
+
+There is also a genuine scalar period containing the fold.  Write
+$f=\sum_{n\geq1}a_nq^n$.  Comparison of the three good local factors
+above and the factor at $23$ gives
+\begin{equation}
+ F_{23}(s)=(1+23^{-s})\zeta(2s)
+                 \sum_{n\geq1}\frac{a_n^2}{n^s}.
+ \label{eq:rs-series}
+\end{equation}
+At a good prime, $\sum_{j\geq0}a_{p^j}^2x^j=(1-x^2)F_p(x)$.
+At $23$, $a_{23^j}=1$ and $F_{23,p}(x)=(1-x)^{-2}$, accounting for
+the factor $1+x$.  Unfolding the Eisenstein series at infinity yields
+\begin{equation}
+ \int_{\Gamma_0(23)\backslash\mathbb H}
+ E_\infty(\tau,s)|f(\tau)|^2y\,\frac{dx\,dy}{y^2}
+ =\frac{\Gamma(s)}{(4\pi)^s}
+   \frac{F_{23}(s)}{\zeta(2s)(1+23^{-s})},\qquad \Re s>1.
+ \label{eq:rs-integral}
+\end{equation}
+The integral is positive for real $s>1$.  Analytic continuation of this
+identity does not make the complete Weil form positive.
+
+\input{sections/support}
+
+\section{Why formal tensor amplification has a ceiling}
+\label{sec:tensor}
+
+\begin{proposition}[A finite-group multiplicity bound]
+\label{prop:general-multiplicity}
+Let $\Theta$ be the character of an honest representation of a finite
+group $G$, and suppose $\Theta(g)\geq0$ for every $g\in G$.  For an
+irreducible representation $\sigma$ of dimension $d$, write $m_\sigma$
+and $m_1$ for its multiplicity and the multiplicity of the trivial
+representation.  Then $m_\sigma\leq d m_1$.  If $\sigma$ is faithful,
+equality holds only when the representation with character $\Theta$
+is $m_1$ copies of the regular representation.
+\end{proposition}
+\begin{proof}
+Unitarize $\sigma$.  Since $\Re\tr\sigma(g)\leq d$,
+\[
+ m_\sigma=\frac1{|G|}\sum_g\Theta(g)\Re\tr\sigma(g)
+ \leq\frac d{|G|}\sum_g\Theta(g)=d m_1.
+\]
+The real part may be taken because the character inner product is a
+nonnegative integer.  Equality forces $\sigma(g)=I$ wherever
+$\Theta(g)>0$.  If $\sigma$ is faithful, $\Theta$ is supported at the
+identity, where its value is $|G|m_1$; this is the stated regular character.
+\end{proof}
+
+By Chebotarev, nonnegative first logarithmic Euler coefficients of a
+finite Artin representation imply the pointwise hypothesis.  For the
+dihedral representations here all irreducible factors are monomial and
+nonzero at $1$, so $m_1$ is exactly the pole order.  Thus positivity-based
+finite Artin amplification cannot make the target-to-pole ratio exceed
+the dimension of a fixed irreducible target.  For our two-dimensional
+target, the bound is two.
+
+\begin{proposition}
+Let $R=a\cdot1\oplus b\cdot\epsilon\oplus c\cdot\rho$ be an honest
+$S_3$ representation whose first logarithmic Euler coefficients are
+nonnegative at every unramified prime.  Then $c\leq2a$.
+If $c>0$, the multiplicity of the unknown factor divided by the pole
+order of $L(s,R)$ is therefore at most two.
+\end{proposition}
+\begin{proof}
+Its character values on the three classes are
+$a+b+2c$, $a-b$, and $a+b-c$.  Every class occurs at unramified primes
+by Chebotarev.  Hence $a\geq b$ and $c\leq a+b\leq2a$.
+The irreducible nonprincipal $S_3$ factors are Hecke $L$-functions and
+are nonzero at $1$, so the pole order is exactly $a$.
+\end{proof}
+
+The bound is attained by the regular representation
+$1\oplus\epsilon\oplus2\rho$, whose $L$-function is $\zeta_H$.
+For $\tau=\End\rho$, a direct character calculation gives, for $n\geq1$,
+\begin{align}
+ \tau^{\otimes n}&=a_n\cdot1\oplus a_n\cdot\epsilon\oplus b_n\cdot\rho,
+ &a_n&=\frac{4^n+2}{6},& b_n&=\frac{4^n-1}{3},\notag\\
+ L(s,\tau^{\otimes n})&=\zeta_K(s)^{a_n}L_K(s,\chi)^{b_n}.
+ \label{eq:tensor-powers}
+\end{align}
+The values of $\tau^{\otimes n}$ are $(4^n,0,1)$, which proves the
+formula.  Its target-to-pole ratio tends to two.  A hypothetical
+off-line zero simply acquires multiplicity $b_n$ in every such fold.
+Additional arithmetic estimates on tensor powers might be useful, but
+the representation identities alone yield no contradiction.
+
+\input{sections/eta_convolution}
+\input{sections/global_obstructions}
+
+\section{The exact remaining theorem}
+\label{sec:remaining}
+
+The all-support assertion needed by Weil's criterion is
+\begin{equation}
+ Q_{D,L}(G)\geq0\quad\text{for every }L>0
+ \text{ and every }G\in C_c^\infty(-L,L).
+ \label{eq:unproved-target}
+\end{equation}
+For $D=23$ alone, this would already prove RH for the weight-one form
+$\eta(\tau)\eta(23\tau)$ and for the corresponding complex cubic,
+together with the known or separately assumed rational factor.  The
+bounded-support theorem proves \eqref{eq:unproved-target} only for a
+fixed interval; it is not a finite-height zero verification and gives no
+exclusion of all complex off-line zeros.
+
+The finite theta insertion in Section~\ref{sec:theta} explains how to
+put the target's exact Frobenius coefficients into a positive CM setting.
+To connect this to the determinant method described in
+\cite{axiompreprint}, one still needs a varying arithmetic construction
+whose archimedean size and forced finite valuations have matching main
+terms, with a sufficiently small remainder.  The fixed matrix $V$ has
+minors supported only at $3$; it does not establish that estimate.
+The Axiom scope discussion explicitly identifies both the size defect
+and the missing forced divisibility when compatibility is lost.  A local
+trace-square calculation addresses neither global estimate by itself.
+
+The eta-kernel route makes a second missing statement equally precise:
+one must use the level-$23$ Hecke-eigenform structure to prove real zeros
+for its particular symmetric product.  The same-kernel non-eigenform
+counterexample excludes a theorem based only on positive kernels,
+evenness, strict log-concavity, and the real-zero property of the input
+Dirichlet transform.
+
+\subsection{Status and reproducibility}
+
+The proved content of this note consists of the finite representation and
+inertia identities, the finite theta insertion, the complete
+bounded-support estimate and exact constant certificate, the eta
+transform identities and closure counterexamples, and the obstruction
+propositions.  The underlying representation and modular identities
+are classical; no priority claim is made for these reductions or the
+explicit estimates.  Equation~\eqref{eq:unproved-target} remains open
+in this work.  This is a research record, not a claimed RH proof or a
+Lean formalization.
+
+The repository contains a Python standard-library certificate using
+exact rational intervals, plus finite checks of the $S_3$ characters,
+inertia projection, local Rankin--Selberg factors, and the eta
+non-eigenform calculation.  These check the stated constants and finite
+identities; the analytic arguments are the proofs above.  Run
+\texttt{make check} for the certificates and \texttt{make pdf} to rebuild
+this document.  Source revisions for the external scope comparison are
+recorded in \texttt{SOURCE\_STATUS.md}.
+
+\begin{thebibliography}{99}
+\bibitem{anthropic}
+L.~Sernau and collaborators at Anthropic,
+\emph{GRH for Dirichlet $L$-functions, in Lean 4}, repository,
+revision \texttt{72fead1}, inspected 29 November 2026.
+\url{https://github.com/lsernau/grh-lean}.
+
+\bibitem{axiom}
+AxiomMath, \emph{The extended Riemann hypothesis for totally real fields},
+repository, revision \texttt{c578e9b}, inspected 29 November 2026.
+\url{https://github.com/AxiomMath/erh-totally-real}.
+
+\bibitem{axiompreprint}
+AxiomMath, \emph{ERH preprint}, Section ``Passage to other characters and
+fields'', revision \texttt{529cccf}, inspected 29 November 2026.
+\url{https://github.com/AxiomMath/erh-preprint}.
+
+\bibitem{zagier}
+D.~Zagier, \emph{Elliptic modular forms and their applications},
+in \emph{The 1-2-3 of Modular Forms}, Springer, 2008, 1--103;
+the weight-one discriminant-$-23$ example following Proposition 14.
+\url{https://www.its.caltech.edu/~matilde/Zagier123ModularForms.pdf}.
+
+\bibitem{lmfdb}
+The LMFDB Collaboration, number field \texttt{3.1.23.1} and
+Artin representation \texttt{2.23.3t2.b.a}, inspected 29 November 2026.
+\url{https://www.lmfdb.org/NumberField/3.1.23.1};
+\url{https://www.lmfdb.org/ArtinRepresentation/2.23.3t2.b.a}.
+
+\bibitem{lagarias}
+J.~C.~Lagarias, \emph{Li coefficients for automorphic $L$-functions},
+Ann. Inst. Fourier \textbf{57} (2007), 1689--1740.
+\url{https://doi.org/10.5802/aif.2311}.
+
+\bibitem{dlmf}
+NIST Digital Library of Mathematical Functions,
+\S\S5.9 and 5.11, especially the positive-real digamma remainder bound
+in \S5.11(ii). \url{https://dlmf.nist.gov/5.11}.
+
+\bibitem{savitt}
+D.~Savitt, \emph{An elementary proof of Newman's eta-quotient theorem},
+2025, Theorem 1.1 and Remark 1.2.
+\url{https://math.jhu.edu/~savitt/papers/pdfs/newman.pdf}.
+
+\bibitem{bookerthorne}
+A.~R.~Booker and F.~Thorne,
+\emph{Zeros of $L$-functions outside the critical strip},
+Algebra Number Theory \textbf{8} (2014), 2027--2042;
+corrected version, arXiv:1306.6362v2 (2018), Theorem 1.1.
+\url{https://arxiv.org/abs/1306.6362v2}.
+
+\bibitem{edrei}
+A.~Edrei, \emph{Proof of a conjecture of Schoenberg on the generating
+function of a totally positive sequence},
+Canadian J. Math. \textbf{5} (1953), 86--94.
+\url{https://doi.org/10.4153/CJM-1953-010-3}.
+\end{thebibliography}
+\end{document}

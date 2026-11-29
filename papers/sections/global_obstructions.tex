@@ -1,0 +1,268 @@
+\section{Constraints on an all-support argument}
+\label{sec:global-obstructions}
+
+The bounded-support theorem concerns the complete Weil form, including its
+scalar and pole terms.  This section records three reasons why its extension
+to arbitrary support requires additional information.  The comparison
+obstruction and the failure of positivity for the full base form are
+unconditional.  The final proposition assumes RH only to establish a
+necessary sharpness property of any successful global estimate.
+
+\subsection{The comparison with a CM zeta function is indefinite}
+
+Let \(K=\mathbb Q(\sqrt{-23})\), let \(\rho\) be the standard representation
+of the \(S_3\)-extension defined by \(x^3-x-1\), and let \(\epsilon\) be its
+sign character.  Put
+\[
+ Z(s)=\zeta_K(s),\qquad
+ F(s)=L(s,\operatorname{End}\rho)
+     =Z(s)L(s,\rho),\qquad
+ G(s)=Z(s)^2.
+\]
+The conductor of each of \(F,G\) is \(23^2\), and each has gamma factor
+\(\Gamma_{\mathbb C}(s)^2\).  Their pole orders at \(s=1\) are respectively
+one and two.
+
+For a smooth compactly supported test function \(h\), write
+\[
+ H_h(z)=\int_{\mathbb R}h(u)e^{zu}\,du,\qquad
+ g_h(t)=\int_{\mathbb R}h(u)\overline{h(u-t)}\,du,
+\]
+and let \(Q_F,Q_G\) denote the centered Weil forms, in the normalization
+whose prime contribution is
+\[
+ -2\sum_{p,m\geq1}b(p,m)(\log p)p^{-m/2}
+       \operatorname{Re}g_h(m\log p).
+\]
+The contribution of a single endpoint pole is
+\[
+ P(h)=2\operatorname{Re}
+       \bigl(H_h(1/2)\overline{H_h(-1/2)}\bigr)
+     =|\langle h,h_e\rangle|^2-|\langle h,h_o\rangle|^2,
+\]
+where
+\[
+ h_e(u)=\sqrt2\cosh(u/2),\quad
+ h_o(u)=\sqrt2\sinh(u/2).
+\]
+These are the standard explicit-formula normalizations
+\cite{lagarias}.
+
+On the three conjugacy classes of \(S_3\), the logarithmic Euler
+coefficients of \(F\) are \(4,0,1\), whereas those of \(G\) are \(4,0,4\).
+At the ramified prime \(23\), both coefficients are \(2\) for every
+positive prime-power exponent.  Consequently
+\begin{equation}
+\label{eq:cm-comparison-difference}
+ Q_F(h)-Q_G(h)
+ =-P(h)+6
+   \sum_{\substack{p\ne23,\ m\geq1\\
+          \operatorname{Frob}_p^m\text{ is a three-cycle}}}
+     \frac{\log p}{p^{m/2}}\operatorname{Re}g_h(m\log p).
+\end{equation}
+
+\begin{proposition}
+\label{prop:cm-comparison-indefinite}
+Neither \(Q_F\geq Q_G\) nor \(Q_F\leq Q_G\) holds as an inequality
+of quadratic forms.  The difference remains indefinite on the subspace
+\[
+ H_h(1/2)=H_h(-1/2)=0.
+\]
+\end{proposition}
+
+\begin{proof}
+If \(\operatorname{supp}h\subset[-L,L]\) and \(2L<\log2\), the sum in
+\eqref{eq:cm-comparison-difference} vanishes.  The remaining form \(-P\)
+has both signs on even and odd tests.
+
+For the stronger assertion, put \(a=(\log2)/2\), \(b=a/3\), and choose a
+nonzero real even function
+\(\phi\in C_c^\infty(-\delta,\delta)\), with \(0<\delta<a/6\).
+Define
+\[
+\begin{split}
+ h_+(u)&=\phi(u-a)+\phi(u+a)-2\cosh(a/2)\phi(u),\\
+ h_-(u)&=\phi(u-a)-\phi(u+a)\\
+ &\hspace{1.2em}
+  -\frac{\sinh(a/2)}{\sinh(b/2)}
+          \bigl(\phi(u-b)-\phi(u+b)\bigr).
+\end{split}
+\]
+Their transforms are
+\[
+\begin{split}
+ H_{h_+}(z)
+   &=2H_\phi(z)\bigl(\cosh(az)-\cosh(a/2)\bigr),\\
+ H_{h_-}(z)
+   &=2H_\phi(z)
+       \left(\sinh(az)
+        -\frac{\sinh(a/2)}{\sinh(b/2)}\sinh(bz)\right).
+\end{split}
+\]
+Thus both endpoint moments vanish.  Both supports lie in
+\([-L,L]\), where \(L=a+\delta\) and \(2L<\log3\).
+The polynomial \(x^3-x-1\) is irreducible modulo \(2\), so Frobenius
+at \(2\) is a three-cycle.  Therefore
+\[
+ (Q_F-Q_G)(h)
+   =\frac{6\log2}{\sqrt2}\operatorname{Re}g_h(\log2)
+\]
+for either test.  The bumps are disjoint, and the only pair of centers
+whose distance is \(2a\) is the outer pair.  Direct multiplication gives
+\[
+ g_{h_+}(\log2)=\|\phi\|_2^2,\qquad
+ g_{h_-}(\log2)=-\|\phi\|_2^2.
+\]
+The difference therefore takes strictly opposite signs on the asserted
+subspace.
+\end{proof}
+
+In particular, knowledge of RH for \(Z\) does not transfer through a
+positive-semidefinite ordering of these two Weil forms.  The positive
+Euler-coefficient difference in
+\eqref{eq:cm-comparison-difference} multiplies correlations, which can
+have either sign.
+
+\subsection{The full base form cannot be positive at every support}
+
+Define
+\[
+ B(h)=Q_F(h)-P(h),
+\]
+and let \(B_L\) be its restriction to functions supported in \([-L,L]\).
+The form \(B\) is translation invariant: its conductor, archimedean, and
+prime terms depend only on the autocorrelation \(g_h\).  It is the base
+form obtained before the signed pole correction is restored.
+
+\begin{proposition}
+\label{prop:base-eventually-indefinite}
+For every sufficiently large \(L\), the form \(B_L\) has a negative
+direction in the even subspace.  In particular, \(B_L\geq0\) for every
+\(L\) is impossible.
+\end{proposition}
+
+\begin{proof}
+Fix a nonnegative nonzero real even
+\(\phi\in C_c^\infty(-\delta,\delta)\), and put
+\[
+ M=H_\phi(1/2)=H_\phi(-1/2)>0,\qquad
+ f_T^\pm(u)=\phi(u-T)\pm\phi(u+T).
+\]
+The classical prime number theorem for Frobenius conjugacy classes gives
+\[
+ \sum_{n\leq x}\Lambda_F(n)\sim x,
+ \qquad
+ \Lambda_F(p^m)=b_F(p,m)\log p.
+\]
+Indeed, the mean of \(|\operatorname{tr}\rho|^2\) on \(S_3\) is
+\((4+2)/6=1\); higher prime powers and the ramified prime do not affect
+the main term.  Partial summation with the fixed compactly supported
+weight \(g_\phi\) therefore gives
+\[
+\begin{split}
+ S_T&=\sum_{n\geq2}\frac{\Lambda_F(n)}{\sqrt n}
+                      g_\phi(\log n-2T)\\
+    &\sim e^T\int_{\mathbb R}e^{v/2}g_\phi(v)\,dv
+     =M^2e^T.
+\end{split}
+\]
+The last equality follows by Fubini.
+
+The diagonal terms of \(B(f_T^\pm)\) equal \(2B(\phi)\) by translation
+invariance.  The conductor term has no cross contribution between the
+disjoint bumps.  The cross archimedean contribution is \(O(e^{-T})\),
+because its off-diagonal kernel is
+\(k(t)=\operatorname{csch}(t/2)\).  The cross prime contributions are
+respectively \(-2S_T\) and \(2S_T\).  Hence
+\begin{equation}
+\label{eq:two-bump-base-asymptotics}
+ \begin{split}
+ B(f_T^+)&=-2M^2e^T+o(e^T),\\
+ B(f_T^-)&=\phantom{-}2M^2e^T+o(e^T).
+ \end{split}
+\end{equation}
+Taking \(T=L-\delta\) proves the assertion.
+\end{proof}
+
+The pole terms cancel the leading quantities in
+\eqref{eq:two-bump-base-asymptotics}:
+\[
+ P(f_T^+)=8M^2\cosh^2(T/2),\qquad
+ P(f_T^-)=-8M^2\sinh^2(T/2).
+\]
+Thus the finite-rank pole correction is not uniformly small as the
+support grows.  A global Gram representation must account for the
+complete form, or for an explicitly specified restriction annihilating
+the pole moments; it cannot represent \(B_L\) itself as a positive Gram
+form for every \(L\).
+
+\subsection{Necessary sharpness of the odd-sector estimate}
+
+Reflection decomposes the complete form as
+\[
+ Q_{F,+}=B_{L,+}+|h_e\rangle\langle h_e|,
+ \qquad
+ Q_{F,-}=B_{L,-}-|h_o\rangle\langle h_o|.
+\]
+If \(B_{L,-}\) is strictly positive with bounded inverse, positivity in
+the odd sector is equivalent to
+\[
+ \langle h_o,B_{L,-}^{-1}h_o\rangle\leq1.
+\]
+The next proposition concerns the precision required of such a bound;
+it does not assume this inverse exists.
+
+\begin{proposition}
+\label{prop:odd-schur-sharpness}
+Assume RH for \(F\).  On odd test functions define
+\[
+ \eta_L=
+ \sup_{\substack{0\ne h\in C_c^\infty(-L,L),\ h\text{ odd}\\
+                  B(h)>0}}
+      \frac{|\langle h_o,h\rangle|^2}{B(h)}.
+\]
+For a constant \(C\) depending only on a fixed nonzero smooth bump,
+\[
+ 0\leq1-\eta_L\leq Ce^{-L}
+\]
+for all sufficiently large \(L\).
+Moreover, the negative index of \(B_{L,+}\) is exactly one for every
+sufficiently large \(L\).
+\end{proposition}
+
+\begin{proof}
+Under RH, the spectral explicit formula reads
+\[
+ Q_F(h)=\sum_{\gamma}
+           |H_h(i\gamma)|^2\geq0,
+\]
+where zeros are counted with multiplicity.  For the fixed bump used
+above, rapid Fourier decay makes this sum absolutely convergent.  Since the transforms
+of \(f_T^+\) and \(f_T^-\) acquire factors \(2\cos(T\gamma)\) and
+\(2i\sin(T\gamma)\), respectively,
+\[
+ 0\leq Q_F(f_T^\pm)\leq4Q_F(\phi).
+\]
+On odd tests,
+\[
+ B(h)=Q_F(h)+|\langle h_o,h\rangle|^2,
+\]
+so \(\eta_L\leq1\).  For \(T=L-\delta\), the odd two-bump test gives
+\[
+ \eta_L\geq
+ \frac{M_T}{M_T+4Q_F(\phi)},
+ \qquad M_T=8M^2\sinh^2(T/2)\asymp e^T.
+\]
+This proves the asserted upper bound for \(1-\eta_L\).
+
+Finally, on even tests \(B_{L,+}\) is a nonnegative form minus one
+positive rank-one form, so its negative index is at most one.
+Proposition~\ref{prop:base-eventually-indefinite} supplies a negative
+direction for every sufficiently large \(L\), proving equality.
+\end{proof}
+
+Consequently a fixed strict margin \(\eta_L\leq1-\varepsilon\), with
+\(\varepsilon>0\) independent of the support, is incompatible with RH
+itself.  The exact inequality with endpoint \(1\) remains a possible
+global target.  Neither the local complete positivity nor the
+bounded-support theorem establishes that target.
