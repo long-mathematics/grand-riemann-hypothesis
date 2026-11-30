@@ -1,0 +1,565 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
+urlcolor=blue!45!black,pdftitle={Central conjugation, Brauer descent, and a prime-trace criterion},
+pdfauthor={Research working note prepared with ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\title{Central conjugation, Brauer descent,\\
+and a prime-trace criterion for the odd dihedral family}
+\author{Research working note prepared with ChatGPT}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We compare the Langlands--Tunnell GRH preprint with our odd cubic
+class-character family. Under ERH for all totally real and CM fields,
+integer Brauer induction gives zero- and pole-freeness to the right of
+$1/2$ for every Artin representation with central complex conjugation,
+apart from the expected pole at~1 and without an advance
+Artin-holomorphy assumption. Possible poles on the
+critical line remain. The odd $S_3$ target is outside this descent, and
+no finite representation retaining it can centralize complex conjugation.
+Revisiting our Ramanujan--Petersson trace-comparison discussion, we give a
+short proof that a specified Laguerre prime sum has subexponential
+finite-interval $L^2$ norm exactly when the target half-plane is zero-free.
+The Rankin--Selberg pole contributes an explicit exponential term that
+must be removed. These are conditional deductions and exact reductions;
+we prove neither RH nor an improved quasi-RH bound for our odd family.
+\end{abstract}
+
+\section{What the new preprint covers}
+
+Allahyar's preprint~\cite{allahyar} is read at the revision recorded in
+Section~\ref{sec:audit}. Its analytic input is
+\begin{equation}\tag{$\mathrm{ERH}_{\rm CM}$}\label{eq:erh}
+ \zeta_F(s)\ne0\quad
+ (\Re s>1/2,\ s\ne1)
+ \quad\text{for every totally real or CM number field }F.
+\end{equation}
+The preprint invokes the announced Swaminathan--Axiom result for this
+input, relative to its stated literature dependencies. Our earlier
+transfer note~\cite{transfer} records that source's arithmetic mechanism
+and scope. Here \eqref{eq:erh} is an explicit hypothesis, not a theorem
+independently certified by this project.
+
+For an irreducible two-dimensional finite-image representation $\sigma$,
+the condition $\det\sigma(c)=1$, where $c$ is complex conjugation, forces
+$\sigma(c)=I$ or $-I$. Its splitting field is consequently totally real
+or CM. Theorem~1.1 of~\cite{allahyar} treats the associated eigenvalue-$1/4$
+Maass forms of dihedral, tetrahedral, and octahedral type. Its icosahedral
+case assumes automorphy of both $\sigma$ and its indicated conjugate.
+The GL$(3)$ and GL$(4)$ statements concern specified lifts of these
+representations, not arbitrary forms of those degrees. ``Even'' here
+refers to the Artin determinant; it does not assert that every associated
+Maass function has even reflection parity.
+
+Our target is
+\[
+ K\text{ imaginary quadratic},\qquad
+ \chi:\operatorname{Cl}(K)\longrightarrow\mu_3\text{ nontrivial},
+ \qquad \rho=\Ind_{G_K}^{G_{\Q}}\chi.
+\]
+The cubic class extension $H/K$ is Galois over $\Q$ with group $S_3$,
+and $\rho$ is its standard representation. In this case
+\[
+ \rho(c)\sim\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ \det\rho(c)=-1.
+\]
+The paper itself explicitly excludes this parity in Proposition~1.5.
+At discriminant $-23$, $L(s,\rho)=L(s,\eta(z)\eta(23z))$ is the
+holomorphic weight-one example analyzed in our previous notes.
+
+\section{Brauer descent without advance Artin holomorphy}
+\label{sec:brauer}
+
+\begin{theorem}\label{thm:brauer}
+Assume \eqref{eq:erh}. Let $M/\Q$ be finite Galois with central complex
+conjugation, let $G=\Gal(M/\Q)$, and let $V$ be any finite-dimensional
+complex representation of $G$. Its meromorphic Artin $L$-function has
+neither zeros nor poles on
+\[
+ \Re s>\tfrac12,\qquad s\ne1.
+\]
+At $s=1$ its order, with zeros counted positively, is
+\begin{equation}\label{eq:order}
+ \ord_{s=1}L(s,V)=-\dim V^G.
+\end{equation}
+In particular, if $V$ has no invariant vectors, $L(s,V)$ is holomorphic
+and nonzero throughout $\Re s>1/2$.
+\end{theorem}
+
+\begin{proof}
+Every intermediate field of $M/\Q$ is totally real or CM. Indeed, central
+conjugation preserves every intermediate field; if its restriction is
+trivial the field is totally real, and otherwise its fixed field is
+totally real of index two and the field has no real embeddings.
+
+By integer Brauer induction,
+\begin{equation}\label{eq:brauer}
+ \chi_V=\sum_i n_i\Ind_{J_i}^G\psi_i,
+ \qquad n_i\in\mathbb Z,
+ \qquad \psi_i:J_i\to\C^\times\text{ one-dimensional}.
+\end{equation}
+Put $F_i=M^{J_i}$ and $E_i=M^{\ker\psi_i}$. Both fields are totally
+real or CM, and $E_i/F_i$ is cyclic. Artin formalism gives
+\begin{equation}\label{eq:brauer-product}
+ L(s,V)=\prod_i L_{F_i}(s,\psi_i)^{n_i}.
+\end{equation}
+These standard induction and continuation facts are recalled
+in~\cite[Section~4]{conrad}.
+
+If $\psi_i\ne1$, factor
+\[
+ \zeta_{E_i}(s)=
+ \prod_{\eta\in\widehat{\Gal(E_i/F_i)}} L_{F_i}(s,\eta).
+\]
+Each nontrivial factor is an entire finite-order Hecke $L$-function.
+The trivial factor is $\zeta_{F_i}$, which is holomorphic away from~1.
+At a point with $\Re s>1/2$, $s\ne1$, the left side is nonzero by
+\eqref{eq:erh}; none of the factors has a pole there. Thus every factor
+is nonzero there. At~1, comparing the simple poles of $\zeta_{E_i}$
+and $\zeta_{F_i}$ shows that every nontrivial factor is also nonzero.
+This last conclusion is the usual Hecke nonvanishing at~1.
+
+Consequently each factor in~\eqref{eq:brauer-product} is a holomorphic
+unit in the right half-plane away from~1. Negative integers $n_i$ cause
+no difficulty: reciprocals of these factors are holomorphic there.
+At~1 only the trivial $\psi_i$ contribute to the order, giving
+\[
+ \ord_{s=1}L(s,V)=-\sum_{\psi_i=1}n_i
+ =-\sum_i n_i\langle\Ind_{J_i}^G\psi_i,1_G\rangle
+ =-\langle\chi_V,1_G\rangle.
+\]
+Frobenius reciprocity proves~\eqref{eq:order}.
+\end{proof}
+
+\begin{corollary}
+Under the same hypotheses, an Artin $L$-function has no zeros or poles
+in $0<\Re s<1/2$. Thus its divisor within the open critical strip is
+supported on $\Re s=1/2$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:brauer} to $V^\vee$ and use the completed Artin
+functional equation. The archimedean factors are holomorphic and nonzero
+in the open strip, so they introduce no additional zeros or poles there.
+\end{proof}
+
+This strengthens the half-plane assertion of~\cite[Theorem~1.4(c)]{allahyar}:
+the advance holomorphy hypothesis on all irreducible constituents is
+unnecessary. There is no restriction on $G$, and no automorphy hypothesis
+is used. For an even icosahedral representation the conclusion therefore
+does not need automorphy of its conjugate. To formulate it for an actual
+Maass form, the identification of that form's $L$-function with the Artin
+$L$-function is still needed.
+
+\emph{This does not prove Artin holomorphy on the critical line.}
+Negative Brauer exponents can still create poles there. Where entirety
+is already known, the conclusion is the usual RH statement. This is a
+standard Brauer-induction deduction from the stated ERH input; no claim
+of priority is made.
+
+\section{Why tensoring cannot move our target into this scope}
+
+\begin{proposition}\label{prop:obstruction}
+If an $S_3$-representation $W$ has $W(c)$ central in $W(S_3)$ for a
+transposition $c$, then $W$ factors through $S_3/A_3$. In particular,
+$W$ cannot contain the standard two-dimensional representation $\rho$.
+More generally, no finite-image Galois representation containing this
+$\rho$ as a constituent can have central complex conjugation.
+\end{proposition}
+\begin{proof}
+Centrality kills $[c,g]$ for every $g\in S_3$. These commutators generate
+$A_3$ as a normal subgroup: they are even, and taking a distinct
+transposition for $g$ produces a three-cycle. Thus $W$ factors through
+$C_2$, whose irreducibles are $1$ and the sign character $\epsilon$.
+For the more general assertion, restrict a central $W(c)$ to the
+$\rho$-constituent. It must commute with the irreducible image of $\rho$,
+so Schur's lemma makes $\rho(c)$ scalar, a contradiction.
+\end{proof}
+
+For clarity, the useful folding identities are
+\begin{align}
+ \Sym^2\rho&=1\oplus\rho,&
+ \Ad\rho&=\epsilon\oplus\rho,\label{eq:lifts}\\
+ \Sym^3\rho&=1\oplus\epsilon\oplus\rho
+ =\End\rho.\notag
+\end{align}
+They follow from the character values $\chi_\rho=(2,0,-1)$ on the
+identity, transpositions, and three-cycles. Each retains the obstruction.
+Although $\End\rho(c)$ has determinant $+1$, its eigenvalues are
+$1,1,-1,-1$, and it is not central. The implication from even determinant
+to scalar conjugation was special to dimension two. A finite-order
+Dirichlet twist also remains odd, since
+\[
+ \det(\rho\otimes\xi)(c)=\det\rho(c)\xi(c)^2=-1.
+\]
+
+This excludes a direct descent through a target-retaining tensor,
+symmetric power, permutation representation, or twist. It does not
+exclude an auxiliary CM arithmetic construction with class-sensitive
+labels; that route still needs the divisibility and metric estimates
+identified in~\cite{transfer}.
+
+\section{What the Ramanujan--Petersson method contributes}
+
+The Axiom Ramanujan--Petersson development~\cite{rp} proves the classical
+bound for holomorphic cusp eigenforms of weight $k\ge2$, arbitrary level,
+and character. Its finite power-sum comparison is useful as a method.
+In the discriminant-form example, a comparison has the shape
+\[
+ \alpha^n+\beta^n+\sum_{\lambda\in B}\lambda^n
+ =R(n)+\sum_{\mu\in C}\mu^n,
+ \qquad |\mu|\le p^{11/2},\quad R(n)=O(p^{5n}).
+\]
+Positive multiplicities on the left prevent a root of too large a
+modulus from being hidden by cancellation for every $n$. The source lemma
+\texttt{norm\_le\_of\_powerSum\_poly} already allows an error bounded by
+$C(n+1)^d r^n$ when the comparison roots have modulus at most $r$.
+Polynomial error tolerance is part of the existing lemma, not an
+extension supplied here. The geometric comparison still uses the deep
+weight bound for the relevant degree-one cohomology.
+
+For our weight-one $\rho$, the local roots already have modulus one:
+$\rho$ has finite image. At unramified primes,
+\[
+ a_p=\tr\rho(\operatorname{Frob}_p)=
+ \begin{cases}
+ 2,&\operatorname{Frob}_p=1,\\
+ 0,&\operatorname{Frob}_p\text{ a transposition},\\
+ -1,&\operatorname{Frob}_p\text{ a three-cycle}.
+ \end{cases}
+\]
+Thus no improvement of the local Ramanujan bound is needed. The missing
+step is a comparison for a sequence involving \emph{all primes}; the
+power parameter in the local proof varies finite-field extension degree
+at one fixed prime. These are different comparisons.
+
+Our earlier trace-coherence discussion suggests the following exact
+analytic formulation. The proof below removes the need to introduce
+completed functions, gamma terms, or a convergent zero-trace expansion.
+
+\subsection{A prime-only finite-interval criterion}
+
+Let $L$ be holomorphic on $\Re s>1/2$, nonzero on $\Re s>1$, with
+\begin{equation}\label{eq:euler}
+ -\frac{L'}{L}(s)=
+ \sum_p\sum_{r\ge1}c(p,r)\log p\,p^{-rs},\qquad
+ |c(p,r)|\le M,\qquad \Re s>1.
+\end{equation}
+Our nonprincipal finite-order Hecke $L$-function is entire and satisfies
+these assumptions, including at its ramified primes by using inertia
+invariants. Fix
+\[
+ a>1,\quad \tfrac12\le\theta<1,\quad d=2(a-\theta),\quad
+ I=[u,v],\quad u<v,
+\]
+and a finite set $S$ of primes. For $n\ge1$ define
+\begin{equation}\label{eq:prime}
+ P_{n,\theta}^{S}(\tau)=\frac{d^2}{n}
+ \sum_{p\notin S}c(p,1)(\log p)^2p^{-a-i\tau}
+ L_{n-1}^{(1)}(d\log p),
+\end{equation}
+where the Laguerre polynomial is normalized by
+\[
+ L_{n-1}^{(1)}(x)=
+ \sum_{j=0}^{n-1}\binom{n}{j+1}\frac{(-x)^j}{j!}.
+\]
+For each fixed $n$, the prime sum converges absolutely.
+
+\begin{theorem}\label{thm:laguerre}
+Under these assumptions, the following statements are equivalent:
+\begin{enumerate}
+\item $L(s)\ne0$ throughout $\Re s>\theta$;
+\item for every $\varepsilon>0$ there is $K_\varepsilon<\infty$ such that
+\begin{equation}\label{eq:subexp}
+ \|P_{n,\theta}^{S}\|_{L^2(I)}\le K_\varepsilon e^{\varepsilon n}
+ \qquad(n\ge1).
+\end{equation}
+\end{enumerate}
+One fixed interval $I$ of positive length suffices. The norm is the
+ordinary Lebesgue $L^2$ norm on that interval, not an infinite-height
+mean-square norm.
+\end{theorem}
+
+\begin{proof}
+Write $A=a+i\tau$, $g=L'/L$, and
+\[
+ \Phi_\tau(z)=A+\frac{dz}{1-z}.
+\]
+This maps $|z|<1$ biholomorphically onto $\Re s>\theta$. The function
+\begin{equation}\label{eq:gen}
+ F_\tau(z)=\frac d z\{g(\Phi_\tau(z))-g(A)\}
+ =\sum_{n\ge1}C_n(\tau)z^{n-1}
+\end{equation}
+is analytic near~0, with a removable singularity at~0, uniformly for
+$\tau\in I$.
+
+The elementary generating identity
+\[
+ 1-\exp\!\left(-\frac{xz}{1-z}\right)
+ =\sum_{n\ge1}\frac{x}{n}L_{n-1}^{(1)}(x)z^n
+\]
+shows that~\eqref{eq:prime} gives the coefficients in~\eqref{eq:gen}
+from the $r=1$, $p\notin S$ terms of~\eqref{eq:euler}.
+The omitted logarithmic-derivative terms form a holomorphic function on
+$\Re s>1/2$: the $r\ge2$ series converges absolutely and locally
+uniformly there, and the finitely many $r=1$ terms are entire.
+After composition with $\Phi_\tau$, their transformed function is
+holomorphic in the unit disk, uniformly on compact subsets for
+$\tau\in I$. Cauchy bounds therefore give, for every $\varepsilon>0$,
+\begin{equation}\label{eq:error}
+ \|C_n-P_{n,\theta}^S\|_{L^2(I)}
+ \le B_\varepsilon e^{\varepsilon n}.
+\end{equation}
+
+If $L$ has no zero in $\Re s>\theta$, then $F_\tau$ is holomorphic in
+the whole unit disk. Cauchy bounds, uniform on compact $(z,\tau)$ sets,
+give~\eqref{eq:subexp} using~\eqref{eq:error}.
+
+Conversely, suppose~\eqref{eq:subexp}. Then $C_n$ has the same
+subexponential $L^2$ bound. For every $q>1$,
+\[
+ \sum_{n\ge1}q^{-2n}\|C_n\|_{L^2(I)}^2<\infty.
+\]
+Tonelli's theorem, applied to a countable sequence $q\downarrow1$,
+implies that for almost every $\tau\in I$ the scalar series
+$\sum C_n(\tau)z^{n-1}$ has radius of convergence at least one.
+It agrees near~0 with the meromorphic function $F_\tau$, so the identity
+theorem would make $F_\tau$ holomorphic throughout the disk.
+But any zero $\varrho$ with $\Re\varrho>\theta$ yields a genuine pole
+at
+\[
+ z_\varrho(\tau)=\frac{\varrho-A}{\varrho-A+d},
+ \qquad |z_\varrho(\tau)|<1,
+\]
+for every real $\tau$. The logarithmic derivative has nonzero residue
+equal to the zero's multiplicity, and the change of variable cannot
+remove it. This contradiction proves the claim.
+\end{proof}
+
+At level~23, take $S=\{23\}$ and $c(p,1)=a_p$ above. The choice $a=2$
+gives $d=3$ for RH, while $d=2.26$ tests the proposed boundary
+$\theta=0.87$. The latter is an improvement target relative to the
+strongest preprint located in our 29 November quasi-RH audit, not an
+established result. No bound~\eqref{eq:subexp} is proved here for either
+choice.
+
+\subsection{The independent comparison still needed}
+
+A sufficient next step is an independently constructed sequence $T_n$
+such that, for every $\varepsilon>0$,
+\begin{equation}\label{eq:trace-target}
+ \|T_n\|_{L^2(I)}+
+ \|P_{n,\theta}^{S}-T_n\|_{L^2(I)}
+ \le A_\varepsilon e^{\varepsilon n}.
+\end{equation}
+For example, a trace of powers of a contraction with subexponential
+trace-norm cost would control the first term. The comparison to the
+actual prime sum must then be proved with the second error bound.
+The finite unitary representation $\rho$ supplies exact local traces,
+but does not construct $T_n$ or establish~\eqref{eq:trace-target}.
+This criterion is an exact reformulation of zero-freeness, not evidence
+that its required estimate is easy.
+
+\subsection{What a squared-coefficient estimate leaves uncontrolled}
+
+The classical Laguerre bound~\cite[18.14.8]{dlmf} gives
+\[
+ |e^{-x/2}L_{n-1}^{(1)}(x)|\le n\qquad(x\ge0).
+\]
+If $b_{n,p}$ denotes the coefficient of $e^{-i\tau\log p}$ in
+\eqref{eq:prime}, this implies
+\[
+ |b_{n,p}|\le Md^2(\log p)^2p^{-\theta}.
+\]
+The resulting termwise upper bound diverges for $\theta\le1$.
+For $\theta>1/2$, however, it gives the uniform diagonal bound
+\[
+ \sum_{p\notin S}|b_{n,p}|^2
+ \le M^2d^4\sum_p(\log p)^4p^{-2\theta}<\infty.
+\]
+That diagonal is the infinite-height mean square for each fixed $n$:
+\[
+ \lim_{T\to\infty}\frac{1}{2T}
+ \int_{-T}^{T}|P_{n,\theta}^S(\tau)|^2\,d\tau
+ =\sum_{p\notin S}|b_{n,p}|^2.
+\]
+It is not the norm on $I$. The latter is exactly
+\begin{equation}\label{eq:offdiag}
+ \|P_{n,\theta}^{S}\|_{L^2(I)}^2
+ =\sum_{p,q\notin S} b_{n,p}\overline{b_{n,q}}
+       \int_I e^{-i\tau\log(p/q)}\,d\tau.
+\end{equation}
+Both series manipulations are justified by absolute convergence for
+fixed $n$. Nearby large primes have nearly equal logarithmic
+frequencies, so the off-diagonal integral can be close to $|I|$.
+The Rankin--Selberg local coefficient $|a_p|^2$ does not control these
+two-prime correlations. Discarding them would incorrectly turn the
+already-known local bound into a new zero-free half-plane.
+
+\section{The Rankin--Selberg pole in this comparison}
+
+For the $S_3$ target,
+\begin{equation}\label{eq:rs}
+ R(s)=L(s,\rho\otimes\rho^\vee)
+ =\zeta(s)L(s,\epsilon)L(s,\rho).
+\end{equation}
+It has a simple pole at~1. Although its good-prime logarithmic
+coefficients are $|\tr\rho(\operatorname{Frob}_p^r)|^2\ge0$, its
+uncentered logarithmic derivative cannot satisfy the preceding
+subexponential comparison.
+
+At $\tau=0$, the pole contributes $g_{\rm pole}(s)=-1/(s-1)$.
+An exact calculation gives
+\begin{equation}\label{eq:pole}
+ \frac d z\left\{g_{\rm pole}\!\left(a+\frac{dz}{1-z}\right)
+                 -g_{\rm pole}(a)\right\}
+ =\frac{d^2}{(a-1)^2}
+  \frac{1}{1-\left(1-\frac d{a-1}\right)z}.
+\end{equation}
+Its coefficient of $z^{n-1}$ is
+\[
+ \frac{d^2}{(a-1)^2}
+ \left(-\frac{a+1-2\theta}{a-1}\right)^{n-1},
+ \qquad \frac{a+1-2\theta}{a-1}>1.
+\]
+For $a=2$, the exponential bases are $2$ at $\theta=1/2$ and $1.26$
+at $\theta=0.87$. More invariantly, the full transformed logarithmic
+derivative has a nonremovable pole at
+$z=-(a-1)/(a+1-2\theta)$ inside the unit disk. Other zeros can affect
+individual coefficients, but cannot remove that pole or permit a
+subexponential bound for all coefficients. This statement concerns the
+coefficient growth at $\tau=0$; the same pole-in-disk argument for every
+$\tau$ also excludes the finite-interval criterion before centering.
+
+The exact removal is to replace $R'/R$ by
+\[
+ \frac{d}{ds}\log((s-1)R(s))=\frac{R'}R(s)+\frac1{s-1}.
+\]
+After removal, the missing global estimate remains. Positivity of the
+uncentered Euler coefficients does not supply a contraction comparison
+for this centered function. This calculation is consistent with the
+essential pole terms and signed residuals in our earlier folding and
+Landau analyses~\cite{folding,transfer}; it does not exclude a new
+arithmetic use of Rankin--Selberg theory.
+
+\section{Source and formalization audit}\label{sec:audit}
+
+The eight-page preprint and its Lean archive were read in
+\texttt{sahibzada-allahyar/math} at the following revision:
+\begin{center}\small
+\begin{tabular}{ll}
+Commit & \texttt{1933d006559ec58fed13389b03536855779f7768}\\
+PDF blob & \texttt{fa88205e6b36a791c7d573a4facae0d35992a318}\\
+Lean archive blob & \texttt{3a2847f1e34c1dd13fa8e6f9b8d6f6c83b62c14a}
+\end{tabular}
+\end{center}
+This review is a source inspection and mathematical derivation, not a
+fresh Lean build or external peer review.
+
+The Lean package contains substantive number-field classification and
+finite-group character arguments. Its analytic application is
+conditional: \texttt{Applications.lean} takes an arbitrary
+\texttt{zetaOf} family, an explicit ERH hypothesis, an arbitrary
+\texttt{LFunc}, nonvanishing at~1, and a supplied pointwise product
+identity with an \texttt{artinQuotient}. The projective-type tag is not
+linked to the image of the recorded representation. The package does
+not construct the actual Maass forms, Artin Euler products, or their
+analytic identification, and imports Mathlib rather than the Axiom
+ERH development. Its Chebotarev deduction likewise assumes its
+explicit-formula and reciprocal-zero-sum inequalities.
+
+The same-function zero symmetry in the critical-line interface is
+$L(s)=0\Rightarrow L(1-s)=0$. General non-self-dual applications instead
+need the contragredient pair, or the same-function reflection
+$s\mapsto1-\overline{s}$. The written paper uses the contragredient
+correctly. A source scan found no \texttt{sorry}/\texttt{admit}
+placeholders or custom axiom declarations; this
+does not discharge the explicit hypotheses or substitute for the
+missing arithmetic instantiations. Section~4 of the paper itself
+describes the verification as partial.
+
+Two printed algebraic prescriptions are locally repairable.
+In Lemma~2.2(b), the stated convention
+$\omega(a(h,k))=\beta(h)\beta(k)/\beta(hk)$ requires
+$\psi(zs(h))=\omega(z)\beta(h)$, with no inverse on $\beta$.
+In Proposition~2.3, two commuting disjoint transpositions in a Sylow
+$D_8\subset S_4$ are conjugate there, so a linear character cannot
+assign them opposite signs. A correct inducing character on
+\[
+ D_8=\langle (12),(34),(13)(24)\rangle
+\]
+takes the values $1,1,-1$ on these generators. Its induction has
+character $(3,1,-1,0,-1)$ on the classes
+$1,(12),(12)(34),(123),(1234)$, and is
+the standard representation; a sign twist gives the other degree-three
+irreducible. These corrections preserve the claimed extension and
+monomiality conclusions. We found no representation-theoretic
+counterexample to the relevant conclusions.
+
+\begin{flushleft}\small
+RP revision: \texttt{dd91d581966c5c49e9b1221afe2530e326718dba}.\\
+Files read: \texttt{TechnicalReport.pdf} and\\
+\path{RamanujanPetersson/Gamma0/Analysis/PowerSumPoly.lean}.
+\end{flushleft}
+Theorem~\ref{thm:brauer}, Proposition~\ref{prop:obstruction},
+Theorem~\ref{thm:laguerre}, and calculation~\eqref{eq:pole} received
+independent assistant derivation checks. None asserts the missing
+bound~\eqref{eq:subexp} or~\eqref{eq:trace-target}.
+
+\begin{thebibliography}{9}
+\bibitem{allahyar}
+S.~Allahyar, \emph{The Generalized Riemann Hypothesis for
+Langlands--Tunnell Maass Forms and Their GL(3) and GL(4) Lifts},
+30 November 2026.
+\href{https://github.com/sahibzada-allahyar/math/blob/1933d006559ec58fed13389b03536855779f7768/preprint/langlands-tunnell-grh/grh_langlands_tunnell_maass_forms.pdf}{Pinned preprint};
+\href{https://github.com/sahibzada-allahyar/math/tree/1933d006559ec58fed13389b03536855779f7768}{source repository and Lean archive}.
+
+\bibitem{conrad}
+B.~Conrad, \emph{L-functions and Dirichlet density for global fields},
+Math 249B notes, Section~4, especially Theorem~4.7 and Corollary~4.8.
+\url{https://math.stanford.edu/~conrad/252Page/handouts/dirdensity.pdf}.
+
+\bibitem{rp}
+Axiom Math, \emph{A proof of the Ramanujan--Petersson conjecture,
+formalized in Lean}, technical report and source repository, revision
+\texttt{dd91d581966c5c49e9b1221afe2530e326718dba}.
+\href{https://github.com/AxiomMath/RamanujanPetersson/tree/dd91d581966c5c49e9b1221afe2530e326718dba}{Pinned repository}.
+
+\bibitem{dlmf}
+NIST, \emph{Digital Library of Mathematical Functions},
+Section~18.14(i), equation~18.14.8.
+\url{https://dlmf.nist.gov/18.14.E8}.
+
+\bibitem{folding}
+\emph{Dihedral folding research note}, this repository,
+\path{papers/dihedral_folding.tex} and \path{output/dihedral_folding.pdf}.
+
+\bibitem{transfer}
+\emph{Transferring the ERH mechanism to cubic class characters:
+exact reductions, an eta entropy identity, and the quasi-RH baseline},
+29 November 2026, this repository,
+\path{papers/erh_transfer.tex} and \path{output/erh_transfer.pdf}.
+\end{thebibliography}
+\end{document}
