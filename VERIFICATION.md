@@ -1,6 +1,44 @@
 # Verification record
 
-Date: 29 November 2026.
+Latest update: 30 November 2026. Earlier sections record the checks made
+on 29 November 2026.
+
+## Central conjugation and prime-trace follow-up
+
+The third note is `papers/central_conjugation_descent.tex`.
+Separate assistant derivation reviews checked:
+
+- Integer Brauer descent through cyclic subextensions of a Galois totally
+  real/CM field, including negative exponents and the exact order
+  `-dim V^G` at 1. The dual functional equation only excludes the divisor
+  off the critical line; possible poles on that line remain.
+- The target-retaining central-conjugation obstruction, the `S3`
+  symmetric-power/adjoint identities, and the two local corrections to
+  the external preprint's printed representation-theoretic proofs.
+- The prime-only Laguerre generating identity, absolute convergence for
+  each fixed order, uniform compact Cauchy estimates, and the Tonelli
+  argument turning a subexponential finite-interval norm into scalar
+  disk analyticity almost everywhere.
+- The off-diagonal finite-interval expansion, its distinction from the
+  normalized infinite-height mean square, and the exact exponential
+  contribution of the Rankin–Selberg pole before centering.
+
+The abstract was corrected during review to retain the expected pole at 1
+for representations with invariant vectors. The analytic criterion's
+required prime estimate is explicitly unproved; the note does not claim
+RH or an improved quasi-RH bound for the odd family.
+
+The external Lean archive received a static source audit only. It was
+not rebuilt, and neither this note nor the source scan is a formal proof
+certificate. Pinned versions and precise scope are in `SOURCE_STATUS.md`.
+
+`make descent-pdf` built the eight-page addendum with pdfLaTeX/latexmk
+and shell escape disabled. The final log has no unresolved references,
+overfull boxes, or underfull boxes. All pages were rendered and visually
+inspected; the source-audit page was checked again after its layout fix.
+`git diff --check` passed. No original executable mathematics changed, so
+the earlier certificate runs were not repeated for this documentation
+and proof-note addition.
 
 ## Documentation follow-up
 

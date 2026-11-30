@@ -10,15 +10,48 @@ The external scope comparison is pinned in [SOURCE_STATUS.md](SOURCE_STATUS.md).
 
 ## Current papers
 
-Both papers are current and complementary.
+The papers are current and complementary.
 
 | Paper | Main contribution | What remains open |
 |---|---|---|
 | [Dihedral folding](output/dihedral_folding.pdf) | Uniform bounded-support Weil positivity, exact local folding, and kernel obstructions. | Positivity for arbitrary support; RH for the target family. |
 | [ERH transfer addendum](output/erh_transfer.pdf) | One-sided Landau criterion, level-23 entropy identity, arithmetic transfer analysis, and quasi-RH audit. | The required arithmetic determinant and residual decay; an improved zero-free boundary. |
+| [Central conjugation and prime traces](output/central_conjugation_descent.pdf) | Conditional Brauer descent for all Artin representations with central conjugation, obstruction for our odd family, and an exact Laguerre prime criterion inspired by the RP comparison. | The global finite-interval prime estimate; RH or an improved quasi-RH bound for our target. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## Langlands–Tunnell preprint and Ramanujan–Petersson connection
+
+The [third note](output/central_conjugation_descent.pdf), dated 30 November
+2026, examines [Allahyar's preprint](https://github.com/sahibzada-allahyar/math/blob/1933d006559ec58fed13389b03536855779f7768/preprint/langlands-tunnell-grh/grh_langlands_tunnell_maass_forms.pdf)
+and incorporates our trace-comparison discussion.
+
+- **Conditional strengthening:** assuming ERH for all totally real and CM
+  fields, integer Brauer induction makes every Artin L-function with central
+  complex conjugation holomorphic and nonzero on `Re s > 1/2`, except for
+  the expected pole at 1 from invariant vectors. No advance Artin-holomorphy
+  or automorphy hypothesis is required there. Possible poles on the critical
+  line remain; this does not prove the Artin holomorphy conjecture.
+- **Our family is still excluded:** its complex conjugation is a
+  transposition. Any finite representation retaining the odd irreducible
+  target also retains this obstruction. Taking an adjoint, symmetric power,
+  or Dirichlet twist cannot supply the preprint's centrality hypothesis.
+- **Exact analytic target:** a specified Laguerre-weighted prime sum has
+  subexponential ordinary `L²(I)` norm on one fixed interval of positive
+  length if and only if the target L-function is zero-free to the right of
+  the chosen boundary `1/2 <= theta < 1`. Higher prime powers contribute a holomorphic error
+  in the Cayley disk. The required prime estimate is unproved.
+- **Why RP and self-convolution do not finish it:** our local eigenvalues
+  are already roots of unity. Squared-coefficient estimates leave
+  off-diagonal prime correlations in the finite-interval norm. The
+  uncentered Rankin–Selberg pole also produces an explicit exponential
+  coefficient sequence, so its exact removal is essential.
+
+The note includes a static audit of the preprint's partial Lean
+formalization and two repairable printed algebraic prescriptions. We did
+not rebuild the external Lean package. The Brauer deduction is recorded
+without a priority claim. Source: [LaTeX](papers/central_conjugation_descent.tex).
 
 ## Transfer of the ERH mechanism and quasi-RH audit
 
@@ -167,7 +200,8 @@ To rebuild the PDF, install a standard LaTeX distribution with `latexmk`,
 make pdf
 ```
 
-The second note is built with `make transfer-pdf`. The optional
+The second note is built with `make transfer-pdf`, and the third with
+`make descent-pdf`. The optional
 `make entropy-check` requires `numpy` and `mpmath` in addition to Python 3.
 
 Alternatively, with Tectonic and its bundle available:

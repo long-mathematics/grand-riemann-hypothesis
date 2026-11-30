@@ -1,5 +1,9 @@
 # Scope and source record
 
+The original scope and quasi-RH audit below is dated 29 November 2026.
+The Langlands–Tunnell and Ramanujan–Petersson follow-up at the end is dated
+30 November 2026. The dates identify separate source inspections.
+
 Inspected on **29 November 2026**. The table records the statements announced
 by the referenced projects. This work did not rebuild or independently audit
 their Lean developments, and its partial theorems do not assume their RH results.
@@ -68,3 +72,50 @@ and H. Darmon, M. Harris, V. Rotger and A. Venkatesh,
 [*The derived Hecke algebra for dihedral weight one forms*](https://web.mat.upc.edu/victor.rotger/docs/DHRV.pdf),
 for the existing elliptic-unit/derived-Hecke comparison. These do not provide
 the new growing determinant estimate asserted as missing in our note.
+
+## Langlands–Tunnell and Ramanujan–Petersson follow-up
+
+Inspected on **30 November 2026** (America/New_York):
+
+| Source | Pinned revision | Relevant scope and review limits |
+|---|---|---|
+| [Sahibzada Allahyar, Langlands–Tunnell GRH preprint](https://github.com/sahibzada-allahyar/math/blob/1933d006559ec58fed13389b03536855779f7768/preprint/langlands-tunnell-grh/grh_langlands_tunnell_maass_forms.pdf) | `1933d006559ec58fed13389b03536855779f7768` | Theorem 1.1 assumes even finite-image two-dimensional Artin representations; Proposition 1.5 explicitly excludes odd weight-one forms. Read all eight pages and the accompanying Lean archive. Static source audit only; no Lean rebuild. |
+| [Axiom Ramanujan–Petersson](https://github.com/AxiomMath/RamanujanPetersson/tree/dd91d581966c5c49e9b1221afe2530e326718dba) | `dd91d581966c5c49e9b1221afe2530e326718dba` | Holomorphic cusp eigenforms of weight at least 2, arbitrary level and character. Read the technical report and the finite power-sum lemma in `RamanujanPetersson/Gamma0/Analysis/PowerSumPoly.lean`; polynomial error tolerance is already in the source. |
+
+The Allahyar PDF has Git blob SHA
+`fa88205e6b36a791c7d573a4facae0d35992a318`; the Lean archive has blob SHA
+`3a2847f1e34c1dd13fa8e6f9b8d6f6c83b62c14a`.
+
+The Lean package proves substantive field-classification and finite-group
+lemmas, followed by conditional analytic deductions. Its Maass interface
+takes arbitrary `zetaOf`/`LFunc` functions, ERH, nonvanishing at 1, and the
+decisive pointwise product identity as inputs. Its projective-type tag is
+not linked to the recorded representation's image. Chebotarev inputs
+include the explicit-formula and zero-sum estimates. The same-function
+reflection interface also needs conjugation or a contragredient pair for
+general non-self-dual applications. No `sorry`/`admit` placeholders or
+custom axiom declarations were found in the source scan; this is not a
+fresh kernel build or certification of the missing instantiations.
+
+Two printed algebraic prescriptions need local correction: the inverse
+on the cochain in Lemma 2.2(b), and the impossible assignment of opposite
+signs to conjugate disjoint transpositions in the degree-three `S4` case
+of Proposition 2.3. The corrected constructions are given in the
+[third note](papers/central_conjugation_descent.tex); they preserve the
+underlying extension and monomiality conclusions.
+
+For the conditional Brauer extension we use Brian Conrad,
+[*L-functions and Dirichlet density for global fields*](https://math.stanford.edu/~conrad/252Page/handouts/dirdensity.pdf),
+Section 4, especially Theorem 4.7, Artin induction formalism, and the
+finite-order Hecke nonvanishing discussion. Negative Brauer exponents are
+harmless where every Hecke factor is a holomorphic unit. The resulting
+off-critical-line assertion is recorded without a priority claim; poles
+on the critical line remain unresolved in the general Artin case.
+
+The prime-trace comparison uses the Laguerre bound in
+[NIST DLMF 18.14.8](https://dlmf.nist.gov/18.14.E8).
+The fixed-interval criterion is proved directly in the note, including
+the distinction from infinite-height mean square. It incorporates our
+earlier trace-coherence discussion but supplies no new estimate for the
+actual prime sum. Our odd finite-image family already has local roots
+of unity; no new RP bound is needed for that local input.
