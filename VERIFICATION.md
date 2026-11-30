@@ -2,6 +2,16 @@
 
 Date: 29 November 2026.
 
+## Documentation follow-up
+
+The README now identifies both current papers and records the precise scope
+and quantifiers of the Landau criterion. Its proposed boundary `0.87` and
+net-saving threshold are taken from Sections 2, 3, 6, and 8 of the transfer
+note; they are research targets, not established zero-free results.
+The direct residual is explicitly distinguished from the auxiliary
+arithmetic quotient, including the need for twist separation and ramified
+corrections. These documentation changes add no mathematical theorem.
+
 ## Follow-up: ERH transfer and quasi-RH
 
 The second note is `papers/erh_transfer.tex`, with five included sections
@@ -93,9 +103,10 @@ degree 36 and the exact eta coefficients used in the T₂ contradiction.
 The rational-function Euler identities themselves are proved in the note;
 finite series agreement is a consistency check, not a substitute for proof.
 
-## PDF
+## Original note PDF
 
-The delivered PDF has 18 pages. It was compiled with pdfLaTeX/latexmk with
+The original note, `output/dihedral_folding.pdf`, has 18 pages.
+It was compiled with pdfLaTeX/latexmk with
 shell escape disabled. The final log has no overfull or underfull boxes and
 no unresolved references or citations. Extracted text contains no unresolved
 `??` markers. All pages were rendered with Poppler and visually checked;
