@@ -1,6 +1,6 @@
 # Grand Riemann hypothesis: dihedral folding research
 
-**Status: rigorous partial results and explicit obstructions; no new RH proof.**
+**Status: rigorous partial results and explicit obstructions; no RH proof or improved quasi-RH bound.**
 
 This repository records an attempt to use Rankin–Selberg self-convolution,
 completely positive folding, and related kernel constructions for a family
@@ -8,15 +8,28 @@ outside the stated scopes of the Alpöge–Anthropic and Swaminathan–Axiom res
 inspected on 29 November 2026. It is a research record, not a Lean formalization.
 The external scope comparison is pinned in [SOURCE_STATUS.md](SOURCE_STATUS.md).
 
-## New: transfer of the ERH mechanism and quasi-RH audit
+## Current papers
+
+Both papers are current and complementary.
+
+| Paper | Main contribution | What remains open |
+|---|---|---|
+| [Dihedral folding](output/dihedral_folding.pdf) | Uniform bounded-support Weil positivity, exact local folding, and kernel obstructions. | Positivity for arbitrary support; RH for the target family. |
+| [ERH transfer addendum](output/erh_transfer.pdf) | One-sided Landau criterion, level-23 entropy identity, arithmetic transfer analysis, and quasi-RH audit. | The required arithmetic determinant and residual decay; an improved zero-free boundary. |
+
+The [verification record](VERIFICATION.md) separates exact certificates,
+assistant mathematical reviews, and floating-point consistency checks.
+
+## Transfer of the ERH mechanism and quasi-RH audit
 
 The [second research note](output/erh_transfer.pdf) studies the actual
 arithmetic determinant construction and attempts to transfer it to this family.
 It adds the following fully stated reductions and identities:
 
-- A direct Landau criterion: the exactly centered one-sided bound
+- A direct Landau criterion: for $1/2\le\theta<1$, the exactly centered one-sided bound
   $R_\rho(y)\le C_\varepsilon y^{\theta-1+\varepsilon}$ implies
-  zero-freeness for $\Re s>\theta$. No auxiliary twist, zero-density
+  zero-freeness for $\Re s>\theta$, provided it holds for every
+  $\varepsilon>0$ and all sufficiently large $y$. No auxiliary twist, zero-density
   estimate, or advance exclusion of real zeros is needed for this direct target.
 - An exact Rankin–Selberg finite-part formula at level 23 and its
   Fricke/Kronecker-limit simplification to a relative entropy identity.
@@ -127,7 +140,7 @@ of all Toeplitz minors formed from factorially normalized even kernel moments.
 Positive moment Hankel matrices, which follow immediately from a positive
 kernel, do not imply those Toeplitz inequalities.
 
-## Read the note
+## Original note and supporting files
 
 - [Complete research note (PDF)](output/dihedral_folding.pdf)
 - [Main LaTeX source](papers/dihedral_folding.tex)
@@ -166,14 +179,57 @@ make pdf PDF_ENGINE=tectonic
 Intermediate TeX output goes in the ignored `build/` directory; the PDF is
 copied to `output/dihedral_folding.pdf`.
 
-## What would finish the argument
+## Remaining targets
 
-The missing inequality is $Q_{D,L}(G)\geq0$ for **all** $L>0$.
-A successful arithmetic approach would have to identify the complete
-expression with a positive object while controlling exact finite valuations,
-archimedean normalization, and the growing-support pole cancellation.
-A successful eta approach must use the level-$23$ Hecke eigenform structure
-to distinguish it from the explicit level-$95$ counterexample.
+The original Weil-form route requires $Q_{D,L}(G)\geq0$ for **all** $L>0$.
+The addendum supplies another sufficient route: a one-sided decay bound for
+either of the exactly centered remainders $R_\rho$ and $R_F$, defined in the
+[analytic endpoint section](papers/transfer_sections/landau.tex).
+The implication from such a bound is proved; the bound itself remains open.
+
+### A concrete weaker target
+
+The [quasi-RH audit](papers/transfer_sections/quasi_rh.tex) shows that an
+unspecified fixed zero-free half-plane is already covered by broader results.
+An unproved target that would improve the strongest claim located in the
+29 November 2026 audit is
+
+$$
+R_\rho(y)\le C_\varepsilon y^{-0.13+\varepsilon}
+\quad\text{or the analogous bound for }R_F,
+\qquad\text{for every }\varepsilon>0
+$$
+
+for all sufficiently large $y$. Either bound implies zero-freeness for
+$\Re s>0.87$. The corresponding exponent for full RH is $-1/2+\varepsilon$.
+
+In the addendum's determinant criterion, a chain of length $m\ge y^\delta$
+and normalized errors at most $y^{\kappa+o(1)}$ give net saving
+$\delta-\kappa$, hence boundary $\theta=1-\delta+\kappa$ when
+$0<\delta-\kappa\le1/2$. Improving the strongest located boundary requires
+net saving greater than approximately $0.126667362554095$.
+An uncontrolled fixed positive error in the leading term survives division
+by the chain length and prevents this criterion from yielding any fixed saving.
+
+### Arithmetic comparison still required
+
+The [finite arithmetic analysis](papers/transfer_sections/arithmetic.tex)
+identifies three missing ingredients: class-sensitive jet divisibility,
+an arithmetic metric agreeing with the analytic finite part, and a lower
+covolume estimate with a power-saving error.
+
+The absence of an auxiliary twist in the direct Landau criterion does not
+remove twists from the proposed arithmetic construction. At good primes,
+the latter naturally produces weights
+$\operatorname{tr}P(\operatorname{Frob}_p^r)(1-\eta(p)^r)$, corresponding to
+$L(s,P)/L(s,P\otimes\eta)$. Applying that construction therefore still needs
+twist separation or denominator control, together with ramified corrections
+and exact centering. None of these transfer estimates is asserted as proved.
+
+A successful eta approach must use the level-$23$ Hecke eigenform structure.
+The original level-$95$ counterexample and the addendum's
+[unbounded sequence of shifted-eta counterexamples](papers/transfer_sections/alternative_kernel.tex)
+exclude closure arguments based only on positivity or large separation.
 
 The classical identities and explicit reductions here are not claimed as
 original discoveries. The purpose is to preserve a fully normalized attempt,
