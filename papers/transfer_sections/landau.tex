@@ -1,0 +1,183 @@
+\section{A direct one-sided analytic endpoint}
+\label{sec:transfer-landau}
+
+Let $K$ be imaginary quadratic and let $\chi$ be a nontrivial
+unramified character of order three. Put
+\[
+ \rho=\Ind_{G_K}^{G_{\mathbb Q}}\chi,\qquad
+ \epsilon=\epsilon_{K/\mathbb Q},\qquad L(s)=L_K(s,\chi).
+\]
+Conjugation of ideals gives $L_K(s,\chi)=L_K(s,\chi^{-1})$, so
+$L$ has real Dirichlet coefficients. It is entire and nonzero at
+$1$. The argument below also applies to ramified finite
+anticyclotomic characters, using their exact inertia invariants.
+Only the particularly simple self-fold decomposition uses order
+three.
+
+Write
+\[
+ a(p,m)=\tr\bigl(\rho(\operatorname{Frob}_p)^m
+                         \mid V^{I_p}\bigr),\qquad
+ D(s)=L'(s)/L(s),\qquad d=D(1).
+\]
+Here Frobenius is read on the inertia-invariant space, including
+at ramified primes. Thus $a(p,m)$ is real, $|a(p,m)|\le2$, and
+$-D(s)=\sum_{p,m}a(p,m)\log p\,p^{-ms}$ for $\Re s>1$.
+Define the signed residual
+\begin{equation}
+ R_\rho(y)=\sum_{p^m\le y}a(p,m)\log p
+          \left(p^{-m}-y^{-1}\right)+d,\qquad y\ge1.
+ \label{eq:transfer-target-residual}
+\end{equation}
+The sign of the centering constant is positive. There is no
+$\log y$ main term, since the target has no pole at $1$.
+
+\begin{lemma}[Exact transform]
+\label{lem:transfer-transform}
+For $\Re s>1$ the integral below converges absolutely and satisfies
+\begin{equation}
+ I_\rho(s):=\int_0^\infty R_\rho(e^v)e^{(1-s)v}\,dv
+       =\frac{d-D(s)/s}{s-1}.
+ \label{eq:transfer-transform}
+\end{equation}
+The right side is meromorphic on $\Re s>0$, holomorphic at $1$,
+and has at a zero $z\ne1$ of $L$ the residue
+\begin{equation}
+ \operatorname*{Res}_{s=z}I_\rho(s)
+       =\frac{\operatorname{ord}_z L}{z(1-z)}.
+ \label{eq:transfer-residue}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The coefficient bound gives $R_\rho(e^v)=O((1+v)^2)$.
+Every new summand in \eqref{eq:transfer-target-residual} vanishes
+at its entry point, so the residual is continuous. Absolute
+integration and
+\[
+ \int_{\log n}^\infty(n^{-1}-e^{-v})e^{(1-s)v}\,dv
+       =\frac{n^{-s}}{s(s-1)}
+\]
+give \eqref{eq:transfer-transform}. Its numerator vanishes at
+$s=1$, where $D$ is holomorphic. At a zero $z$ of multiplicity
+$r$, $D$ has residue $r$; this gives
+\eqref{eq:transfer-residue}.
+\end{proof}
+
+\begin{theorem}[One-sided criterion for any fixed boundary]
+\label{thm:transfer-landau}
+Let $1/2\le\theta<1$. Suppose that for every $\varepsilon>0$
+there are constants $C_\varepsilon,Y_\varepsilon$ such that
+\begin{equation}
+ R_\rho(y)\le C_\varepsilon y^{\theta-1+\varepsilon}
+                 \qquad(y\ge Y_\varepsilon).
+ \label{eq:transfer-one-sided}
+\end{equation}
+Then $L(s)\ne0$ for $\Re s>\theta$. For $\theta=1/2$ this
+proves RH for $L$. No prior exclusion of real zeros in
+$(\theta,1)$ is required.
+\end{theorem}
+
+\begin{proof}
+Fix $\theta<\beta<1$ and choose
+$0<\varepsilon<\beta-\theta$. For some $C>0,v_0\ge0$,
+\[
+ h(v)=Ce^{(\beta-1)v}-R_\rho(e^v)\ge0\qquad(v\ge v_0).
+\]
+For $\Re s>1$ its transform is
+\[
+ M(s)=\int_{v_0}^\infty h(v)e^{(1-s)v}\,dv
+       =\frac C{s-\beta}-I_\rho(s)-E(s),
+\]
+where $E$ is the integral over $[0,v_0]$ of the same expression
+and is entire. Its real abscissa of convergence $\alpha$ is at
+most $1$. If $\alpha>\beta$, Landau's theorem for nonnegative
+Laplace transforms makes $\alpha$ a singularity. The displayed
+meromorphic continuation has at most simple poles there. A pole
+of $M$ at $\alpha$ must have positive residue, since
+$M(\sigma)\ge0$ for real $\sigma>\alpha$.
+
+At $\alpha=1$ the continuation is holomorphic. For
+$\beta<\alpha<1$ its possible residue is instead
+\[
+ -\frac{\operatorname{ord}_\alpha L}{\alpha(1-\alpha)}\le0,
+\]
+a contradiction. Hence $\alpha\le\beta$ and $M$ is
+holomorphic on $\Re s>\beta$. The identity theorem makes
+$I_\rho$ holomorphic there as well. Any zero $z$ of $L$ with
+$\theta<\Re z<1$, on choosing $\theta<\beta<\Re z$, would
+give the nonzero residue \eqref{eq:transfer-residue}, which is
+impossible. The Euler product and classical Hecke nonvanishing
+on $\Re s=1$ cover the remaining points. The functional equation
+gives the last assertion.
+\end{proof}
+
+This is a genuine simplification of the outer analytic argument.
+In the ERH proof the corresponding residue is a difference of
+untwisted and auxiliary twisted zero orders. A zero-density
+argument chooses a quadratic character to control that difference.
+Here the residue involves only one nonnegative zero order. The
+criterion uses neither an auxiliary twist nor any recently
+announced zero-free half-plane. What remains unproved is
+\eqref{eq:transfer-one-sided}.
+
+\subsection{The pole-centered nonnegative fold}
+
+For order three,
+\[
+ \tau=\End\rho=\mathbf1\oplus\epsilon\oplus\rho,
+ \qquad F(s)=L(s,\tau)=\zeta_K(s)L(s).
+\]
+Its logarithmic coefficients are nonnegative at every finite
+prime:
+\begin{equation}
+ b(p,m)=\tr\bigl(\tau(\operatorname{Frob}_p)^m\mid\tau^{I_p}\bigr)
+       =\frac1{|I_p|}\sum_{h\in I_p}
+          |\tr\rho(\operatorname{Frob}_p^m h)|^2\ge0.
+ \label{eq:transfer-inertia-positive}
+\end{equation}
+Indeed inertia averaging projects $\End V$ onto $(\End V)^{I_p}$,
+and the trace of $X\mapsto AXA^*$ is $|\tr A|^2$.
+This does not replace $(\End V)^{I_p}$ by $\End(V^{I_p})$.
+
+Set $\mathcal F(s)=(s-1)F(s)$ and
+$D_F=\mathcal F'/\mathcal F$. Since the pole is simple,
+\[
+ d_F=D_F(1)=\gamma+\frac{L'}L(1,\epsilon)+d.
+\]
+The exact residual and transform are
+\begin{align}
+ R_F(y)&=\sum_{p^m\le y}b(p,m)\log p(p^{-m}-y^{-1})
+                       -\log y+1+d_F,
+                    \label{eq:transfer-fold-residual}\\
+ \int_0^\infty R_F(e^v)e^{(1-s)v}\,dv
+       &=\frac1s+\frac{d_F-D_F(s)/s}{s-1}.
+                    \label{eq:transfer-fold-transform}
+\end{align}
+The constant $+1$ in \eqref{eq:transfer-fold-residual} is
+essential. The transform follows by inserting
+$-F'/F=1/(s-1)-D_F$ into the same integral calculation.
+Its residue at $z\ne1$ is
+$\operatorname{ord}_z\mathcal F/[z(1-z)]$. The proof of
+Theorem~\ref{thm:transfer-landau} therefore applies verbatim:
+\begin{equation}
+ R_F(y)\le C_\varepsilon y^{\theta-1+\varepsilon}
+ \text{ for every }\varepsilon>0
+ \quad\Longrightarrow\quad L(s)\ne0\quad(\Re s>\theta).
+ \label{eq:transfer-fold-criterion}
+\end{equation}
+This implication is independent of RH for $\zeta_K$.
+
+If $R_K$ denotes the similarly centered residual for $\zeta_K$,
+then the product identity gives exactly
+\[
+ R_F(y)=R_K(y)+R_\rho(y).
+\]
+Under Dirichlet RH, Mellin inversion on any fixed line to the
+right of $1/2$ gives
+$R_K(y)=O_\varepsilon(y^{-1/2+\varepsilon})$.
+Thus, when that input is used, the signed and nonnegative-fold
+criteria are equivalent for every $\theta\ge1/2$. The fold
+changes the sign of local coefficients; it does not automatically
+give the required estimate for their centered sum.
+

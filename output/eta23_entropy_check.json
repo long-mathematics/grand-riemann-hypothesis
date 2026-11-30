@@ -1,0 +1,44 @@
+{
+  "status": "Floating-point normalization check; not a rigorous certificate or RH proof",
+  "independent_constants": {
+    "alpha": "1.32471795724474602596090885447809734073440406",
+    "kappa_from_unit": "0.843598722968885539536152292203634899376069677",
+    "Lrho_log_derivative_1_from_Mellin": "1.01706472565626924718346596563609228243665083",
+    "Lepsilon_log_derivative_1_from_Gamma_values": "-0.422120948038447325511713393192087391039654027",
+    "KL_entropy_predicted": "0.395225885836294491269457434516581713352771243",
+    "completed_L_1_from_Mellin": "0.281199574322961846512050764067878299792023226",
+    "completed_L_1_minus_log_alpha": "0.0"
+  },
+  "modular_quadrature": [
+    {
+      "quadrature_order_each_axis": 72,
+      "upper_y_cutoff": 80.0,
+      "eta_product_terms": 200,
+      "kappa_from_modular_integral": 0.8435987229670397,
+      "integral_H_log_H": -2.5299727202587334,
+      "KL_entropy_from_modular_integral": 0.3952258858380513,
+      "entropy_difference": 1.7568169141668477e-12,
+      "norm_difference": -1.8457457784393227e-12
+    },
+    {
+      "quadrature_order_each_axis": 108,
+      "upper_y_cutoff": 80.0,
+      "eta_product_terms": 200,
+      "kappa_from_modular_integral": 0.8435987229690439,
+      "integral_H_log_H": -2.5299727202643467,
+      "KL_entropy_from_modular_integral": 0.39522588583614615,
+      "entropy_difference": -1.4832579608992091e-13,
+      "norm_difference": 1.5842882561400984e-13
+    },
+    {
+      "quadrature_order_each_axis": 144,
+      "upper_y_cutoff": 80.0,
+      "eta_product_terms": 200,
+      "kappa_from_modular_integral": 0.8435987229686392,
+      "integral_H_log_H": -2.529972720263222,
+      "KL_entropy_from_modular_integral": 0.3952258858365205,
+      "entropy_difference": 2.2604140781368187e-13,
+      "norm_difference": -2.462474668618597e-13
+    }
+  ]
+}

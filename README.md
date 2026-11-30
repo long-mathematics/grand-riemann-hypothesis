@@ -8,6 +8,56 @@ outside the stated scopes of the Alpöge–Anthropic and Swaminathan–Axiom res
 inspected on 29 November 2026. It is a research record, not a Lean formalization.
 The external scope comparison is pinned in [SOURCE_STATUS.md](SOURCE_STATUS.md).
 
+## New: transfer of the ERH mechanism and quasi-RH audit
+
+The [second research note](output/erh_transfer.pdf) studies the actual
+arithmetic determinant construction and attempts to transfer it to this family.
+It adds the following fully stated reductions and identities:
+
+- A direct Landau criterion: the exactly centered one-sided bound
+  $R_\rho(y)\le C_\varepsilon y^{\theta-1+\varepsilon}$ implies
+  zero-freeness for $\Re s>\theta$. No auxiliary twist, zero-density
+  estimate, or advance exclusion of real zeros is needed for this direct target.
+- An exact Rankin–Selberg finite-part formula at level 23 and its
+  Fricke/Kronecker-limit simplification to a relative entropy identity.
+- The permutation augmentation
+  $\operatorname{End}\rho\oplus1=P_3\oplus P_2$, with character
+  values $(5,1,2)$; primitive class projection is integral away from 3.
+- A quantitative determinant criterion for weaker exponents, together with
+  the finite-place, metric, and congruence estimates still missing.
+- An unbounded sequence of shifted eta kernels with nonreal transform zeros,
+  excluding an eventual large-shift closure argument. The target at level 23
+  remains distinguished by its Hecke eigenform structure.
+- An audit of the proposed quasi-RH fallback. **Quasi-RH is already covered
+  for this family.** Cureton–Thorner state $31/32$, Hu states $7/8$, and the
+  strongest primary preprint located in this audit, Liu's Theorem 7.33
+  (20 November 2026), states a boundary near $0.873332637445905$ for all
+  unitary Hecke characters. The note distinguishes the reported formalizations
+  from the newest paper's formalization in progress. We did not rebuild them.
+
+The determinant transfer and an improved zero-free exponent are **not proved**.
+The entropy identity fixes an analytic constant; it does not identify the
+primitive arithmetic metric required by the determinant argument.
+
+For the normalized eigenform $f=\eta(z)\eta(23z)$, set
+$H(z)=y|f(z)|^2$, $\kappa=\int H\,d\mu=3\log\alpha$,
+$d\nu=H\,d\mu/\kappa$, and $d\mu_0=d\mu/(8\pi)$. The resulting identity is
+
+$$
+\frac{L'}L(1,\epsilon_{-23})+\frac{L'}L(1,\rho)
+=2\gamma+\log\frac{8\pi^2}{23^{3/2}\kappa}
+-D_{\mathrm{KL}}(\nu\Vert\mu_0).
+$$
+
+An [independent numerical check](output/eta23_entropy_check.json) compares
+a one-dimensional Mellin derivative with integration on the 24 modular
+tiles. It is a floating-point normalization check, not a zero verification
+or a rigorous numerical certificate. The exact identity has a proof in the note.
+
+- [Transfer note (PDF)](output/erh_transfer.pdf)
+- [Transfer note source](papers/erh_transfer.tex)
+- [Independent entropy calculation](scripts/eta23_entropy_check.py)
+
 ## Target family
 
 Let $K$ be imaginary quadratic of fundamental discriminant $-D$, and let
@@ -103,6 +153,9 @@ To rebuild the PDF, install a standard LaTeX distribution with `latexmk`,
 ```sh
 make pdf
 ```
+
+The second note is built with `make transfer-pdf`. The optional
+`make entropy-check` requires `numpy` and `mpmath` in addition to Python 3.
 
 Alternatively, with Tectonic and its bundle available:
 

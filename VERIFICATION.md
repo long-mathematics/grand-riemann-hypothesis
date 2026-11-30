@@ -2,6 +2,54 @@
 
 Date: 29 November 2026.
 
+## Follow-up: ERH transfer and quasi-RH
+
+The second note is `papers/erh_transfer.tex`, with five included sections
+under `papers/transfer_sections/`.
+
+Independent derivations checked the signed residual transform, the essential
+`+1` in the pole-centered fold, and the sign of every zero residue in the
+Landau criterion. The criterion is stated for an arbitrary boundary
+`1/2 <= theta < 1`; its arithmetic upper-bound premise remains unproved.
+
+The Rankin–Selberg calculation was checked at all three good Frobenius types
+and at the ramified prime 23. Separate derivations checked the Fricke
+decomposition of the two Eisenstein series, their residue `1/(8*pi)`, the
+Kronecker-limit constants, the entropy identity, and the functional-equation
+relation with the next Taylor coefficient at zero.
+
+`scripts/eta23_entropy_check.py` provides an additional **floating-point**
+check using independent formulas. A one-dimensional Mellin integral and
+quadratic Gamma-value calculation predict relative entropy
+`0.395225885836294491...`. Integration over the 24 modular tiles with
+Gauss–Legendre orders 72, 108 and 144 agrees within `2e-12`; the norm agrees
+with `3*log(alpha)` to the same scale. Results are recorded in
+`output/eta23_entropy_check.json`. These are not interval certificates and
+do not verify any zero-free region.
+
+The five-point permutation augmentation, primitive projector away from 3,
+simple trivial zeros at nonpositive integers, type-(6,0) Hecke character,
+and cross-induction identity were checked independently. The auxiliary
+weighted-jet target is explicitly distinguished from the direct residual:
+its factor `1-eta(p)^r` reintroduces a quotient and the need to control the
+auxiliary twist. No weighted jet-image or regulator estimate is asserted.
+
+The unbounded eta counterexamples use the good-prime coefficient of `T_p`
+and the **corrected** Booker–Thorne theorem; the eta cusp criterion is
+checked for all `N=24m-1`, with no squarefree restriction.
+
+For the quasi-RH audit, the primary theorem statements and scope were read:
+Cureton–Thorner `2610.00200v2`, Hu `2610.00216v2`, and Liu `2611.00741v1`,
+Theorem 7.33. The source reports of completed formalizations and formalization
+in progress are distinguished. This project did not rerun those builds or
+independently certify their full arguments.
+
+Both original exact certificate scripts still pass. The transfer PDF is
+compiled without unresolved references or overfull/underfull boxes; every
+page is rendered and visually checked. The checks establish the stated
+partial identities and normalization consistency. They do not establish
+the missing determinant, a new quasi-RH bound, or RH.
+
 ## Mathematical review
 
 The completed-form normalization and bounded-support argument were checked in

@@ -39,3 +39,32 @@ The present proofs and calculations were developed from the ongoing
 completely positive folding and CM theta work. No external source repository
 was copied into this repository. Bibliographic references identify the
 classical results used, and no claim of priority is made for the reductions.
+
+## ERH mechanism and quasi-RH follow-up
+
+The transfer note reads the actual `overview.tex`, `inputs.tex`,
+`reduction.tex`, and `scope.tex` at the Axiom preprint revision pinned above.
+The marked period identity, Frobenius exit gains, lower coefficient witness,
+and odd Selmer comparison are treated as parts of that source construction;
+they are not assumed to extend to our class character.
+
+Additional primary sources inspected on 29 November 2026 (America/New_York):
+
+| Source | Located statement and scope | Status recorded by source |
+|---|---|---|
+| [Cureton–Thorner, Hexagon 2610.00200v2](https://hexagonmath.org/2610.00200v2) | Theorem 1.1 / Corollary 1.2: every number field and finite-order Hecke character, zero-free for $\Re s>31/32$. | Accompanying [Lean repository](https://github.com/AxiomMath/DedekindZetaZeroFree). |
+| [Hu, Hexagon 2610.00216v2](https://hexagonmath.org/2610.00216v2) | Theorem 1.2: every unitary Hecke character over every number field, boundary $7/8$. | Reports comparator-checked formalization; [repository](https://github.com/Rogerhu12/hecke-seven-eighths) reports only the three standard axioms. |
+| [Liu, Hexagon 2611.00741v1](https://hexagonmath.org/2611.00741v1), 20 November 2026 | Theorem 7.33: every unitary Hecke character, boundary $\theta_G\approx0.873332637445905$. Section 7.2 gives the reference-length saturation used in our shortcut check. | Preprint; Lean formalization in progress. |
+
+These are reported theorem statements, not fresh proof certifications by this
+project. They show that an unspecified quasi-RH claim for the present family
+is not a new target. The newest bound is the strongest located in this audit,
+not an assertion that no other preprint improves it.
+
+The transfer note also uses W. Duke and Y. Li,
+[*Harmonic Maass forms of weight one*](https://www.math.ucla.edu/~wdduke/preprints/weight%20one.pdf),
+Section 3, for the Rankin–Selberg normalization and Kronecker limit convention,
+and H. Darmon, M. Harris, V. Rotger and A. Venkatesh,
+[*The derived Hecke algebra for dihedral weight one forms*](https://web.mat.upc.edu/victor.rotger/docs/DHRV.pdf),
+for the existing elliptic-unit/derived-Hecke comparison. These do not provide
+the new growing determinant estimate asserted as missing in our note.

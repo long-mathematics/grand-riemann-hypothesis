@@ -1,0 +1,226 @@
+\section{What the finite arithmetic can currently transfer}
+\label{sec:finite-transfer}
+
+The finite estimate in \cite{axiompreprint} counts exits of a CM type,
+rather than positive traces of arbitrary local operators.  At a good prime,
+write $g$ for Frobenius on the CM embeddings, $\Phi$ for the type and $c$
+for its conjugation.  The gain on a primitive marked axis $i$ is
+\[
+ \gamma_i=\sum_{r:\,g^ri\notin\Phi}p^{-r},\qquad
+ j_r(i)=cg^ri.
+\]
+The formal exponential couples $Z_i^{p^r}$ to $Z_{j_r(i)}$.
+For long-column counts $L_i$ and additional column counts $C_i$, the
+Schur calculation retains $(L_i/p^r-L_{j_r(i)}-C_{j_r(i)})_+$.
+The lower-coefficient proposition then constructs a witness attaining
+the corresponding clipped bound, within its stated error.  Both the
+upper divisibility and this lower witness must survive a transfer.
+
+\subsection{Integral projection and permutation augmentation}
+
+Let $\rho$ be the standard $S_3$ representation, $P_3=1\oplus\rho$
+its three-point permutation representation, and $P_2=1\oplus\epsilon$
+the two-point permutation representation.
+
+\begin{lemma}[Primitive integral summands]
+\label{lem:primitive-transfer}
+Over a discrete valuation ring $O$ of residue characteristic different
+from $3$, the projector
+\[
+ e=I_3-\tfrac13\boldsymbol1\boldsymbol1^t
+\]
+splits $P_3$ integrally, and $e\otimes e$ splits
+$\End\rho\simeq\rho\otimes\rho$ inside $P_3\otimes P_3$.
+If an equivariant map $T:M\to N$ of $O$-lattices satisfies
+$T(M)=\varpi^hN$, then
+$T(eM)=\varpi^h eN$ for every compatible integral idempotent $e$.
+An inclusion $T(M)\subseteq\varpi^hN$ likewise survives projection.
+\end{lemma}
+
+\begin{proof}
+The displayed matrix is an integral idempotent with image
+$\{(x_1,x_2,x_3):\sum x_i=0\}$ and commutes with permutations.
+Its tensor square has the stated image, using the self-duality of
+$\rho$.  Finally $T(eM)=eT(M)$ proves both assertions.
+\end{proof}
+
+The equality hypothesis matters: a single primitive coefficient before
+projection may be killed by the projector.  The lemma transfers a
+sharp image statement, not an unspecified lower witness.  The class
+projectors $3^{-1}\sum_{a\in C_3}\chi(a)^{-1}a$ are also integral away
+from $3$, after adjoining the character values.  The retained Fourier
+matrix of \cite{previous} satisfies
+$V^*V=3I$ and consequently preserves the minimum coordinate valuation
+on its source there.  Thus fixed class labels have no intrinsic
+good-prime denominator cost.
+
+\begin{proposition}[A permutation model after one augmentation]
+\label{prop:permutation-augmentation}
+One has
+\[
+ \End\rho\oplus1=P_3\oplus P_2,
+ \qquad
+ L(s,\End\rho)\zeta(s)=\zeta_E(s)\zeta_K(s).
+\]
+Its character on the identity, transpositions and three-cycles is
+$(5,1,2)$.
+\end{proposition}
+
+\begin{proof}
+Use $\End\rho=1\oplus\epsilon\oplus\rho$ and the definitions of
+$P_3,P_2$; Artin formalism gives the second equality.
+\end{proof}
+
+The unaugmented character $(4,0,1)$ is not a permutation character:
+zero transposition fixed points would force every orbit to have size
+$2$ or $6$; a four-point set must then be two two-point orbits, with
+four three-cycle fixed points.  Proposition~\ref{prop:permutation-augmentation}
+removes this issue.  Nonpermutation is therefore not a substantive
+obstruction to this approach.
+
+\subsection{A positive auxiliary CM construction and its missing estimate}
+
+One need not embed the non-CM field $H$ as a polarized endomorphism
+field.  Given a polarized CM abelian variety $A_0$ and a finite
+permutation set, the product of the corresponding copies of $A_0$
+has a positive product polarization.  Permutation descent, equivalently
+a suitable Weil restriction over its field of definition, retains
+that polarization.  The five labels above therefore give a legitimate
+positive auxiliary construction.  At $D=23$, the class-isogeny
+groupoid of the three CM elliptic curves supplies another concrete
+source of retained labels.
+
+These constructions do not yet give the required determinant estimate.
+At an unramified label prime, after an unramified extension the product
+formal group and its product theta data are copies of those of $A_0$.
+Tensoring an existing scalar jet map with a label lattice changes its
+rank, but supplies no Frobenius-dependent change in its invariant
+factors.  On the other hand, the desired weights are the traces
+$5,1,2$.  In the four-dimensional summand the Frobenius operators are
+integral automorphisms away from $3$, even when their traces are $0$
+or $1$.  Trace positivity by itself is not a valuation statement.
+
+A change to coordinates defined by the label field may introduce
+Frobenius cycles.  It must then preserve the polarization comparisons,
+marked derivatives and lower witness; these assertions are not implied
+by the permutation representation.  In particular we have not ruled
+out determinants comparing jets on different CM fibers.  The precise
+missing arithmetic assertion is a construction of such a varying
+integral jet map whose clipped valuation sum, after averaging the
+readings, has the desired local weights
+\[
+ \tr\bigl((P_3\oplus P_2)(\operatorname{Frob}_p^r)\bigr)
+       \bigl(1-\eta(p)^r\bigr),
+ \tag{T}\label{eq:weighted-jet-transfer}
+\]
+with the same congruence filters as the analytic prime sum, and whose
+lower coefficient and projection indices obey the matching budget.
+Here $\eta$ is the fresh auxiliary quadratic character, and the displayed
+formula is for primes unramified in both representations. At bad primes
+one must use inertia invariants and their explicit corrections.
+The exact archimedean centering must be verified separately.
+There is also an analytic distinction: writing $P=P_3\oplus P_2$,
+these weights belong to the logarithmic derivative of
+$L(s,P)/L(s,P\otimes\eta)$. Its zero residues are differences,
+not the single nonnegative order in the direct Landau criterion.
+Even if this auxiliary construction were proved, it would still require
+twist separation or another identity removing the denominator, together
+with its additional logarithmic-derivative constant. Adding the trivial
+factor changes the pole contribution in a known way; it does not prove
+\eqref{eq:weighted-jet-transfer} or the direct remainder bound.
+
+For comparison, taking $K$ itself as the CM supplier has a simpler
+failure: a rational prime split in $K$ never exits its induced CM type,
+even if its ideal class has order three.  These are precisely the
+primes that distinguish the class character.  This observation is
+specific to that supplier, not an exclusion of the auxiliary construction.
+
+\subsection{The special-value input and a weight deformation}
+
+The odd-class bound in \cite{axiompreprint} uses nonzero integers
+obtained by smoothing
+$L_{E_j^+}(-e,\epsilon^{e+1})$.  The parity is chosen to make these
+values nonzero.  Direct substitution of our finite class character
+cannot work.
+
+\begin{lemma}
+For the nontrivial unramified class character $\chi$ of $K$,
+$L_K(s,\chi)$ has an exactly simple zero at every $s=-e$,
+$e\in\mathbb Z_{\ge0}$.
+\end{lemma}
+
+\begin{proof}
+Its completion is, up to a nonzero constant,
+$D^{s/2}(2\pi)^{-s}\Gamma(s)L_K(s,\chi)$.
+The functional equation identifies its value at $-e$ with a nonzero
+multiple of the completed value at $1+e$.  The latter is nonzero by
+the Euler product for $e>0$ and Hecke nonvanishing at $1$ for $e=0$.
+The simple pole of $\Gamma$ proves the assertion.
+\end{proof}
+
+There is also a field hypothesis to replace: a genuine $\chi$ twist
+introduces $HE_j$, whose conjugation inverts the order-three subgroup.
+The resulting extension over $E_j^+$ is not an abelian CM extension of
+the kind used by the cited Brumer--Stark input.  These facts show that
+the proposed substitution supplies neither its nonzero integer nor
+its class-group theorem.  They do not show that every possible
+congruence bound must use regulators.
+
+Algebraic weights give a substantive alternative.  For $D=23$, define
+an unramified algebraic Hecke character $\Psi$ of type $(6,0)$ by
+\[
+ \mathfrak a^3=(\alpha),\qquad \Psi(\mathfrak a)=\alpha^2.
+\]
+The units are $\{\pm1\}$, so this is well-defined and multiplicative;
+on $(\beta)$ it equals $\beta^6$.  Thus
+$\Psi^j\chi$ has weight $6j+1$ after induction, with critical integers
+$1,\ldots,6j$; the value at $6j$ is nonzero for $j\ge1$ by absolute
+Euler-product convergence.  Such values offer algebraic theta
+coefficients, but their prime coefficients contain $\Psi(\mathfrak p)^j$
+and therefore differ from the target.
+
+One can retain the target exactly by a cross-convolution.  Set
+$\nu=\Psi/N^3$, so $\nu^c=\nu^{-1}$.  The index-two induction identity
+gives
+\[
+ (\Ind(\nu^j\chi))\otimes(\Ind\nu^j)^\vee
+   =\Ind\chi\ \oplus\ \Ind(\nu^{2j}\chi).
+\]
+This is a useful algebraic improvement over twisting alone, but the
+cross-convolution need not have nonnegative coefficients.  Taking
+the endomorphism representation of the direct sum restores complete
+positivity and also retains the same weight-zero $\chi$ quotient in
+the comparison of the two characters.  Its congruence or regulator
+term still needs control.  Neither an integer-weight limit nor
+$p$-adic interpolation provides a complex zero-location theorem by
+itself.  Elliptic units at weight zero and higher elliptic regulators
+are possible new arithmetic suppliers, not inputs proved here.
+
+There is relevant existing arithmetic beyond scalar periods.
+Darmon--Harris--Rotger--Venkatesh~\cite[Theorem~1.2]{dhrv} give a
+derived-Hecke/elliptic-unit identity in the imaginary quadratic dihedral
+case, including our unramified prime-discriminant example. It relates a
+modular cohomological pairing to a discrete logarithm of a reduced Stark
+unit. Their Section~1.3 also identifies a precise limitation for our
+purpose: the pairing vanishes when the auxiliary prime splits in $K$.
+Thus that identity alone does not distinguish the split principal and
+split nonprincipal classes, where the target coefficients differ.
+It supplies real class-sensitive arithmetic to build on, but not the
+required growing prime-power valuation bound.
+
+\subsection{What a shorter chain changes}
+
+The finite estimates have some real flexibility.  With $m\asymp x^\delta$,
+$0<\delta<1/2$, keeping $2^j=m^{22}$ need not work: the sparse-label
+proof requires $2\ell_0(5Rk_D+1)<2^j$, whereas $R,k_D\asymp x^5$.
+Replacing it by $2^j=m^J$, for fixed
+$J\ge\max(22,\lceil12/\delta\rceil)$, repairs this displayed
+inequality and preserves the divisibility $m^{22}\mid q_1$.
+The lower-witness error ratio $L/m$ tends to zero, its rounding ratio
+$k_D/(fm)$ tends to zero, and the projection-defect ratio
+$O(m^2/(xL^2))$ improves.  These checks support a reduced-chain
+budget; they are not a verification of every inherited automorphic
+estimate.  More importantly, a fixed centering or valuation loss
+paid on each of the $m$ edges remains fixed after division by $m$.
+A weaker zero-free half-plane therefore still needs a power-saving
+transfer error, rather than a merely bounded mismatch.

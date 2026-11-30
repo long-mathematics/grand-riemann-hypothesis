@@ -1,0 +1,127 @@
+\section{Quasi-RH: existing coverage and a weaker arithmetic target}
+\label{sec:transfer-quasi-rh}
+
+Here quasi-RH means a fixed zero-free half-plane
+$\Re s>\theta$ with $\theta<1$, valid at every height. Such a
+statement for our order-three imaginary-quadratic family is
+already covered by broader results. The following is a record of
+the primary sources located in the audit of 29 November 2026;
+it is not a claim of global optimality or an independent
+verification of all the cited proofs.
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Source & Boundary & Stated scope\\
+\hline
+Cureton--Thorner \cite{curetonthorner}
+ & $31/32$ & all finite-order Hecke characters\\
+Hu \cite{hu}
+ & $7/8$ & all continuous unitary Hecke characters\\
+Liu \cite{liumixed}
+ & $\theta_G\approx0.873332637445905$
+ & all continuous unitary Hecke characters\\
+\hline
+\end{tabular}
+\end{center}
+
+Each scope ranges over every number field. Cureton--Thorner's
+Theorem~1.1 and Corollary~1.2 are accompanied by a Lean
+formalization. Hu's version~2 reports a comparator-checked Lean
+formalization of the Hecke statement, Theorem~1.2. Liu's
+Theorem~7.33 states the boundary
+\begin{equation}
+ 0.8733326374459049352<\theta_G<0.8733326374459051924;
+ \label{eq:transfer-existing-qrh}
+\end{equation}
+the manuscript says that its Lean formalization is in progress.
+The pinned primary versions are
+\texttt{hexagon:2610.00200v2},
+\texttt{hexagon:2610.00216v2}, and
+\texttt{hexagon:2611.00741v1}, respectively. The last is dated
+20 November 2026. Its PDF is
+\url{https://hexagonmath.org/pdf/2611.00741v1}.
+The earlier ERH introduction's statement that $31/32$ is the
+best available boundary should therefore not be used as an
+up-to-date account of all these later claims.
+
+There is no exceptional real zero left out of the statements
+just quoted. The permitted poles of unitary norm characters are
+irrelevant to a nontrivial order-three character. Alternatively,
+if $H/K$ is the cyclic cubic field cut out by $\chi$, the identity
+\[
+ \zeta_H(s)=\zeta_K(s)L_K(s,\chi)L_K(s,\chi^{-1})
+           =\zeta_K(s)L(s)^2
+\]
+already transfers the Dedekind statement to our target. Away
+from $1$ the factors on the right are holomorphic; a zero of
+$L$ cannot be canceled by a pole. At $1$, Hecke's classical
+nonvanishing theorem applies.
+
+Consequently another proof of some unspecified quasi-RH would
+not establish a previously uncovered result for this family.
+A boundary $\theta<\theta_G$ would improve the strongest claim
+located here, while a new proof with weaker constants could
+still have methodological value. A concrete test case is
+$\theta=0.87$. By Theorem~\ref{thm:transfer-landau}, the
+strictly weaker arithmetic objective than full RH would be
+\begin{equation}
+ R_F(y)\le C_\varepsilon y^{-0.13+\varepsilon}
+ \quad\text{for every }\varepsilon>0.
+ \label{eq:transfer-qrh-target}
+\end{equation}
+We have not proved this inequality. More generally, a decay
+exponent $\delta$ gives boundary $1-\delta$; to improve
+\eqref{eq:transfer-existing-qrh}, one needs
+$\delta>1-\theta_G\approx0.126667362554095$.
+
+In the determinant reduction, a bound of the form
+$m\Delta\le a\,y^{o(1)}$, with the exact normalization
+$\Delta/a=R_F(y)+$ negligible tails and $m\ge y^\delta$,
+would give that decay. This isolates a weaker chain-length
+objective. Merely shortening a chain does not remove an
+unmatched main term: an additional nondecaying term in
+$\Delta/a$ would still prevent every fixed positive decay
+exponent. The local divisibility and archimedean normalization
+issues therefore remain relevant even to quasi-RH.
+
+\subsection{Testing the order-three shortcut in the newer moment proof}
+
+There is a specific apparent advantage to order three that can
+be checked against Liu's actual inequalities. The centered
+cube-free estimate of \cite[Theorem~4.1]{liumixed} uses a saving
+\[
+ \delta_{\rm ref}<1-B/3,
+\]
+where $\Re s>B$ is a zero-free half-plane for certain cubic
+powers of fixed coefficient characters. For $\chi^3=1$, one
+might hope to replace the generic input by RH for a known
+Dedekind zeta function. Even granting that replacement for
+every character produced in the calculation, it would allow
+$\delta_{\rm ref}<5/6$.
+
+The subsequent optimization, however, has already saturated.
+Section~7.2 of that paper explicitly uses, for $t\ge0$,
+\begin{equation}
+ \inf_{v\ge0}
+ \left\{\frac23v+\delta_{\rm ref}(t-v)_+\right\}
+       =\frac23t\qquad(\delta_{\rm ref}\ge2/3).
+ \label{eq:transfer-saturation}
+\end{equation}
+For $0\le v\le t$ the expression is affine with slope
+$2/3-\delta_{\rm ref}\le0$ and reaches $2t/3$ at $v=t$;
+for $v\ge t$ it is at least $2t/3$. The generic zero-free
+input already gives $\delta_{\rm ref}>2/3$.
+Thus the stronger cubic-power input does not improve this
+part of the optimized comparison. The penalty for shortening
+the reference length must also change.
+
+This calculation rules out one precise shortcut, rather than
+all possible uses of the order-three structure. The existing
+iteration also introduces moving sextic characters and fixed
+ray characters; their cubes are not automatically trivial
+merely because the original target has order three. An
+improvement would need a new closed family of estimates or a
+new inequality in the comparison, not just the substitution
+$\chi^3=1$ in its initial parameter.
+

@@ -1,4 +1,4 @@
-.PHONY: check pdf clean
+.PHONY: check pdf transfer-pdf entropy-check clean
 PDF_ENGINE ?= latexmk
 
 check:
@@ -14,5 +14,19 @@ else
 endif
 	cp build/dihedral_folding.pdf output/dihedral_folding.pdf
 
+transfer-pdf:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	cd papers && tectonic --outdir ../build --keep-logs erh_transfer.tex
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build erh_transfer.tex
+endif
+	cp build/erh_transfer.pdf output/erh_transfer.pdf
+
+# Optional floating-point normalization check; needs numpy and mpmath.
+entropy-check:
+	python3 scripts/eta23_entropy_check.py --output output/eta23_entropy_check.json
+
 clean:
 	cd papers && latexmk -C -outdir=../build dihedral_folding.tex
+	cd papers && latexmk -C -outdir=../build erh_transfer.tex

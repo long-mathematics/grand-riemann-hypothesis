@@ -1,0 +1,78 @@
+\section{An analytic alternative: testing large eta shifts}
+\label{sec:transfer-large-eta-shifts}
+
+The exact eta correlation suggests a different possible shortcut:
+perhaps sufficiently separated eta factors have a Fourier transform
+with only real zeros. The following proposition rules this out on an
+unbounded sequence of shifts, using the same kernel as the level-$23$
+target.
+
+Put
+\[
+ \phi_\eta(t)=e^{t/4}\eta(ie^t),\qquad
+ C_a(z)=\int_{\mathbb R}\phi_\eta(t-a)\phi_\eta(t+a)e^{izt}\,dt.
+\]
+The eta transformation makes $\phi_\eta$ positive and even; its
+double-exponential tails make every $C_a$ entire. The target is
+$C_{(\log23)/2}(z)=\Lambda(1/2+iz)$.
+
+\begin{proposition}[Nonreal zeros at arbitrarily large shifts]
+\label{prop:transfer-unbounded-eta}
+For every integer $m\ge2$, let $N=24m-1$ and $a=\frac12\log N$.
+Then $C_a$ has a nonreal zero. More precisely, its associated
+completed Mellin transform has a zero with $\Re s>1$.
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+ g_m(\tau)=\eta(\tau)\eta(N\tau)
+          =\sum_{n\ge1}b_nq^n=q^m+O(q^{m+1}).
+\]
+Both congruence sums in Newman's eta-quotient criterion are
+$N+1=24m$, and the weight is $1$. At a cusp with denominator
+$c\mid N$, the cusp-positivity sum is
+$1+c^2/N>0$. Consequently
+\[
+ g_m\in S_1(\Gamma_0(N),\chi_{-N})
+          \subset S_1(\Gamma_1(N)),
+ \qquad \chi_{-N}(d)=\left(\frac{-N}{d}\right);
+\]
+see \cite[Theorem~1.1 and Remark~1.2]{savitt}. No squarefreeness
+of $N$ is needed.
+
+Choose a prime $p\mid m$. Since $N\equiv-1\pmod p$, this is a
+good Hecke prime: $p\nmid N$. The coefficient of $q^{m/p}$ in
+$T_pg_m$ is
+\[
+ b_m+\chi_{-N}(p)b_{m/p^2}=1,
+\]
+where a nonintegral subscript means zero, and an integral
+$m/p^2$ is smaller than $m$. The coefficient of $q^{m/p}$ in
+$g_m$ is zero. Therefore $g_m$ is not a $T_p$ eigenfunction.
+This argument uses a prime away from the level, so oldform
+possibilities do not evade the conclusion.
+
+The corrected version of Booker--Thorne
+\cite[Theorem~1.1]{bookerthorne} applies to arbitrary weight and
+level on $\Gamma_1(N)$: nonvanishing of the completed Mellin
+transform for $\Re s>(k+1)/2$ forces every $T_p$, $p\nmid N$,
+to act by a scalar. Its contrapositive at weight $1$ gives a zero
+with $\Re s>1$. Finally, with $s=1/2+iz$, direct substitution
+$y=e^t/\sqrt N$ gives the exact identity
+\[
+ C_a(z)=N^{s/2}\int_0^\infty g_m(iy)y^{s-1}\,dy.
+\]
+The nonzero factor $N^{s/2}$ preserves the zero. Since
+$\Re s=1/2-\Im z$, it gives a nonreal zero of $C_a$.
+\end{proof}
+
+The shifts in Proposition~\ref{prop:transfer-unbounded-eta} tend
+to infinity. Thus an approximation by the leading
+$\exp(-c\cosh t)$ kernel cannot by itself justify an eventual
+real-zero theorem for these eta correlations. This does not
+disprove RH at the specific shift $\frac12\log23$: that eta
+product is a Hecke eigenform, whereas every example above fails
+an explicit Hecke eigencondition. Any successful argument must
+retain arithmetic information that distinguishes them.
+

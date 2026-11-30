@@ -1,0 +1,527 @@
+\section{The missing archimedean constant as an exact entropy}
+\label{sec:transfer-archimedean}
+
+Throughout this section put
+\[
+ p=23,\qquad K=\mathbb Q(\sqrt{-23}),\qquad
+ \epsilon=\chi_{-23},\qquad
+ L_\rho(s)=L_K(s,\chi),
+\]
+where \(\chi\) is either nontrivial character of \(\operatorname{Cl}(K)\).
+We use the normalized weight-one newform
+\[
+ f(z)=\eta(z)\eta(pz)=\sum_{n\geq1}a_ne^{2\pi inz},
+ \qquad a_1=1,\qquad L(s,f)=L_\rho(s).
+ \tag{A1}\label{eq:ar-form}
+\]
+Here \(\eta(z)\) denotes Dedekind's eta function, whereas \(\epsilon\)
+denotes the quadratic character. These classical identifications and
+their special-value interpretations are discussed in
+\cite{dukeli,dhrv,previous}.
+Write
+\[
+ X=\Gamma_0(p)\backslash\mathbb H,\qquad
+ d\mu(z)=\frac{dx\,dy}{y^2},\qquad
+ H(z)=y|f(z)|^2,\qquad
+ \kappa=\int_X H\,d\mu.
+ \tag{A2}\label{eq:ar-norm}
+\]
+The measure in \eqref{eq:ar-norm} is not divided by the hyperbolic
+volume. In these conventions
+\[
+ \operatorname{vol}(X)=8\pi.
+ \tag{A3}\label{eq:ar-volume}
+\]
+The purpose of the next result is to identify an exact analytic
+constant. It does not assert that this constant is already the
+arithmetic metric of the primitive marked jets in \cite{axiompreprint}.
+
+\begin{proposition}[A normalized Rankin--Selberg finite part]
+\label{prop:ar-rs-finite-part}
+Let
+\[
+ F(s)=\zeta(s)L(s,\epsilon)L_\rho(s)
+     =L(s,\operatorname{End}\rho),
+ \qquad
+ E_\infty(z,s)=
+ \sum_{\gamma\in\Gamma_\infty\backslash\Gamma_0(p)}
+                 \operatorname{Im}(\gamma z)^s,
+\]
+where \(\Gamma_\infty\) contains the translations and their negatives.
+For \(\operatorname{Re}s>1\),
+\[
+ I(s):=\int_X E_\infty(z,s)H(z)\,d\mu(z)
+   =\frac{\Gamma(s)}{(4\pi)^s}
+       \frac{F(s)}{\zeta(2s)(1+p^{-s})}.
+ \tag{A4}\label{eq:ar-rs-identity}
+\]
+Set
+\[
+ r=\frac1{8\pi},\qquad
+ K_\infty(z)=\operatorname{FP}_{s=1}E_\infty(z,s),\qquad
+ J=\int_X K_\infty(z)H(z)\,d\mu(z).
+ \tag{A5}\label{eq:ar-J}
+\]
+The last integral converges absolutely, and
+\[
+ \frac{L_\rho'}{L_\rho}(1)
+ =\frac{J}{r\kappa}
+   -\frac{L'}{L}(1,\epsilon)
+   +\log(4\pi)+2\frac{\zeta'}{\zeta}(2)-\frac{\log p}{p+1}.
+ \tag{A6}\label{eq:ar-finite-part}
+\]
+\end{proposition}
+
+\begin{proof}
+The function \(H\) is \(\Gamma_0(p)\)-invariant. Unfolding the
+absolutely convergent integral, and then integrating the Fourier
+expansion over \(0\leq x\leq1\), gives
+\[
+ I(s)=\int_0^\infty\int_0^1
+                 |f(x+iy)|^2y^{s-1}\,dx\,dy
+      =\frac{\Gamma(s)}{(4\pi)^s}
+                 \sum_{n\geq1}\frac{|a_n|^2}{n^s}.
+ \tag{A7}\label{eq:ar-unfolding}
+\]
+For completeness, the Euler-factor comparison includes the
+ramified prime. At an unramified prime \(\ell\), put \(T=\ell^{-s}\).
+The identity, transposition, and three-cycle classes in \(S_3\)
+give, respectively,
+\[
+\begin{array}{c|c|c}
+ \text{Frobenius class}
+ &\displaystyle\sum_{j\geq0}|a_{\ell^j}|^2T^j
+ &F_\ell(s)\\ \hline
+ 1&\displaystyle\frac{1+T}{(1-T)^3}
+   &\displaystyle\frac1{(1-T)^4}\\[4pt]
+ (12)&\displaystyle\frac1{1-T^2}
+   &\displaystyle\frac1{(1-T^2)^2}\\[4pt]
+ (123)&\displaystyle\frac{1+T}{1-T^3}
+   &\displaystyle\frac1{(1-T)(1-T^3)} .
+\end{array}
+\]
+In each row the middle entry is \(F_\ell(s)(1-T^2)\).
+At \(p=23\), inertia is a transposition, the unramified
+one-dimensional quotient of \(\rho\) is trivial, and
+\[
+ \sum_{j\geq0}|a_{p^j}|^2T^j=\frac1{1-T},\qquad
+ F_p(s)=\frac1{(1-T)^2}.
+\]
+The required correction is therefore
+\[
+ \frac{F_p(s)(1-T^2)}{1+T}=\frac1{1-T}.
+\]
+Multiplying the local factors proves \eqref{eq:ar-rs-identity}.
+
+The Eisenstein series has residue \(r=\operatorname{vol}(X)^{-1}\)
+at \(s=1\). This also follows directly from the level-one identity
+in the next proof. After subtracting \(r/(s-1)\), its constant terms
+at the two cusps have polynomial and logarithmic growth in cusp
+height, uniformly for \(s\) in a neighborhood of \(1\); its
+nonconstant Fourier terms decay exponentially. The cusp form
+\(f\) has exponentially decaying Petersson norm at both cusps.
+These estimates give an integrable majorant and justify both
+absolute convergence of \(J\) and taking the finite part inside
+the integral. In particular,
+\[
+ I(s)=\frac{r\kappa}{s-1}+J+O(s-1).
+ \tag{A8}\label{eq:ar-laurent-I}
+\]
+
+Put
+\[
+ C(s)=\frac{\Gamma(s)}
+ {(4\pi)^s\zeta(2s)(1+p^{-s})},\qquad
+ \ell_\epsilon=\frac{L'}{L}(1,\epsilon),\qquad
+ \ell_\rho=\frac{L_\rho'}{L_\rho}(1).
+\]
+The two logarithmic derivatives are finite. Expanding the right
+side of \eqref{eq:ar-rs-identity} at \(1\) gives
+\[
+ \frac{J}{r\kappa}
+ =\gamma+\ell_\epsilon+\ell_\rho+\frac{C'}{C}(1).
+\]
+Since
+\[
+ \frac{C'}{C}(1)
+ =-\gamma-\log(4\pi)-2\frac{\zeta'}{\zeta}(2)
+                         +\frac{\log p}{p+1},
+\]
+this is \eqref{eq:ar-finite-part}.
+\end{proof}
+
+\begin{proposition}[Fricke symmetry and Petersson entropy]
+\label{prop:ar-entropy}
+With the normalizations above,
+\[
+ \frac{L'}{L}(1,\epsilon)+\frac{L_\rho'}{L_\rho}(1)
+ =2\gamma+\log\pi-\frac32\log p
+                  -\frac1\kappa\int_X H\log H\,d\mu.
+ \tag{A9}\label{eq:ar-entropy-unnormalized}
+\]
+Equivalently, let
+\[
+ d\nu=\frac{H}{\kappa}\,d\mu,\qquad
+ d\mu_0=\frac{d\mu}{8\pi},\qquad
+ D(\nu\Vert\mu_0)
+   =\int_X\log\!\left(\frac{d\nu}{d\mu_0}\right)d\nu.
+ \tag{A10}\label{eq:ar-relative-entropy}
+\]
+These are probability measures, their relative entropy is finite,
+and
+\[
+ \boxed{\quad
+ \frac{L'}{L}(1,\epsilon)+\frac{L_\rho'}{L_\rho}(1)
+ =2\gamma+
+   \log\!\left(\frac{8\pi^2}{p^{3/2}\kappa}\right)
+       -D(\nu\Vert\mu_0).
+ \quad}
+ \tag{A11}\label{eq:ar-entropy-normalized}
+\]
+Moreover \(D(\nu\Vert\mu_0)>0\).
+\end{proposition}
+
+\begin{proof}
+Let
+\[
+ E(z,s)=\frac12\sum_{\substack{(c,d)\in\mathbb Z^2\\(c,d)=1}}
+                          \frac{y^s}{|cz+d|^{2s}},
+ \quad
+ A=\frac3\pi,\quad
+ C_0=\gamma-\log2-\frac{\zeta'}{\zeta}(2).
+\]
+The classical Kronecker limit formula in this normalization is
+\[
+ E(z,s)=\frac{A}{s-1}
+       +A\{2C_0-\log(y|\eta(z)|^4)\}+O(s-1).
+ \tag{A12}\label{eq:ar-KLF}
+\]
+The constants can be checked directly from the Fourier expansion.
+Its constant term is
+\[
+ y^s+\varphi(s)y^{1-s},\qquad
+ \varphi(s)=
+ \frac{\sqrt\pi\,\Gamma(s-\tfrac12)\zeta(2s-1)}
+      {\Gamma(s)\zeta(2s)}.
+\]
+At \(s=1\),
+\(\varphi(s)=A/(s-1)+2AC_0+O(s-1)\).
+The nonconstant terms there are
+\[
+ \frac{12}{\pi}\sum_{n\geq1}
+      \sigma_{-1}(n)e^{-2\pi ny}\cos(2\pi nx).
+\]
+Together with the product expansion of \(\eta\), these give
+\eqref{eq:ar-KLF}.
+
+Partitioning the primitive pairs in \(E(pz,s)\) according to
+whether \(p\) divides \(d\) gives the exact identity
+\[
+ E_\infty(z,s)
+   =\frac{p^s E(pz,s)-E(z,s)}{p^{2s}-1}.
+ \tag{A13}\label{eq:ar-level-identity}
+\]
+Let \(W_pz=-1/(pz)\), \(E_0(z,s)=E_\infty(W_pz,s)\), and let
+\(K_0(z)\) be its finite part at \(1\).
+Level-one modular invariance and \eqref{eq:ar-level-identity}
+give
+\[
+ E_\infty(z,s)+E_0(z,s)
+             =\frac{E(z,s)+E(pz,s)}{1+p^s}.
+ \tag{A14}\label{eq:ar-Fricke-Eisenstein}
+\]
+In particular, each cusp residue is \(r=A/(p+1)=1/(8\pi)\).
+Taking the finite part in \eqref{eq:ar-Fricke-Eisenstein}, including
+the derivative of its denominator, yields
+\[
+ \frac{K_\infty(z)+K_0(z)}{2r}
+ =2C_0-\log H(z)
+        -\left(\frac12+\frac{p}{p+1}\right)\log p.
+ \tag{A15}\label{eq:ar-symmetric-finite-part}
+\]
+Indeed,
+\[
+ \frac12\left\{\log(y|\eta(z)|^4)
+             +\log(py|\eta(pz)|^4)\right\}
+       =\log H(z)+\frac12\log p,
+\]
+and differentiating \(1/(1+p^s)\) supplies the remaining
+\(-p\log p/(p+1)\).
+
+The eta transformation formula gives
+\[
+ f(W_pz)=-i\sqrt p\,z\,f(z).
+\]
+Consequently \(H(W_pz)=H(z)\), and \(d\mu\) is also Fricke
+invariant. It follows that
+\[
+ J=\frac12\int_X(K_\infty+K_0)H\,d\mu.
+\]
+Integrating \eqref{eq:ar-symmetric-finite-part} therefore gives
+\[
+ \frac{J}{r\kappa}
+ =2C_0-\frac1\kappa\int_X H\log H\,d\mu
+       -\left(\frac12+\frac{p}{p+1}\right)\log p.
+ \tag{A16}\label{eq:ar-J-entropy}
+\]
+Substitution in \eqref{eq:ar-finite-part} cancels
+the two zeta logarithmic derivatives and proves
+\eqref{eq:ar-entropy-unnormalized}.
+
+Because \(\eta\) has no zeros in \(\mathbb H\), the logarithm
+in the integral is smooth on \(X\). At either cusp, \(H\)
+decays exponentially and \(\log H\) grows at most linearly
+in cusp height, up to a logarithm. Thus the entropy integral
+converges absolutely. Finally,
+\[
+ D(\nu\Vert\mu_0)
+       =\frac1\kappa\int_X H\log H\,d\mu
+                           +\log\frac{8\pi}{\kappa}.
+\]
+This proves \eqref{eq:ar-entropy-normalized}.
+Jensen's inequality gives \(D\geq0\), with equality only if
+\(H/\kappa=1/(8\pi)\) almost everywhere. This is impossible
+because \(H\) tends to zero at a cusp and is positive in
+\(\mathbb H\).
+\end{proof}
+
+\begin{corollary}[A strict special-point inequality]
+\label{cor:ar-entropy-bound}
+One has the unconditional inequality
+\[
+ \frac{L'}{L}(1,\epsilon)+\frac{L_\rho'}{L_\rho}(1)
+ <2\gamma+\log\!\left(\frac{8\pi^2}{23^{3/2}\kappa}\right).
+\]
+This is an inequality at \(s=1\); it does not establish a
+Weil-form inequality for arbitrary support.
+\end{corollary}
+
+\begin{lemma}[Normalization and arithmetic gauge]
+\label{lem:ar-gauge}
+The probability measure \(\nu\) and its relative entropy in
+\eqref{eq:ar-relative-entropy} are unchanged by replacing \(f\)
+with a nonzero scalar multiple \(g=cf\). If
+\(\kappa_g=\int_X y|g(z)|^2\,d\mu(z)\), then the scale-invariant
+form of \eqref{eq:ar-entropy-normalized} is
+\[
+ \frac{L'}{L}(1,\epsilon)+\frac{L_\rho'}{L_\rho}(1)
+ =2\gamma+
+   \log\!\left(\frac{8\pi^2|a_1(g)|^2}
+                    {23^{3/2}\kappa_g}\right)
+       -D(\nu\Vert\mu_0).
+ \tag{A17}\label{eq:ar-scaled-entropy}
+\]
+
+There is a separate algebraic gauge statement. Let \(M\) be
+a number field and let \(G_\sigma\) be the Hermitian Gram
+matrix of a basis of an \(M\)-vector space at every embedding
+\(\sigma:M\hookrightarrow\mathbb C\). For a basis change
+\(C\in\operatorname{GL}_d(M)\),
+\[
+ \frac1{[M:\mathbb Q]}\sum_\sigma
+ \log\frac{\det(\sigma(C)^*G_\sigma\sigma(C))}
+               {\det G_\sigma}
+ =\frac{2}{[M:\mathbb Q]}
+              \log|\operatorname{Norm}_{M/\mathbb Q}(\det C)|.
+ \tag{A18}\label{eq:ar-algebraic-gauge}
+\]
+This archimedean change is exactly compensated by the
+corresponding change of finite determinant ideals when the
+same metrized lattice is expressed in the new basis.
+In particular, multiplication by an algebraic unit cannot
+change the fully averaged logarithmic norm of a primitive
+rank-one marking.
+\end{lemma}
+
+\begin{proof}
+Under \(f\mapsto cf\), both \(H\) and \(\kappa\) are multiplied
+by \(|c|^2\), and \(a_1(g)=c\). This proves the first assertion
+and \eqref{eq:ar-scaled-entropy}. The determinant identity
+\[
+ \det(\sigma(C)^*G_\sigma\sigma(C))
+       =|\sigma(\det C)|^2\det G_\sigma
+\]
+proves \eqref{eq:ar-algebraic-gauge}. For \(a\in M^\times\),
+\[
+ \log|\operatorname{Norm}_{M/\mathbb Q}a|
+    =\sum_{\mathfrak p}
+          \operatorname{ord}_{\mathfrak p}(a)\log N\mathfrak p.
+\]
+Apply this equality to \(a=\det C\), with the opposite signs
+of the finite and infinite contributions to the arithmetic
+degree of a determinant line. If \(a\) is a unit, its
+principal ideal has norm one, proving the final assertion.
+\end{proof}
+
+\begin{remark}[What rescaling does and does not provide]
+\label{rem:ar-metric-rescaling}
+An arbitrary rescaling of a Hermitian metric, while leaving
+the integral lattice fixed, changes its arithmetic degree.
+It is a new metric, not the basis change covered by
+Lemma~\ref{lem:ar-gauge}. One can therefore prescribe an
+analytic constant by rescaling a metric, but this alone
+does not preserve any previously proved theta norm formula,
+primitive integral normalization, or finite-place estimate.
+The lemma rules out a normalization shortcut. It does not
+rule out constructing a new arithmetic object with the
+required metric.
+\end{remark}
+
+\begin{proposition}[The first period and the next Taylor coefficient]
+\label{prop:ar-next-coefficient}
+Use the completion
+\[
+ \Lambda_\rho(s)=
+       \left(\frac{\sqrt{23}}{2\pi}\right)^s
+                          \Gamma(s)L_\rho(s).
+\]
+Then \(\Lambda_\rho(s)=\Lambda_\rho(1-s)\), \(L_\rho\)
+has a simple zero at \(0\), and
+\[
+ \frac{L_\rho'}{L_\rho}(1)
+  =2\gamma+\log\frac{4\pi^2}{23}
+                   -\frac{L_\rho''(0)}{2L_\rho'(0)}.
+ \tag{A19}\label{eq:ar-next-coefficient}
+\]
+The standard special-value evaluation for this example is
+\[
+ L_\rho'(0)=\log\alpha,\qquad
+ L_\rho(1)=\frac{2\pi}{\sqrt{23}}\log\alpha,\qquad
+ \kappa=3\log\alpha,
+ \tag{A20}\label{eq:ar-leading-period}
+\]
+where \(\alpha>1\) is the real root of \(x^3-x-1\).
+Thus the known first period fixes the leading coefficient,
+whereas \eqref{eq:ar-next-coefficient} requires the next
+Taylor coefficient relative to it.
+\end{proposition}
+
+\begin{proof}
+The functional equation follows either from the Hecke
+character or from the Fricke transformation in the proof
+of Proposition~\ref{prop:ar-entropy}. Put
+\(A_0=\sqrt{23}/(2\pi)\), \(a=L_\rho'(0)\), and
+\(b=L_\rho''(0)\). The nonzero value at \(1\), the functional
+equation, and the pole of \(\Gamma(s)\) at \(0\) give a
+simple zero of \(L_\rho\) at \(0\). Expansion there gives
+\[
+ \frac{\Lambda_\rho'}{\Lambda_\rho}(0)
+          =\log A_0-\gamma+\frac{b}{2a}.
+\]
+At \(1\), the logarithmic derivative equals
+\(\log A_0-\gamma+L_\rho'(1)/L_\rho(1)\).
+The functional equation says that these two values are
+opposites, proving \eqref{eq:ar-next-coefficient}.
+
+The first evaluation in \eqref{eq:ar-leading-period} is the
+classical unit evaluation for this cubic example
+\cite{dukeli,dhrv}; the second follows from the functional
+equation. For the last evaluation, the quadratic class
+number formula gives \(L(1,\epsilon)=3\pi/\sqrt{23}\).
+Taking residues in \eqref{eq:ar-rs-identity} gives, using
+\(\zeta(2)=\pi^2/6\),
+\[
+ \kappa=\frac{23}{2\pi^2}L(1,\epsilon)L_\rho(1)
+        =3\log\alpha.
+\]
+\end{proof}
+
+\begin{remark}[An actual norm derivative]
+\label{rem:ar-norm-derivative}
+There is a concrete analytic interpretation of the entropy
+term beyond the Eisenstein finite part. For \(q>0\), set
+\[
+ Z(q)=\int_X H^q\,d\mu.
+\]
+Cusp decay justifies differentiating under the integral
+on compact subintervals of \(q>0\), and
+\[
+ \left.\frac{d}{dq}\log Z(q)\right|_{q=1}
+           =\frac1\kappa\int_X H\log H\,d\mu.
+ \tag{A21}\label{eq:ar-norm-derivative}
+\]
+For a positive integer \(q\), \(Z(q)\) is exactly the
+Petersson squared norm of the weight-\(q\) cusp form \(f^q\).
+Cauchy--Schwarz also gives
+\((\log Z)''(q)\geq0\). This norm interpolation suggests
+a possible route through a family of geometric norms.
+It does not identify their integral determinant lines or
+their finite-place behavior, and powers of \(f\) need not
+remain Hecke eigenforms.
+\end{remark}
+
+\subsection{Comparison with the marked CM metric}
+\label{subsec:ar-marked-comparison}
+
+The individual marked-height identity in \cite{axiompreprint}
+has a specific arithmetic normalization. In its notation,
+for \(E_j=k(\sqrt{-\delta},\zeta_{q_1})\), with \(k\) totally
+real of degree \(n\), the primitive marked tangent satisfies
+\[
+ \big\langle\log|s_{\sigma,\tau}|^2\big\rangle_\infty
+       =-\log\Omega_j,\qquad
+ \Omega_j=\frac{2\pi}{\operatorname{rd}(E_j)}
+       \exp\!\left(\gamma-\frac1n
+                    \frac{L_{\eta_0}'}{L_{\eta_0}}(1)\right),
+ \tag{A22}\label{eq:ar-CM-marked-metric}
+\]
+where \(\eta_0\) is the quadratic character of
+\(k(\sqrt{-\delta})/k\). The source proves this identity for
+each marked embedding, and its marked-isogeny lemma
+preserves the fully averaged primitive metric under
+isogenies of the same CM type.
+
+Consequently, retaining finitely many ideal-class labels
+of the same CM elliptic curve does not by itself replace
+the logarithmic derivative in \eqref{eq:ar-CM-marked-metric}
+by \(L_\rho'(1)/L_\rho(1)\). Individual periods can vary
+among the class translates; the assertion concerns their
+fully averaged primitive normalization. The exact finite
+class-theta insertion and its norm \(\kappa\) are compatible
+with this observation: Proposition~\ref{prop:ar-next-coefficient}
+distinguishes that first period from the required next
+coefficient.
+
+Proposition~\ref{prop:ar-entropy} gives a more precise target
+for an extension. Its new term is a weighted integral of
+the logarithm of an automorphic norm over the whole modular
+curve. A classwise Kronecker limit formula at finitely many
+CM points does not, without another identity, identify
+this integral with the primitive marked metric. An
+arithmetic-intersection interpretation could be useful,
+but it would have to specify an arithmetic line or cycle,
+its integral normalization, and its finite contributions;
+merely choosing an archimedean metric with this average
+does not provide those data.
+
+There is also a quantitative reason to retain the exact
+constant. In the determinant comparison of
+\cite{axiompreprint}, write its auxiliary factor \(f\) as
+\(\mathfrak f\) to distinguish it from the modular form above.
+The bounds have the shape
+\[
+ m\Delta_D\leq\mathfrak f\,a(\log b)^5,\qquad
+ a=xb,\qquad m\asymp\sqrt x,\qquad
+ \Delta_D=a\left\{\frac Bn
+                \bigl(R_Q(x)-R_Q(x_1)\bigr)+A R_0(x_1)\right\}.
+ \tag{A23}\label{eq:ar-scale}
+\]
+To treat an uncontrolled period discrepancy \(\varepsilon_x\), contributing
+\(maB\varepsilon_x\), as an error in absolute value within this same
+budget, one needs
+\[
+ |\varepsilon_x|
+       \ll\frac{\mathfrak f(\log b)^5}{mB}.
+ \tag{A24}\label{eq:ar-period-precision}
+\]
+For the parameter ranges used there,
+\(\mathfrak f/B=x^{o(1)}\), so the right side is
+\(x^{-1/2+o(1)}\). A fixed nonzero discrepancy is therefore
+not automatically a lower-order error in that argument. A term with a
+proved favorable sign could instead be discarded. Replacing
+\(m\) by \(x^\delta\) with a fixed \(\delta>0\) would still
+require a discrepancy tending to zero at the corresponding
+scale, assuming the other factors remain \(x^{o(1)}\).
+This observation concerns the stated determinant
+comparison; it does not preclude a different comparison
+with an additional exact term.

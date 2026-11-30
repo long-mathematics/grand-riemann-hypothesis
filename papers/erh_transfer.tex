@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{xcolor,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,
+urlcolor=blue!45!black,pdftitle={Transferring the ERH mechanism to cubic class characters},
+pdfauthor={Research working note prepared with ChatGPT}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\Cl}{Cl}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\FP}{FP}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ord}{ord}
+\title{Transferring the ERH mechanism to cubic class characters:\\
+exact reductions, an eta entropy identity, and the quasi-RH baseline}
+\author{Research working note prepared with ChatGPT}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We investigate whether the arithmetic determinant method in the
+Swaminathan--Axiom ERH preprint extends to unramified cubic class characters
+of imaginary quadratic fields. A direct Landau argument reduces the target,
+with no auxiliary twist or zero-density step, to an exactly centered one-sided
+prime-sum bound. At discriminant $-23$, Rankin--Selberg unfolding and the
+Fricke-symmetrized Kronecker limit formula express its missing logarithmic
+derivative as a relative entropy for the actual eta eigenform. Adding a
+trivial summand turns the self-fold into a permutation representation, but
+does not by itself transfer the local jet divisibility. We distinguish
+these exact identities from the arithmetic height and determinant estimates
+still required. We also check the proposed weaker goal: quasi-RH already
+applies to this family, with reported bounds stronger than $7/8$ in recent
+preprints. We prove neither RH nor an improved zero-free half-plane.
+\end{abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+
+\section{Target and conclusions}
+
+Let $K$ have fundamental discriminant $-D<0$, and let
+$\chi:\Cl(K)\to\mu_3$ be nontrivial. Set
+\[
+ \rho=\Ind_{G_K}^{G_{\mathbb Q}}\chi,\qquad
+ \epsilon=\epsilon_K,\qquad L(s)=L_K(s,\chi).
+\]
+The cubic class extension $H/K$ has Galois group $S_3$ over $\mathbb Q$.
+If $E$ is its cubic subfield, then
+\begin{equation}\label{eq:transfer-factorizations}
+ \zeta_E=\zeta L,\qquad \zeta_H=\zeta_KL^2,\qquad
+ F(s):=L(s,\End\rho)=\zeta_K(s)L(s).
+\end{equation}
+These identities and the elementary local arithmetic were established in
+the companion note~\cite{previous}. At $D=23$,
+\[
+ E=\mathbb Q(\alpha),\quad \alpha^3-\alpha-1=0,\quad \alpha>1,
+ \qquad f(z)=\eta(z)\eta(23z),\quad L(s)=L(s,f).
+\]
+Here $E$ has signature $(1,1)$, and $H$ has noncentral complex conjugation.
+Consequently the stated totally real/CM scope of the ERH theorem does not
+directly include this family. This is a scope distinction, not a claim of
+logical independence from that theorem.
+
+The present work has four outcomes. First, the analytic endpoint becomes
+simpler when applied directly to $L$: all zero residues have the correct
+sign. Second, the missing archimedean constant at $D=23$ has an exact
+Rankin--Selberg and entropy description. Third, the finite representation
+can be made into a permutation representation at the cost of one known
+zeta factor. Fourth, merely proving some fixed zero-free half-plane would
+not be a new theorem for this family. The unresolved task is an arithmetic
+comparison with a power-saving error, not a formal positivity identity.
+
+All elementary propositions proved below are independent of the announced
+ERH and quasi-RH results. External results enter only where explicitly
+invoked. We inspected the sources and theorem statements; we did not rebuild
+or independently certify their complete formal developments.
+
+\section{What the ERH proof actually amplifies}\label{sec:mechanism}
+
+Our source is revision
+\texttt{529cccf451fbbf53b29e4b93b6ef904cb2327567} of the
+Swaminathan--Axiom preprint~\cite{axiompreprint}, especially
+\texttt{sections/overview.tex}, \texttt{inputs.tex}, and
+\texttt{reduction.tex}. The useful common architecture is an arithmetic
+comparison at every scale. An integral determinant has a computable
+archimedean size and forced finite valuations. A second estimate prevents
+the determinant from becoming too small. Exact agreement of their leading
+terms leaves an upper bound for a centered prime sum.
+
+\subsection{Why a single positive coefficient is insufficient}
+
+For a nonzero integer $d$ with known divisibility $p^{g_p}\mid d$,
+\[
+ \log|d|-\sum_p g_p\log p
+ =\log\left|d/\prod_p p^{g_p}\right|\ge0.
+\]
+This elementary inequality becomes useful only if both large terms can be
+estimated to matching precision. An arbitrary positive Gram matrix, a
+nonnegative Euler coefficient, or a single CM Taylor coefficient does not
+ensure that match. The source constructs many theta columns of growing
+weights, joined by a chain of theta lifts, and compares their covolume.
+The chain length, rather than a formal tensor multiplicity, supplies the
+power of the scale that survives the comparison.
+
+Here is a general elementary version of the comparison. It is deliberately
+separated from the difficult existence of a suitable determinant.
+
+\begin{lemma}[A quantitative determinant criterion]\label{lem:budget}
+For each sufficiently large $x$, suppose positive quantities
+$n,r,m,a,B$ satisfy $n/2\le r\le n$. Suppose $A\ge0$, $I\ge0$, and
+real $H,R$ satisfy
+\begin{align*}
+ H&\le r(A-maBR+E_1),\\
+ n(A-E_2)&\le H+I,\qquad I/n\le E_3,
+\end{align*}
+where $E_1,E_2,E_3\ge0$. Then
+\begin{equation}\label{eq:budget-conclusion}
+ R\le\frac{E_1+2E_2+2E_3}{maB}.
+\end{equation}
+In particular, if $m\ge x^\delta$ and
+$(E_1+2E_2+2E_3)/(aB)\le x^{\kappa+o(1)}$, then
+$R\le x^{-\delta+\kappa+o(1)}$.
+\end{lemma}
+\begin{proof}
+Combining the two bounds for $H$ gives
+\[
+ rmaBR\le (r-n)A+rE_1+nE_2+I.
+\]
+The first term is nonpositive. Divide by $rmaB$ and use $n/r\le2$.
+\end{proof}
+
+In the ERH construction, $m\asymp\sqrt x$, the errors divided by the
+prime-sum normalization are $x^{o(1)}$, and nearly all target columns are
+retained. The conclusion is the exponent $-1/2+o(1)$. The common leading
+term is determined at infinity by a marked CM period and at finite places
+by Frobenius-dependent formal-group divisibility. Rallis inner products,
+sharp local coefficient witnesses, and congruence/Selmer bounds support
+the second covolume estimate~\cite{axiompreprint}.
+
+\subsection{What changes over a totally real field}
+
+The source uses an auxiliary field $F_0=k(\sqrt{-\delta})$ intrinsic to
+the totally real base $k$, and cyclotomic layers $E_j=F_0(\zeta_{q_1})$.
+It needs more than the fact that these fields are CM. The average height
+of each marked tangent line must have the exact quadratic logarithmic
+derivative dictated by the prime sum. A transitivity argument converts the
+averaged Colmez identity to that marked identity. At finite places the
+Frobenius orbits move both the base-field embeddings and cyclotomic
+coordinates. The odd Selmer estimate uses abelian CM extensions of the
+totally real fields $E_j^+$~\cite{axiompreprint}.
+
+This explains the agreement with the proposed intuition at the structural
+level: the intended generalization can still use the same two covolume
+bounds and the same zero-exclusion argument. It also identifies where a
+new ingredient is substantive. Positivity of $\End\rho$ does not identify
+the marked metric or the valuations of theta jets. The following sections
+test these two identifications explicitly.
+
+\input{transfer_sections/landau}
+\input{transfer_sections/archimedean}
+\input{transfer_sections/arithmetic}
+\input{transfer_sections/quasi_rh}
+\input{transfer_sections/alternative_kernel}
+
+\section{A weaker target and the work still needed}\label{sec:next}
+
+Lemma~\ref{lem:budget} makes the proposed quasi-RH fallback precise.
+If the centered remainder is $R_\rho$ or $R_F$ from the analytic criterion,
+an admissible construction with $\delta-\kappa>0$ would give a fixed
+zero-free boundary $\theta=1-\delta+\kappa$. Full RH corresponds to
+$\delta-\kappa=1/2$. Improving a currently reported boundary near
+$0.87333263745$ requires $\delta-\kappa$ to exceed approximately
+$0.12666736255$.
+
+This is a real relaxation of the error budget, but it does not remove an
+incorrect leading constant. If a comparison pays an additional error
+$maBc$ on every chain, with fixed $c>0$, then
+\eqref{eq:budget-conclusion} gives $R\le c+o(1)$, which implies no fixed
+zero-free half-plane through the Landau criterion. Similarly a loss of
+order $aB$ on each of the $m$ edges survives division by $m$.
+
+The shorter-chain calculations in Section~\ref{sec:finite-transfer}
+show that some of the displayed local estimates tolerate this relaxation
+after enlarging the cyclotomic tower. They do not yet verify the new
+weighted jet map or every inherited automorphic estimate.
+
+The most concrete next arithmetic target is now the following.
+Construct, for the five-point permutation augmentation or a class-isogeny
+groupoid, a growing integral theta determinant whose finite contribution
+is the correctly centered remainder of the target. Its archimedean
+normalization must agree with the Rankin--Selberg finite-part metric,
+and its lower covolume bound must retain the corresponding regulator or
+congruence contribution with an error satisfying Lemma~\ref{lem:budget}.
+The exact entropy identity supplies a metric to investigate; it does not
+yet establish that compatibility. No such determinant is constructed here.
+
+For a separate analytic route, the previous note~\cite{previous} already
+gives the exact eta transform and an equivalent total-positivity target.
+Any advance there must use the level-$23$ Hecke eigenform: positivity and
+log-concavity of the eta kernel alone have an explicit counterexample in
+the same shifted-eta family. The moment route tested in this note suggests
+a different concrete task, improving the length-loss mechanism rather
+than only the zero-free information for cubic powers.
+
+The proved outputs of this investigation are the analytic reductions,
+the entropy and representation identities, and the stated obstructions
+to the attempted transfers. Quasi-RH is already available from the cited
+external theorems. Neither a new quasi-RH exponent nor RH for the target
+has been obtained.
+
+\subsection*{Independent normalization check}
+
+The repository includes \texttt{scripts/eta23\_entropy\_check.py} and its
+recorded output. A one-dimensional Mellin calculation gives
+\[
+ \frac{L'}L(1,\rho)\approx1.017064725656269,
+ \qquad \frac{L'}L(1,\epsilon_{-23})\approx-0.422120948038447.
+\]
+Independent integration on the $24$ standard modular tiles gives the
+relative entropy approximately $0.3952258858363$. Quadrature orders
+$72$, $108$ and $144$ agree with the formula to within $2\cdot10^{-12}$.
+These floating-point checks are not rigorous error certificates and
+provide no zero-location theorem. Their role is to detect a wrong volume,
+bad-prime factor, or logarithmic constant in the exact derivation.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{previous} \emph{Dihedral folding: a bounded-support theorem and the
+remaining RH obstruction}, companion research note, 2026.
+\url{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/48e06e1c143220ec0380a3bd491f5f62e4b024d6/output/dihedral_folding.pdf}.
+\bibitem{axiompreprint} Axiom Math,
+\emph{Report: The Extended Riemann Hypothesis for Dedekind zeta functions
+of totally real fields}, revision
+\texttt{529cccf451fbbf53b29e4b93b6ef904cb2327567}.
+\url{https://github.com/AxiomMath/erh-preprint/tree/529cccf451fbbf53b29e4b93b6ef904cb2327567}.
+See \texttt{sections/overview.tex}, \texttt{inputs.tex},
+\texttt{reduction.tex}, and \texttt{scope.tex}.
+\bibitem{dukeli} W. Duke and Y. Li, \emph{Harmonic Maass forms of weight one},
+preprint dated 2 March 2014, especially Section 3.
+\url{https://www.math.ucla.edu/~wdduke/preprints/weight\%20one.pdf}.
+\bibitem{dhrv} H. Darmon, M. Harris, V. Rotger and A. Venkatesh,
+\emph{The derived Hecke algebra for dihedral weight one forms},
+especially Theorem 1.2 and Section 1.3.
+\url{https://web.mat.upc.edu/victor.rotger/docs/DHRV.pdf}.
+\bibitem{curetonthorner} D. Cureton and J. Thorner,
+\emph{A quasi-Riemann hypothesis for Dedekind zeta functions},
+Hexagon 2610.00200v2, 2026, Theorem 1.1 and Corollary 1.2.
+\url{https://hexagonmath.org/2610.00200v2}.
+\bibitem{hu} B. Hu, \emph{A seven-eighths zero-free half-plane for unitary
+Weil L-functions}, Hexagon 2610.00216v2, 2026, Theorem 1.2.
+\url{https://hexagonmath.org/2610.00216v2}.
+Formalization: \url{https://github.com/Rogerhu12/hecke-seven-eighths}.
+\bibitem{liumixed} B. Liu, \emph{Mixed character moments and a zero-free
+half-plane for unitary Hecke L-functions}, Hexagon 2611.00741v1,
+20 November 2026, Theorem 7.33 and Sections 4 and 7.2.
+\url{https://hexagonmath.org/2611.00741v1}.
+\bibitem{savitt} D. Savitt, \emph{An elementary proof of Newman's
+eta-quotient theorem}, Theorem 1.1 and Remark 1.2.
+\url{https://math.jhu.edu/~savitt/papers/pdfs/newman.pdf}.
+\bibitem{bookerthorne} A. R. Booker and F. Thorne,
+\emph{Zeros of L-functions outside the critical strip}, corrected
+arXiv version 1306.6362v2, Theorem 1.1.
+\url{https://arxiv.org/abs/1306.6362v2}.
+\end{thebibliography}
+\end{document}
