@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.92in,right=.92in,top=.87in,bottom=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{Signed cofactor sums}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={Signed cofactor sums at discriminant -23}}
+\allowdisplaybreaks[1]
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Signed cofactor sums at discriminant $-23$}\par\vspace{5pt}1 December 2026\end{center}
+Let $A(s)=L_{\mathbb Q(\sqrt{-23})}(s,\chi)$ for either nontrivial cubic ideal class character. For each unramified prime $p$, its trace $a_p$ is the number of roots of $X^3-X-1$ modulo $p$, minus one. We prove cancellation between dilates of two signed prime statistics. For the Gaussian average of the binomial carry the weighted sum tends to $-0.061668279489764736\ldots$, uniformly over a growing range of widths. For the compact window we give a relation between the original short-cofactor sum and its values at smaller scales. A construction in Section~2 shows how even distant cofactors can cancel the contribution of a possible off-line zero. The constant lower bound for the original sum and RH for $A$ remain open.
+
+We use the carry $h(y)=\lfloor2y\rfloor-2\lfloor y\rfloor$, the Gaussian $G_b(v)=e^{-v^2/(4b)}/\sqrt{4\pi b}$, and $\kappa=(\sqrt2-2)\zeta(1/2)$. With the sign of the lattice index, its prime remainder is $-\sum_{p\ne23} a_p\log p\,K_{j,t}(p)$. We display sums with their actual signs below. For the index criterion see the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_gaussian_index.tex}{Gaussian index note, Sections 2--4}.
+
+\section{A short cofactor sum for the Gaussian carry}
+Let \(A(s)=\sum a_m m^{-s}\) be the cubic class-character function of discriminant \(-23\). Write \(C=\sqrt{23}/(2\pi)<1\), so \(C^s\Gamma(s)A(s)\) is invariant under \(s\mapsto1-s\). The bounds \(|a_m|\le d(m)\) and \(|\Lambda_A(q)|\le2\Lambda(q)\) follow from the Euler factors, with \(-A'/A=\sum\Lambda_A(q)q^{-s}\). Use the earlier notation \(D(y)=h(2y)-h(y)\), \(M(s)=(2^s-1)(2^s-2)\zeta(s)/s\), and
+\[
+ K_{j,t}(v)=\int_{\mathbb R}G_{t/j^2}(u-t)e^{-u/2}D(e^u/v)\,du,
+ \qquad X=e^t.
+\]
+Here \(M\) is entire, with polynomial growth on every fixed vertical strip.
+
+For \(t\ge 9\) take \(k=\lceil t\rceil\), \(N=8k\), \(Y=10^7 k^2\). For independent random variables \(U_i\) uniform on \([0,1/N]\), put
+\[
+ W_t(m)=\Pr\{m\le Y\exp(U_1+\cdots+U_N)\}.
+\]
+These are deterministic real weights in \([0,1]\). They equal one for \(m\le Y\) and vanish for \(m\ge eY\).
+Uniformly for all real \(3\le j\le\sqrt t\), as \(t\to\infty\), one has
+\begin{align}
+ \sum_{m\le eY}a_m W_t(m)\sum_{q\ge2}\Lambda_A(q)K_{j,t}(mq)
+    &=O(e^{-t/2}),\label{eq:cofactor-powers}\\
+ \sum_{m\le eY}a_m W_t(m)\sum_{p\ne23}a_p\log p\,K_{j,t}(mp)
+    &=-\tfrac12 M(1/2)A(1/2)+O(e^{-c\sqrt t})\label{eq:cofactor-primes}
+\end{align}
+for a fixed \(c>0\). In particular \(M(1/2)/2=(\sqrt2-1)\kappa\). The \(m=1\) term in \eqref{eq:cofactor-primes} is the original signed prime sum.
+
+\paragraph{A short approximation on a growing rectangle.}
+Set \(P_t(s)=\sum_{m\le eY}a_m W_t(m)m^{-s}\). We first prove
+\[
+  \sup_{0\le\Re s\le 3/2,\ |\Im s|\le t}|P_t(s)-A(s)|\ll e^{-2t}.
+  \tag{*}
+\]
+Perron inversion averaged over the \(U_i\) gives
+\[
+ P_t(s)=\frac1{2\pi i}\int_{(2)}
+ A(s+z)Y^z\frac1z\left(\frac{N(e^{z/N}-1)}z\right)^N dz.
+\]
+The kernel is integrable and the distribution of the random cutoff is continuous. Move to \(\Re z=-k\). The only crossed pole is at zero with residue \(A(s)\). To justify the shift, the fixed degree-two functional equation and Stirling's formula give polynomial growth of degree at most \(2k+4\) across this strip, also by the Phragm\'en--Lindel\"of principle between its two boundary lines. The smoothing factor gives decay of order \(N+1\).
+
+For an explicit bound on the new line, write \(s=\sigma+i\gamma\), \(z=-k+iv\), \(h=\gamma+v\). The functional equation at \(w=\sigma-k+ih\) gives a gamma quotient \(\Gamma(1-w)^2\sin(\pi w)/\pi\). Its first \(k-1\) recurrence factors in each copy have modulus at most \(k+|h|+1\). Stirling on \(1/2\le2-\sigma\le2\) bounds the remaining gamma factors times the sine by \(O((1+|h|)^3)\), uniformly even at bounded \(h\). The factor \(C^{1-2\Re w}\le1\), and \(|A(1-w)|\le\zeta(1-\Re w)^2\ll1\). Thus
+\[
+ |A(s+z)|\ll(k+|h|+1)^{2k+3}.
+\]
+The smoothing factor before the power \(N\) has modulus at most \(\min(1,2N/|z|)\), using its integral representation on this line. For \(|v|\le 4N\) and \(|\gamma|\le t\) the gamma bound is \(O((35k)^{2k+3})\) and the integral of \(1/|z|\) is bounded. On \(|v|>4N\), use \(k+|h|+1\le2|v|\) and integrate \((2|v|)^{2k+3}(2N/|v|)^N/|v|\). Both parts together are \(O((100 k)^{2k+4})\) before multiplication by \(Y^{-k}\). The stipulated \(Y\) therefore proves (*).
+
+\paragraph{All prime powers.}
+Put \(b=t/j^2\), so \(1\le b\le t/9\), and \(E(s)=\exp(t(s-1/2)+b(s-1/2)^2)\). Mellin inversion of the carry and Gaussian smoothing give the left side of \eqref{eq:cofactor-powers} as the integral of \(M(s)E(s)(-A'/A)(s)P_t(s)\) on \(\sigma=1+1/t\), with measure \(ds/(2\pi i)\). On this line \(|A'/A|\ll t^2\), and \(|A|,|P_t|\le\zeta(1+1/t)^2\ll t^2\). Also
+\[
+ |E(\sigma+iv)|\le e^{0.6t-bv^2}
+\]
+for sufficiently large \(t\). Replacing \(P_t\) by \(A\) costs \(O(e^{-t})\), by (*) up to height \(t\) and Gaussian decay beyond it. The resulting integrand is \(-M(s)E(s)A'(s)\), which is entire. Shifting to \(\Re s=-1/2\) costs \(O(e^{-t+b})\), since the factors \(M,A'\) have polynomial growth there and \(b\ge1\). This gives \eqref{eq:cofactor-powers}.
+
+\paragraph{Removing the powers.}
+For \(p\ne23\), write \(b_p=\Lambda_A(p^2)/\log p\). The three possible traces \(b_p\) are \(2,2,-1\) on the identity, transposition and three-cycle classes of \(S_3\). Their mean is one. The classical effective fixed-field Chebotarev theorem gives some \(c_0>0\) with
+\[
+ \sum_{p\le z,\ p\ne23} b_p\log p=z+O(ze^{-c_0\sqrt{\log z}}).
+\]
+For this fixed field any possible fixed exceptional real zero is absorbed as \(z\to\infty\). See, for example, \href{https://arxiv.org/abs/2508.09480}{the effective Chebotarev theorem of Das, Kadiri and Ng} for a modern explicit refinement. Hence, for fixed \(c_1>0\) sufficiently small,
+\[
+ \sum_{p\ne23} b_p\log p\,D(x/p^2)
+  =\tfrac12 M(1/2)\sqrt x+O(\sqrt x\,e^{-c_1\sqrt{\log x}})\qquad(x\ge2).
+\]
+Indeed remove the primes below \(\sqrt x\exp(-d\sqrt{\log x})\) by Chebyshev for small fixed \(d>0\). Given \(D\)'s support in \([1/4,\infty)\), the remaining arguments select \(O(\exp(2d\sqrt{\log x}))\) intervals of primes, all with endpoints between the cutoff and \(2\sqrt x\). Summing the prime theorem on these intervals and reinserting the omitted part of the main integral proves the formula, since \(\int_0^\infty D(x/y^2)\,dy=\sqrt x M(1/2)/2\). Higher powers contribute \(O(x^{1/3}\log^2(2x))\); the ramified prime and its powers cost \(O(\log(2x))\).
+
+Apply these estimates at \(x=e^u/m\) in the integral defining each \(K_{j,t}(mq)\). On \(u\ge t/2\) and \(m\le eY\) the normalized error is \(O(m^{-1/2}e^{-c_2\sqrt t})\). On \(u<t/2\), all normalized prime-power errors are \(O(m^{-1/2})\), including at small arguments, and the Gaussian mass is \(O(e^{-t^2/(16b)})\). Summing with \(|a_m|\le d(m)\) costs a polynomial in \(t\). Finally \(P_t(1/2)=A(1/2)+O(e^{-2t})\) by (*). Subtracting these evaluated power contributions proves \eqref{eq:cofactor-primes}.
+
+The remaining term needed to isolate the original prime sum is the aggregate of the \(2\le m\le eY\) contributions. The approximation (*) suppresses every prospective zero in the region of interest, so inversion of this particular cofactor average would require independent arithmetic information.
+
+
+\section{Moving the remaining cofactors beyond any power of the logarithm}
+The exact limit does not require retaining any particular small cofactor other than $1$. Fix $0<\nu<1/2$, let $L=\lfloor\exp(t^\nu)\rfloor$, and take $Y=\max(10^7\lceil t\rceil^2,L+1)$ in the preceding taper. Let $c_d$ be the Dirichlet coefficients of $1/A$ and put
+\[
+ V_L(s)=\sum_{d\le L} c_d d^{-s}+q_L(L+1)^{-s},\qquad
+ q_L=\sqrt{L+1}\left(1-\sum_{d\le L} c_d d^{-1/2}\right).
+\]
+Thus $V_L(1/2)=1$. Write $P_t(s)V_L(s)=\sum b_m m^{-s}$. These coefficients depend on $t$. Dirichlet convolution and $W_t(d)=1$ up to $L$ show that
+\[
+ b_1=1,\qquad b_m=0\quad(2\le m\le L),\qquad b_m=0\quad(m>eY(L+1)).
+\]
+Replacing $a_m W_t(m)$ by $b_m$ in both conclusions of Section~1 leaves the same prime-only main term with error $O(e^{-c'\sqrt t})$ and gives $O(e^{-t/2})$ for all prime powers, uniformly for $3\le j\le\sqrt t$ as $t\to\infty$. In particular one can move every companion into $(L,e(L+1)^2]$ for all sufficiently large $t$. The modified coefficients are signed, and are specified by the above convolution.
+
+Indeed $|c_d|\le\tau(d)$ by the inverse Euler factors, where $\tau$ is the divisor function. It follows that $|q_L|\ll L\log(2L)$ and $|V_L(s)|\le\exp(O(t^\nu))$ uniformly for $\Re s\ge-1/2$. Enlarging $Y$ only improves the rectangle estimate (*). After replacement the integrand contains $-A'(s)V_L(s)$, which is entire. The contour shift incurs a factor $\exp(O(t^\nu))$ against the saving $e^{-t+b}$, and the replacement on the initial line has more than the same required exponentially small margin. Also
+\[
+ \sum_m |b_m|/\sqrt m\le
+ \left(\sum_{d\le L}|c_d|/\sqrt d+|q_L|/\sqrt{L+1}\right)
+ \sum_{d\le eY}|a_d|/\sqrt d\le \exp(O(t^\nu)).
+\]
+The entire cofactor support has $\log m=O(t^\nu)$, so the square-prime estimate on $u\ge t/2$ still saves $e^{-c\sqrt t}$ before this factor. The same Gaussian tail handles the other $u$. The new central coefficient sum is $P_t(1/2)V_L(1/2)=A(1/2)+O(e^{-2t})$.
+
+\paragraph{What a single off-line zero would do.} At any nontrivial zero $\rho$ with $|\Im\rho|\le t$, estimate (*) gives
+\[
+ \sum_{L<m\le eY(L+1)} b_m m^{-\rho}=-1+O(e^{-t}) .
+\]
+Thus the remaining coefficients cancel the $m=1$ contribution at that frequency with exponentially small error. This explains why even a wide gap in the cofactor support leaves the possible zero undetected. A one-sided bound for the companion terms themselves would provide new information about the original prime sum.
+
+\paragraph{The value of the prime-only limit.} The functional equation for the positive theta kernel $\Theta(y)=\eta(iy/\sqrt{23})\eta(i\sqrt{23}y)$ is $\Theta(y)=y^{-1}\Theta(1/y)$. Splitting its central Mellin integral at $1$ gives
+\[
+ A(1/2)=2\sum_{m\ge1}\frac{a_m}{\sqrt m}\,\mathrm{erfc}(\sqrt{m/C}).
+\]
+At $N=96$ the absolute tail is at most $2\sqrt{C/\pi}\,e^{-(N+1)/C}/(1-e^{-1/C})$, using $|a_m|\le m$ and $\mathrm{erfc}(y)\le e^{-y^2}/(y\sqrt\pi)$ for $y>0$. The verifier computes each coefficient both by the eta product and from the two norm forms. It encloses the resulting constants in
+\begin{gather*}
+ 0.17403632698793418 < A(1/2)<0.17403632698793419,\\
+ -0.061668279489765 < -\tfrac12 M(1/2) A(1/2)<-0.061668279489764 .
+\end{gather*}
+
+\section{Cancellation between dilates of the original short-cofactor sum}
+For the compact window from the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_transfer.tex}{transfer note}, the same arithmetic yields a relation directly on the original statistic. Fix $\varepsilon>0$, $q_0=1+\varepsilon/2$, $B=(\log2)/2$, and let $g$ be the convolution of uniform probability densities on $[-h_i,h_i]$, where $h_i=Bi^{-q_0}/\zeta(q_0)$. Set $V(u)=u^{-1/2}g(\log u)$. If $c_d$ is the coefficient of $1/A$, put
+\[
+ T(y;P)=y^{-1/2}\sum_{d>y/P}\ \sum_{n\le\sqrt2 P}c_d a_n\log n\, V(dn/y),
+ \qquad S(y)=y^{-1/2}\sum_{q\ge2}\Lambda_A(q)V(q/y).
+\]
+For any $N\ge1$ there is $D=D(N,\varepsilon)$ such that, with $Y=D(\log(2x))^{2+\varepsilon}$ and $P(y)=D(\log(2y))^{2+\varepsilon}$,
+\begin{equation}
+ T(x;P(x))
+   + \sum_{2\le m\le eY}\frac{a_m}{\sqrt m}\,
+       W(m/Y)\,T(x/m;P(x/m))=O_{N,\varepsilon}(x^{-N}).
+ \tag{C}
+\end{equation}
+Here $W(v)=\int_{\log v}^\infty 2B\,g(2Bu-B)\,du$. It equals one for $v\le1$ and zero for $v\ge e$. In particular the first summand has its original weights. An upper bound independent of $x$ for the companion sum in (C) would give the sought constant lower bound for $T(x;P(x))$.
+
+To prove this, first take the sum of $a_m S(x/m)/\sqrt m$ over all $m\ge1$. The Dirichlet convolution $a*\Lambda_A$ has coefficients $a_n\log n$ by logarithmic differentiation. Thus the sum is $x^{-1/2}\sum_n a_n\log n\,V(n/x)$. The two norm forms of discriminant $-23$ have equal determinants. Poisson summation cancels their zero frequencies and estimates this last expression by $O(\sqrt x\log(2x)e^{-c x^{1/(2+\varepsilon)}})$, using the compact-window estimate in the transfer note.
+
+Next insert $W(m/Y)$ into the sum. For fixed prime power $q$, set $Z=x/q$. The omitted inner sum is
+\[
+ \sum_m a_m H_{Z/Y}(m/Z),\qquad H_u(v)=V(v)(1-W(uv)).
+\]
+It vanishes unless $Z>Y/\sqrt2$. Uniformly in $u>0$, the compactly supported functions $v\mapsto H_u(v)$ have derivative bounds $C^{k+1}(k!)^{q_0}$ on the fixed annulus. Indeed in logarithmic coordinates the cofactor taper is just a translate of a fixed function, and the analytic change of variable preserves these bounds there. The same norm-form Poisson estimate is consequently $O(Z e^{-c Z^{1/(2+\varepsilon)}})$ uniformly in $u$. Chebyshev and $|\Lambda_A(q)|\le2\Lambda_{\mathbb Q}(q)$ bound the normalized total discarded by
+\[
+ O\!\left(\sqrt x\log(2x)\exp(-c'Y^{1/(2+\varepsilon)})\right).
+\]
+Take $D$ large enough to save $x^{-N-2}$. For $1\le m\le eY$, $x/m\gg x/(\log(2x))^{2+\varepsilon}$. The transfer note gives $S(y)=T(y;P(y))+O(y^{-N-2})$ for all these $y=x/m$, by increasing $D$ if necessary. Their accumulated error is $O(x^{-N})$ since $|a_m|\le\tau(m)$. This proves (C). The open inequality concerns the sum of the shifted values $T(x/m;P(x/m))$ with their displayed signed coefficients.
+
+\section{The sharp exponent for each sign inside a prime block}
+This section estimates the original prime statistic without adjoining cofactors. Write $\Theta_A=\sup_\rho\Re\rho$, $w=\Theta_A-1/2$, and fix $j\ge3$ and $\alpha>0$. For $X=e^t$ set $Z=X^\alpha$. For each sign let
+\[
+ D^\pm(X)=\sup_{Z\le l\le r\le2Z}
+     \left(\pm\sum_{l<p\le r,\ p\ne23}a_p\log p\, K_{j,t}(p)\right).
+\]
+Then, with $\log0=-\infty$,
+\[
+ \limsup_{X\to\infty}\frac{\log D^\pm(X)}{\log X}
+       =w\alpha-\tfrac14j^2(\alpha-1)^2 .                         \tag{S}
+\]
+The supremum over subintervals is part of the assertion. At $\alpha=1$ it follows that, for either sign and even at a single fixed $j$, $D^\pm(X)\ll_\epsilon X^\epsilon$ for every $\epsilon>0$ is equivalent to RH for $A$. This version tests partial sums throughout one dyadic prime block and does not need rational RH.
+
+\paragraph{Oscillation of the raw prime increments.} Put $\vartheta(y)=\sum_{p\le y,\ p\ne23} a_p\log p$. The standard Perron bound is $\vartheta(y)\ll_\epsilon y^{\Theta_A+\epsilon}$. For $\Theta_A<1$, apply truncated Perron to $-A'/A$ at a half-integer, with height $y^2$, shifting to a line a fixed positive distance to the right of $\Theta_A$. The local partial-fraction estimate there is $O_\epsilon(\log(2+|t|))$. Removing higher prime powers costs $O(\sqrt y\log^2(2y))$. The trivial bound suffices if $\Theta_A=1$.
+
+For any fixed $0<\eta\le1/16$, each sign of $\vartheta(e^\eta y)-\vartheta(y)$ reaches $y^{\Theta_A-o(1)}$ along a sequence. To see this put $Q(s)=(e^{\eta s}-1)/s$. Up to an entire contribution from the lower endpoint, the Mellin transform is $Q(s)P(s)$, $P(s)=\sum_{p\ne23}a_p\log p\,p^{-s}$. In $\Re s>1/2$, $P$ has the poles of $-A'/A$, since higher prime powers converge absolutely there. There is no pole on the real ray in that half-plane by the positive eta integral. If $\Theta_A>1/2$, an eventual one-sided bound of order $y^r$ with $1/2<r<\Theta_A$ would give a nonnegative function after adding $Cy^r$ to the signed increment. Landau's theorem then excludes any pole to the right of $r$, while $Q$ has no zero there. This proves the claim for both signs.
+
+For $\Theta_A=1/2$, the residue at $s=1/2$ of $P$ is $-1/2$, and the residue at the first critical zero $s_1=1/2+i\gamma_1$ is $-1$. Indeed the trace of the squared Frobenius is $1-\epsilon_{-23}(p)+a_p$. Its prime Dirichlet series at $2s$ has the pole of $-\zeta'/\zeta(2s)$ at $s=1/2$ and is regular at $s=s_1$. This uses the prime ideal theorem (nonvanishing on $\Re z=1$) for the three corresponding $L$-functions. The cubes and higher powers converge absolutely in a neighborhood of these points, and the certificate gives simplicity. If $c\sqrt y$ eventually bounds either signed increment above, apply the modulus inequality for the nonnegative Mellin integral of their difference at $\sigma+i\gamma_1$ and $\sigma$. Multiplication by $\sigma-1/2$ and passage to $1/2$ gives $c\ge |Q(s_1)|-|Q(1/2)|/2$ even for the weaker of the two signs. Since $Q(s)=\int_0^\eta e^{su}\,du$, rotation about the middle phase yields $|Q(s_1)|\ge\cos(\eta\gamma_1/2)Q(1/2)>0.98 Q(1/2)$, using $\gamma_1<6$. This proves a positive square-root lower limit superior for each sign.
+
+\paragraph{Transferring the estimate.} Write $y=\log(p/Z)$, $b=t/j^2$, $s_\alpha=1/2+j^2(\alpha-1)/2$ and $h_X=Z^{-1/2}G_b((\alpha-1)t)$. The saddle formula in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_gaussian_index.tex}{Gaussian index note, Section 3}, yields, uniformly for $0\le y\le\log2$,
+\[
+ \frac{K_{j,t}(Ze^y)}{h_X}=e^{-s_\alpha y-y^2/(4b)}\left[
+ M(s_\alpha+y/(2b))-\frac{M''(s_\alpha+y/(2b))}{4b}+O(b^{-2})\right].
+\]
+The remainder is uniform also after one $y$ derivative. This follows by Taylor expansion under the normalized Gaussian integral on a fixed vertical strip and polynomial bounds there for the derivatives of $M$. Consequently the left side has uniformly bounded norm and variation. When $M(s_\alpha)\ne0$, its reciprocal also has uniformly bounded norm and variation for large $t$. If $M(s_\alpha)=0$, it is a simple real zero of $M$ at a negative even integer. Multiplication of the left side by $b$ then gives the $C^1$ limit $e^{-s_\alpha y}(yM'(s_\alpha)/2-M''(s_\alpha)/4)$. On some fixed interior subinterval of positive length this limit stays away from zero. Choose an interval of logarithmic length $0<\eta\le1/16$ there. The possible loss of a factor $b$ does not change a power of $X$.
+
+For clarity, if $h$ is positive and $C^1$ on an interval $I$, the supremum of the positive signed mass of $h\,d\mu$ over all subintervals is at most $(\|h\|_\infty+\mathrm{Var}_I h)$ times the corresponding supremum for $d\mu$. Integrate the indicator of $h>u$ in $u$. For polygonal $h$ the integral of the number of interval components is bounded by the displayed constant, by counting upcrossings. Uniform polygonal approximation proves the claim for finite signed measures, with interval endpoints obtained by limits. Apply this also to $1/h$ and to the opposite sign. The upper bound in (S) follows directly by partial summation from the raw cumulative bound. For the lower bound restrict to a fixed subinterval where the normalized weight has constant sign and its absolute reciprocal has the stated variation bound. The preceding oscillation result applied at that subinterval's left endpoint gives the matching limsup. Both signs of the raw measure are available if the weight is negative. Finally $\log h_X/\log X\to-\alpha/2-j^2(\alpha-1)^2/4$, proving (S).
+
+\paragraph{A smaller band for the actual signed sum.} For each fixed integer $j\ge3$ and $w<w'<1/2$, put
+\[
+ \alpha_\pm(w')=1+2w'/j^2\ \pm 2\sqrt{w'/j^2+(w')^2/j^4}.
+\]
+The original prime statistic may be restricted to $X^{\alpha_-(w')}<p\le X^{\alpha_+(w')}$ with an $O_j(X^{-c_j})$ signed error for some $c_j>0$ (the constant also depends on the chosen width). Indeed, between these endpoints and the old coarse endpoints $X^{1\pm2/j}$ the raw upper bound with $\Theta_A+\epsilon<1/2+w'$ and partial summation give a negative exponent separated uniformly from zero. The saddle estimates above are uniform for $\alpha$ in this compact interval. Sum $O_j(\log X)$ dyadic blocks, permitting partial end blocks. Beyond the coarse endpoints the earlier proof gives polynomial decay already by absolute estimates on the individual kernel weights. One can take $w'=0.373332637445906$ using the strict numerical upper bound in \href{https://hexagonmath.org/2611.00741v1}{Liu, Theorem~7.33}. The central signed contribution remains to be bounded. On RH, (S) shows that every fixed power scale $\alpha\ne1$ has a power saving even uniformly over its subintervals.
+
+\section{How frequently an off-line zero would violate the original bound}
+For a fixed integer \(j\ge3\) and \(m\ge1\), let \(R_j(m)=-\sum_{p\ne23}a_p\log p\,K_{j,m/j}(p)\). Use the same notation for the previously localized prime band if desired, since the discarded part is \(o_j(1)\). Put \(U=(\sqrt2-1)\kappa+1\) and \(E_j=\{m:R_j(m)>U\}\). Write \(N_j\) for the number of zeros of \(A\), with multiplicity, satisfying \(|\Im\rho|<j\), and \(\underline d_B E=\lim_{H\to\infty}\inf_{q\ge0}|E\cap[q+1,q+H]|/H\) for lower Banach density.
+
+If \(w_j(\rho-1/2)=(\rho-1/2)+(\rho-1/2)^2/j^2\) has positive real part for a zero visible to the carry transform, then
+\[
+ \underline d_B E_j\ \ge\ \frac1{2N_j}.
+\]
+The same bound holds for violations of the opposite one-sided bound, and the constant threshold can be replaced by \(e^{o(m)}\) as \(m\to\infty\) at fixed \(j\). Thus, assuming rational RH, RH for \(A\) is equivalent to
+\[
+ \liminf_{j\to\infty} N_j\,\underline d_B E_j=0.
+\]
+The established fixed-degree zero count gives \(N_j\ll j\log(2j)\). In particular, it suffices to have arbitrarily long blocks with no violations for each \(j\) in an unbounded set. This criterion concerns the original prime remainder with no extra cofactors.
+
+Indeed, if the largest visible real exponent \(d\) is positive, the earlier index explicit formula gives \(e^{-dm/j}R_j(m)=P(m)+o_j(1)\), where \(P(m)=\sum_{\nu=1}^r c_\nu e^{im\theta_\nu}\) is real, with distinct nonzero frequencies modulo \(2\pi\) and nonzero coefficients. As \(\Re w_j>0\) implies \(|\Im\rho|^2<j^2/2+1/4\), one has \(r\le N_j\). Put \(B=\sum|c_\nu|\), \(V=\sum|c_\nu|^2\). Geometric summation gives uniform convergence, in the starting integer, of the length-\(H\) means of \(P\) and \(P^2\) to zero and \(V\), respectively. Since \(|P|\ge P^2/B\), the lower limit of the mean of \(P_+=(|P|+P)/2\) on these blocks is at least \(V/(2B)\). For every \(\delta>0\) it follows that the set \(P>\delta\) has lower Banach density at least \(V/(2B^2)-\delta/B\). All sufficiently large indices of this set violate any prescribed subexponential upper threshold. Send \(\delta\downarrow0\) and apply \(B^2\le rV\). The argument with \(-P\) proves the opposite assertion. Under RH for \(A\), the earlier explicit formula gives \(R_j(m)\to(\sqrt2-1)\kappa\) for every fixed \(j\). Under rational RH, any off-line zero of \(A\) has a visible right-hand partner detected for every sufficiently large \(j\). These two alternatives give the equivalence.
+
+\section{A further pointwise prime range from the dual norm sum}
+Put \(C_n=\binom{2n}{n}\), \(a_p=\#\{x\bmod p:x^3-x-1=0\bmod p\}-1\)
+for \(p\ne23\), and \(h(x)=\lfloor2x\rfloor-2\lfloor x\rfloor\).
+For every \(n^{500/901}\le P\le n^{500/899}\), uniformly in
+\(P<P'\le2P\),
+\[
+ \sum_{P<p\le P',\ p\ne23}a_p\log p\,\bigl(h(n/p)-1/2\bigr)
+      \ll_\varepsilon P^{899/1000+\varepsilon}.                 \tag{P1}
+\]
+This centered estimate uses no hypothesis on zeros. Together with the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_gaussian_index.tex}{earlier centered estimate} \(n^{1/7}P^{9/14+\varepsilon}\) through
+\(n^{5/9}\), it gives a bound for the full index. Restoring the mean uses the estimate from \href{https://hexagonmath.org/2610.00216v2}{Hu, Theorem~1.2},
+\[
+  \sum_{p\le x,\,p\ne23}a_p\log p\ll_\varepsilon x^{7/8+\varepsilon}.
+\]
+The resulting index contribution
+\[
+ \sup_{u\le n^\gamma}\left|
+    \sum_{p\le u,\,p\ne23} a_pv_p(C_n)\log p\right|
+\]
+is \(O_\varepsilon(n^{1/2+\varepsilon})\) for \(\gamma=500/899\)
+and \(O_\gamma(n^{1/2-\delta(\gamma)})\) for each
+\(0<\gamma<500/899\), with some \(\delta(\gamma)>0\).
+
+\paragraph{Small and large norm factors.}
+Write \(\eta=101/1000\), \(H=\lfloor P^\eta\rfloor\),
+\(\nu=1-(\log n)/(2\log P)\). In (P1) one has
+\(99/1000\le\nu\le101/1000\). For \(1\le d\le2H\) put
+\(F=dn/P\), so \(P^{.798}\le F\ll P^{.903}\).
+As in the preceding norm-form argument, Vaaler's approximation reduces
+(P1) to bounding the twisted ideal von Mangoldt sum with
+phase \(e(dn/N\mathfrak a)\) by \(P^{1-\eta+\varepsilon}\).
+The cost to restore the carry is
+\(O_\varepsilon(P^\varepsilon(P/H+\max_d(\sqrt{F}+P/\sqrt{F})))\),
+and the cost of higher norm prime powers is \(O(\sqrt{P}\log^2(2P))\).
+Use ideal Vaughan with cutoffs \(U=V=P^{2\eta}\). In the Type I terms
+the unstructured norm factor is \(m\ll P^{2\eta}\); the part of the
+third Vaughan term with \(m>P^{2\eta}\) has complementary factor
+\(\gg P^{1-4\eta}>P^{2\eta}\) and is Type II.
+
+For Type II use \href{https://people.math.ethz.ch/~kowalski/lacunarity-latex.pdf}
+{Kowalski--Robert--Wu, Proposition 5}, with monomial exponents
+\((-1,-1)\). Write \(M\) for the smaller dyadic length and \(N\) for
+the larger, so that \(M\gg P^{2\eta}\), \(N\gg\sqrt P\) and
+\(MN\asymp P\). For divisor-bounded coefficients, the absolute
+bilinear sum divided by \(MN\) is
+\[
+ \ll_\varepsilon P^\varepsilon
+ \bigl(F^{1/8}P^{-1/4}+M^{-1/2}+N^{-1/4}+F^{-1/2}\bigr)
+ \ll_\varepsilon P^{-\eta+\varepsilon}.
+\]
+The product cutoff \(P<mn\le P'\) can be separated by truncated
+Perron at the two half-integers giving the same integer cutoffs. On
+the line \(1/\log(2P)\), height \(P^{10}\) gives a negligible
+truncation error and \(O(\log P)\) total mass; the extra phases
+factor between the two variables. The theorem allows arbitrary
+complex coefficients of modulus at most one after normalization.
+
+\paragraph{Poisson summation after a lattice difference.}
+For a Type I term set \(L=\sqrt{P/m}\gg P^{.399}\). With
+\(Q(u,v)=u^2+uv+6v^2\) or \(2u^2+uv+3v^2\), the inner sum is a
+lattice sum of \(e(dn/(mQ))\), initially on a subinterval of
+\([L^2,2L^2]\) in the value of \(Q\). The previous smoothing argument
+applies verbatim: convolve the subinterval indicator in \(\log(Q/L^2)\)
+at scale \(P^{-\eta}\), incurring \(O(L^2 P^{-\eta}+L)\).
+Insert a fixed smooth annular cutoff and invert the smoothed indicator
+by Fourier inversion, of mass \(O(\log(2P))\), at frequencies
+\(|v|\le P^{2\eta}\) with negligible tail. The resulting phase in
+\(q=(u,v')/L\) is \(F\phi(q)\), where
+\(\phi(q)=1/Q(q)+c\log Q(q)\), \(|c|\ll P^{2\eta}/F=o(1)\).
+All bounds are uniform in the Fourier parameter.
+
+Average over translations by a square of side
+\(J=\lfloor P^\eta\rfloor\) as in the preceding proof. With \(S\) the
+original smooth sum and \(S_{\boldsymbol h}\) its correlation at a
+nonzero difference \(|\boldsymbol h|\le\sqrt2J\), one has
+\[
+ |S|^2/L^4\ll J^{-2}
+    +J^{-2}\sum_{0<|\boldsymbol h|\le\sqrt2J}
+                       |S_{\boldsymbol h}|/L^2.                 \tag{P2}
+\]
+The smooth correlation phase is \(T\psi(q)\), with
+\(T=F|\boldsymbol h|/L\) and \(\psi\) the normalized difference of
+\(\phi\). It is uniformly close in any fixed \(C^k\) on the annulus
+to \(\psi_0=\partial_{\boldsymbol h/|\boldsymbol h|}(1/Q)\), with error
+\(O_k(J/L+|c|)\). The Hessian of \(\psi_0\) is uniformly nonsingular:
+after a fixed linear change and a rotation \(\psi_0\) is a bounded
+nonzero multiple of \(r^{-3}\cos\theta\), whose Hessian determinant is
+\(-16r^{-10}(3\cos^2\theta+\sin^2\theta)\). The multiplier is bounded
+away from zero. The gradient of \(\psi_0\) is also bounded away from
+zero, by the same polar formula. Put \(R=T/L\).
+
+The usual Poisson and stationary-phase estimate is
+\(|S_{\boldsymbol h}|/L^2\ll T/L^2+1/L+1/T\).
+The \(1/L\) and \(1/T\) terms are \(O(P^{-2\eta})\), since
+\(P^{.399}\ll L\ll P^{1/2}\) and \(T\gg P^{.298}\). Thus it remains to consider
+only shifts satisfying \(T/L^2>P^{-.202}\). For these shifts
+\begin{equation}
+ \begin{gathered}
+  P^{.399}\ll L\ll P^{.402},\qquad P^{.197}\ll R\ll P^{.206},\\
+  P^{-.219}\ll T/R^4=L/R^3\ll P^{-.189}.
+ \end{gathered}                                                   \tag{P3}
+\end{equation}
+Indeed \(F|\boldsymbol h|\ll P^{1.004}\) and
+\(F|\boldsymbol h|>P^{-.202} L^3\); also
+\(L P^{-.202}< R\ll P^{1.004}/L^2\).
+
+On a finite smooth partition into inverse-function charts for
+\(\nabla\psi\), Poisson summation and the
+\href{https://www.math.ucla.edu/~tao/247b.1.07w/notes8.pdf}
+{stationary-phase expansion (Tao, Lemma 3.3)}
+give, after division by \(L^2\), a sum of terms
+\[
+ T^{-1}\sum_{\boldsymbol k\in\mathbb Z^2}
+    b(\boldsymbol k/R)e\!\left(T\Psi(\boldsymbol k/R)\right)
+     +O(R^2T^{-2}+T^{-2}).                                      \tag{P4}
+\]
+Here \(q=q(\xi)\) solves \(\nabla\psi(q)=\xi\) on the chart,
+\(\Psi(\xi)=\psi(q)-q\cdot\xi\), and \(b\) is smooth of bounded
+support with bounded derivatives, supported on a fixed annulus.
+The sign of the Hessian contributes a constant on a chart. Indeed
+Poisson frequencies \(|\boldsymbol k|\le CR\) have a uniform
+\(O(T^{-2})\) remainder per frequency, after extending the smooth
+leading amplitude by zero off the chart. For \(|\boldsymbol k|>CR\),
+integration by parts to arbitrary order bounds the remaining sum by
+\(O_j(L^{-j}R^{2-j})\). One chooses the original partition compactly
+inside slightly larger inverse-function charts. Nonstationary
+frequencies outside these larger images have a uniform gradient gap.
+The sizes of the charts and all constants can be chosen uniformly by
+compactness in \(q\) and the unit shift direction.
+
+\paragraph{A fourth derivative on the dual lattice.}
+The limiting Legendre phase \(\Psi_0\) for \(\psi_0\) is locally
+homogeneous of degree \(s=3/4\), since \(\psi_0\) is homogeneous of
+degree \(-3\). Its gradient is \(-q\), bounded away from zero.
+Differentiating the homogeneity of the gradient three times radially
+gives
+\[
+  D^4\Psi_0(\xi)[\xi,\xi,\xi,w]
+       =(s-1)(s-2)(s-3)\,D\Psi_0(\xi)[w].
+\]
+Thus its symmetric fourth differential never vanishes. By polarization,
+rational density and compactness, a fixed finite collection of
+primitive integer directions suffices so that on each piece of a
+further finite smooth partition one direction \(v_0\) satisfies
+\(\big|\partial_{v_0}^4\Psi_0\big|\gg1\), with an upper bound as well.
+These derivative bounds persist for \(\Psi\) by uniform smooth inverse
+convergence; use charts slightly larger than the support to allow short
+shifts. Slice the lattice by lines in direction \(v_0\). There are
+\(O(R)\) relevant lines, since \(v_0\) ranges over a fixed finite set.
+On each, partial summation removes the amplitude with constant cost.
+One can use balls as charts, so the line segments are intervals. In
+the integer parameter along a line the phase has fourth derivative
+of constant sign and size \(\asymp\lambda=T/R^4\).
+
+For completeness, apply one-dimensional van der Corput differencing
+twice with shift lengths \(H_1=\lfloor P^{.025}\rfloor\) and
+\(H_2=\lfloor P^{.050}\rfloor\). Both are \(o(R)\). Cauchy--Schwarz
+between the two applications and the ordinary second-derivative
+bound give, uniformly over subintervals, for the unweighted line sum \(V\),
+\[
+ (|V|/R)^4\ll H_1^{-2}+H_2^{-1}
+      +(\lambda H_1H_2)^{1/2}+(R\sqrt\lambda)^{-1}.             \tag{P5}
+\]
+Indeed the new phase after two nonzero shifts has second derivative
+of size \(\asymp h_1h_2\lambda\) by two integrations over the
+shift rectangle. The two shifts may be bounded above for the first
+term of the second-derivative test and below by one for its second
+term. The first two terms of (P5) are \(O(P^{-.050})\). The third
+is \(O(P^{(-.189+.075)/2})\) and the fourth is
+\(O(P^{-.197+.219/2})\). We get \(V\ll RP^{-1/80}\).
+Inserting this into (P4) yields
+\[
+ |S_{\boldsymbol h}|/L^2
+    \ll (T/L^2)P^{-1/80}+L^{-2}
+    \ll P^{1.004-3(.399)-1/80}+L^{-2}\ll P^{-.202}.
+\]
+Equation (P2) now gives the required \(O(L^2P^{-\eta})\) bound.
+Fourier inversion, the sum over \(m\), angular partitions, and the
+previous ideal identity complete the proof of (P1).
+
+\paragraph{Joining intervals.}
+The preceding result applies up to \(P=n^{5/9}\) and the present
+one begins at \(P=n^{500/901}<n^{5/9}\). Split the dyadic summation
+at \(n^{500/901}\), using partial blocks on each side. Smaller primes
+have a fixed power saving by the preceding theorem. Above this split,
+\(p^2>2n\) for large \(n\), so the valuation is exactly \(h(n/p)\).
+Its mean costs \(O_\varepsilon(P^{7/8+\varepsilon})\) under the
+stated ordinary prime-sum hypothesis and is absorbed in (P1).
+The endpoint identity is \((500/899)(899/1000)=1/2\). With the
+ordinary class-character prime ideal theorem alone the same argument
+for the centered valuation \(v_p(C_n)-1/2\), using the previous
+square-carry estimate \(o(\sqrt n)\), proves an \(o_\gamma(\sqrt n)\)
+bound for each \(\gamma<500/899\).
+
+\end{document}

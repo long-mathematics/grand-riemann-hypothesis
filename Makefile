@@ -110,3 +110,18 @@ endif
 
 gaussian-index-check:
 	uv run scripts/check_level23_gaussian_index.py
+
+SIGNED_NOTES := level23_signed_cofactors level23_heat_density
+.PHONY: signed-cofactor-pdfs signed-cofactor-check
+
+signed-cofactor-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(SIGNED_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(SIGNED_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(SIGNED_NOTES))) output/
+
+signed-cofactor-check:
+	uv run scripts/check_level23_cofactors.py
