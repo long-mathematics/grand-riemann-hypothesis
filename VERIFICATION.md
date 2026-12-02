@@ -2,6 +2,12 @@
 
 Latest update, 1 December 2026.
 
+## High-ordinate estimates at discriminant −23
+
+The [high-zero note](papers/level23_high_ordinates.tex) takes the short-polynomial estimates of Baier, Kotyada and Sangale as inputs. Their November 2026 preprint supplies the exponent $2/5$. Their earlier estimate supplies $3/7$. The transfer uses the common cutoff for both discriminant −23 quadratic forms and the Euler factors of the class character. The analytic argument gives an asymptotic theorem with an unspecified starting height. It supplies no certificate for all zeros above 2,048.
+
+`make high-ordinate-check` uses exact rationals and 128-bit Arb intervals to verify the Jensen and Toeplitz cutoffs, the first excluded degree and order for the sector examples, and the cubic Dedekind zero-free-region refinement. `make high-ordinate-pdf` builds the [paper](output/level23_high_ordinates.pdf). The numerical assertions here concern the sector bounds. The oscillation and density results use the analytic arguments and cited theorems in the note.
+
 ## CM theta derivatives and zero count
 
 The [CM and zero-count note](output/level23_cm_jets_and_zeros.pdf) gives both the all-order local proof and the contour and quadrature error estimates. Its PDF builds with `make cm-jets-pdf`.

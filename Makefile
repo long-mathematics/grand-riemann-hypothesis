@@ -82,3 +82,17 @@ zero-height-check:
 	mkdir -p build
 	uv run scripts/check_level23_zero_height.py --height 2048 --grid 64 --json build/level23_zeros_2048.json
 	cmp build/level23_zeros_2048.json output/level23_zeros_2048.json
+
+.PHONY: high-ordinate-pdf high-ordinate-check
+
+high-ordinate-pdf:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	cd papers && tectonic --outdir ../build --keep-logs level23_high_ordinates.tex
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build level23_high_ordinates.tex
+endif
+	cp build/level23_high_ordinates.pdf output/
+
+high-ordinate-check:
+	uv run scripts/check_level23_tail_sectors.py
