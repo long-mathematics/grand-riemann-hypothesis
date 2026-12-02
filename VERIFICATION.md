@@ -2,6 +2,12 @@
 
 Latest update, 1 December 2026.
 
+## Signed cofactors and the heat trace
+
+Run `make signed-cofactor-check` to reproduce the arithmetic in the [cofactor note](papers/level23_signed_cofactors.tex). The script computes 96 coefficients independently from the eta product and the two norm forms, bounds the remaining central-value series by less than $10^{-54}$, and uses 192-bit Arb intervals. It checks $0.17403632698793418<A(1/2)<0.17403632698793419$ and encloses the Gaussian cofactor limit between −0.061668279489765 and −0.061668279489764. Exact rational comparisons check the exponents used in the extension of the pointwise prime range. Through degree 96 it also checks cancellation for the truncated reciprocal and the compact-window convolution coefficient at each prime logarithm, using root counts of the cubic modulo each unramified prime.
+
+The cofactor identities and signed block exponent are analytic results. The pointwise bound for the centered carry is independent of zero estimates. The bound for the index with the mean restored uses Hu’s Theorem 1.2. The narrower signed prime band uses Liu’s Theorem 7.33. The [heat note](papers/level23_heat_density.tex) uses Inoue–Li’s logarithmic moment estimate and Rezvyakova’s density bound for its almost-all assertion. Its integer-box criterion uses the known low-zero certificate. Run `make signed-cofactor-pdfs` to build both notes. Neither note extends the certified height of 2,048.
+
 ## Gaussian index averages and prime ranges
 
 `make gaussian-index-check` reads the existing 4,143 certified brackets. It uses exact rational arithmetic and 128-bit Arb intervals to check the Gaussian prime-power bounds, the integer cutoffs 2,896 and 3,351 from their respective strips, and positivity of the heat trace through derivative order 40,000. The lower-order calculation uses one bracket near ordinate 2,000. The high-order assertion at small heat times uses an analytic inequality. `make gaussian-index-pdf` builds the [research note](output/level23_gaussian_index.pdf).

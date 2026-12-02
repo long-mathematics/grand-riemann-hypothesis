@@ -25,9 +25,17 @@ The December 1 notes study the odd cubic class character at discriminant −23 a
 | [CM jets and a finite zero count](output/level23_cm_jets_and_zeros.pdf) | Elliptic and quadratic Taylor lattices give the exact index away from eight explicit primes. All 4,143 positive zeros through height 2,048 are simple and on the line. | The global one-sided size bound, or a theorem covering every higher ordinate. |
 | [High zeros of the cubic class character](output/level23_high_ordinates.pdf) | A critical-line sign change in every sufficiently high interval of radius $T^{2/5+\varepsilon}$, with growing excursions of both signs. Explicit Jensen degree bounds from the finite certificate. | Excluding a single off-line pair above 2,048. |
 | [The binomial index and high zeros](output/level23_gaussian_index.pdf) | Square-root precision for primes through $n^{5/9}$. Gaussian averages of the full index converge as the center tends to infinity for each integer width parameter from 2 through 2,896. | An upper bound for the signed prime sum in (L) for unboundedly many width parameters. |
+| [Signed cofactor sums](output/level23_signed_cofactors.pdf) | An explicit limit for a weighted sum of Gaussian prime windows, a relation between dilates of the original compact cofactor sum, and square-root precision in the index through $n^{500/899}$ using Hu. | A bound for the companion terms after isolating the original sum. |
+| [Heat derivatives and zero density](output/level23_heat_density.pdf) | Positivity at all sufficiently large orders for growing heat times, and a lower bound on the fraction of integer tests a displaced zero would violate. | Positivity on a sufficient fraction of the full integer boxes. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## Cancellation across cofactors at discriminant −23
+
+For the original compact short-cofactor sum $T(x;P)$, the cubic character gives a weighted relation between its value at $x$ and its values at $x/m$. Only $m$ up to a constant times $(\log x)^{2+\varepsilon}$ are needed. For the Gaussian binomial carry, adjoining explicit cofactors up to $O((\log X)^2)$ gives the limit **−0.061668279489764736…**, uniformly for $3\le j\le\sqrt{\log X}$. A hypothetical off-line zero would also disappear from this weighted sum. The remaining step in the compact relation is an upper bound for the signed contribution from $m\ge2$. [Compact relation (C) and Gaussian proof](papers/level23_signed_cofactors.tex) · [Interval calculation](scripts/check_level23_cofactors.py)
+
+A second criterion uses the original Gaussian prime weights at one fixed width, for example $j=3$. A one-sided $O_\varepsilon(X^\varepsilon)$ bound for all prime subintervals of $[X,2X]$ and every $\varepsilon>0$ is equivalent to RH for this character. The supremum over subintervals matters. The proof gives the exact growth exponent for each sign. [Signed block theorem (S)](output/level23_signed_cofactors.pdf)
 
 ## An arithmetic test for a single off-line pair
 

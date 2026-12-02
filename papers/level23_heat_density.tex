@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.92in,right=.92in,top=.87in,bottom=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{Heat derivatives and zero density}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={Heat derivatives of the level-23 class character}}
+\allowdisplaybreaks[1]
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Heat derivatives of the level-23 class character}\par\vspace{5pt}1 December 2026\end{center}
+Let $A=L_{\mathbb Q(\sqrt{-23})}(\cdot,\chi)$ for a nontrivial ideal class character and put $\Lambda(s)=(\sqrt{23}/(2\pi))^s\Gamma(s)A(s)$. The signs of derivatives of the heat trace give a way to detect a single zero above height $2048$. We prove strict positivity for every sufficiently large order $m$ through heat time $(2-\varepsilon)\log\log m$, and estimate the exceptional fraction of orders in a larger range. We also quantify how often a single off-line zero would force a negative derivative in growing integer boxes. These results concern different ranges of orders and times. The sign estimate on the full boxes remains open. The differentiated explicit formula and the certified low zeros used below are in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_gaussian_index.tex}{Gaussian index note, Section~5} and the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_2048.json}{zero certificate}.
+\section{Two growing ranges of positive heat derivatives}
+Write \(C=\sqrt{23}/(2\pi)\), \(z_j=g_j+i b_j\) for the zeros of
+\(\Lambda(1/2+iz)\) with \(g_j>0\), counted with multiplicity, and
+\(K(t)=\sum_j e^{-tz_j^2}\). The classical strip gives
+\(|b_j|\le1/2\). The sum is real since conjugate terms occur together.
+We use the Gaussian explicit formula for \(K\) and its differentiated
+version. The normalization
+\[
+ D_m(t)=\frac{2\sqrt\pi\,t^{m+1/2}}{(1/2)_m}(-1)^mK^{(m)}(t)
+\]
+is positive exactly when the corresponding heat inequality is strict.
+
+\paragraph{Positivity at every sufficiently large degree.}
+For each \(\varepsilon\in(0,2)\) there is \(m_0(\varepsilon)\) such
+that, simultaneously for every \(m\ge m_0(\varepsilon)\) and
+\(0<t\le(2-\varepsilon)\log\log m\), one has \(D_m(t)>0\).
+In particular this holds eventually at every fixed positive heat time.
+
+Let \(V\) have density proportional to \(v^{2m}e^{-t v^2}\) on the
+real line and \(Q_m(u,t)=\mathbb E e^{iuV}\). The digamma integral in
+the differentiated explicit formula gives exactly
+\[
+ D_m(t)=\log C+\mathbb E\Re\psi(1/2+iV)
+        -\sum_{n\ge2}\frac{\Lambda_A(n)}{\sqrt n}Q_m(\log n,t),
+ \qquad |\Lambda_A(n)|\le2\Lambda_{\mathbb Q}(n).
+\]
+The digamma function satisfies \(\Re\psi(1/2+iv)\ge\log|v|-O(1)\):
+use Stirling for \(|v|\ge1\) and continuity near zero. The variable
+\(tV^2\) has the gamma law with shape \(m+1/2\) and rate one, so
+\(\mathbb E\log |V|=(\psi(m+1/2)-\log t)/2\).
+
+The Fourier estimate uniform in \(m\) that we need is
+\[
+ |Q_m(u,t)|\ll(1+|u|/\sqrt t)\exp(-u^2/(8t)).
+\]
+For \(u\ge0\) shift \(v\) to \(v+i s\) in its Gaussian integral.
+The ratio of \(\int(v^2+s^2)^m e^{-tv^2}dv\) to the original
+absolute moment is at most
+\(O(\sqrt{1+ts^2}\,e^{ts^2})\).
+Indeed the coefficient of \((ts^2)^k\) in this ratio equals
+\[
+ \binom mk\frac{(1/2)_{m-k}}{(1/2)_m}
+ =\frac{1}{k!}\prod_{j=m-k+1}^m\frac{j}{j-1/2}
+ \le \frac{4^k}{\binom{2k}{k}\,k!}
+ \ll \frac{\sqrt{k+1}}{k!}.
+\]
+Sum the majorant using concavity of the square root under a Poisson
+law. The shift contributes \(e^{-us+ts^2}\). Taking \(s=u/(4t)\)
+establishes the estimate.
+
+For \(t\ge1\), Chebyshev's upper bound on each
+\(e^j\le n<e^{j+1}\) bounds the absolute prime sum by
+\[
+ \ll \sum_{j\ge0}(1+(j+1)/\sqrt t)e^{j/2-j^2/(8t)}
+ \ll (1+t)e^{t/2},
+\]
+by completing the square about \(j=2t\). For \(t\le1\) this prime
+sum is bounded absolutely and uniformly: absorb the polynomial factor
+in \(e^{-u^2/(16t)}\). Thus for \(m\ge1\),
+\[
+ D_m(t)\ge\tfrac12\log(m/t)-O_A((1+t)e^{t/2}).
+\]
+The error is \(o(\log m)\) on the growing range claimed above.
+
+\paragraph{Almost all degrees up to the squared logarithmic timescale.}
+Let \(T\) be large, \(1\le t\le(\log T)^2\), and put
+\(v=\log T/\sqrt t\). Among integers \(tT^2\le m\le4tT^2\), the
+fraction violating \((-1)^m K^{(m)}(t)>0\) is
+\(O_A(\exp(-c_A\sqrt v))\) for some \(c_A>0\).
+In particular the exceptional fraction tends to zero whenever
+\(t=o((\log T)^2)\).
+
+We record a zero-supply estimate for the full strip. For
+\(1/\log T\le\ell\le1\), put \(v=\ell\log T\). The fraction of
+\(h\in[T,2T]\) for which \((h,h+\ell)\) contains no zero ordinate
+is \(O_A(e^{-c_A\sqrt v})\). To prove it, use
+\href{https://arxiv.org/pdf/2102.12724}{Inoue--Li, Proposition~3.3}
+with \(\sigma=1/2\), integer \(k\ge1\),
+\(X=T^{1/(4k)}\), \(Y=T^{1/k}\). The required prime orthogonality
+is \(\sum_{p\le x}|a_p|^2/p=\log\log x+O_A(1)\) by
+fixed-field effective Chebotarev; the mean of the square on \(S_3\)
+is \(4/6+1/3=1\). Their zero-density hypothesis follows by dyadic
+summation from \href{https://doi.org/10.4213/im9664e}
+{Rezvyakova, Lemma~2}. The other hypotheses follow from the
+functional equation and the bounded prime-power Euler data.
+
+Let \(P(s,X)=\sum_{n\le X} b_A(n)n^{-s}\), where
+\(b_A(n)=\Lambda_A(n)/\log n\) for \(n\ge2\).
+The cited proposition gives the normalized \(L^{2k}\) norm
+of \(\log A(1/2+ih)-P(1/2+ih,X)\) as \(O_A(k^2)\),
+uniformly for \(1\le k\le\sqrt{\log T}\); indeed
+\(\sum_{X<p\le Y}|a_p|^2/p=O_A(1)\).
+The same estimate holds with \(h+\ell\), covering the upper endpoint
+by a second dyadic block and keeping the same \(X\).
+For the difference of the two prime polynomials the corresponding
+norm is \(O_A(1+\sqrt{k\log(2+v)})\). For its first prime powers,
+\[
+ \sum_{p\le X}|a_p|^2 |1-p^{-i\ell}|^2/p\ll\log(2+v);
+\]
+split at \(p=\exp(1/\ell)\), use Chebyshev below and Mertens above.
+For its prime squares the squared coefficient sum is \(O(1)\);
+the cubes and higher powers are absolutely summable. Treat primes
+and prime squares separately: the mean-value theorem applied to the
+\(k\)-th power costs \(O(1+X^k/T)\) after division by \(T\), and
+unique factorization bounds its squared coefficient sum by
+\(k!\) times the \(k\)-th power of the original sum.
+
+The argument principle evaluates the zero count increment as the
+gamma-phase increment divided by \(\pi\) plus the increment
+of \(\Im\log A/\pi\), off the zero ordinates. The gamma term is
+\(\gg v\). On an empty interval the argument increment must therefore
+have absolute value \(\gg v\). For large \(v\) choose \(k\) to be
+the integer part of a sufficiently small multiple of \(\sqrt v\).
+The normalized \(L^{2k}\) bound just proved is a small fraction of
+this threshold. Markov's inequality yields \(O_A(e^{-c_A\sqrt v})\).
+For bounded \(v\) enlarge the implied constant. This counts zeros
+on both sides of the line.
+
+Put \(h=\sqrt{m/t}\). Divide the heat derivative by
+\(h^{2m}e^{-th^2}\); a zero \(z=g+i b\) contributes the real part of
+\[
+ R(z,h)=(z/h)^{2m}\exp(-t(z^2-h^2)).
+\]
+For \(r=|z|\), \(r^2-h^2-2h^2\log(r/h)\ge(r-h)^2\), giving
+\[
+ |R(z,h)|\le e^{2tb^2-t(r-h)^2}
+       \le e^{3tb^2-t(g-h)^2/2}.
+\]
+Zeros outside \([T/2,3T]\) contribute \(o(1)\) uniformly by the
+classical \(O_A(\log(g+2))\) zero count in unit intervals and Gaussian
+decay. For a zero in this enlarged block the phase is
+\[
+ 2t b(h^2/g-g)+O(t|b|^3/T),
+\]
+using \(m=th^2\). In particular the error is \(o(1)\) uniformly here.
+Set \(d=\sqrt v/\log T\). When \(|b|\le d\), we have
+\(|b|\sqrt t\le1/\sqrt v\). A negative real contribution from this
+zero therefore requires \(\sqrt t\,|h-g|\gg\sqrt v\).
+Its modulus in that range is
+\(O(e^{-c_1 v}e^{-t(g-h)^2/4})\) for an absolute \(c_1>0\).
+
+Throughout the block the sampled \(h\)'s have spacing
+\(\asymp1/(tT)\). Their average of \(e^{-c_2t(g-h)^2}\) is
+\(O_{c_2}(1/(T\sqrt t))\), by summing in intervals of length
+\(1/\sqrt t\) about \(g\).
+Thus the average negative mass from all \(|b|\le d\) is
+\(O_A(v e^{-c_1v})\). For each zero with \(|b|>d\) discard samples
+with \(|h-g|<5(|b|+1/\sqrt t)\). For the discarded fraction use the reflected dyadic bound
+\(N(|b|>b_0)\ll_A T\log T\exp(-c b_0\log T)\) from
+Rezvyakova's Lemma~2. The fraction is
+\[
+ \ll_A (v+\sqrt v+1)e^{-c_3\sqrt v}
+       +\frac{\log T}{tT}.
+\]
+Indeed sum the lengths of the removed intervals using the density
+bound above and its integral in \(d\) for the extra \(|b|\) weight;
+rounding to sample points costs at most one point per interval up to
+an absolute constant. On the retained samples the contribution from
+each of these zeros has modulus \(\ll e^{-t(g-h)^2/4}\).
+Thus their aggregate absolute mass, averaged over the original block
+with the discarded samples assigned value zero, is
+\(O_A(v e^{-c_3\sqrt v})\).
+
+Finally take \(\ell=1/\sqrt t\). The zero-supply estimate gives
+a zero with \(g\in(h,h+\ell)\) except for an
+\(O_A(e^{-c_A\sqrt v})\) fraction of samples. Passing from length
+to samples costs \(O_A(\log T/(tT))\): the exceptional set is a
+union of \(O_A(T\log T)\) intervals determined by the ordinates and
+their translates. Outside the previously removed intervals this
+nearby zero satisfies \(|b|\le d\). There \(r\ge h\) and
+\(r-h\le2/\sqrt t\), so \(|R|\ge e^{-8}\) by
+\(y^2-1-2\log y\le2(y-1)^2\) for \(y\ge1\).
+Its phase is \(O(1/\sqrt v)+o(1)\), and its real part at least
+\(e^{-8}/2\) for large \(v\). Markov's inequality makes the total
+negative mass less than \(e^{-8}/4\) outside the asserted fraction,
+decreasing \(c_A\) to absorb polynomial factors.
+The normalized sum is then positive. In this range a failed inequality
+requires an atypical saddle height. When \(t\) is of order
+\((\log T)^2\), the width \(1/\sqrt t\) is comparable to the
+mean spacing and the fraction bound ceases to give a saving.
+
+\section{An integer-density test and the size of a displaced zero}
+Let
+\[
+ E(M)=\frac1{M^2}\#\{(m,n)\in\mathbb Z^2:
+      M<m\le2M,\ 1\le n\le M,\ (-1)^mK^{(m)}(n)<0\}.
+\]
+For the level-23 function, RH is equivalent to
+\(\liminf_{M\to\infty}E(M)=0\). More quantitatively, every zero
+\(z=g+ib\) with \(g>0\), \(b\ne0\), gives
+\[
+  \liminf_{M\to\infty}E(M)\ \,\ge\,
+  \frac{|\Im z^2|}{4(\Re z^2)^2}
+  =\frac{g|b|}{2(g^2-b^2)^2}\ge\frac{|b|}{2g^3}.
+\]
+Here the known zero certificate ensures \(g\ge2048\); together
+with \(|b|\le1/2\) this puts the detecting slopes inside the
+specified integer box. RH plainly makes every entry positive.
+
+For the converse write \(\lambda_j=z_j^2\). At slope \(s=n/m>0\)
+the exponential rate in magnitude contributed by \(\lambda_j\) is
+\(L_j(s)=\log|\lambda_j|-s\Re\lambda_j\).
+Every positive real spectral value has rate at most
+\(L_0(s)=-\log s-1\), by maximizing over the whole positive axis.
+For the chosen nonreal \(\lambda=a+i y=z^2\), take
+\(s=(1+u)/a\), \(|u|<|y|/(3a)\). Then
+\[
+ L_\lambda(s)-L_0(s)
+  =\tfrac12\log(1+(y/a)^2)+\log(1+u)-u>0 .
+\]
+Indeed \(|y|/a<1\), the first term is at least \((y/a)^2/4\),
+and \(\log(1+u)-u\ge-u^2\) for \(|u|\le1/2\).
+The resulting slope interval \(I\) has length
+\(2|y|/(3a^2)\) and lies in \((0,1/2)\).
+
+Only finitely many distinct pairs can maximize the rate on
+\(\overline I\), since \(\Re z_j^2\to\infty\) and
+\(\min\overline I>0\). Distinct conjugate pairs give distinct
+affine rate functions: the real part and the modulus determine the
+pair. Away from finitely many switching slopes a unique nonreal
+pair \(\lambda_*,\overline{\lambda_*}\) therefore dominates.
+On each closed subinterval \(J\) of such an open piece, its rate
+exceeds all competitors by some \(\delta_J>0\). For lattice points
+with \(s\in J\), after division by its positive exponential factor
+the derivative is uniformly
+\[
+  2q_*\cos(m\arg\lambda_* -n\Im\lambda_*)
+           +O_J(e^{-\delta_J(m-1)}) ,
+\]
+where \(q_*\) is its multiplicity. To bound the residual sum,
+use the uniform rate gap for \(m-1\) factors and absolute convergence
+of \(\sum_j|\lambda_j|\exp(-\min(J)\Re\lambda_j)\) for the last one.
+
+Over each such cone slice, the phases equidistribute with respect to
+Haar measure on the closed subgroup generated by
+\(e^{i\arg\lambda_*}\) and \(e^{-i\Im\lambda_*}\). To check this,
+average each integral Fourier character. If the character is
+nontrivial in the \(n\) direction, summing the geometric series over
+\(n\) costs \(O(1)\) for each \(m\). If it is trivial there and
+nontrivial in the \(m\) direction, the number of available \(n\)'s
+is \(m|J|+O(1)\), and summation by parts gives a total \(O_J(M)\).
+Divide by the cone size \((3|J|/2)M^2+O_J(M)\).
+The subgroup is nontrivial since \(\arg\lambda_*\notin2\pi\mathbb Z\).
+On the circle the arc \(\cos\theta\le-1/2\) has measure \(1/3\).
+In a finite cyclic subgroup of order \(q\ge2\) it contains at least
+\(q/4\) elements: count the integers in \([q/3,2q/3]\), checking
+\(2\le q<12\) directly. Both cases give negative derivatives on
+at least one quarter of the cone asymptotically. Exhaust the finitely
+many open pieces of \(I\) by closed intervals and add the lower
+bounds. This yields \(\liminf E(M)\ge(3/8)|I|\), as asserted.
+
+There is also a one-dimensional version. On a subinterval with a
+single winning pair choose positive integers \(j,k\) with
+\(j/k\) in the subinterval and
+\(k\arg\lambda_* -j\Im\lambda_*\notin2\pi\mathbb Z\).
+If \(\Im\lambda_*\notin2\pi\mathbb Z\), two consecutive admissible
+numerators for one large denominator cannot both violate the last
+condition. Otherwise choose an arbitrarily large \(k\) with
+\(k\arg\lambda_*\notin2\pi\mathbb Z\).
+Along \((m,n)=(k\ell,j\ell)\) a positive lower density of integers
+\(\ell\) then gives negative values by the same circle argument.
+Hence eventual positivity on every integer ray would also suffice.
+
+\end{document}
