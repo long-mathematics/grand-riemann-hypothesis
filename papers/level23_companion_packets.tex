@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.92in,right=.92in,top=.87in,bottom=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{Arithmetic of the companions}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={Which cofactors carry the level-23 prime sum?}}
+\allowdisplaybreaks[1]
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Which cofactors carry the level-23 prime sum?}\par\vspace{5pt}1 December 2026\end{center}
+We bound the contribution of cofactor integers divisible by a prime square. At the original logarithmic cutoff we save a power of $\log x$ relative to the exponent allowed by the zeros of the class character. At a larger cutoff the whole contribution tends to zero using the cited zero-free half-planes. Conversely, assuming RH, each parity of the number of prime factors in a squarefree cofactor has unbounded excursions of both signs. The constant bound requires cancellation between these two parts. The final section gives a sufficient one-sided estimate involving products of just two primes. The full upper bound remains open.
+
+Let $A(s)=L_{\mathbb Q(\sqrt{-23})}(s,\chi)=\sum a_m m^{-s}$ for a nontrivial cubic class character. Its unramified prime trace $a_p$ is the number of roots of $X^3-X-1$ modulo $p$ minus one. Fix $\varepsilon>0$, $k=2+\varepsilon$, $q_0=k/2$, $B=(\log 2)/2$. Let $g$ be the convolution of the uniform probability densities on $[-h_i,h_i]$, with $h_i=B i^{-q_0}/\zeta(q_0)$. Write $V(t)=t^{-1/2}g(\log t)$ and $W(t)=\int_{\log t}^\infty 2Bg(2Bu-B)\,du$. The coefficients of $1/A$ are $c_d$, and those of $-A'/A$ are $\Lambda_A(n)$. With $P(y)=D(\log(2y))^k$, put
+\begin{align*}
+ S(y)&=\sum_{n\ge2}\frac{\Lambda_A(n)}{\sqrt n}g(\log(n/y)),\\
+ T(y;P)&=\frac1{\sqrt y}\sum_{d>y/P}\ \sum_{n\le\sqrt2 P}c_d a_n\log n\,V(dn/y),\\
+ U(x;Y)&=\sum_{2\le m\le eY}\frac{a_m W(m/Y)}{\sqrt m}\,T(x/m;P(x/m)).
+\end{align*}
+The original cutoff is $Y=P(x)$, in which case we write $U(x)=U(x;P(x))$. For each $N$ and sufficiently large fixed $D$, the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_signed_cofactors.tex}{compact identity (C)} gives $U(x)=-T(x;P(x))+O(x^{-N})=-S(x)+O(x^{-N})$. A uniform upper bound for $U$ is equivalent to RH for $A$. We write $\widehat g(z)=\int g(v)e^{zv}\,dv$.
+
+\section{Companions with a small prime factor}
+Write $k=2+\varepsilon$ for the exponent associated to the fixed compact window, and use $S,T,V,W,P$ as in (C). The following estimate works on the original scale $x$. Let $M$ be the cutoff in $W(m/M)$, and assume $M\le (\log(2x))^K$ up to a fixed constant. For $Q=\prod_{p\le z}p$, suppose
+\[
+   M\ge D Q^2 (\log(2x))^k .
+\]
+For every $N$ one can take the constant $D=D(N,\varepsilon,K)$ sufficiently large so that
+\[
+ \sum_{p\le z}\left|
+     \sum_{\substack{2\le m\le eM\\p\text{ is the least prime divisor of }m}}
+       \frac{a_m W(m/M)}{\sqrt m} T(x/m;P(x/m))\right|
+   \ll_{N,\varepsilon,K}x^{-N}.                                      \tag{R}
+\]
+The theorem applies to any fixed set of initial primes in (C) by increasing the constant in its original cutoff. A growing choice $M=(\log(2x))^{k+\delta}$, for fixed $\delta>0$, permits $z=(\delta/2-\eta)\log\log x$ for any fixed $0<\eta<\delta/2$, by the rational prime number theorem. Increasing the outer cutoff in this manner changes the total companion sum by $O(x^{-N})$ by the proof of (C). Thus the remaining estimate may be confined to companions with least prime factor above $z$. The inner $P(y)$ throughout can be a fixed sufficiently large constant times $(\log(2y))^k$.
+
+For the proof put
+\[
+ U_L(v)=\sum_{m\ge1}\frac{a_m W(m/L)}{\sqrt m}S(v/m).
+\]
+The Gevrey norm-form estimate in the proof of (C) gives, for $v,L\ge2$,
+\[
+ U_L(v)\ll \sqrt v\log(2v)
+    \big(e^{-c v^{1/k}}+e^{-c L^{1/k}}\big).
+\]
+At each prime let $D_p(u)$ be its inverse local Euler polynomial. Thus $D_p=1-a_pu+\epsilon_pu^2$ at good primes and $D_{23}=1-u$. Cofactors whose least prime divisor is $p$ have Dirichlet series
+\[
+ A(s)(1-D_p(p^{-s}))\prod_{q<p}D_q(q^{-s}).
+\]
+The polynomial multiplying $A$ is supported on divisors $d\mid Q^2$, and the sum of the absolute values of its coefficients $b_d$ is at most $4^{\pi(z)}$. Its weighted sum against $S(x/m)$ is exactly $\sum_d b_d U_{M/d}(x/d)/\sqrt d$. Now $M/d\ge D(\log(2x))^k$ and $x/d\ge x/M$ for the relevant $d$. The bounds $Q^2\le M$ and $2^{\pi(z)}\le Q$ absorb both the coefficient sum and the number of packets into a power of $\log(2x)$. Taking $D$ large proves (R) for $S$. The uniform previous estimate $T(y;P(y))-S(y)=O(y^{-N-2})$ at $y\ge x/(eM)$ proves it for $T$ by $|a_m|\le\tau(m)$.
+
+\section{A saving for nonsquarefree companions at the original cutoff}
+Let $E=\mathbb Q(\alpha)$, $\alpha^3-\alpha-1=0$. Let $\Theta_A$ and $\Theta_E$ denote the suprema of real parts of nontrivial zeros of $A$ and $\zeta_E$, respectively. Thus $\Theta_E=\max(\Theta_\zeta,\Theta_A)$, since $\zeta_E=\zeta A$. Write $C_{\rm ns}(x;Y)$ for the sum in (C) restricted to $m$ divisible by at least one prime square. Fix $0<a<1$. For each $\eta>0$, uniformly for $2\le Y\le x^a$ with the inner cutoff constant sufficiently large in terms of $a$, one has
+\[
+ |C_{\rm ns}(x;Y)|\ll_\eta
+   x^{\Theta_A-1/2}Y^{\Theta_E/2-\Theta_A+\eta}.                  \tag{NS}
+\]
+Constants may also depend on the fixed window and cutoff constants. With \href{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}{rational RH} we have $\Theta_E=\Theta_A$, so the gain at the original logarithmic cutoff against $x^{\Theta_A-1/2}$ is $Y^{-\Theta_A/2+\eta}$. In particular under RH for $A$ as well this entire part is $O_\eta(Y^{-1/4+\eta})$. The estimate with $1$ in place of $\Theta_E$ uses only the classical strip.
+
+To see the cubic arithmetic, let $B(s)$ be the ratio of $\sum_{m\ {\rm squarefree}}a_m m^{-s}$ to $A(s)$, initially in $\Re s>1$. With $u=p^{-s}$ its good local factor is
+\[
+ (1+a_p u)(1-a_pu+\epsilon_p u^2)
+     =1-(1+a_p)u^2+a_pu^3 .
+\]
+This uses $a_p^2=1+\epsilon_p+a_p$ and $\epsilon_pa_p=a_p$ on all three Frobenius classes. The number $1+a_p$ counts the degree-one primes of $E$ above $p$. Consequently
+\[
+ B(s)=\frac{A(3s)}{\zeta_E(2s)} U(s).
+\]
+At every good $p$ one has $U_p=1+O(|u|^4)$ uniformly for $|u|\le1/2$, by matching the local factors through degree three. The finitely many small primes have no local denominator zero in $\Re s>0$. The Euler product for $U$ converges absolutely for $\Re s>1/4$. At 23, the reduction of $X^3-X-1$ has one double root and one simple root; its discriminant is squarefree. Thus $\zeta_{E,23}(s)=(1-u)^{-2}$, $A_{23}(s)=(1-u)^{-1}$, $B_{23}=1-u^2$, and $U_{23}=(1-u^3)/(1-u^2)$.
+
+Let $F(s)=A(s)(1-B(s))$, the Dirichlet series for the nonsquarefree coefficients. Here $\epsilon_p$ is the quadratic character of discriminant $-23$ at $p$. Put $\lambda=\Theta_E/2\ge1/4$. On every fixed closed vertical strip in $\Re s>\lambda$, $F$ is holomorphic and polynomially bounded. For the reciprocal zeta factor, integrate its logarithmic derivative horizontally from $\Re(2s)=2$ to a fixed positive distance to the right of all nontrivial zeros. The local partial-fraction estimate is $O(\log(2+|\Im s|))$ away from bounded heights, and bounded heights follow by continuity of the reciprocal. Hence $F(\rho)=0$ at each zero $\rho=\beta+i\gamma$ of $A$ with $\beta>\lambda$.
+
+Define $F_Y(s)$ by tapering the coefficients of $F$ with $W(m/Y)$. For every nontrivial zero $\rho=\beta+i\gamma$ we have
+\[
+ |F_Y(\rho)|\ll_\eta (1+|\gamma|)^J Y^{\lambda+\eta-\beta}.
+\]
+We may take $\eta$ small. Mellin inversion gives the integral of $F(\rho+s)Y^s\widehat W(s)$ on $\Re s=2$, where $\widehat W$ has residue one at its sole pole $s=0$. Integrating by parts shows rapid decay on every fixed vertical strip away from this pole. For $\beta\le\lambda+\eta/2$, move to $\Re(\rho+s)=\lambda+\eta$ without crossing zero. For $\beta>\lambda+\eta/2$, move to $\Re(\rho+s)=\lambda+\eta/4$. The crossed residue is $F(\rho)=0$. Both new contours stay a fixed distance from the kernel pole. This proves the estimate using polynomial growth on the two new lines. The first argument also gives $F_Y(0)\ll Y^{\lambda+\eta}$ and $F_Y(-1/2+iv)\ll (1+|v|)^J Y^{\lambda+\eta+1/2}$.
+
+Define $\widehat g(w)=\int_{\mathbb R}g(v)e^{wv}\,dv$. Replacing $T$ by $S$ first, the entire packet has Mellin integral on $\Re s=2$ with integrand
+\[
+ (-A'/A)(s)F_Y(s)x^{s-1/2}\widehat g(s-1/2).
+\]
+Move to $\Re s=-1/2$. The compact transform decays faster than every power on fixed strips, and one can choose horizontal edges at distance $\gg1/\log t$ from the zero ordinates. Each nontrivial zero contributes $-F_Y(\rho)x^{\rho-1/2}\widehat g(\rho-1/2)$ with multiplicity. All polynomial moments of $|\widehat g(\rho-1/2)|$ are summable by integration by parts and the classical zero count. For $Y\le x$ one has $x^{\beta-1/2}Y^{\lambda+\eta-\beta}\le x^{\Theta_A-1/2}Y^{\lambda+\eta-\Theta_A}$. The trivial zero at zero costs $O(x^{-1/2}Y^{\lambda+\eta})$. The new contour costs $O(x^{-1}Y^{\lambda+\eta+1/2})$, by the functional equation for $A'/A$ there. Both errors are absorbed. At $Y\le x^a$, the error $T(y;P(y))-S(y)=O(y^{-L})$ for $y=x/m\ge x^{1-a}/e$ can be made $O(x^{-N-2})$ by choosing $L>(N+2)/(1-a)$, then increasing the constant in $P$. Summing it with $|a_m|/\sqrt m$ costs $O(\sqrt Y\log(2Y))$. This proves (NS).
+
+\paragraph{An upper bound for the full nonsquarefree packet.}
+Suppose rational RH holds and $\Theta_A<1$. For $Y=x^a$ with $2-1/\Theta_A<a<1$, (NS) gives $C_{\rm ns}(x;Y)=O(x^{-c})$ for some $c>0$. For instance $a=7/8$ gives $O(x^{-1/160})$ using \href{https://hexagonmath.org/2610.00216v2}{Hu's bound $\Theta_A\le7/8$}. At $a=6/7$, \href{https://hexagonmath.org/2611.00741v1}{Liu's bound $\Theta_A\le0.873332637445906$} gives $O(x^{-1/1200})$ upon taking $\eta$ small, since $(4/7)\Theta_A-1/2<-0.00095$. The full identity (C) still holds at this longer cutoff, by the estimate for $U_Y(x)$ and the preceding uniform replacement of $T$ by $S$. Thus the remaining uniform upper bound can be sought on the squarefree companions $2\le m\le e x^a$. At the shorter, original cutoff (NS) gives the stated logarithmic saving.
+
+One can require all prime factors of the remaining squarefree companions to exceed $z=(\log(2x))^{4/3}$. Restrict the \emph{full} tapered sum, including $m=1$, to these squarefree numbers. Its cofactor series is
+\[
+ A(s)B(s)\prod_{p\le z}(1+a_p p^{-s})^{-1}.
+\]
+For $\sigma\ge\lambda+\eta/4>1/4$ each denominator is bounded away from zero: the only good traces of modulus greater than one are $a_p=2$ at completely split primes. The primes $2,3,5,7,11,13$ have respectively $0,0,1,1,1,0$ roots of $X^3-X-1$, and $2\cdot17^{-1/4}<1$. At $23$, $a_{23}=1$. With $\eta$ small the absolute value of the product is therefore at most $\exp(O_\eta(1+z^{1-\lambda-\eta/4}))=x^{o(1)}$. The two contour estimates for (NS) apply with this extra factor on the right. The residues at zeros $\beta>\lambda+\eta/2$ still vanish in the cofactor series. At either numerical choice of $a$ above, retain a strict exponent margin before absorbing $x^{o(1)}$. The full restricted sum is $O(x^{-c})$, with the same displayed choices of $c$ by taking $\eta$ small. Its $m=1$ term is the original $T(x;P(x))$. An upper bound on the remaining squarefree companions with every prime factor above $z$ is consequently sufficient at this longer cutoff.
+
+\paragraph{Using the signed prime estimate in the local multiplier.}
+With rational RH and \href{https://hexagonmath.org/2610.00216v2}{Hu's half-plane}, one can take $Y=x^{7/8}$ and $z=(\log(2x))^{16/7}$ above. The full sum over $m=1$ and the squarefree companions with least prime factor $>z$ is $O(x^{-1/160})$. For a window exponent $0<\varepsilon<2/7$ and sufficiently large $x$, every surviving companion exceeds even the upper endpoint $eD(\log(2x))^{2+\varepsilon}$ of the original short sum.
+
+For detail, use $\lambda_0=7/16\ge\Theta_E/2$ in both coefficient contours from (NS). Choose a fixed small $\eta>0$ and $0<\xi<\eta/8$. For $u\ge2$ and $t\in\mathbb R$ one has
+\[
+ \sum_{p\le u}a_p\log p\,p^{-it}\ll_\xi u^{7/8+\xi}\log^C(2+u+|t|).
+\]
+To obtain this, apply truncated Perron to $-A'/A(s+it)$ at a half-integer with the same summation cutoff, initial real part $1+1/\log(2u)$, and height $u^2$. The truncated Perron error is $O(\log^2(2u))$ by $|\Lambda_A(n)|\le2\log n$ and the half-integer spacing. Shift to $\Re s=7/8+\xi$. The whole rectangle stays a fixed distance to the right of all nontrivial zeros. Its log derivative is $O_\xi(\log(2+u+|t|))$ on the shifted lines by the local partial-fraction expansion. Higher prime powers cost $O(\sqrt u\log^2(2u))$. This proves the displayed estimate with an absolute fixed $C$.
+
+On the two fixed coefficient contours write $\sigma=\Re(\rho+s)$, so $\sigma\ge7/16+\eta/4$. The linear term in the logarithm of the local multiplier is bounded by partial summation in the twisted prime estimate. The remaining terms are $O(1+\sum_{p\le z}p^{-2\sigma})$, since the local denominators stay away from zero. Thus for $|t|\le 3(\log(2x))^K$,
+\[
+ \log\left|\prod_{p\le z}(1+a_p p^{-\sigma-it})^{-1}\right|
+ \ll_{\eta,K}
+   \big(1+z^{7/8+\xi-\sigma}+z^{\max(1-2\sigma,0)}\big)
+     (\log\log(3x))^{C+2} =o(\log x).
+\]
+Here the contours can be chosen with $\sigma<1/2$ by taking $\eta$ small. For any $t$ the cruder estimate is $\exp(O_\eta(z^{1-\sigma}))$ for the multiplier itself.
+
+We justify using these height-dependent bounds in the proof of (NS). On bounded real strips the compact transform $\widehat g(w)$ and the Mellin transform $\widehat W(w)$ away from its pole satisfy $O(\exp(-c|\Im w|^{1/q_0}))$ for large $|\Im w|$, with $q_0=1+\varepsilon/2$. This follows by integrating the $k$th derivative and optimizing $C^k(k!)^{q_0}|\Im w|^{-k}$; a single integration by parts first replaces $W$ by its compact log derivative. Take $L=(\log(2x))^K$ with $K/q_0>4$. In the explicit formula, the zeros $|\gamma|>L$ and the portion $|\Im s|>L$ of the shifted line make an error $O_N(x^{-N})$, even bounding the original finite coefficient sum on $-1/2\le\Re s\le1$ by $O(Y^2)$. For the remaining heights the coefficient-contour parts $|\Im(\rho+s)|>3L$ have $|\Im s|>2L$. There the Gevrey decay of $\widehat W(s)$ absorbs both the crude bound $\exp(O_\eta(z^{1-\sigma}))$ and any fixed power of $x$. On all retained portions the local multiplier costs $x^{o(1)}$ as just shown. The bound for the restricted full sum is consequently
+\[
+ \ll x^{\Theta_A-1/2}Y^{7/16+\eta-\Theta_A}x^{o(1)}+O_N(x^{-N}).
+\]
+At $Y=x^{7/8}$ its power of $x$ is at most $-1/128+(7/8)\eta+o(1)$, which gives the claimed exponent with a sufficiently small fixed $\eta$.
+
+\section{Parity of the number of primes in a squarefree companion}
+Assume RH for $A$ and rational RH in this section. For each of the two parities let $C_{\rm par}(x)$ denote the companion sum in (C) restricted to squarefree $m\ge2$ with that parity of $\omega(m)$. At the original $Y=D(\log(2x))^k$, both signs of each packet satisfy
+\[
+ \limsup_{x\to\infty}\frac{\pm C_{\rm par}(x)}{\log\log(2x)}
+ \ \ge\ \frac{k}{4}
+   \left|\widehat g(i\gamma_1)\frac{B_-(\rho_1)}{A'(\rho_1)}\right|>0 ,
+ \qquad \rho_1=1/2+i\gamma_1.                                    \tag{P}
+\]
+In particular a constant bound for each parity separately would fail even assuming the desired RH. The parity here counts prime divisors of the outer cofactor $m$ in (C). The earlier transfer note counted prime ideals in the inner M\"obius variable.
+
+The squarefree coefficients weighted by $(-1)^{\omega(m)}$ have series
+\[
+ L_-(s)=\prod_p(1-a_pp^{-s})=\frac{B_-(s)}{A(s)}.
+\]
+The good local factor of $B_-$ is $(1-a_pu)/(1-a_pu+\epsilon_pu^2)=1-\epsilon_pu^2+O(u^3)$. At $23$ it equals $1$. Hence $B_-=H/L(2s,\epsilon_{-23})$ with $H$ an Euler product absolutely convergent in $\Re s>1/3$. No numerator $1-a_pu$ vanishes at $\Re s=1/2$ since $|a_p|=2$ only at completely split $p>16$. The prime number theorem for the quadratic character gives $L(1+2i\gamma_1,\epsilon_{-23})\ne0$, so $B_-$ is regular and nonzero at $\rho_1$. The first zero is simple and has $0<\gamma_1<6$ by the finite certificate. Every factor $\sin(h_i\gamma_1)/(h_i\gamma_1)$ in $\widehat g(i\gamma_1)$ is positive since $6B<\pi$, and their product is nonzero since $\sum_i h_i^2<\infty$.
+
+Denote the tapered polynomial for $L_-$ by $F_Y^-(s)$. For all $d>0$ and $\Re s=1/2$, Mellin inversion on $\Re w=d$ gives
+\[
+ |F_Y^-(s)|+|\partial_{\log Y} F_Y^-(s)|
+    \ll_d Y^d(1+|\Im s|)^{J_d}.
+\]
+Indeed on $\Re(s+w)=1/2+d$ the reciprocal $1/A$ has polynomial growth under RH, by the same zero-free log-derivative bound as before. Differentiation in $\log Y$ multiplies the integrand by $w$. For real $u>0$ one now has
+\[
+ \int_1^\infty F_Y^-(\rho_1)Y^{-u}\frac{dY}{Y}
+    = \widehat W(u)L_-(\rho_1+u)+E(u)
+\]
+with $E$ entire: first integrate for $u>1$, where the series converges absolutely, and then continue into $\Re u>0$ using the $Y^d$ bound for every $d>0$. The lower integration range removed is compact because $F_Y^-$ vanishes for $Y<1/e$. Multiplication by $u^2$ and passage to zero give limit $B_-(\rho_1)/A'(\rho_1)$. Since $u^2\int_1^\infty(\log Y)Y^{-u}dY/Y=1$, we obtain $\limsup_{Y\to\infty}|F_Y^-(\rho_1)|/\log Y\ge|B_-(\rho_1)/A'(\rho_1)|$.
+
+Write $v=\log x$ and $D_-(v)$ for the parity-twisted sum with $m=1$ included and with $T$ replaced by $S$. On RH its explicit formula is
+\[
+ D_-(v)=-\sum_{\rho=1/2+i\gamma}
+   \widehat g(i\gamma)e^{i\gamma v}F_{Y(v)}^-(\rho)+o(1).
+\]
+The trivial residue and the shifted contour give $o(1)$ by the polylogarithmic length. Let $V$ be large and average over $v$ against a nonnegative fixed smooth bump of integral one, centered at $V$ and scaled to radius $V^{1/2}$. Replacing $Y(v)$ by $Y(V)$ in the zero sum makes an $o(1)$ error: $|\log(Y(v)/Y(V))|\ll V^{-1/2}$ and one may take $kd<1/4$ in the derivative bound. Summability follows from rapid decay of $\widehat g$. The unmodulated mean of $D_-$ is $o(1)$. Its mean after multiplication by $e^{-i\gamma_1 v}$ is $-\widehat g(i\gamma_1)F^-_{Y(V)}(\rho_1)+o(1)$. For both statements the remaining frequencies are a positive distance from the chosen frequency, by discreteness and the absence of a central zero. The Fourier transform of the bump at these differences decays faster than every power of $V^{1/2}$, absorbing $Y(V)^d$.
+
+For a real variable of mean $o(1)$ the mean of its absolute value is twice the mean of its positive part plus $o(1)$, and likewise for its negative part. Each signed supremum of $D_-$ on the bump interval is therefore at least $|\widehat g(i\gamma_1)F^-_{Y(V)}(\rho_1)|/2+o(1)$. The squarefree sum without the parity twist is bounded, by (C), (NS) and the boundedness of $S(x)$ under RH. Including or excluding $m=1$ also costs $O(1)$. Taking half the sum and difference with $D_-$ isolates the two parity packets. As $V$ varies, $Y(V)$ covers all sufficiently large reals and $\log Y(V)\sim k\log V$. The uniform replacement of $S$ by $T$ completes (P).
+
+\section{A test using only products of two primes}
+There is a separate way to keep the short cofactor on its original logarithmic scale. Fix a nonnegative smooth function $\psi$ of positive integral supported in $[1/2,1]$, and set $M=D(\log(2X))^k$. Hold $M$ fixed as $x$ varies between $X$ and $X\log X$. Define
+\[
+ B_M(x)=\sum_{p,q\ne23\ {\rm primes}}
+     \frac{a_pa_q\log q}{\sqrt{pq}}\,\psi(p/M)\,g(\log(pq/x)).
+\]
+The support puts $p\asymp(\log X)^k$ and $q\asymp x/p$. These primes are distinct for large $X$, so $a_pa_q=a_{pq}$. Every selected $p$ belongs to the range where the original outer cutoff has weight one. For each of the two signs separately we have
+\[
+ \limsup_{X\to\infty}
+ \frac{\log\!\left(1+\sup_{X\le x\le X\log X}(\pm B_M(x))_+\right)}
+      {\log X}=\Theta_A-\tfrac12 .                                  \tag{B}
+\]
+Here $y_+=\max(y,0)$. In particular an upper bound $O_\delta(X^\delta)$ for every $\delta>0$ suffices. Such an estimate would yield the constant lower bound for the original $T$ by its RH equivalence. The two-prime sum uses its own smooth cofactor weight. Formula (B) is a detection criterion and gives no pointwise approximation of $T$ by this sum.
+
+\paragraph{The cofactor coefficient at a zero.}
+Let $\rho$ be any zero with $\Re\rho>1/2$ and put $P(s)=\sum_{p\ne23}a_p p^{-s}$ initially in $\Re s>1$. We claim that along an unbounded sequence of real $M$,
+\[
+ |D_M(\rho)|> M^{-1},\qquad D_M(s)=\sum_{p\ne23}a_p\psi(p/M)p^{-s}.
+\]
+Otherwise the Mellin transform in $M$ of $D_M(\rho)$ would be holomorphic in $\Re u>-1$. On the initial half-plane it equals $\widetilde\psi(u)P(\rho+u)$, where $\widetilde\psi(u)=\int\psi(v)v^u\,dv/v$ is entire and $\widetilde\psi(0)>0$. Dividing gives a meromorphic continuation of $P(\rho+u)$, holomorphic at zero. However $P'(s)-A'(s)/A(s)$ is holomorphic on $\Re s>1/2$ by absolute convergence of the differentiated prime-power tail, with the ramified factor included in the holomorphic term. At $u=0$ the derivative of the continuation would have a nonzero residue equal to the multiplicity of $\rho$. This is impossible. This argument applies even when other zeros lie farther to the right.
+
+\paragraph{Isolating the prime pair in $x$.} Write $w=\Theta_A-1/2$. Replacing the inner prime sum by $S(x/p)$ costs $O_g(1)$ per inner window before the outer weights: by Chebyshev the absolute square-prime contribution is $O_g(1)$ and the series for powers of order at least three converges absolutely with the normalization $n^{-1/2}$ at each prime power $n$. The full replacement therefore costs $O_g(M)$, harmless for (B). The compact explicit formula gives $S(y)\ll_g y^w$ for $y\ge2$, proving the upper exponent for both signs. It also gives for $v\asymp\log X$ the completed version of $B_M(e^v)$ as
+\[
+ -\sum_{\rho'}\widehat g(\rho'-1/2)D_M(\rho')e^{v(\rho'-1/2)}
+    +O(M^2e^{-v/2}).
+\]
+Here $\widehat g(z)=\int g(u)e^{zu}\,du$. The powers of $23$ contribute a bounded amount to each inner window. The zero sum is absolutely convergent, and $|D_M(\rho')|\ll M$ for every nontrivial zero.
+
+If $w>0$, take any displacement $b>0$ of a zero and select the least positive ordinate $\gamma$ on the line $\Re s=1/2+b$. For $0<d<b$, the positive probability measure in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_windows.tex}{companion-window note, fixed interval theorem}, supported on a fixed interval $[0,H]$, kills all zeros with displacement $>d$ except $\rho=1/2+b+i\gamma$ and its conjugate. Its transform at $\rho-1/2$ is nonzero. Integrating the preceding formula on forward translates of $v$ leaves a real sinusoid of amplitude $c_\rho |D_M(\rho)|e^{bv}$, with error $O(M e^{dv}+M^2e^{-v/2})$. The constant $c_\rho$ is positive since $\widehat g$ has no zero in the open right half-plane. Choose the sequence of $M$ in the preceding paragraph and solve $M=D(\log(2X))^k$ for $X$. A full period starting at $\log X$ gives both signs. Its translates by the support of the probability measure all lie in $[\log X,\log(X\log X)]$ for large $X$. Hence each signed supremum is at least a positive constant times $X^b/M$ on this sequence. Let $b$ approach $w$. When $w=0$, the upper estimate and the $1+$ in the logarithm give (B) directly.
+
+\end{document}
