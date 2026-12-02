@@ -22,9 +22,16 @@ The December 1 notes study the odd cubic class character at discriminant −23 a
 | [Twists and combined cofactors](output/level23_transfer.pdf) | Averaging away the quadratic twist, cancellation of the even–odd difference, and all quadratic Jensen tests. | A constant lower bound for the full signed cofactor sum. |
 | [Global jet index](output/level23_jet_index.pdf) | An ideal index with the exact binomial prime weights, an integer gcd, and an equivalent one-sided bound. | The upper bound at square-root precision for all indices. |
 | [Prime ranges and index oscillations](output/level23_index_bound.pdf) | Square-root control through $p \le n^{11/21}$ using Hu, unconditional oscillation of both signs, and a finite certificate through $10^7$. | The remaining large-prime sum at unbounded $n$. |
+| [CM jets and a finite zero count](output/level23_cm_jets_and_zeros.pdf) | Elliptic and quadratic Taylor lattices give the exact index away from eight explicit primes. All 4,143 positive zeros through height 2,048 are simple and on the line. | The global one-sided size bound, or a theorem covering every higher ordinate. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## Zeros through height 2,048 and the three-prime calculation
+
+For the discriminant −23 cubic class character, a rigorous argument-principle count finds **4,143 zeros with positive ordinate at most 2,048**, counting multiplicity. The same number of disjoint sign-change brackets on the critical line proves that all are simple and that the list is complete. Including conjugates gives 8,286 zeros. The brackets reproduce Ng’s earlier count of 1,736 through height 972.2. [Proof](output/level23_cm_jets_and_zeros.pdf) · [All brackets](output/level23_zeros_2048.json) · [Verifier](scripts/check_level23_zero_height.py) · [Ng, §4.3.5](https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf#page=77)
+
+At index 36 the determinant built from derivatives of orders 2, 36, and 72 on the three CM curves has valuations **0, 1, 0** at primes 41, 43, and 59. Using all entries in the Taylor substitution matrix of a class-dependent elliptic formal map, together with a quadratic binomial lattice, gives **3, 2, 0**. The note proves the resulting local index formula for every index away from eight explicit primes. The one-sided global size estimate remains open. [Formal-group calculation](scripts/check_level23_formal_jets.gp) · [Proof and theta comparisons](papers/level23_cm_jets_and_zeros.tex)
 
 ## The one-sided bound at discriminant −23
 
@@ -276,7 +283,7 @@ covolume estimate with a power-saving error.
 The absence of an auxiliary twist in the direct Landau criterion does not
 remove twists from the proposed arithmetic construction. At good primes,
 the latter naturally produces weights
-$\mathrm{tr}\,P(\mathrm{Frob}_p^r)(1-\eta(p)^r)$, corresponding to
+$\mathrm{tr}(P(\mathrm{Frob}_p^r))(1-\eta(p)^r)$, corresponding to
 $L(s,P)/L(s,P\otimes\eta)$. Applying that construction therefore still needs
 twist separation or denominator control, together with ramified corrections
 and exact centering. None of these transfer estimates is asserted as proved.

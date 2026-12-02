@@ -2,6 +2,14 @@
 
 Latest update, 1 December 2026.
 
+## CM theta derivatives and zero count
+
+The [CM and zero-count note](output/level23_cm_jets_and_zeros.pdf) gives both the all-order local proof and the contour and quadrature error estimates. Its PDF builds with `make cm-jets-pdf`.
+
+* `make cm-jets-check` runs the integral theta-derivative recurrence, the normalized sigma-jet and frame calculation, and exact formal composition over the cubic field. It needs Python 3.10 or later, `uv`, and PARI/GP with `polclass` data. The GP run checks the quadratic correction and elliptic denominator exponents separately at 41, 43, and 59, and a higher carry at 13.
+* `make zero-height-check` reruns the height-2,048 certificate and compares its JSON output with the published file. The reference computation used python-flint 0.9.0 with FLINT 3.6.0, one thread, and about 1.3 GiB. The full calculation was repeated and the output matched byte for byte. For a quick run use `uv run scripts/check_level23_zero_height.py --height 32 --grid 8`.
+* Each pair of integers in [the certificate](output/level23_zeros_2048.json) gives the endpoints of an open bracket after division by 64. The argument count and sign-change counts each give 4,143. At height 972.2 the file gives 1,736 brackets and none crossing the endpoint, as in Ng’s table. The computation reads no external zero data.
+
 ## Binomial index and prime-range estimates
 
 `make level23-check` runs five independent programs. It requires Python 3.10 or newer, `uv`, a C++17 compiler with signed 128-bit integers, and the MPFR and GMP development libraries. The three Arb scripts pin `python-flint==0.9.0`. `make level23-pdfs` builds all five December 1 PDFs with the repository’s LaTeX setup.
