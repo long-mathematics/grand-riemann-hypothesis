@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.92in,right=.92in,top=.87in,bottom=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{Two-prime cancellation}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={Two-prime cancellation at discriminant -23}}
+\allowdisplaybreaks[1]
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Two-prime cancellation at discriminant $-23$}\par\vspace{5pt}1 December 2026\end{center}
+
+Let $A(s)=L_{\mathbb Q(\sqrt{-23})}(s,\chi)$ for a nontrivial cubic class character. For an unramified prime $p$ write $a_p=\#\{u\bmod p:u^3-u-1=0\}-1$. For $g$ and $\psi$ as specified below put
+\[
+ B_M(x)=\sum_{p,q\ne23\ {\rm primes}}
+     \frac{a_pa_q\log q}{\sqrt{pq}}\,\psi(p/M)\,g(\log(pq/x)).
+\]
+The cofactor scale in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_packets.tex}{two-prime criterion (B)} is $M=M(X)=D(\log(2X))^k$ with $D>0$ fixed, $k>2$, and $X\le x\le X\log X$. Fix a nonzero nonnegative $C^\infty$ function $\psi$ supported on $[1/2,1]$. Write $B=(\log2)/2$. Take $g$ to be the compact probability density obtained by convolving the uniform densities on $[-h_j,h_j]$ for $h_j=Bj^{-k/2}/\zeta(k/2)$. Its bilateral Laplace transform has no zeros in the open right half-plane.
+
+We prove that combining the two prime variables saves a factor $\log M$ on the scale $x^{\Theta-1/2}$ allowed by the rightmost zeros. The separate large-prime splitting classes each have excursions of both signs of order $X^{1/2-o(1)}$ along sequences. The cubic character table also gives an equivalent one-sided estimate for a positive count involving only primes represented by $u^2+uv+6v^2$. For an explicit family of smooth cofactor weights an interval calculation gives $|B_M(x)|<5.963$ throughout $64\le\log(2X)\le96$. The exponent $\Theta-1/2$ in the bound at unbounded $X$ is still undetermined.
+
+For comparison, \href{https://arxiv.org/abs/0908.0093}{Ford and Sneed} studied races between semiprimes in rational progressions under Dirichlet zero and linear-independence hypotheses. Here the prime factors have separate prescribed scales and cubic traces. Neither independence of zero ordinates nor any form of RH is used in the double explicit formula.
+
+\section{A two-prime explicit formula with a logarithmic saving}
+Let $G(z)=\int g(u)e^{zu}\,du$ and
+$\Psi(z)=\int_0^\infty\psi(t)t^z\,dt/t$, so $G(0)=1$.
+Put $L=\log M$, $Q=x/M$, $\Theta=\sup_\rho\Re\rho$ and
+$w=\Theta-1/2$. Use the distinct nontrivial zeros of $A$ with
+weights $n_\rho$ equal to their multiplicities. Adjoin the point
+$\rho=1/2$ with weight $1/2$ and write $\mathcal Z$ for this
+augmented list. Positivity of the real completed eta integral
+excludes a central zero. The added weight arises independently in
+each prime variable from the Frobenius square. Uniformly as
+$M\to\infty$ and $Q\to\infty$, with arbitrary relative sizes (the defining sum then also permits $p=q$),
+\begin{align*}
+ L B_M(x)={}&\sum_{\rho,\eta\in\mathcal Z}
+ n_\rho n_\eta\,G(\rho-1/2)\Psi(\eta-\rho)
+        Q^{\rho-1/2} M^{\eta-1/2} \\
+ &+O\!\left(x^w\big(L^{-1}+e^{-c\sqrt{\log Q}}\big)\right).       \tag{A}
+\end{align*}
+The constants depend on the two fixed test functions and the field.
+In particular $|B_M(x)|\ll x^w/\log M$. This bound has no
+$\varepsilon$ in the exponent. In the original logarithmic cofactor
+range it saves a factor of order $\log\log X$ on the scale $x^w$.
+
+For instance, \href{https://hexagonmath.org/2611.00741v1}{Liu's stated half-plane} gives $w<0.373332637445906$ for this character. Its use here is confined to this numerical specialization.
+
+\paragraph{A single window.}
+For a smooth $f$ supported on a fixed compact interval write
+$\widehat f(z)=\int f(u)e^{zu}\,du$, and let
+\[
+  J_f(y)=\sum_{p\ne23}\frac{a_p\log p}{\sqrt p} f(\log(p/y)).
+\]
+The one-prime explicit formula gives
+\[
+  J_f(y)=-\sum_{\eta\in\mathcal Z}
+       n_\eta\widehat f(\eta-1/2)y^{\eta-1/2}
+       +O(\|f\|_{C^r}e^{-c\sqrt{\log y}}) .                \tag{1}
+\]
+Here $r$ can be chosen as a fixed sufficiently large integer, and the
+constants can be chosen uniformly over $f$ on the fixed support.
+Indeed on shifting the logarithmic-derivative contour past the
+critical strip the trivial zero at zero contributes
+$O(\|f\|_{C^r}y^{-1/2})$. The line $\Re s=-1/2$ is smaller by the
+functional equation and Fourier decay. For the prime squares the
+trace of squared Frobenius is $2,2,-1$ on the three classes of
+sizes $1,3,2$. Effective fixed-field Chebotarev, followed by partial
+summation with $\log p$ in the prime measure and $1/p$ in the test, gives the contribution
+$\frac12\widehat f(0)+O(\|f\|_{C^1}e^{-c\sqrt{\log y}})$.
+Equivalently the main integral is $\int f(2\log u-\log y)du/u$.
+Cubes and higher powers contribute
+$O(\|f\|_\infty y^{-1/6}\log^2(2y))$, by counting
+$O(y^{1/3}\log(2y))$ prime powers on the support. The ramified
+correction is $O(\|f\|_\infty y^{-1/2}\log(2y))$.
+The same estimates hold for each fixed logarithmic derivative of the
+remainder in (1), using the test $(-1)^jf^{(j)}$, whenever the
+corresponding higher seminorms are bounded. Since
+$\sum_\eta n_\eta(1+|\Im\eta|)^{-3}<\infty$, (1) implies
+$|J_f(y)|\ll\|f\|_{C^r}y^w$.
+
+For $s=\sigma+i\tau$ with $0\le\sigma\le1$, put
+\[
+ D_M(s)=\sum_{p\ne23} a_p\psi(p/M)p^{-s},\qquad
+ f_{s,L}(u)=\frac{\psi(e^u)e^{(1/2-s)u}}{1+u/L}
+\]
+on the support and extend the test by zero. Then $L D_M(s)=M^{1/2-s}J_{f_{s,L}}(M)$.
+Dropping the factor $(1+u/L)^{-1}$ in $f_{s,L}$ changes its
+$C^r$ seminorm by $O((1+|\tau|)^r/L)$ for large $L$.
+Applying (1) to the simpler test, including the square contribution,
+therefore gives
+\[
+ L D_M(s)=-\sum_{\eta\in\mathcal Z} n_\eta\Psi(\eta-s)M^{\eta-s}
+       +O\!\left((1+|\tau|)^r M^{\Theta-\sigma}/L\right).           \tag{2}
+\]
+This estimate is uniform in $s$ on the stated strip.
+
+Apply (1) first to the $q$ window with $y=x/p$ and $f=g$.
+The zero contribution to $B_M$ involves $D_M(\rho)$. Inserting
+(2) there gives the double sum in (A) and an error
+$O(x^w/L^2)$, by rapid decay of $G$ and $Q\ge1$.
+For the remaining error let $E(y)$ be the one-prime remainder in
+(1) at $g$. Apply the bound for $J_f(M)$ with
+$f(u)=\psi(e^u)E(Qe^{-u})/(1+u/L)$. Its $C^r$ seminorm is
+$O(e^{-c'\sqrt{\log Q}})$ by the derivative bounds. This costs
+$O(M^w e^{-c'\sqrt{\log Q}}/L)$ in $B_M$, which proves (A).
+All exchanges of sums are justified by the local zero count:
+$G(\rho-1/2)$ decreases faster than any power of $|\Im\rho|$,
+and $\Psi(\eta-\rho)$ decreases faster than any power of
+$|\Im\eta-\Im\rho|$, uniformly on the real strips involved.
+
+\section{The zeros on the rightmost line}
+Let $\mathcal E$ consist of the points in $\mathcal Z$ on
+$\Re s=\Theta$, with ordinates denoted $\gamma$ and their inherited
+weights denoted $n_\gamma$. Define
+\[
+ H(u,v)=\sum_{\gamma,\lambda\in\Im\mathcal E}
+   n_\gamma n_\lambda G(w+i\gamma)\Psi(i(\lambda-\gamma))
+                       e^{i\gamma u+i\lambda v}.
+\]
+The absolutely convergent series is real and uniformly almost
+periodic. Dividing (A) by $x^w$ gives
+\[
+   \frac{\log M}{x^w}B_M(x)=H(\log(x/M),\log M)+o(1)
+   \quad\bigl(\min(M,x/M)\to\infty\bigr).                         \tag{3}
+\]
+Each term off the rightmost line decays by the factor
+$Q^{\Re\rho-\Theta}M^{\Re\eta-\Theta}$, so dominated convergence is
+enough, even if there is no gap to the other zeros.
+
+For $M=D(\log(2X))^k$, the extrema of $H$ on the closure of its
+translates give the exact signed upper limits of the left side of
+(3), already along $x=X$. To verify this statement, set $v=\log X$
+and $L(v)=\log D+k\log(v+\log2)$. On the two-coordinate phase group,
+every nonconstant Fourier character restricts to
+$e^{i\alpha v+i(\beta-\alpha)L(v)}$ with
+$(\alpha,\beta)\ne(0,0)$. Its mean on $v_0\le v\le V$ with
+measure $(dv/v)/\log(V/v_0)$ tends to zero. For $\alpha\ne0$,
+integrate $e^{i\alpha v}$ by parts; the derivative of the remaining
+factor including $1/v$ is $O_{\alpha,\beta}(v^{-2})$.
+For $\alpha=0$ and $\beta\ne0$, replace $dv/v$ by
+$dv/(v+\log2)$ with bounded total error and integrate the complex
+power. The Fourier-character criterion for Haar equidistribution,
+first on each finite collection of ordinates and then by uniform
+approximation, proves the claim. The group in each coordinate is
+the closure of all its ordinate phases, so its Haar measure has full
+support.
+
+If $w>0$ is attained, the mean of $H$ is zero since no zero is real.
+The coefficient at $(\gamma,\gamma)$ has modulus
+$n_\gamma^2|G(w+i\gamma)|\Psi(0)>0$ for each ordinate on that
+line: the box-product transform has no zero in the open right
+half-plane. For a real continuous function on a compact group its
+nonconstant Fourier coefficients have modulus at most both
+$\sup H-\int H$ and $\int H-\inf H$, by integrating the corresponding
+nonnegative differences. Thus both signs have excursions of order
+$x^w/\log M$ along $x=X$. If $w$ is unattained, (3) gives
+$o(x^w/\log M)$ uniformly when both scales grow.
+
+Under RH for $A$, $w=0$ and the mean of $H$ is $\Psi(0)/4$.
+In particular this is the limiting $dv/v$ mean of
+$L(v)B_{M(e^v)}(e^v)$. The first certified simple ordinate
+$\gamma_1\in[327/64,328/64]$ gives
+$G(i\gamma_1)>0.55$ for every permitted box sequence.
+Indeed $\log(\sin t/t)$ is concave for $0<t<\pi$ with value zero at
+zero, so $\prod_j\operatorname{sinc}(\gamma_1 h_j)\ge
+\operatorname{sinc}(\gamma_1 B)>0.55$. The same Fourier-coefficient
+bound at $(\gamma_1,\gamma_1)$ gives
+\[
+ \limsup_{X\to\infty}(\log M)B_M(X)>0.80\Psi(0),
+ \qquad
+ \liminf_{X\to\infty}(\log M)B_M(X)<-0.30\Psi(0).
+\]
+Thus the conditional upper estimate $O(1/\log M)$ has the correct
+order for both signs. These constants come from one spectral
+coefficient and need not be the extrema themselves.
+
+\section{What the two large-prime splitting classes cancel}
+Write $B_I$ and $B_C$ for the contributions to the stated two-prime sum from completely split and three-cycle $q$, respectively, keeping the full signed sum over $p$ in each. Their density terms do not vanish separately after the full $p$ sum. Uniformly for $X\le x\le X\log X$,
+\begin{align*}
+ B_I(x)&=\tfrac13 G(1/2)\sqrt{x}\,D_M(1)
+       +O(\sqrt{x} e^{-c\sqrt{\log X}}/\log M),\\
+ B_C(x)&=-\tfrac13 G(1/2)\sqrt{x}\,D_M(1)
+       +O(\sqrt{x} e^{-c\sqrt{\log X}}/\log M).
+\end{align*}
+Here $D_M(s)=\sum_{p\ne23}a_p\psi(p/M)p^{-s}$. Apply the fixed-field effective Chebotarev theorem to $q$ at scale $x/p$, then sum $|a_p|/p$ on the cofactor block. The possible fixed exceptional zero is absorbed in the stated error. The coefficients are $2\cdot(1/6)$ and $-1\cdot(1/3)$. Transpositions contribute exactly zero. Consequently the positive and negative parts of each of $B_I(X),B_C(X)$ separately have exponent $1/2$ in $X$ in the limsup, even with no supremum over nearby centers. More precisely, with $\log 0=-\infty$,
+\[
+ \limsup_{X\to\infty}\frac{\log\big((\pm B_J(X)/\sqrt X)_+\big)}{\log M}
+     =\Theta-1,\qquad J\in\{I,C\}.
+\]
+All four assertions allow every nonzero nonnegative smooth $\psi$ supported in $[1/2,1]$.
+
+For the upper bound use $\sum_{p\le v}a_p\log p\ll_\eta v^{\Theta+\eta}$, from the usual truncated Perron shift a fixed distance to the right of the zeros, and partial summation (if $\Theta=1$ the elementary bound suffices). The Mellin transform in $M$ of $D_M(1)$ is $\Psi(z)P(1+z)$, $P(s)=\sum_{p\ne23}a_p p^{-s}$, up to an entire lower-end term if integration starts at $1$. In $\Re s>1/2$, $P(s)=\log A(s)$ plus a holomorphic function locally away from the zeros, since the prime-power tail and the omitted ramified factor are holomorphic there. There is no real singularity in that region, by positivity of the eta Mellin integral. If $\Theta>1/2$ and either signed $D_M(1)$ is eventually bounded above by $O(M^r)$ with $-1/2<r<\Theta-1$, Landau applied to the nonnegative difference excludes any singularity to the right of $r$. Yet at any zero $\rho$ with $\Re\rho>1+r$ there is a logarithmic branch point. A finite-order zero of the entire nonzero $\Psi$ cannot remove that branch point. This proves both lower bounds off RH.
+
+For the remaining case assume RH for $A$, and put $f(u)=e^{-u/2}\psi(e^u)$, $F=\int f=\Psi(-1/2)>0$. The following real uniformly almost-periodic series has mean $-F/2$:
+\[
+ H(v)=-\sum_{\rho=1/2+i\gamma}\Psi(-1/2+i\gamma)e^{i\gamma v}-F/2.
+\]
+One has $\sqrt M\log M\,D_M(1)=H(\log M)+o(1)$. To verify it, use the compact prime-power explicit formula with $f_M(u)=f(u)\log M/(\log M+u)$ on its support. This tends to $f$ in every fixed $C^j$ norm with error $O_j(1/\log M)$, so its absolutely convergent zero sum has the same uniform error. The square-prime coefficient has Frobenius mean one; partial summation gives square-prime contribution $F/2+o(1)$. Higher powers and ramification contribute $o(1)$. There is no central zero.
+
+There is also an explicit positive excursion for every admissible $\psi$. Evaluate the same \emph{completed} explicit formula, now with $f$ exactly, at a fixed $m_0>2$. Its support has $n\in[m_0/2,m_0]$. Moving the contour arbitrarily far left is justified for $m_0>2$ by smoothness and $m_0/2>1$, and gives
+\[
+ H(\log m_0)=
+   \sum_n\frac{\Lambda_A(n)}{\sqrt n} f(\log(n/m_0))
+   +\sum_{j\ge0}m_0^{-j-1/2}\Psi(-j-1)-F/2 .
+\]
+For $m_0\downarrow2$, the finite arithmetic sum tends to zero since only $n=2$ is possible and $\psi(1)=0$. On the support $r\le1$ and $\psi\ge0$, so $\Psi(-j-1)\ge F$ and the trivial-zero sum is at least $F\sqrt{m_0}/(m_0-1)$. Almost periodic recurrence and the mean now yield
+\[
+ \limsup_{M\to\infty}\sqrt M\log M\,D_M(1)\ge(\sqrt2-1/2)F,
+ \qquad \liminf_{M\to\infty}\sqrt M\log M\,D_M(1)\le-F/2 .
+\]
+This proves the lower exponents also on RH. In each case $M=D(\log(2X))^k$ ranges continuously over every sufficiently large value, and the Chebotarev error is smaller than every fixed power of $M^{-1}$ after division by $\sqrt x$.
+
+\paragraph{The cost of an upper comparison by residue classes.}
+Even if the cubic class of $p$ is given, replacing the $q$-trace by a pointwise upper bound from a rational congruence loses a main term. Allow an arbitrary real function $F_p$ of the reduced residue of $q$ modulo a positive integer $d_p$, depending on $p$ and even on $X$. Suppose $F_p(q\bmod d_p)\ge a_pa_q$ for all but finitely many primes $q$ coprime to $23d_p$, and assume $d_p$ is smaller than the least $q$ in the window (in particular any fixed power of $\log X$ is allowed). If a residue occurs for a $q$ split in $K=\mathbb Q(\sqrt{-23})$, both the identity and three-cycles occur for infinitely many primes in that residue. Indeed the intersection of the cubic splitting field with $\mathbb Q(\zeta_{d_p})$ is $\mathbb Q$ or $K$, as $S_3^{\rm ab}=C_2$. The Frobenius elements agree on the intersection, so Chebotarev in the compositum yields both classes. Any observed inert prime has trace zero. Hence a universal pointwise lower bound on any such majorant is $4$ for $a_p=2$ and split $q$, $1$ for $a_p=-1$ and split $q$, and zero otherwise. This minimal majorant is attained by a function of $a_p$ and $q\bmod23$. If a residue occurs in both halves the stronger split lower bound still applies there. Summing with the nonnegative weights from $B_M$ gives the sharp lower cost
+\[
+    \big(\tfrac12 G(1/2)\Psi(0)+o(1)\big)\frac{\sqrt{x}}{\log M}.
+\]
+In fact the expected cofactor weight is $4/6+1/3=1$; the large-prime split density is $1/2$. These asymptotics need only fixed-field estimates for $p$ and $q$, since the lower envelope is independent of $d_p$. The optimal lower comparison costs the same magnitude with negative sign: its values on split $q$ are $-2$ for either nonzero $a_p$ and it is zero otherwise. These obstructions apply only to pointwise rational-congruence comparisons. Signed averages or estimates specific to the height of a prime window are different hypotheses.
+
+The same sharp cost applies with the Frobenius conjugacy class in any finite compositum $E_p$ of normal closures of totally real and CM fields in place of a rational residue. Assume the contributing $q$ are unramified in $E_p$, or discard a set of negligible weight for this envelope. Complex conjugation is central in each normal closure and hence in their compositum. Its restriction would be central in any common Galois quotient. The transposition in $S_3$ is noncentral, so $E_p$ intersects the cubic splitting field in at most $K$. Chebotarev in the fibre product again puts both types over each observed Frobenius class coming from a split $q$. The field $K$ already attains the lower envelope. This extension concerns majorants required to hold for almost all primes at fixed $p,E_p$.
+
+For residue information there is even a version allowing the upper comparison to be required \emph{only inside the current large-prime window}. Take $Q=x/p$ and $d_p\le Q^{1/8-\eta}$, for fixed $0<\eta<1/8$. Using \href{https://hexagonmath.org/2610.00216v2}{Hu's stated half-plane}, every reduced residue compatible with splitting in $K$ occurs with both $q$-types already in a fixed subinterval of that window on which $g>0$. To see this enlarge the modulus to $d=\mathrm{lcm}(23,d_p)$ and choose a nonnegative smooth bump $J(q/Q)$ there. The class indicators at good primes are $(1+\epsilon_q+2a_q)/6$ and $(1+\epsilon_q-a_q)/3$. Twisting these expansions by Dirichlet characters modulo $d$ and using orthogonality gives in any split residue $r$ the main terms $Q\int J/(3\varphi(d))$ and $2Q\int J/(3\varphi(d))$, respectively, for the $\log q$ sums. The error in each is $O_{\eta,J}(Q^{7/8+\eta/2}\log^2(2dQ))$. Indeed the degree-one twists and the dihedral degree-two twists have conductor $O(23d^2)$, with degree-two holomorphy and the functional equation also given by Hecke induction. Away from the principal pole their logarithmic derivatives on $\Re s=7/8+\eta/2$ are $O_\eta(\log^2(2d(2+|\Im s|)))$, by the zero-free margin and the fixed-degree local partial fractions. Mellin inversion of the bump treats the principal pole explicitly. Omitting ramified Euler factors costs $O(\log(2dQ)\log(2d))$ and omitting higher powers $O(\sqrt Q\log^2(2Q))$. The main terms dominate uniformly. Every inert residue has a prime in the same subinterval by the corresponding degree-one estimate. Thus even locally chosen majorants based on $q\bmod d_p$, for example on $q\bmod p$, incur the same sharp loss. No target RH is used for this windowwise conclusion.
+
+\paragraph{A single large-prime class after explicit centering.}
+One may test the desired upper bound using only completely split $q$, provided the cofactor fluctuation is subtracted explicitly. Indeed write $J_M(x)$ for the same sum as $B_M$ with $a_q$ replaced by $1+\epsilon_q$, where $\epsilon=\epsilon_{-23}$. The character table gives the exact equalities
+\[
+ B_I=\tfrac23 B_M+\tfrac13 J_M,\qquad
+ B_C=\tfrac13 B_M-\tfrac13 J_M .
+\]
+Under RH for $\zeta$ and $L(s,\epsilon)$, their compact explicit formulas on the $q$-scale give
+\[
+ J_M(x)=G(1/2)\sqrt x\,D_M(1)+O_{g,\psi}(\sqrt M/\log M).
+\]
+For each $p$, the pole of $\zeta$ supplies the displayed main term before summation, all critical-line zero terms of either abelian function have uniformly bounded absolute sum, and the prime powers of order at least two cost $O_g(1)$ by Chebyshev. Summing $|a_p|\psi(p/M)/\sqrt p$ costs $O_\psi(\sqrt M/\log M)$. Thus the correctly centered $B_I$ and $B_C$ each give the original one-sided subpower test, up to the indicated positive multiplier. The subtracted main term depends on the actual cofactor primes. Subtracting its zero formal Chebotarev mean would leave the excursions proved above.
+
+There is a sharper error in the last identity when the signed cofactor is retained. Let $V(y)$ be the sum of the large-prime abelian windows after subtracting $G(1/2)\sqrt y$. Under the same two abelian RH inputs, $V$ and every fixed logarithmic derivative of $V$ are bounded at $y\ge2$. Indeed the compact formula for a derivative uses $(-1)^j g^{(j)}$, with the corresponding differentiated pole subtracted; higher powers are bounded by Chebyshev on a fixed window. Apply the single-window estimate (1) at scale $M$ with test $\psi(e^t)V(Qe^{-t})/(1+t/\log M)$. Its required seminorms are bounded uniformly for $Q=x/M\to\infty$. The error in $J_M(x)$ is thus $O(M^w/\log M)$ without assuming RH for $A$. At the original cofactor scale the centered contrast $B_I-2B_C-G(1/2)\sqrt x D_M(1)$ consequently satisfies the subpower estimate. The remaining signed combination is $B_I+B_C$.
+
+\section{What an off-line zero forces across the cofactor scales}
+Let $M(Y)=D(\log(2Y))^k$ throughout this section. Suppose $\rho=1/2+b+i\gamma$ is a zero with $b>0$. For a given $b$ select the least positive ordinate on that vertical line. There are fixed $A_0,K_0>1$ and $c>0$, depending on this zero and the tests, such that for either sign and every sufficiently large $X$,
+\begin{equation}
+ \int_X^{X^{A_0}}\frac{dY}{Y\log(2Y)}
+ \frac1{Y^b}\int_Y^{K_0Y}(\pm B_{M(Y)}(x))_+\frac{dx}{x}
+       \ \ge\ \frac{c}{\log\log X}.                              \tag{D}
+\end{equation}
+This applies even if there is no zero on $\Re s=\Theta$. In particular some $Y$ in each such range has a signed excursion $\gg Y^b/\log\log X$ at a center in $[Y,K_0Y]$, with $M(Y)$ held fixed over the inner integral.
+
+\paragraph{The cofactor multiplier on every multiplicative interval of scales.}
+Write $f(v)=\psi(e^v)$ and let $f*f$ denote convolution on the real line. For $U\in\mathbb R$ put
+\begin{align*}
+ F(U)&=\sum_{p\ne23}a_p(\log p)p^{-\rho}(f*f)(\log p-U),\\
+ F(U)&=\int (U+2h)f(h)D_{\exp(U+h)}(\rho)\,dh.                 \tag{4}
+\end{align*}
+The second line is exact: in the convolution at $t=\log p-U$, symmetry about $h=t/2$ makes the average of $2h$ equal to $t$. This identity allows the explicit formula for logarithmically weighted primes to bound the original cofactor sum. With the unaugmented zeros $\eta$ of $A$, multiplicities $m_\eta$, that formula gives
+\[
+ F(U)=-\sum_{\eta}m_\eta\Psi(\eta-\rho)^2e^{(\eta-\rho)U}
+                  +O_\rho((1+U)^2e^{-bU}) .
+\]
+For instance, apply (1) with the test $(f*f)(h)e^{(1/2-\rho)h}$ and multiply by $e^{(1/2-\rho)U}$. The added square term has size $O_\rho(e^{-bU})$.
+
+Take $d=b/2$. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_windows.tex}{fixed-interval theorem for the companion sum} supplies a bounded nonnegative probability density $\mu$ of fixed support $[0,H]$. Its transform $\int e^{zu}\,d\mu(u)$ vanishes at the displaced zeros $z=\eta-1/2$, $\Re z>d$, except at the chosen conjugate pair, where it is nonzero. For completeness, \href{https://arxiv.org/abs/2411.18492}{Rezvyakova's Lemma~2} implies $\sum_{\Re z>d,\,\Im z>0}1/\Im z<\infty$. For every unwanted pair $z'=d'+it'$ convolve positive masses on $0$ and $\pi/t'$ in ratio $1:e^{-d'\pi/t'}$. Only ordinates larger than $\gamma$ occur on the selected vertical line, so no factor vanishes at $b+i\gamma$. The summable widths ensure that the product stays nonzero there and has bounded support. A final narrow positive smooth convolution gives the bounded density.
+
+Average $F(U+u)$ against the complex measure $d\nu=(e^{(\rho-1/2)u}d\mu(u))*d\lambda(u)$, where $\lambda$ is the uniform probability on $[0,\pi/\gamma]$. The tilt suppresses every unwanted zero with $\Re\eta>1/2+d$. The uniform factor kills the conjugate exponent $-2i\gamma$ and has mass one at the target exponent zero. The remaining sum is $O(e^{-(b-d)U})$ by rapid Fourier decay, leaving the nonzero constant $-m_\rho\Psi(0)^2\int e^{(\rho-1/2)u}d\mu(u)$. By (4), bounded support and total variation of $\nu$, and $\|f\|_\infty<\infty$, this implies for all large $M_0$ and a fixed $C>1$ that
+\[
+ \int_{M_0}^{C M_0}|D_M(\rho)|\,\frac{dM}{M}\gg_\rho \frac1{\log M_0}.
+                                                                    \tag{5}
+\]
+Indeed take $U=\log M_0+\log 2$ to keep $\exp(U+h+u)\ge M_0$ on the support. Bounding the iterated integral by $O(U)$ times the integral of $|D|$ over this fixed logarithmic width gives (5).
+
+\paragraph{Returning to the large prime.}
+Fix $M=M(Y)$ and apply the same \emph{positive} measure $\mu$ in $\log x$ to $B_M(x)$. Formula (1) in $q$ isolates a sinusoid of frequency $\gamma$ with amplitude $c_\rho |D_M(\rho)|x^b$: the square term, the remaining zeros, and the explicit-formula error contribute $O(Mx^d)$, uniformly for $x\asymp Y$. Indeed $|D_M(s)|\ll M$ on the critical strip; the zero sum with $G$ converges absolutely there. Here $c_\rho>0$ because $G(\rho-1/2)\ne0$. Both extrema occur within a period in $\log x$. Positivity and the bounded density give constants $K_0,C_1,c_1>0$ such that
+\[
+ Y^{-b}\int_Y^{K_0Y}(\pm B_M(x))_+\frac{dx}{x}
+       \ge c_1 |D_M(\rho)|-C_1 M Y^{d-b}.
+\]
+Integrate over $M_0\le M(Y)\le CM_0$, starting with $M_0=M(X)$. We have $dM/M=k\,dY/(Y\log(2Y))$ and $Y\le X^{A_0}$ for a fixed $A_0>C^{1/k}$. Now (5) gives (D). The bound from (A) controls the opposite direction. For example, if $a(X)\to\infty$, then for each sign
+\[
+ \lim_{X\to\infty}\;
+ \sup_{\substack{X\le Y\le X^{a(X)}\\Y\le x\le Y\log Y}}
+ \frac{\log(1+(\pm B_{M(Y)}(x))_+)}{\log Y}=w.
+\]
+Thus a subpower upper bound on arbitrarily distant stretches of this kind also detects RH.
+
+\section{A positive count on a single quadratic form}
+There is a version of the test in which both primes must be represented by $Q_0(u,v)=u^2+uv+6v^2$. For $r\ne23$ write $I(r)$ for the indicator that $r$ splits completely in the splitting field of $X^3-X-1$. This equals the indicator of representation of $r$ by $Q_0$: a split prime of the quadratic field splits in its Hilbert class field precisely when its prime ideal is principal, and $Q_0$ is the principal norm form. Inert primes cannot be represented. See \href{https://www.math.mcgill.ca/goren/SeminarOnCohomology/Serre.pdf}{Serre, \emph{On a theorem of Jordan}, Section 5.3} and the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_prime_bound.tex}{norm-form computation}.
+Let
+\begin{align*}
+ N_{II}(x;M)&=\sum_{p,q\ne23}
+ I(p)I(q)\frac{\log q}{\sqrt{pq}}\psi(p/M)g(\log(pq/x)),\\
+ E_I(M)&=\sum_{p\ne23}I(p)\psi(p/M)/p,\qquad
+ R_{II}(x;M)=N_{II}(x;M)-\tfrac16G(1/2)\sqrt x\,E_I(M),
+\end{align*}
+with sums over primes. Assume RH for $\zeta$ and $L(s,\epsilon_{-23})$. For every admissible $\psi$ and each sign,
+\[
+ \lim_{X\to\infty}
+ \frac{\log(1+\sup_{X\le x\le X\log X}(\pm R_{II}(x;M(X)))_+)}
+      {\log X}=\Theta-1/2 .                                         \tag{I}
+\]
+The ordinary limit is part of this statement. In particular, an upper bound $N_{II}\le G(1/2)\sqrt{x}\,E_I(M)/6+O_\delta(X^\delta)$ for all $\delta>0$ gives the desired lower bound for $T$. The one-sided input concerns a positive count and an explicit finite sum over the smaller primes. It still requires accuracy $X^{o(1)}$ in the excess count.
+
+\paragraph{Proof.}
+The exact identity $6I(q)=1+\epsilon_{-23}(q)+2a_q$ gives
+\[
+  R_{II}(x;M)=\tfrac13 B_{I,*}(x;M)+O(\sqrt M/\log M),
+\]
+where $B_{I,*}$ replaces $a_p$ in $B_M$ by $I(p)$ and retains $a_q$. In fact, on the large-prime side the compact explicit formulas for the two abelian functions give the pole main term and $O(1)$ for each $p$ under the stated \href{https://math.mit.edu/~drew/grh/}{Dirichlet zero input}. Their zero sums converge absolutely. Higher powers on the compact window cost $O(1)$ by Chebyshev. Summing the errors over $p$ proves the claim. The upper exponent in (I) follows from (1) and the polylogarithmic number of cofactors.
+
+If there is a zero $\rho=\beta+i\gamma$ with $b=\beta-1/2>0$, select the least positive ordinate on this vertical line, as in (D). Let $j$ be the finite vanishing order of $\Psi$ at $1-\rho$ (possibly zero). For this fixed zero, effective fixed-field Chebotarev at the cofactor primes yields
+\[
+ \sum_{p\ne23} I(p)\psi(p/M)p^{-\rho}
+ \sim \frac{(-1)^j\Psi^{(j)}(1-\rho)}6
+            \frac{M^{1-\rho}}{(\log M)^{j+1}} .                       \tag{6}
+\]
+Indeed the prime density integral has integrand $\psi(r)r^{-\rho}/(\log M+\log r)$ on $1/2\le r\le1$ and prefactor $M^{1-\rho}/6$. Expand its denominator to order $j$; the Chebotarev remainder by partial summation is smaller than each fixed inverse power of $\log M$ relative to $M^{1-\beta}$. Thus (6) holds at every sufficiently large $M$. The positive averaging argument in $q$ from (D) applies to $B_{I,*}$ with this multiplier. Its signed extrema on $[X,K_0 X]$ are at least $c_\rho X^b M^{1-\beta}/(\log M)^{j+1}$ for all large $X$, since the other terms cost $O(MX^{b/2})$. The polylogarithmic abelian error is absorbed. Taking the supremum over actual displacements gives the lower exponent in (I). For $w=0$ the upper estimate suffices. This argument shows precisely how rational and quadratic RH reduce the allowable large-prime classes, and the remaining nonabelian estimate on $Q_0$.
+
+\section{A uniform finite two-prime bound using the actual splitting signs}
+Take $k=5/2$, $D=1$ and the compact window $g$ of (B), so its uniform box half widths are $h_j=h_1j^{-5/4}$ with $h_1=B/\zeta(5/4)$ and $B=(\log 2)/2$. Set $a=1/4$. Let $\kappa$ be any smooth probability density supported on $[-1/100,1/100]$, and take
+\[
+ \psi(e^u)=\int (1-|u+1/3-v|/a)_+\kappa(v)\,dv .
+\]
+This is a nonnegative smooth weight supported strictly inside $[1/2,1]$, with $\int\psi(r)\,dr/r=1/4$ and maximum at most one. Uniformly over these densities and all real centers in the indicated range,
+\[
+ |B_M(x)|<5.963,\qquad 64\le\log(2X)\le96,\quad
+ M=(\log(2X))^{5/2},\quad X\le x\le X\log X .                 \tag{F}
+\]
+For the weight $4\psi$ normalized to unit logarithmic integral the bound is $23.852$.
+All approximations in the certificate enclose the whole interval of centers. The proof uses the existing 4,143 level-23 zero brackets and finite height verifications for two Dirichlet functions.
+
+\paragraph{The signed cofactor transform.}
+It suffices to work with the unsmoothed tent with center
+$u_c=\log M-1/3+v$ in the variable $\log p$, for each $|v|\le1/100$, since the final smoothing is a positive average. Write $w_p=(1-|\log p-u_c|/a)_+$ and let $G(z)=\int g(u)e^{zu}\,du$. Replacing the inner prime window by its completion $S_A(x/p)$ gives a contribution from the certified critical-line zeros bounded in absolute value by
+\[
+ \sum_{0<\gamma\le2048}2|G(i\gamma)|
+ \left|\sum_p w_p\,a_pp^{-1/2-i\gamma}\right|<5.516.
+\]
+The unsigned mass $P_*=\sup_{u_c}\sum_p w_p|a_p|/\sqrt p$ is below $3.782$, whereas the signed mass at zero frequency is below $0.096$ in absolute value. Applying the unsigned mass before computing the cofactor transform gives a low-zero majorant of about $127.414$ using the same brackets.
+
+Here are the details of the finite computation. All possible primes lie between $17{,}000$ and $85{,}000$. Sieve this range, use the quadratic symbol $(p/23)$ to discard the transpositions, and distinguish the other two classes by testing $Z^p=Z$ in $\mathbb F_p[Z]/(Z^3-Z-1)$. On the completely split class put $a_p=2$ and on the three-cycle class put $a_p=-1$. The verifier also recovers every trace independently as half the difference of the representation numbers of $u^2+uv+6v^2$ and $2u^2+uv+3v^2$. Evaluate the complex coefficients at the midpoint $\gamma_0$ of each certified root bracket up to height $150$. Removing a common phase gives log frequencies $\log(p/40000)$. Replacing $\gamma_0$ by an ordinate within radius $r$ changes the modulus of the sum by at most $rP_*/4$: rephase instead at $u_c$ and use $|\log p-u_c|\le1/4$ on the support. Bound each $|G(i\gamma)|$ by the product of the first $56$ absolute sinc bounds over its entire bracket; the remaining factors have absolute value at most one. For ordinates from $150$ through $2048$ the full short-prime norm $P_*$ suffices.
+
+For the continuous maximum in $u_c$, round frequencies $\log(p/40000)$ and both components of $a_pp^{-1/2}\exp(i\gamma_0\log(p/40000))$ to a grid of step $2^{-36}$. Each error is below twice the step by interval verification. The total additive error per cofactor sum is less than $10^{-6}$: the tent is $4$-Lipschitz and the complex coefficient error is at most four steps. Between consecutive knots of the resulting tents the complex sum is affine in $u_c$. Its modulus is convex, as is any positive combination of these moduli. One integer sweep over all knots and the two endpoints therefore suffices for the maximum. The numerical verifier upper bounds the modulus at a knot by an integer square root rounded upward. The high-zero and trivial-zero estimates for $S_A$, using only the classical strip, cost under $0.069$ and $3\cdot10^{-11}$, respectively. Indeed the tail coefficient is at most $4.879\cdot10^{-22}y^{1/2}$ at the inner argument $y=x/p$, by the 56-factor and centered Hadamard bounds in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_windows.tex}{companion-window note}. Throughout this calculation
+\[
+ y_-:=e^{64}/(2\cdot85000)\le y\le y_+:=96e^{96}/(2\cdot17000).
+\]
+
+\paragraph{Removing the squares with their cubic trace.}
+Write $\epsilon_{-23}$ for the quadratic Dirichlet character of discriminant $-23$. At a good prime $q$ we have $\mathrm{tr}(\mathrm{Frob}_q^2)=1-\epsilon_{-23}(q)+a_q$. Thus put
+\[
+ R_L(y)=\sum_{n\ge2}\frac{\Lambda_L(n)}{n}g(2\log n-\log y),
+ \qquad L=\zeta,\ L(\cdot,\epsilon_{-23}),\ A.
+\]
+The first-power terms of $R_\zeta-R_\epsilon+R_A$ give exactly the inner square contribution; $23$ itself is outside all such windows. Its pole main term is $1/2$. Indeed Mellin inversion uses the integrand $(-L'/L)(s)y^{(s-1)/2}G((s-1)/2)/2$ with measure $ds/(2\pi i)$. Shifting left gives the pole, the nontrivial zero terms and the trivial zeros as in the compact explicit formula. For each $L$ one has $\sum_\rho(4+(\Im\rho)^2)^{-1}<10$ by the Hadamard log derivative of the entire completion at $s=2$. For $\zeta$ use its pole-removed completion, and for the odd quadratic character the gamma factor is $(23/\pi)^{(s+1)/2}\Gamma((s+1)/2)$. The Euler logarithmic derivatives at $2$ are bounded by $2\sum_{n\ge2}(\log n)/n^2$. The low zeros of both Dirichlet functions are on the line to height $2048$ by the finite verifications of \href{https://arxiv.org/abs/1305.3087}{Platt for primitive characters}, and \href{https://research-information.bris.ac.uk/ws/files/78836669/platt_zeta_submitted.pdf}{Platt for the Riemann zeta function}.
+
+For the total across the three functions the low-zero error in the square term at each $y$ is at most
+\[
+ \tfrac{30}{2} y_-^{-1/4} e^{B/4}(4+4/(h_1h_2)).
+\]
+This follows by keeping the first two box factors in $G((\rho-1)/2)$, giving $e^{B/4}\min(1,4/(h_1h_2\gamma^2))$. At heights above $2048$, the $56$ factors used at frequency $\gamma/2$ cost an additional $2^{56}$ against the earlier high-zero coefficient. Here $y^{(\Re\rho-1)/2}\le1$, giving a total upper bound $(3/2)2^{56}\cdot 4.879\cdot10^{-22}$. The combined trivial-zero cost is at most $(3/2)(e^B/y_-)^{1/2}/(1-(e^B/y_-)^{1/2})$.
+
+For clarity put $b_0=1/(2h_1)\ge\|g\|_\infty$. In removing the powers of order at least two from $R_\zeta-R_\epsilon+R_A$, the per-$y$ error is at most
+\[
+ 16b_0e^B\big(R^{-1/2}+\log R\,R^{-2/3}/\log 2\big),
+ \qquad R=(y_- e^B)^{1/2}.
+\]
+For powers of order at least three in $S_A$, it is at most
+\[
+ 8 b_0e^B\big(R^{-1/6}+\log R\,R^{-1/4}/\log 2\big),\qquad R=y_- e^B.
+\]
+Use $\vartheta(t)\le4t$, obtained by induction from the central binomial coefficient, and single out the first exponent in each sum before bounding the remaining number by $\log R/\log2$. The displayed expressions decrease for the relevant $R$. The ramified high powers are included in these majorants. The signed square main term after summing $p$ costs less than $0.096/2$. Altogether the verifier bounds the main term and square and higher-power errors by $0.378239$, giving (F). No claim at unbounded $X$ follows from this numerical range.
+\paragraph{Opposite signs at one frozen prime scale.}
+For $\log(2X)=64$ and any of the same smoothings supported in $[-10^{-5},10^{-5}]$, the verifier also gives
+\[
+ B_{32768}(e^{64.540})<-1.18,\qquad B_{32768}(e^{64.795})>1.13 .
+\]
+It refines the 179 positive zero brackets up to height $150$ by four bisections. It uses the symmetric eta quadrature of the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_cm_jets_and_zeros.tex}{zero certificate}, with Fourier spacing $2\pi/1024$, cutoff $7$, and integration error at most $34e^{150}/(e^{1024}-1)+8(1+e^7)e^{-e^7}$. It retains the signs of $G(i\gamma)$ using $256$ sinc factors and bounds the departure of their remaining product from one by $\gamma^2h_1^2/(9\cdot256^{3/2})$. This follows by summing $|1-\sin u/u|\le u^2/6$. The short-prime phases are evaluated at the refined brackets. The unknown factor from the tiny displacement of the tent costs at most $4\cdot10^{-5}\,33.691\sum_{17000<p<85000}|a_p|/\sqrt p$ by Lipschitz continuity. The tail beyond height $150$ and all prime-power corrections are enclosed as above.
+
+\end{document}

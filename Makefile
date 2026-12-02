@@ -140,3 +140,17 @@ endif
 
 companion-check:
 	uv run scripts/check_level23_companion_upper.py
+
+.PHONY: two-prime-pdf two-prime-check
+
+two-prime-pdf:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	cd papers && tectonic --outdir ../build --keep-logs level23_two_prime.tex
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build level23_two_prime.tex
+endif
+	cp build/level23_two_prime.pdf output/
+
+two-prime-check:
+	uv run scripts/check_level23_two_prime.py

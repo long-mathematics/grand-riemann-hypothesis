@@ -2,6 +2,12 @@
 
 Latest update, 1 December 2026.
 
+## The two-prime estimate
+
+Run `make two-prime-check` to reproduce the continuous bounds and the opposite-sign values for the cofactor weight (F). The script computes every prime trace in the cofactor range by Frobenius in the cubic quotient and independently by the two reduced norm forms. An integer sweep through the breakpoints of piecewise affine functions covers every intermediate value of the frozen cofactor scale. The calculation uses the existing level-23 zero brackets, four further bisections for the first 179 ordinates, Arb enclosures and the published finite checks for the two abelian functions in the square-prime correction. The interval-wide bound applies to any nonnegative smoothing density specified in (F). Its cofactor weight has logarithmic integral $1/4$. The two signed examples use the narrower smoothing radius $10^{-5}$. [Bounds and assumptions](papers/level23_two_prime.tex) · [Verifier](scripts/check_level23_two_prime.py)
+
+The large-scale logarithmic saving and the every-scale detection inequalities are analytic. The positive counting criterion on the principal quadratic form uses rational and quadratic RH, and its derivation specifies the centering term. The finite calculation uses no RH assertion about unverified zeros. Run `make two-prime-pdf` to compile the [paper](output/level23_two_prime.pdf).
+
 ## Upper bounds for the compact companions
 
 `make companion-check` reads the existing zero brackets through height 2,048. It uses 128-bit Arb intervals to bound 56 transform factors at every certified zero, the unknown zero tail, and the errors from replacing the compact sums by their prime-power completion. For the first numerical row the high zeros use only the classical strip. The second row uses Liu’s stated half-plane. The script also bounds the derivative of the completed eta integral on the first zero bracket, checks the cubic Euler factors and checks the longer-cutoff exponents with rational arithmetic. A growing-order contour estimate gives an explicit bound on the cutoff errors above $\log x=95$. This yields the all-center envelope (E) and the numerical threshold equivalent to RH. The central-value upper endpoint used in the derivative normalization comes from `make signed-cofactor-check`. [Numerical proof](papers/level23_companion_windows.tex) · [Verifier](scripts/check_level23_companion_upper.py)
