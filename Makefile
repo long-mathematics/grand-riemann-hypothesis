@@ -96,3 +96,17 @@ endif
 
 high-ordinate-check:
 	uv run scripts/check_level23_tail_sectors.py
+
+.PHONY: gaussian-index-pdf gaussian-index-check
+
+gaussian-index-pdf:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	cd papers && tectonic --outdir ../build --keep-logs level23_gaussian_index.tex
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build level23_gaussian_index.tex
+endif
+	cp build/level23_gaussian_index.pdf output/
+
+gaussian-index-check:
+	uv run scripts/check_level23_gaussian_index.py
