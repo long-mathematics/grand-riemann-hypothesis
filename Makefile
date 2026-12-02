@@ -154,3 +154,18 @@ endif
 
 two-prime-check:
 	uv run scripts/check_level23_two_prime.py
+
+.PHONY: primitive-parity-pdf primitive-parity-check
+
+primitive-parity-pdf:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	cd papers && tectonic --outdir ../build --keep-logs level23_primitive_parity.tex
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build level23_primitive_parity.tex
+endif
+	cp build/level23_primitive_parity.pdf output/
+
+primitive-parity-check:
+	python3 scripts/check_level23_primitive_parity.py --lower 10000 --limit 10000000
+	uv run scripts/check_level23_parity_residue.py

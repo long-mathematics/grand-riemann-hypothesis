@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in,top=.88in,bottom=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!60!black,linkcolor=teal!60!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{Parity on primitive norm forms}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sgn}{\mathrm{sgn}}
+\hypersetup{pdftitle={A one-sided parity test on primitive quadratic norms}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries A one-sided parity test on primitive quadratic norms}\\[6pt] 2 December 2026\end{center}
+Let $Q(u,v)=u^2+uv+6v^2$, and let $\lambda(n)=(-1)^{\Omega(n)}$, counting prime factors with multiplicity, with $\lambda(1)=1$. Write $\sum'$ for a sum over all integer pairs with $\gcd(u,v)=1$. Define the integer-valued partial sum
+\[
+ S(x)=\frac12\sum_{\substack{Q\le x\\ Q\ {\rm odd}}}'\lambda(Q)
+     +\frac14\sum_{\substack{Q\le 2x\\ Q\equiv2\bmod4}}'\lambda(Q).
+ \tag{1}
+\]
+The two regions are ellipses for the same norm. Every lattice point has positive weight before multiplication by $\lambda$.
+
+\paragraph{Theorem.} For $A(s)=L_{\mathbb Q(\sqrt{-23})}(s,\chi)$ with either nontrivial cubic class character, RH for $A$ is equivalent to
+\[
+ S(m^2)\le C_\eps m^{1+\eps}
+ \quad\text{for every $\eps>0$ and every positive integer $m$.} \tag{2}
+\]
+The reversed one-sided test $-S(m^2)\le C_\eps m^{1+\eps}$ is also equivalent at this discriminant. The upper test extends to every imaginary quadratic field with a nontrivial cubic class character, using the ideal classes in its kernel and a split prime in a nontrivial quotient class. Alternatively the principal norm form alone suffices throughout the family (page 7). Both results are independent of any RH assumption for abelian factors. For $-23$ the existing compact-window criterion then gives the desired constant lower bound for $T(x)$ if (2) is proved. We have not established (2).
+
+The cubic splitting law does imply, for every fixed $B,K>0$,
+\[
+ |S(x+h)-S(x)|\ll_{B,K} h(\log x)^{-B},\qquad
+ x(\log x)^{-K}\le h\le x .
+ \tag{3}
+\]
+Positive coefficients are more numerous than negative ones, even though their total magnitudes agree to every fixed inverse logarithmic order. A calculation with the first two zeros gives the unconditional inequalities
+\[
+ \limsup_{x\to\infty}\frac{S(x)}{\sqrt x}\ge 0.20703922975,\qquad
+ \liminf_{x\to\infty}\frac{S(x)}{\sqrt x}\le-0.20703922975 .
+ \tag{4}
+\]
+The proof distinguishes these infinite excursions from the exact finite count $S(10^7)=1062$. For every imaginary quadratic field of class number three, a direct comparison of theta series also excludes zeros on the whole real axis of the completion and in the rectangle (8) below.
+
+\paragraph{Relation to earlier work.}
+\href{https://arxiv.org/abs/math/0305435}{Helfgott's thesis, \S3.3}, treats parity cancellation on irreducible binary quadratic forms by lattice and ideal methods. Here the local restriction at $2$ removes all other factors evaluated at $s$ from the reciprocal of $A(s)$. The previously studied \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_two_prime.tex}{two-prime criterion} restricts both primes to short multiplicative windows. Formula (1) instead uses every primitive vector in two congruence strata, without testing its norm for primality.
+\newpage
+\section*{The exact Dirichlet series}
+Let $b(n)=\#\{(u,v):Q(u,v)=n\}/2$, and let $a_n$ be the coefficients of $A(s)$. Let $\epsilon$ be the quadratic character of discriminant $-23$, and $t_n$ the coefficients of $\zeta(s)L(s,\epsilon)$. The units have order two, so $b(n)$ counts the principal ideals of norm $n$. Orthogonality in the class group of order three gives $3b(n)=t_n+2a_n$. Indeed conjugating ideals interchanges the two nontrivial characters and preserves the norm. The prime 2 splits into two nonprincipal primes: the polynomial $z^2-z+6$ splits modulo 2, and $Q$ does not represent 2. Thus $t_2=2$ and $a_2=-1$. Multiplicativity now gives
+\[
+ b(n)-b(2n)/2=a_n\quad(n\ {\rm odd}).
+\]
+Dropping the primitive condition in (1), the $n$th coefficient at an odd $n$ is exactly $\lambda(n)a_n$, since $\lambda(2n)=-\lambda(n)$. Write $S(x)=\sum_{n\le x}d_n$. Every vector in either stratum has odd gcd, and dividing by $j=\gcd(u,v)$ divides the norm by $j^2$ with no change of sign or stratum. Inverting the odd square-divisor sum proves that $d_n=0$ for even $n$ and
+\[
+ d_n=\sum_{j^2\mid n}\mu(j)\lambda(n/j^2)a_{n/j^2}
+ \qquad(n\ {\rm odd}). \tag{5}
+\]
+In particular the coefficients are multiplicative integers of size $O_\eps(n^\eps)$.
+
+Let $D(s)=\sum_n d_n n^{-s}$ and $u=2^{-s}$. For $\Re s>1$ one has
+\[
+ D(s)=\frac{(1-u+u^2)(1-23^{-2s})}{1-u^2}\,
+       \frac{A(2s)}{L(2s,\epsilon)\,A(s)}. \tag{6}
+\]
+For a good odd prime write $z=p^{-s}$, $\alpha,\beta$ for the Frobenius eigenvalues and $a=\alpha+\beta$, $e=\alpha\beta=\epsilon(p)$. The local factor from (5) is $(1-z^2)/(1+az+ez^2)$. Alternatively twist the Hecke coefficient by $\lambda$, replacing $z$ by $-z$ before removing rational square divisors. The squared eigenvalues give $\zeta(2s)A(2s)/L(2s,\epsilon)$ at good primes, by checking the identity, transposition and three-cycle classes. At $23$ the ramified ideal has class of order dividing two and hence trivial cubic character. Its primitive factor is $1-z$, giving the correction $1-23^{-2s}$ in (6). At $2$ omission of the Liouville-twisted Euler factor multiplies by $1-u+u^2$, and division by the odd part of $\zeta(2s)$ gives the denominator $1-u^2$ in (6). Thus at every zero of $A$ in $\Re s>1/2$ the right side has a pole of exactly the same multiplicity. Every other factor there is nonzero and holomorphic by absolute convergence or the explicit finite factors.
+
+\paragraph{The family.}
+Let $K$ be imaginary quadratic of fundamental discriminant $\Delta$, let $\chi$ have order three, and let $H=\ker\chi$. Choose an unramified split rational prime $\ell$ with prime ideals outside $H$, which exists by Chebotarev. Count integral ideals in $H$, primitive meaning indivisible by $(j)$ for integers $j>1$. Give the ideals of norm $n\le x$ coprime to $\ell$ weight $\lambda(n)$ and those with $\ell\parallel n$ and $n\le\ell x$ weight $\lambda(n)/2$. The resulting sum is also a sum over the norm forms for the classes in $H$, dividing representation numbers by the number of units. The same proof gives (6) with $u=\ell^{-s}$, $\epsilon=\epsilon_\Delta$, and $1-23^{-2s}$ replaced by $\prod_{r\mid\Delta}(1-r^{-2s})$. In particular no auxiliary abelian zero can cancel a target pole to the right of the line.
+\newpage
+\section*{Why one sign and square cutoffs suffice}
+Write $D$ for either series. Suppose the real-variable upper bound $S(x)\le C_\eta x^{\theta+\eta}$ holds for every $\eta>0$ and $x\ge1$, where $1/2\le\theta<1$. Choose $\alpha>\theta$ with $\alpha<1$ and form the nonnegative function $C x^\alpha-S(x)$. Its Mellin integral with measure $x^{-s}dx/x$ from 1 to infinity equals, initially in $\Re s>1$,
+\[
+ \frac{C}{s-\alpha}-\frac{D(s)}s.
+\]
+If $A$ has a zero to the right of $\alpha$, the abscissa of convergence of this integral is strictly greater than $\alpha$ because the continuation has a pole there. By Landau's theorem for a nonnegative Mellin integral, the abscissa itself must be a real singularity. As (6) is meromorphic in this half-plane, this would be the rightmost real zero $r$ of $A$. Approaching $r$ from the right along the real axis gives $D(s)\to+\infty$: $A$ has positive Euler product above 1 and is positive up to its first real zero from that direction, while the other factors in (6) are positive. The nonnegative integral would tend to $-\infty$, a contradiction. This proves zero-freeness throughout $\Re s>\theta$ by choice of $\alpha$. At $-23$, $A(\sigma)>0$ for all $\sigma>0$ by the Mellin integral of $\eta(iy)\eta(23iy)$ and its Fricke transform. Hence replacing $S$ by $-S$ likewise leaves no real singularity beyond $\alpha$. Functional equation symmetry finishes the reverse implication in (2).
+
+For the upper estimate in the forward direction suppose $A$ is zero-free in $\Re s>\theta$. On each closed substrip $\theta+\delta\le\sigma\le2$ one has $1/A(\sigma+it)\ll_{\delta,\eta}(2+|t|)^\eta$ for every $\eta>0$. Here are details needed for the sharp cutoff. Choose the branch of $\log A$ from the absolutely convergent Euler series. Polynomial growth for the Hecke function and Borel--Carath\'eodory on disks centered at $3+it$, staying to the right of $\theta$, give $\log A=O_\delta(\log(2+|t|))$ down to $\theta+\delta/2$. On $\sigma=2$ the logarithm is bounded. The three-lines theorem on this strip, applied to $e^{(z-it)^2}\log A(z)$ with $t$ fixed, bounds $|\log A|$ on the smaller strip by $O_\delta((\log(3+|t|))^{1-c_\delta})$ for some $c_\delta>0$. This proves the asserted reciprocal bound. In (6) all the other factors are bounded on the smaller strip. Apply truncated Perron at $x=N+1/2$ and height $x^2$ and move the contour from $1+1/\log x$ to $\theta+\delta$. The truncated inversion error is $O_\eta(x^{1+\eta}\log x/x^2)$ by (5), splitting at $x/2$ and $2x$ and summing $1/|n-x|$ near $x$; outside that range use the absolute Euler majorant $\ll \zeta(1+1/\log x)^C$. Horizontal sides cost $O_\eta(x^{1+2\eta}/x^2)$ and the new vertical integral is $O_{\delta,\eta}(x^{\theta+\delta+2\eta}\log x)$. This gives $|S(x)|\ll_\eps x^{\theta+\eps}$.
+
+Finally, $\sum_{m^2<n\le(m+1)^2}|d_n|\ll_\eta m^{1+2\eta}$ by (5). A one-sided bound at the squares therefore controls every $x$ to the precision required in (2). This argument also shows that, if the supremum $\Theta$ of the real parts of the zeros exceeds $1/2$, each sign at $-23$ exceeds $x^{\theta}$ along an unbounded sequence for every $1/2\le\theta<\Theta$. The family upper criterion allows real zeros in its argument. For all fields of class number three, the theta comparison below supplies the required real-axis control for either sign.
+\newpage
+\section*{What the cubic splitting law already cancels}
+At good odd primes the three unramified splitting types give the following values for $d_{p^j}$ with $j\ge1$. These follow by expanding the local factor below (5).
+\begin{center}
+\begin{tabular}{lccc}\toprule
+Frobenius type & Density & $d_p$ & $d_{p^j}$\\ \midrule
+Identity & $1/6$ & $-2$ & $2(-1)^j$\\
+Transposition & $1/2$ & $0$ & $0$\\
+Three-cycle & $1/3$ & $1$ & $2\cos(j\pi/3)$\\ \bottomrule
+\end{tabular}
+\end{center}
+The signed prime mean is zero. For the four multiplicative functions $f=d,|d|,d^2,\sgn d$, the respective prime means are $0,2/3,1,1/6$. Set $\sgn 0=0$. Fixed-field effective Chebotarev gives $\sum_{p\le x} f(p)\log p=\alpha x+O_A(x/\log^A x)$ for each indicated mean $\alpha$ and any fixed $A$. The finitely many exceptional primes cause bounded errors. The coefficients $|d_{p^j}|\le2$ give divisor-function majorants for all four functions.
+
+Apply \href{https://arxiv.org/abs/1710.01389}{Granville--Koukoulopoulos, Theorems 1 and 5}. For $\alpha=0$ every term in the expansion has multiplier $1/\Gamma(-j)=0$, so $S(x)\ll_B x/(\log x)^B$ for every fixed $B$. Taking the difference of endpoint estimates with $B$ enlarged by $K$ gives (3). For the three positive means the leading constant is
+\[
+ C_f=\frac1{\Gamma(\alpha)}
+ \prod_p(1-1/p)^\alpha
+       \left(1+\sum_{j\ge1}\frac{f(p^j)}{p^j}\right)>0 .
+\]
+Convergence of the centered first-order part follows by partial summation of Chebotarev, and the higher-order terms converge absolutely. For $\sgn d$ the finitely small Euler factors are also positive, since $p=2$ is omitted and $\sum_{j\ge1}p^{-j}<1$ for $p\ge3$. For either sign, put $(v)_+=\max(v,0)$. Uniformly on the same windows $x/(\log x)^K\le h\le x$,
+\begin{align*}
+ \sum_{x<n\le x+h}(\pm d_n)_+ &\sim \tfrac12 C_{|d|}\,h/(\log x)^{1/3},\\
+ \sum_{x<n\le x+h}d_n^2 &\sim C_{d^2}\,h,\\
+ \#\{x<n\le x+h:d_n>0\}-\#\{x<n\le x+h:d_n<0\}
+   &\sim C_{\sgn d}\,h/(\log x)^{5/6}.
+\end{align*}
+Indeed take more than $K+3$ terms of the expansion before differencing, with a sufficiently large $A$ in Chebotarev. The derivative of each lower-order main term saves at least one logarithm uniformly on $[x,2x]$. The first assertion uses $2(\pm d_n)_+=|d_n|\pm d_n$. This quantifies how the greater frequency of positive coefficients is offset by the magnitudes of the negative coefficients. Estimate (3) does not supply (2): its implicit constant depends on each fixed $B$, and no fixed logarithmic power changes the exponent of $x$.
+
+\paragraph{A quantitative comparison.} The same Perron argument on the previous page, with \href{https://hexagonmath.org/2611.00741v1}{Liu's stated uniform half-plane for unitary Hecke characters} as input, gives $S(x)\ll x^{0.873333}$ for each fixed member. The half-plane theorem is an external preprint input to this numerical exponent. The splitting table, (3) and (4) use none of the recently announced RH results.
+\newpage
+\section*{Oscillation forced by two certified zeros}
+Write $s_j=\tfrac12+i\gamma_j$ for the first two positive zeros of $A$. They are simple, with $\gamma_1=5.1156833\ldots$ and $\gamma_2=7.1592623\ldots$. Let $r_j$ be the residue of $D(s)/s$ at $s_j$. Formula (6) gives it by replacing $A(s_j)$ in the denominator by $A'(s_j)$, and dividing by $s_j$. Interval arithmetic gives
+\[
+ 0.06965279230<|r_1|<0.06965279232,\qquad
+ 0.03919417217<|r_2|<0.03919417223.
+\]
+Put $f(v)=e^{-v/2}S(e^v)$ for $v\ge0$. If $f$ has finite upper limit, take any $C$ strictly larger than this limit and discard a finite initial interval so $C-f\ge0$. The Landau argument and real regularity of (6) show that the Laplace integral of $C-f$ converges for $\Re z>0$. Modifying a finite initial interval makes only an entire change. Since $D(s)/s$ is regular at $s=1/2$ ($A(1/2)>0$ and $L(1,\epsilon)\ne0$), the Abel mean
+$\lim_{\delta\downarrow0}\delta\int_0^\infty e^{-\delta v} f(v)\,dv$ vanishes. Inserting $e^{-itv}$ gives $r_j$ at $t=\gamma_j$, its conjugate at $-\gamma_j$ and zero wherever $D(1/2+it)$ is regular. The same argument applies to $-f$ under a one-sided bound there.
+
+For degree eight take the nonnegative trigonometric polynomial
+\[
+ P(t)=\left|\sum_{k=0}^8 c_k e^{ikt}\right|^2\Big/\sum_{k=0}^8 c_k^2,
+ \qquad c_k=\sin((k+1)\pi/10).
+\]
+Its mean is one and its first Fourier coefficient is $\cos(\pi/10)$ by the sine addition recurrence and the zero endpoint coefficients $c_{-1}=c_9=0$. Use the product $P(\gamma_1v+t_1)P(\gamma_2v+t_2)$. For $|j|,|k|\le8$, all $j\gamma_1+k\gamma_2$ outside $(0,0)$ and the four fundamental modes are nonzero and give regular points of $D$: the verifier checks that the completed $A$ excludes zero for all 142 such frequencies up to sign. No assertion of linear independence is needed. Choose $t_1,t_2$ to align the two residue phases. The Abel mean of the product is one, and the Abel mean after multiplication by $f$ is $2\cos(\pi/10)(|r_1|+|r_2|)$. Multiplying the eventual bound by this nonnegative product proves that $\limsup f$ is at least this large. The same test with opposite phases gives the lower excursion. Unbounded excursions in either tested direction already satisfy the corresponding inequality. The verifier encloses the amplitude in $(0.207039229756033750,0.207039229756033752)$.
+
+\paragraph{Arithmetic verification.} The residue verifier uses the completed eta integral split at the Fricke fixed point, with $c=2\pi/\sqrt{23}$. In the strip $0\le\Re s\le1$ the tail beyond coefficient $N$ is at most $2e^{-c(N+1)}/(c(1-e^{-c}))$, using $|a_n|\le n$. For $F(t)=\Lambda_A(1/2+it)$, differentiation of the split integral gives $|F''(t)|<16$ by comparison with $2(1-e^{-1})^{-2}\int_1^\infty u^2 e^{-u}du$. A symmetric difference of step $2^{-76}$ thus has derivative error at most $8\cdot2^{-76}$. The quadratic Dirichlet value is also checked using its finite Hurwitz zeta decomposition. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_parity_residue.py}{Arb verifier} checks both brackets, residues and every required nonvanishing interval.
+\newpage
+\section*{A bound for the combined dilates}
+For the same sharp count, put $C(x)=\sum_{m\le x}a_m S(x/m)$. Its Dirichlet series of jumps is $A(s)D(s)$. Multiplying (6) out removes the unknown denominator exactly. For $-23$ its coefficients are supported on squares and twice squares. Consequently
+\[
+ |C(x)|\ll_\eps x^{1/2+\eps},\qquad
+ |C(x)|\ll_\eps x^{1/4+\eps}\quad\text{using RH for }L(s,\epsilon).
+ \tag{7}
+\]
+Only the quadratic Dirichlet theorem enters the second bound. The same statements apply in the cubic character family with $\ell$ in place of 2.
+
+Indeed let $G(s)=A(s)/L(s,\epsilon)=\sum g_n n^{-s}$, with $|g_n|\ll_\eta n^\eta$ by divisor convolution. The remaining series is $G(2s)$ times the elementary prefactor in (6). This prefactor is a finite Dirichlet polynomial times $\sum_{k\ge0}\ell^{-2ks}$, with support on squares and $\ell$ times squares. Summing the absolute coefficients through $x$ gives the first bound, by a geometric series.
+
+For the sharper estimate it suffices to show $\sum_{n\le y}g_n\ll_\eps y^{1/2+\eps}$. We include the mean-square step since a pointwise Lindel\"of estimate for the numerator would require additional input. The classical degree-two mean value bound gives
+$\int_T^{2T}|A(1/2+it)|^2dt\ll_\eta T^{1+\eta}$, since $|a_n|\le\tau(n)$. See \href{https://hexagonmath.org/pdf/2612.00155v1}{Alderliefste, Lemma 8.3}, for a proof from the functional equation and Dirichlet-polynomial mean values. The bound holds on any fixed line $1/2+\delta<2$ to its right: apply the three-lines inequality in $L^2(dt)$ after multiplying by $\exp((s-3iT/2)^2/T^2)$, using the bounded Dirichlet series at $2$ and the critical-line bound summed over dyadic intervals. The $L^2$ interpolation follows from scalar three-lines by duality against compactly supported $L^2$ functions of $t$ and vertical translation. Under quadratic RH, $1/L(\sigma+it,\epsilon)\ll_{\delta,\eta} (2+|t|)^\eta$ for $\sigma\ge1/2+\delta$, as in the proof of (2). By Cauchy--Schwarz on dyadic intervals, the integral of $|G(1/2+\delta+it)|/(1+|t|)$ up to height $T$ is $O_{\delta,\eta}(T^{2\eta})$ after decreasing the mean-square exponent if necessary. Use sharp Perron at $y=N+1/2$ and height $y^4$. On the horizontal segments the pointwise convexity estimate $A(\sigma+it)\ll_\eta |t|^{1/2+\eta}$ suffices for $\sigma\ge1/2+\delta$. The truncation error follows from the divisor majorant just as for $D$. Taking $\delta,\eta$ small proves the desired estimate, and (7) follows on summing the elementary dilates. A zero of $A$ to the right of the line would still give the same first bound in (7): multiplication by $A$ removes its pole in $D$. Separating out the term $m=1$ is the unresolved part of this approach.
+
+\paragraph{Finite sharp count.} Direct enumeration of primitive vectors agrees coefficient by coefficient with (5) through $10^7$. The second computation uses the two pentagonal expansions of $\eta(z)\eta(23z)$ for $a_n$ and odd-square M\"obius inversion. There are $572{,}186$ positive and $396{,}419$ negative coefficients. Their total magnitudes are $724{,}642$ and $723{,}580$. For integer $10^4\le N\le10^7$ the exact extremes of $S(N)/\sqrt N$ are $-379/\sqrt{486289}$ and $77/\sqrt{23077}$. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_primitive_parity.py}{verifier} compares ratios by signed squared integers.
+
+\paragraph{Scope on 2 December.} \href{https://arxiv.org/abs/2612.00545}{Liu's newly listed arXiv theorem} requires the extension cut out by the character to be totally real or CM in the relevant finite-order case. Complex conjugation inverts the cubic class quotient and is noncentral in the $S_3$ Galois group. \href{https://hexagonmath.org/pdf/2612.00155v1}{Alderliefste's Corollaries 1.7--1.8} give a cutoff trace converging to harmonic measures. Identifying that limit with the Weil distribution for this character still requires the target RH. The quadratic input to (7) is included in the \href{https://math.mit.edu/~drew/grh/}{verified Dirichlet statement}.
+\newpage
+\section*{Using the principal form alone in the whole family}
+The simple two-stratum identity at $-23$ uses class number three. One can retain the principal form for larger class groups, at the expense of a finite number of local conditions. Here is the construction even for a nonreal unramified class character $\chi$ of arbitrary order in an imaginary quadratic field $K$. Write $b_C(n)$ for the number of ideals in class $C$ of norm $n$, so $b_C(n)=b_{C^{-1}}(n)$ and $b_1(n)$ is the principal norm-form count divided by the number of units.
+
+For each nonidentity orbit $O=\{C,C^{-1}\}$ with $h_O=\Re\chi(C)\ne0$, choose a distinct split rational prime $p_O$ with a prime ideal in $C$. If some $h_O>0$, choose also a completely principal split prime $r$. These choices exist by Chebotarev in the Hilbert class field. Write $\mathcal P$ for the finite set of chosen primes. For $(n,\prod_{p\in\mathcal P}p)=1$ unique factorization of ideals gives
+\[
+ b_1(p_O n)=2b_C(n),\qquad b_1(p_O r n)=4b_C(n)
+\]
+in the second formula when $r$ is used. The two prime ideals above $p_O$ are distinct, including when their classes coincide. Let $t_O=p_O$ for $h_O<0$ and $t_O=p_O r$ for $h_O>0$, and let $\nu_O=2$ and 4 respectively. Grouping inverse ideal classes at each norm gives the identity
+\[
+ \lambda(n)a_n
+  =\lambda(n)b_1(n)
+    +\sum_O\frac{|O|\,|h_O|}{\nu_O}\lambda(t_O n)b_1(t_O n).
+\]
+Every weight on the right is positive. Summing over $n\le x$ coprime to $\mathcal P$ counts a finite union of strata for the one principal form with cutoffs $t_O x$. In the unshifted term the norm is coprime to $\mathcal P$; in each other term its valuation pattern at $\mathcal P$ is exactly that of $t_O$. Finally require primitive vectors throughout. The gcd removed from an unrestricted vector must be coprime to $\mathcal P$, so division by $\zeta(2s)\prod_{p\in\mathcal P}(1-p^{-2s})$ effects this condition. The resulting jump series is
+\[
+ \prod_{p\in\mathcal P}\frac{1+a_p p^{-s}+p^{-2s}}{1-p^{-2s}}\;
+ \prod_{r'\mid\Delta}(1-{r'}^{-2s})\,
+ \frac{L_K(2s,\chi^2)}{L(2s,\epsilon_\Delta)L_K(s,\chi)} .
+\]
+At good primes the squared eigenvalues give the factor for $\chi^2$, and at a ramified prime $\chi$ takes value $1$ or $-1$ on its prime ideal, so $\chi^2$ takes value one there. Each displayed comparison factor is holomorphic and nonzero for $\Re s>1/2$; at a selected split prime $|a_p|\le2$ and the roots of the local numerator have unit modulus in $p^{-s}$. The real Euler products have positive values at $2s>1$. The one-sided Landau and Perron arguments therefore apply verbatim to this one-form count. At $-23$ there is just one nonidentity orbit, $h_O=-1/2$ and $p_O=2$. This gives (1).
+
+In particular a proof of square-root parity cancellation for these particular norm-form strata would cover the original cubic family. All-center cancellation to that precision for even the first discriminant remains to be proved.
+\newpage
+\section*{Real nonvanishing and a zero-free rectangle at class number three}
+Let $d=|\Delta|$ and suppose $\mathrm{Cl}(K)$ has order three. Both nontrivial characters give the same $A$. Its completed function is strictly positive for every real $s$. In the critical strip it has no zeros in
+\[
+ 0\le\Re s\le1,\qquad |\Im s|\le
+ \frac{\pi}{3\log(4\sqrt d/\pi)}. \tag{8}
+\]
+At $d=23$ the separate \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_2048.json}{zero certificate through height 2048} is much stronger for finding the first zeros. The point of (8) is its uniform proof for the class-number-three subfamily.
+
+Write $\vartheta(t)=\sum_{n\in\mathbb Z}e^{-tn^2}$, $\Theta_F(t)=\sum_{u,v} e^{-tF(u,v)}$, and let $Q_0$ be the principal norm form. For a nonprincipal reduced form $F=au^2+buv+cv^2$, one has $2\le a\le\sqrt{d/3}$. Completing the square gives
+\[
+ \Theta_{Q_0}(t)\ge\vartheta(t),\qquad
+ \Theta_F(t)\le\vartheta(at)\vartheta(dt/(4a)).
+\]
+The second inequality uses the fact that an integral shift maximizes a one-dimensional Gaussian theta sum, by Poisson summation with positive Fourier coefficients. Put $t_0=2\pi/\sqrt d<2$. For $t_0\le t\le2$, Jacobi inversion and monotonicity give
+\[
+ \frac{\vartheta(at)}{\vartheta(t)}
+ \le \frac{\vartheta(\pi^2/(2t))}{\sqrt2\,\vartheta(\pi^2/t)}
+ \le \frac{\vartheta(\pi^2/4)}{\sqrt2},
+ \qquad \frac{dt}{4a}\ge\frac{\pi\sqrt3}{2}.
+\]
+The product $\vartheta(\pi^2/4)\vartheta(\pi\sqrt3/2)/\sqrt2<0.94$ by $\vartheta(z)\le U(z):=1+2e^{-z}/(1-e^{-3z})$. For $t\ge2$ one has $\Theta_F(t)\le\vartheta(2t)\vartheta(3t/2)$. Each nonconstant term in $e^t(\vartheta(2t)\vartheta(3t/2)-1)$ decreases with $t$, and $e^2(U(4)U(3)-1)<1.04$. Thus $H(t):=\Theta_{Q_0}(t)-\Theta_F(t)\ge e^{-t}/2$ there. This proves positivity for $t\ge t_0$. In dimension two the adjugate of a form matrix is integrally equivalent to that matrix, so Poisson summation gives $H(t)=(t_0/t)H(t_0^2/t)$. Positivity extends to all $t>0$.
+
+The two nonprincipal class forms have equal theta series by conjugation, so the cubic theta series is a positive constant times $H$ (the constant is the reciprocal unit count). Its completed Mellin integral is thus positive on the entire real axis and converges there by exponential decay at both ends. More explicitly, up to a positive constant the normalized completion is
+$\int_{t_0}^\infty H(t)((t/t_0)^s+(t/t_0)^{1-s})dt/t$.
+For (8), $\cos(\Im s\log(t/t_0))\ge1/2$ on $[t_0,8]$. For $t\ge8$, the preceding theta upper bound applied to the principal form gives $H(t)\le\vartheta(t)^2-1\le5e^{-t}$ using $d\ge12$ and $e^8(U(8)^2-1)<5$. For each $\alpha=\Re s,1-\Re s$, factor out $t_0^{-\alpha}$. The positive real contribution on $[2,3]$ is at least $e^{-3}\log(3/2)/4$, and the absolute tail beyond 8 is at most $5e^{-8}$ since $0\le\alpha\le1$. The former strictly exceeds the latter. This proves (8) and shows that the lower one-sided parity test works throughout this subfamily.
+\end{document}
