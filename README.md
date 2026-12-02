@@ -88,7 +88,7 @@ It adds the following fully stated reductions and identities:
 - An exact Rankin–Selberg finite-part formula at level 23 and its
   Fricke/Kronecker-limit simplification to a relative entropy identity.
 - The permutation augmentation
-  $\operatorname{End}\rho\oplus1=P_3\oplus P_2$, with character
+  $\mathrm{End}(\rho)\oplus1=P_3\oplus P_2$, with character
   values $(5,1,2)$; primitive class projection is integral away from 3.
 - A quantitative determinant criterion for weaker exponents, together with
   the finite-place, metric, and congruence estimates still missing.
@@ -131,8 +131,8 @@ Let $K$ be imaginary quadratic of fundamental discriminant $-D$, and let
 $\chi:\mathrm{Cl}(K)\to\mu_3$ be nontrivial. Set
 
 $$
-\rho=\operatorname{Ind}_{G_K}^{G_{\mathbb Q}}\chi,
-\qquad F_D(s)=L(s,\operatorname{End}\rho)
+\rho=\mathrm{Ind}_{G_K}^{G_{\mathbb Q}}\chi,
+\qquad F_D(s)=L(s,\mathrm{End}(\rho))
             =\zeta_K(s)L_K(s,\chi).
 $$
 
@@ -180,8 +180,8 @@ prove RH for any member of the target family.
 
 | Result | Content and limit |
 |---|---|
-| Target-preserving self-fold | $\operatorname{End}\rho=1\oplus\epsilon_K\oplus\rho$ for order three. Ordinary self-convolution need not preserve a general anticyclotomic target. |
-| Ramified complete positivity | The exact local coefficient is an inertia average of squared traces. Invariants are taken after forming $\operatorname{End}\rho$. |
+| Target-preserving self-fold | $\mathrm{End}(\rho)=1\oplus\epsilon_K\oplus\rho$ for order three. Ordinary self-convolution need not preserve a general anticyclotomic target. |
+| Ramified complete positivity | The exact local coefficient is an inertia average of squared traces. Invariants are taken after forming $\mathrm{End}(\rho)$. |
 | Actual finite theta insertion | Retaining the three class labels realizes the $S_3$ action in an integral theta block away from $3$; an unfolded Rankin–Selberg period contains $F_{23}$. This does not give the required growing determinant estimate. |
 | Exact eta convolution | With $\phi(t)=e^{t/4}\eta(ie^t)$, its transform is $\Lambda(1/2+2iz,\chi_{12})$. The target transform is that of $\phi(t-a)\phi(t+a)$ at $a=\frac12\log23$. |
 | Failure of general closure | Even the same eta kernel gives nonreal zeros at $a=\frac12\log(19/5)$, using $\eta(5\tau)\eta(19\tau)$ and Booker–Thorne. This form is not a Hecke eigenform; it is not a counterexample to automorphic GRH. |
@@ -276,7 +276,7 @@ covolume estimate with a power-saving error.
 The absence of an auxiliary twist in the direct Landau criterion does not
 remove twists from the proposed arithmetic construction. At good primes,
 the latter naturally produces weights
-$\operatorname{tr}P(\operatorname{Frob}_p^r)(1-\eta(p)^r)$, corresponding to
+$\mathrm{tr}\,P(\mathrm{Frob}_p^r)(1-\eta(p)^r)$, corresponding to
 $L(s,P)/L(s,P\otimes\eta)$. Applying that construction therefore still needs
 twist separation or denominator control, together with ramified corrections
 and exact centering. None of these transfer estimates is asserted as proved.
