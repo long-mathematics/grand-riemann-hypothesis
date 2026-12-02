@@ -10,7 +10,7 @@ The external scope comparison is pinned in [SOURCE_STATUS.md](SOURCE_STATUS.md).
 
 ## Current papers
 
-The December 1 notes study the odd cubic class character at discriminant −23 and the associated family of Weil forms.
+The December notes study the odd cubic class character at discriminant −23 and the associated family of Weil forms.
 
 | Paper | Main contribution | What remains open |
 |---|---|---|
@@ -30,9 +30,16 @@ The December 1 notes study the odd cubic class character at discriminant −23 a
 | [Which cofactors carry the prime sum?](output/level23_companion_packets.pdf) | Bounds for nonsquarefree cofactors, a parity obstruction at the original cutoff, and a criterion involving only products of two primes. | A one-sided estimate for the combined squarefree terms or for the two-prime sum. |
 | [Bounds and sign changes for the companions](output/level23_companion_windows.pdf) | A finite uniform bound for both original compact sums, and localized excursions forced by any off-line pair. | An upper bound at every sufficiently large center. |
 | [Two-prime cancellation](output/level23_two_prime.pdf) | A logarithmic saving for the signed prime pair, an equivalent excess count on the principal quadratic form, and a uniform finite certificate. | The subpower upper bound at unbounded centers. |
+| [Primitive parity on quadratic norms](output/level23_primitive_parity.pdf) | A one-sided test using one quadratic form, two-sided square-root oscillation, and a zero-free rectangle for every class-number-three example. | An upper bound for the parity sum at all square cutoffs. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## Primitive parity on the principal form
+
+For the discriminant $-23$ form $Q(u,v)=u^2+uv+6v^2$, give each primitive lattice point sign $(-1)^{\Omega(Q)}$, counting prime factors with multiplicity. Form $S(x)$ by giving weight $1/2$ to odd norms through $x$ and weight $1/4$ to norms congruent to 2 modulo 4 through $2x$. RH for the cubic character is equivalent to the single upper bound $S(m^2)\ll_\varepsilon m^{1+\varepsilon}$ for every positive integer $m$ and every $\varepsilon>0$. No abelian RH assumption is needed for the equivalence. A variant uses the principal norm form for each member of the family. [Proof and definition](output/level23_primitive_parity.pdf)
+
+The count has excursions beyond both $+0.207\sqrt{x}$ and $-0.207\sqrt{x}$ arbitrarily far out. Through $10^7$ the total positive and negative magnitudes of its coefficients are 724,642 and 723,580. Separately, a comparison of theta series proves real nonvanishing of the completed function and an explicit zero-free rectangle for every imaginary quadratic field of class number three. The certified height for the level-23 example remains 2,048. [Exact count](scripts/check_level23_primitive_parity.py) · [Interval verifier](scripts/check_level23_parity_residue.py)
 
 ## The signed two-prime sum
 

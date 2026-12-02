@@ -1,6 +1,12 @@
 # Verification record
 
-Latest update, 1 December 2026.
+Latest update, 2 December 2026.
+
+## Primitive parity and class-number-three nonvanishing
+
+Run `make primitive-parity-check` for two independent calculations. The standard-library verifier checks every coefficient through 10,000,000 by enumerating primitive vectors and by extracting the level-23 eta-product coefficients and applying odd-square Möbius inversion. It compares extrema using integer arithmetic. The Arb verifier encloses two residues using the Fricke-split Mellin integral, checks 142 other frequencies in the degree-eight positivity argument, and certifies the elementary Gaussian constants in the real-axis and rectangle estimates. The resulting lower amplitude 0.20703922975 holds for each sign on an unbounded sequence. The finite lattice count and the unbounded oscillation theorem impose different kinds of constraints on the proposed one-sided upper bound. [Proof and hypotheses](papers/level23_primitive_parity.tex)
+
+Use `make primitive-parity-pdf` to rebuild the paper. The equivalence and the oscillation theorem use no abelian RH input. The quarter-power bound for the combined dilates uses RH for the quadratic Dirichlet character. The upper exponent 0.873333 for the individual sum uses Liu’s stated half-plane.
 
 ## The two-prime estimate
 
