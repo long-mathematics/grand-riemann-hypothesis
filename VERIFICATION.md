@@ -2,6 +2,12 @@
 
 Latest update, 1 December 2026.
 
+## Gaussian index averages and prime ranges
+
+`make gaussian-index-check` reads the existing 4,143 certified brackets. It uses exact rational arithmetic and 128-bit Arb intervals to check the Gaussian prime-power bounds, the integer cutoffs 2,896 and 3,351 from their respective strips, and positivity of the heat trace through derivative order 40,000. The lower-order calculation uses one bracket near ordinate 2,000. The high-order assertion at small heat times uses an analytic inequality. `make gaussian-index-pdf` builds the [research note](output/level23_gaussian_index.pdf).
+
+The bound for the centered prime carry through $n^{5/9}$ uses an analytic exponential-sum argument on the two discriminant −23 quadratic forms. Restoring the mean for the actual index uses the cited $7/8$ zero-free half-plane. The reduction to primes in a band around $X$ in Section 3 uses the classical prime ideal theorem. Its converse for RH also uses rational RH to ensure the carry multiplier sees each off-line zero. The signed estimate for unbounded width parameters remains open. [LaTeX source](papers/level23_gaussian_index.tex)
+
 ## High-ordinate estimates at discriminant −23
 
 The [high-zero note](papers/level23_high_ordinates.tex) takes the short-polynomial estimates of Baier, Kotyada and Sangale as inputs. Their November 2026 preprint supplies the exponent $2/5$. Their earlier estimate supplies $3/7$. The transfer uses the common cutoff for both discriminant −23 quadratic forms and the Euler factors of the class character. The analytic argument gives an asymptotic theorem with an unspecified starting height. It supplies no certificate for all zeros above 2,048.

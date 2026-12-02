@@ -24,9 +24,16 @@ The December 1 notes study the odd cubic class character at discriminant −23 a
 | [Prime ranges and index oscillations](output/level23_index_bound.pdf) | Square-root control through $p \le n^{11/21}$ using Hu, unconditional oscillation of both signs, and a finite certificate through $10^7$. | The remaining large-prime sum at unbounded $n$. |
 | [CM jets and a finite zero count](output/level23_cm_jets_and_zeros.pdf) | Elliptic and quadratic Taylor lattices give the exact index away from eight explicit primes. All 4,143 positive zeros through height 2,048 are simple and on the line. | The global one-sided size bound, or a theorem covering every higher ordinate. |
 | [High zeros of the cubic class character](output/level23_high_ordinates.pdf) | A critical-line sign change in every sufficiently high interval of radius $T^{2/5+\varepsilon}$, with growing excursions of both signs. Explicit Jensen degree bounds from the finite certificate. | Excluding a single off-line pair above 2,048. |
+| [The binomial index and high zeros](output/level23_gaussian_index.pdf) | Square-root precision for primes through $n^{5/9}$. Gaussian averages of the full index converge as the center tends to infinity for each integer width parameter from 2 through 2,896. | An upper bound for the signed prime sum in (L) for unboundedly many width parameters. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## An arithmetic test for a single off-line pair
+
+For the discriminant −23 binomial index, a two-dimensional exponential-sum estimate extends the prime range from $n^{11/21}$ to $n^{5/9}$ at square-root precision. It uses Hu’s ordinary prime-sum estimate to restore the mean of the carry. The centered estimate is unconditional. [Index proof, Section 4](papers/level23_gaussian_index.tex) · [Hu, Theorem 1.2](https://hexagonmath.org/2610.00216v2)
+
+Section 3 gives a second route using averages of the difference of index logarithms at $2n$ and $n$. For any fixed integer $j\ge3$, primes below $X^{1-2/j}$ and above $X^{1+2/j}$ contribute a vanishing error. The note gives sharper endpoints and proves that every open subinterval of exponents between them requires signed cancellation. Given rational RH, an upper bound for the signed sum in (L) for each $j$ in any unbounded sequence would prove RH for the level-23 character. The existing height certificate gives convergence for all $3\le j\le2896$ as $X$ tends to infinity. Liu’s stated strip extends that range through 3,351. [Proof and numerical inequalities](output/level23_gaussian_index.pdf) · [Verifier](scripts/check_level23_gaussian_index.py) · [Liu, Theorem 7.33](https://hexagonmath.org/2611.00741v1)
 
 ## Zeros above height 2,048
 

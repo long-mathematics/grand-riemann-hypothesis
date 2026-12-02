@@ -1,0 +1,530 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,top=.88in,bottom=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{The binomial index and high zeros}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={The binomial index and high zeros at discriminant -23}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries The binomial index and high zeros\\[2pt] at discriminant $-23$}\par\vspace{5pt}1 December 2026\end{center}
+Let $A(s)=L_{\mathbb Q(\sqrt{-23})}(s,\chi)$ for either nontrivial cubic ideal class character. Its prime trace $a_p$ is the number of roots of $X^3-X-1$ modulo $p$, minus one, for $p\ne23$. Let $C_n=\binom{2n}{n}$. The centered logarithm of the project's lattice index is
+\[
+ F(n)=\log I_n-2\log C_n,\qquad I_n=\prod_{p\ne23}p^{(2-a_p)v_p(C_n)}.
+\]
+The pointwise upper bound $F(n)\ll_\varepsilon n^{1/2+\varepsilon}$ would imply RH for $A$ given rational RH. Here we control the actual index contribution through $p\le n^{5/9}$ at that precision. This improves the previous cutoff $n^{11/21}$. We also prove convergence of averages of the \emph{whole} index at arbitrarily large scales for each integer $2\le j\le2896$. The same boundedness for any unbounded sequence of integers $j$ would prove RH for $A$ given rational RH. A numerical certificate below uses the previously proved zero count through height $2048$. It gives an independent bound for a Gaussian sum over prime powers and positivity of the first $40{,}001$ derivatives with alternating signs of the corresponding heat trace. In an equivalent averaged test we eliminate primes outside $X^{1-2/j}<p\le X^{1+2/j}$. The signed contribution in this band for unbounded $j$ remains the arithmetic obstruction. \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_index_bound.tex}{Earlier index estimate and drift} and \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_2048.json}{certified zero brackets}.
+
+\section{A prime sum that detects a single missed pair}
+Write $C=\sqrt{23}/(2\pi)$, $\Lambda(s)=C^s\Gamma(s)A(s)$, and $-A'/A(s)=\sum\Lambda_A(n)n^{-s}$. The coefficient at an unramified prime power $p^k$ is the trace of the $k$th Frobenius power times $\log p$. At $23$ take the trace on inertia invariants. In particular $|\Lambda_A(n)|\le2\Lambda_{\mathbb Q}(n)$. Define $G_b(y)=e^{-y^2/(4b)}/\sqrt{4\pi b}$. For $v\ge1$, $0\le a\le1/2$, put
+\[
+ S_a(v)=\sum_{n\ge2}\frac{\Lambda_A(n)}{\sqrt n}G_{1+av}(\log n-v).
+\]
+The Gaussian has variance $2(1+av)$ in log scale. The fixed baseline makes the contribution from the certified low zeros especially small.
+
+Write $z_\rho=\rho-1/2=\delta+i\gamma$ for each nontrivial zero, with multiplicity. None has $\gamma=0$, since the Mellin integral of the positive eta product gives $\Lambda(s)>0$ for real $s$. Let
+\[
+ a_* = \sup_{\delta>0}\frac{\delta}{\gamma^2-\delta^2},
+ \qquad \sup\varnothing=0\quad\text{in this definition}.
+\]
+The finite certificate puts every off-line zero above $T=2048$ in absolute ordinate. A positive supremum is attained, since the ratios tend uniformly to zero at increasing height. If $W$ bounds $|\delta|$, then
+\[
+ a_*=0\ \Longleftrightarrow\ \text{RH for }A,\qquad
+ a_*<\frac{W}{T^2-W^2}\quad(W>0).
+\]
+Taking $W=1/2$ gives $a_*<2/16777215$. The limit $S_a(v)\to0$ holds for $a>a_*$. For $0\le a<a_*$ the sum is unbounded in both directions. At $a=a_*$ it is bounded. Thus boundedness below for arbitrarily small positive $a$ would suffice, without a numerical bound uniform in $a$.
+
+\paragraph{Proof.} Put $b=1+av$ and $q_a(z)=z+az^2$. Mellin inversion gives the integral of $(-A'/A)(1/2+z)e^{z^2+v q_a(z)}\,dz/(2\pi i)$ on $\Re z=1$. Shift to $\Re z=-1$ to obtain
+\[
+ S_a(v)=-\sum_\rho e^{z_\rho^2+v q_a(z_\rho)}-e^{b/4-v/2}+R_a(v),
+ \qquad |R_a(v)|\le20 e^{b-v}.
+\]
+The extra residue comes from the simple trivial zero at $s=0$ because $\Lambda(0)=\Lambda(1)>0$. For the shift one may take heights separated by $\gg1/\log t$ from every zero ordinate, using the $O_A(\log t)$ local zero count and the usual local partial fractions of the completed product. The Gaussian suppresses the horizontal integrals. On $s=-1/2+it$, logarithmic differentiation of the functional equation gives
+\[
+ |A'/A(s)|\le |A'/A(1-s)|+2|\log C|+|\psi(s)+\psi(1-s)|\le20+4|t|.
+\]
+Indeed $|A'/A(3/2-it)|\le 2\sum_{n\ge2}(\log n)n^{-3/2}<12$ by integral comparison. The digamma series gives $|\psi(3/2+it)|\le1+2|t|$, and two applications of its recurrence suffice. Integrating against $e^{-bt^2}$ gives the displayed remainder for $b\ge1$.
+
+The real part of $q_a(z_\rho)$ is $\delta-a(\gamma^2-\delta^2)$. Its imaginary part is $\gamma(1+2a\delta)\ne0$. Distinct $z_\rho$ give distinct $q_a(z_\rho)$, since a collision would require $a(z_1+z_2)=-1$, impossible for $|\Re z_i|\le1/2$ and $a\le1/2$. Gaussian summability gives boundedness when all real parts are nonpositive, and convergence to zero when they are strictly negative. If a projected zero lies in the right half-plane, the Laplace transform on $v\ge1$ has a pole there. Indeed a zero contributes
+\[
+ -e^{z_\rho^2}\,\frac{e^{q_a(z_\rho)-s}}{s-q_a(z_\rho)}
+\]
+per occurrence. These terms converge normally away from their poles, and the remainder is holomorphic on $\Re s>0$. Multiplicities add and there is no pole on the positive real axis. If $S_a$ were bounded below or above on a tail, adding a constant to $S_a$ or $-S_a$ would produce a nonnegative Laplace integral. Landau's theorem forces a real singularity at any positive finite abscissa of convergence. The integral would therefore be holomorphic throughout the right half-plane, contrary to that pole. This argument also covers the fixed-width endpoint $a=0$.
+
+\paragraph{An explicit arithmetic estimate.} Using only the classical strip and the height certificate,
+\begin{align*}
+ |S_0(v)|&<10^{-11} &&(100\le v\le 8{,}388{,}400),\\
+ |S_a(v)|&<10^{-11} &&(v\ge100,\quad 2/16777215\le a\le1/2).
+\end{align*}
+To bound the high zeros, the log derivative of the centered even product at $s=2$ gives
+\[
+ \sum_\rho\frac1{4+\gamma^2}\le \sum_\rho\Re\frac1{2-\rho}
+ =\frac{\Lambda'}{\Lambda}(2)<10.
+\]
+Here $1\le2-\Re\rho\le2$, and conjugation and the functional equation group the product into pairs. The upper bound follows from $\log C+\psi(2)+A'/A(2)$ and the absolutely convergent Euler series, bounded in absolute value by $2\sum_{n\ge2}(\log n)n^{-2}$ for its last term. Since $(4+y^2)e^{-y^2}$ decreases for $y>0$, the absolute tail above $T$ is at most
+\[
+ 10(T^2+4)\exp\!\big(W^2-T^2+v[W-a(T^2-W^2)]\big).
+\]
+The two sides of every certified low pair contribute at most $2e^{-\ell^2}$ in absolute value, where $\ell$ is its lower bracket endpoint. The sum of these bounds is less than $9.20\cdot10^{-12}$. In the fixed-width range the exponent before the prefactor is at most $-103.75$, and in the second range it is at most $1/4-T^2$. Both residue and remainder are bounded by $e^{1/4-3v/8}+20e^{1-v/2}$ in total. The companion script verifies the stated strict inequalities with interval arithmetic. This estimate concerns the displayed weights on prime powers.
+
+For a prime-only interpretation, the three possible traces of Frobenius squared are $2,2,-1$ with densities $1/6,1/2,1/3$. Their mean is one. The fixed-field prime ideal theorem and partial summation give a limiting contribution $1/2$ for the prime squares with $a=0$, since the main density is $dy/y$ and the change $u=2\log y$ supplies the factor $1/2$. Gaussian tails are uniformly integrable here by Chebyshev's bound on each unit log interval. At $a>0$ the square contribution is the convolution of this bounded function with $G_{av}$ evaluated at $v$ and has the same limit, since $\sqrt{av}=o(v)$. Prime powers of degree at least three contribute $o(1)$ by absolute summability of $\sum_{p,k\ge3}(\log p)p^{-k/2}$. Hence for $a>a_*$ the good-prime sum alone tends to $-1/2$.
+
+\section{Sparse averages of the full binomial index}
+Let $F(n)=\log I_n-2\log\binom{2n}{n}$, with $F(0)=0$, and
+put $f(u)=e^{-u/2}F(\lfloor e^u\rfloor)$. For $t>0$ and integers
+$j\ge2$, define the Gaussian average
+\[
+ B_j(t)=\frac{j}{\sqrt{4\pi t}}\int_{\mathbb R} f(u)
+          \exp\!\left(-\frac{j^2(u-t)^2}{4t}\right)\,du .
+\]
+Its center in $\log n$ is $t$ and its standard deviation is
+$\sqrt{2t}/j$. Set $H(s)=(2^s-2)\zeta(s)/s$,
+$\kappa=(\sqrt2-2)\zeta(1/2)$ and $w_j(z)=z+z^2/j^2$.
+Call a nontrivial zero $\rho$ of $A$ visible when $H(\rho)\ne0$.
+\begin{enumerate}
+\item For each $j$, $\sup_{m\in\mathbb N}B_j(m/j)<\infty$ if and only if
+$\Re w_j(\rho-1/2)\le0$ for every visible zero. If this fails, the
+sampled averages have infinite upper and negative-infinite lower limits.
+\item Assuming rational RH, the conjunction of the upper bounds for $j$ in any unbounded set of integers is
+equivalent to RH for $A$. Under RH for $A$ one has
+$B_j(t)\to\kappa$ uniformly for $2\le j\le L(t)$ whenever
+$L(t)=o(\sqrt t)$. Thus it suffices to test $t=m/j$, $j\le L(t)$,
+for any nondecreasing $L(t)\to\infty$ with this growth. There are
+$O(\log X\,L(\log X)^2)$ such samples with $0<t\le\log X$.
+\item The certificate to height $2048$ proves
+$B_j(t)\to\kappa$ for every $2\le j\le2896$ as real $t\to\infty$,
+without RH for $A$ or the rational zeta function.
+With the rational and quadratic Dirichlet critical-line estimates used
+for the quantitative drift, the error, with $X=e^t$, is
+\[
+ O_{j,\varepsilon}\left(X^{-
+       \min(25/j^2,\ 1/10-1/(100j^2))+\varepsilon}\right).
+\]
+\end{enumerate}
+
+\paragraph{The explicit formula.}
+Let $S(x)=\sum_{p,k}\lambda(p^k)h(x/p^k)$, where
+$h(x)=\lfloor2x\rfloor-2\lfloor x\rfloor$ and $\lambda$ are the
+coefficients of $-A'/A$. The binomial carry identity and prime-square
+drift give $r(u)=f(u)+e^{-u/2}S(e^u)\to\kappa$ as $u\to+\infty$.
+Here $r$ is bounded on $\mathbb R$ and vanishes for $u$ sufficiently
+negative. Integer/real interpolation costs $O((1+u)e^{-u/2})$ as
+$u\to\infty$. Gaussian averaging preserves the limit uniformly for
+$j\ge2$, since the standard deviation is at most $\sqrt{t/2}$.
+The quantitative drift gives $r(u)-\kappa=O((1+u)^2e^{-u/10})$
+for $u\ge0$. Completing the square gives the averaged error
+$O_j((1+t)^2e^{(-1/10+1/(100j^2))t})$, while the negative half-axis has
+exponentially smaller mass.
+
+The Mellin transform of $-S$ is $H(s)A'(s)/A(s)$ for $\Re s>1$.
+Inversion after Gaussian averaging multiplies this integrand by
+$\exp(tw_j(s-1/2))$, by Fourier inversion of the Gaussian on any
+fixed line $\Re s>1$. Move that line to $\Re s=-1/4$.
+On the new line $H$ and $A'/A$ have polynomial growth by their
+functional equations and absolute convergence at $5/4$.
+Choose horizontal edges a distance $\gg1/\log T$ in ordinate
+from every zero, using the fixed-degree local zero count.
+The local logarithmic-derivative expansion gives $A'/A=O(\log^2 T)$
+on those edges and Gaussian decay makes their contributions vanish.
+At $s=0$ there is at most a double pole contributing
+$O((1+t)e^{(-1/2+1/(4j^2))t})$. The singularity of $H$ at $1$ is
+removable. Thus
+\[
+ B_j(t)=\kappa+o(1)+
+  \sum_{\rho}m_\rho H(\rho)e^{t w_j(\rho-1/2)}
+       +O((1+t)e^{-t/3}).                                      \tag{A}
+\]
+Here $\rho$ ranges over distinct nontrivial zeros, $m_\rho$ denotes
+multiplicity, and $o(1)$ is the drift error just estimated. The last
+error is uniform for $j\ge2$, $t/j^2\ge1$, since on the new line
+$\Re w_j(-3/4+iv)=-3/4+(9/16-v^2)/j^2$. The zero sum
+converges absolutely for each $t,j$.
+
+\paragraph{Detection on the grid.}
+For $z=d+i\gamma=\rho-1/2$ one has
+$\Re w_j(z)=d+(d^2-\gamma^2)/j^2$ and
+$\Im w_j(z)=\gamma(1+2d/j^2)$. For fixed $j$, only finitely many
+zeros exceed any given real exponent. If the largest visible exponent
+$b$ is positive, the leading terms of (A) at $t=m/j$ after division
+by $e^{bm/j}$ form a finite real trigonometric polynomial in $m$
+with an $o(1)$ error. Absolute convergence at $t=1$ and the gap
+to the next exponent justify this separation.
+For these leading terms $|\gamma|^2<j^2/2+1/4$, hence
+$|\Im w_j(z)|<\pi j$. Also $w_j(z)=w_j(z')$ forces either $z=z'$
+or $z+z'=-j^2$, the second possibility being excluded by the
+critical strip. There is no real zero since the completed eta
+Mellin integral is positive on the real axis. Thus the leading
+frequencies on the integer grid are distinct and nonzero modulo
+$2\pi$. The polynomial has mean zero and strictly positive mean
+square, the sum of the squared coefficient moduli. A bounded real
+sequence with these properties has positive upper and negative lower
+limits. When all visible exponents are nonpositive, absolute convergence at a fixed positive time in (A) gives boundedness on the tail. This proves the first assertion.
+
+If $\Re\rho>1/2$, rational RH gives $H(\rho)\ne0$ and
+$\Re w_j(\rho-1/2)>0$ for all sufficiently large $j$.
+Reflection treats the other side. Under RH for $A$, the zero sum has
+absolute bound $\sum m_\rho|H(\rho)|e^{-t(\Im\rho)^2/j^2}=o(1)$
+whenever $t/j^2\to\infty$, by dominated convergence. This proves
+the second assertion.
+
+The first certified positive ordinate exceeds $5$. For the verified
+zeros, $\Re w_j(\rho-1/2)\le-25/j^2$. For the remaining zeros
+the trivial strip bound gives
+$j^2\Re w_j(\rho-1/2)\le j^2/2+1/4-2048^2\le-25$ whenever
+$j\le2896$. Absolute convergence at $t=1$ bounds their combined
+contribution by $O_j(e^{-25t/j^2})$. This proves the third assertion.
+
+Using the outward-rounded half-width $W=0.373332637445906$ from \href{https://hexagonmath.org/2611.00741v1}{Liu, Theorem~7.33}, the condition $j^2W+W^2<T^2$ gives convergence for every $2\le j\le3351$. The numerical thresholds in this paper use the assertions as stated in the cited sources.
+
+\section{Cancellation of the small primes in an equivalent index estimate}
+The difference between the index logarithms at $2n$ and $n$ eliminates the mean of the first carry. For an integer $j\ge3$, write $X=e^t$, $b=t/j^2$, $h(y)=\lfloor2y\rfloor-2\lfloor y\rfloor$ and $D(y)=h(2y)-h(y)$. Define
+\begin{align*}
+ B_j^\Delta(t)&=\int_{\mathbb R}G_b(u-t)e^{-u/2}
+       \{F(\lfloor2e^u\rfloor)-F(\lfloor e^u\rfloor)\}\,du,\\
+ K_{j,t}(p)&=\int_{\mathbb R}G_b(u-t)e^{-u/2}D(e^u/p)\,du.
+\end{align*}
+The following localization holds for each fixed $j\ge3$ as $t\to\infty$, using the classical prime ideal theorem:
+\[
+ B_j^\Delta(t)=-\sum_{X^{1-2/j}<p\le X^{1+2/j},\ p\ne23}
+       a_p\log p\,K_{j,t}(p)+o_j(1).                                      \tag{L}
+\]
+At $t=m/j$ an upper bound for the signed expression on the right for each $j$ in any unbounded set is equivalent to RH for $A$, given rational RH. For $3\le j\le2896$ it converges to $(\sqrt2-1)\kappa$ even for real $t\to\infty$, by the height certificate alone together with the classical prime ideal theorem. Liu's stated half-plane extends this last range through $3351$.
+
+\paragraph{Which zeros the difference detects.}
+In the proof for $B_j$, replacing $S(e^u)$ by $S(2e^u)-S(e^u)$ inserts $2^s-1$ into its Mellin transform and changes the drift to $(\sqrt2-1)\kappa$. The new factor has no zero in $\Re s>0$, is bounded on every vertical line, and preserves the argument excluding aliasing on $t=m/j$. Thus the same one-sided detection criterion applies.
+
+\paragraph{Lower prime cutoff.}
+The bounded, mean-zero, periodic function $D$ has a bounded periodic primitive of mean zero. Iteration gives bounded primitives of every order. After $x=e^u$, the test density is $w(x)=x^{-3/2}G_b(\log x-t)$. For fixed $k\ge1$ and $b\ge1$, integration by parts $k$ times gives
+\[
+ |K_{j,t}(p)|\ll_k p^k\|w^{(k)}\|_1
+ \ll_k p^k e^{-(k+1/2)t+(k+1/2)^2b}.
+\]
+Gaussian decay at both ends removes the boundary terms. To see the norm estimate, write the derivative as $x^{-3/2-k}$ times a fixed linear combination of $G_b^{(r)}(\log x-t)$ for $0\le r\le k$. After returning to $u$, complete the square against $e^{-(k+1/2)u}$. Under this tilt, $(u-t)/b$ has mean $-2(k+1/2)$ and variance $2/b$. The ratios $G_b^{(r)}/G_b$ are polynomials in $(u-t)/b$ with coefficients bounded for $b\ge1$, so the remaining absolute moments are $O_k(1)$. By Chebyshev and $|a_p|\le2$, the sum up to $X^\beta$ is therefore
+\[
+ \ll_k X^{(k+1)\beta-k-1/2+(k+1/2)^2/j^2}.
+\]
+For $k=j-1$ and $\beta=1-2/j$ the exponent is $-1/2-1/j+1/(4j^2)<-1/2$. For each fixed $j$, this proves the small-prime cancellation at every sufficiently large $X$.
+
+\paragraph{Upper prime cutoff and prime powers.}
+For $p>X^{1+2/j}$, the support condition $e^u\ge p/4$ and Chebyshev bound the total absolute contribution by a constant times
+\[
+ \int_{u\ge(1+2/j)t-\log4}e^{u/2}G_b(u-t)\,du
+ \ll_j X^{-1/2+1/j}.
+\]
+The tilted Gaussian has mean $t+b$. Its upper-tail estimate gives the exponent $1/2+1/(4j^2)-(2-1/j)^2/4$. For the original index, prime powers in the carry formula have the repeated prime coefficient $a_p$. Cubes and higher powers cost $O(x^{1/3}\log^2(2x))$ for $x\ge1$. The square term $\sum_{p\ne23}a_p\log p\,h(x/p^2)$ is $o(\sqrt x)$ by the fixed-field prime ideal theorem and the zero mean of $a_p$. Indeed primes below $c\sqrt x$ cost $O(c\sqrt x)$, and above it the carry picks out $O(c^{-2})$ intervals for each fixed $c>0$. Send $c$ to zero after $x\to\infty$. The prime $23$ and the jumps between real $x$ and its integer part cost $O(\log(2x))$, by factoring $2\lfloor x\rfloor+1$. These normalized errors are bounded and tend to zero. Since $\sqrt b=o(t)$, their Gaussian means also tend to zero. This proves (L).
+
+\paragraph{Two opposing prime contributions.}
+Uniformly for $X\le p\le2X$, the change $w=u-\log p$ gives
+\[
+ K_{j,t}(p)=\frac{(\sqrt2-1)H(1/2)+o_j(1)}{\sqrt{4\pi b\,p}}.
+\]
+Indeed $e^{-w/2}D(e^w)$ is integrable, vanishes on $w<-\log4$, and its integral is $(\sqrt2-1)H(1/2)>0$. The Gaussian exponential tends to one uniformly for bounded $w$ and bounded $\log(p/X)$. On this prime block the Frobenius traces are $2,0,-1$ with densities $1/6,1/2,1/3$. Chebotarev and partial summation give each of the split and three-cycle contributions to the unsigned sum the same asymptotic
+\[
+ \frac{(\sqrt2-1)H(1/2)}{3\sqrt{4\pi b}}\int_X^{2X}\frac{dy}{\sqrt y}.
+\]
+Both thus grow on the scale $\sqrt{X/\log X}$ at fixed $j$. Their signed main terms cancel. The estimate still needed is a one-sided bound for their combined remainder across the full band in (L) for unbounded $j$.
+
+\paragraph{The narrower band obtained by absolute estimates.}
+In (L) one may use $X^{\alpha_-}<p\le X^{\alpha_+}$, where
+\[
+ \alpha_\pm=1+j^{-2}\pm\sqrt{2j^{-2}+j^{-4}}.
+\]
+For fixed $j\ge3$, the extra primes discarded cost $O_j((\log X)^{-1/2})$ in absolute value. Every open interval of exponents strictly between these endpoints contains a dyadic block whose absolute contribution grows as a positive power of $X$ divided by $\sqrt{\log X}$.
+
+To prove this, put $M(s)=(2^s-1)H(s)$. This is the Mellin transform $\int D(y)y^{-s-1}dy$ for $\Re s>0$ and extends to an entire function of polynomial growth on fixed vertical strips. The zeros of the two elementary factors cancel the poles at zero and one. For $L=\log(p/X)$ and $s_p=1/2+L/(2b)$, Fourier inversion of the Gaussian and a shift to its stationary point give the exact identity
+\[
+ K_{j,t}(p)=p^{-1/2}G_b(L)\sqrt{b/\pi}\int_{\mathbb R}e^{-by^2}M(s_p+iy)\,dy .
+\]
+Indeed, after $w=u-\log p$, write $G_b(w+L)$ as the integral of $e^{bz^2-z(w+L)}\,dz/(2\pi i)$ on the imaginary axis. Integrate $D(e^w)e^{-w/2}$ first and then shift the $z$ contour to $\Re z=L/(2b)$. On the band in (L), $s_p\in[1/2-j,1/2+j]$. Taylor expansion of $M$ under the resulting Gaussian integral gives $M(s_p)+O_j(1/b)$ for the normalized integral, uniformly there. The odd linear term integrates to zero and the strip growth bounds the tails.
+
+A unit interval in $\log p$ near $\alpha t$ therefore costs $O_j(t^{-1/2}e^{t\phi(\alpha)})$ by Chebyshev, where $\phi(\alpha)=\alpha/2-j^2(\alpha-1)^2/4$. Its roots are $\alpha_\pm$, both inside the coarse window in (L). In the exterior parts of that window $|\phi'|$ is bounded below, so the shell bounds sum geometrically. Conversely take $s_\alpha=1/2+j^2(\alpha-1)/2$ and any interior $\alpha$ with $M(s_\alpha)\ne0$. Such $\alpha$ occur in every open subinterval. Partial summation with the Chebotarev mean $2/3$ of $|a_p|$ gives
+\[
+ \sum_{X^\alpha<p\le2X^\alpha}|a_p|\log p\,|K_{j,t}(p)|
+ \sim \frac{2j\,|M(s_\alpha)|}{3\sqrt{4\pi t}}X^{\phi(\alpha)}
+         \int_1^2 v^{-s_\alpha}\,dv .
+\]
+Here $v=p/X^\alpha$ lies between 1 and 2, and $\phi(\alpha)>0$. This identifies the range of exponents on which cancellation of the actual signed prime traces is essential to this test.
+
+\section{Two-dimensional differencing in the pointwise index}
+Let \(a_p=\#\{x\bmod p:x^3-x-1=0\bmod p\}-1\) for \(p\ne 23\),
+\(h(t)=\lfloor2t\rfloor-2\lfloor t\rfloor\), and \(C_n=\binom{2n}{n}\).
+Write \(K=\mathbb Q(\sqrt{-23})\) and let \(\chi\) be either nontrivial
+ideal class character of \(K\).
+Uniformly for \(n^{19/40}\le P\le n^{5/9}\) and \(P<P'\le2P\),
+\[
+ \sum_{P<p\le P',\ p\ne23}a_p\log p\,\{h(n/p)-1/2\}
+ \ll_\varepsilon n^{1/7}P^{9/14+\varepsilon}. \tag{1}
+\]
+This centered estimate holds unconditionally. The ordinary prime-sum estimate used below follows from \href{https://hexagonmath.org/2610.00216v2}{Hu, Theorem~1.2} by the Perron argument in the earlier index note.
+Assuming the ordinary prime-sum bound
+\(\sum_{p\le x,\ p\ne23}a_p\log p\ll_\varepsilon x^{7/8+\varepsilon}\),
+uniformly for \(\sqrt{2n}\le Y\le n^{5/9}\) we have
+\[
+ \sup_{u\le Y}\left|\sum_{p\le u,\ p\ne23}a_pv_p(C_n)\log p\right|
+ \ll_\varepsilon n^\varepsilon
+       \bigl(n^{19/40}+n^{1/7}Y^{9/14}\bigr). \tag{2}
+\]
+In particular the endpoint is \(O_\varepsilon(n^{1/2+\varepsilon})\). A fixed smaller exponent yields a power saving over \(\sqrt n\).
+
+\paragraph{Parameters and the ideal identity.}
+Write \(e(t)=\exp(2\pi i t)\) and put
+\[
+ \nu=1-\frac{\log n}{2\log P},\qquad
+ \eta=\frac{1/2+2\nu}{7},\qquad H=\lfloor P^\eta\rfloor.
+\]
+Then \(-1/19\le\nu\le1/10\), \(15/266\le\eta\le1/10\), and
+\(P^{1-\eta}=n^{1/7}P^{9/14}\). For each \(1\le\ell\le2H\), put
+\(F=\ell n/P\), so \(P^{1-2\nu}\le F\ll P^{1-2\nu+\eta}\).
+We bound the sum with \(h(n/p)-1/2\) replaced by \(e(\ell n/p)\)
+by \(P^{1-\eta+\varepsilon}\).
+Passing to \(\chi(\mathfrak a)\Lambda_K(\mathfrak a)\) costs
+\(O(\sqrt P\log^2(2P))\) through higher prime powers and ramification.
+For \(U=V=P^{2\eta}\) use the ideal convolution identity
+\[
+ \Lambda_K=(\Lambda_K)_{\le V}+\mu_{\le U}*\log N
+      -\mu_{\le U}*(\Lambda_K)_{\le V}*1
+      +(\mu_{>U}*1)*(\Lambda_K)_{>V}.
+\]
+It follows from \(\Lambda_K*1=\log N\), and twisting commutes with
+convolution. Group the factors by norm. All individual coefficients
+are \(O_\varepsilon(P^\varepsilon)\) by the quadratic divisor bound.
+For the third term let \(m\) be the product of the first two norms.
+When \(m\ge P^{2\eta}\), the complementary norm is
+\(\gg P^{1-4\eta}\gg P^{2\eta}\), so this is a Type II sum.
+Consequently Type I has only \(m\le P^{2\eta}\). The second term
+has the same Type I range, with an inner logarithm removable by
+partial summation. The last term is Type II, and the first has
+empty support on the block.
+
+\paragraph{Type I on the norm forms.}
+Put \(X=P/m,\ L=\sqrt X\ge P^{1/2-\eta}\). The class-character
+coefficients of norm \(k\) are \((r_{Q_0}(k)-r_{Q_1}(k))/2\), with
+\(Q_0=u^2+uv+6v^2,\ Q_1=2u^2+uv+3v^2\).
+We bound either lattice sum on any subinterval of \([X,2X]\).
+Smooth its indicator in \(\log(k/X)\) by convolution with a fixed
+nonnegative smooth bump of integral one, scaled to width \(P^{-\eta}\).
+The two transition annuli contain \(O(XP^{-\eta}+L)\) lattice points
+by area plus a boundary strip of fixed width. This is
+\(O(XP^{-\eta})\). The Fourier transform of the smoothed indicator is
+\[
+ \ll_j \min(1,|t|^{-1})(1+P^{-\eta}|t|)^{-j}
+\]
+in the logarithmic variable. It has \(L^1\)-norm \(O(\log(2P))\),
+and truncation at \(|t|\le P^{2\eta}\) costs \(O(P^{-10})\) per
+point on choosing fixed \(j\) sufficiently large. Insert, before
+Fourier inversion, a fixed smooth weight supported on a slightly
+larger dilated annulus, equal to one on the smoothed support.
+It remains to bound smooth sums with phase \(F\phi(x/L)\), where
+\[
+ \phi(q)=1/Q(q)+(t/F)\log Q(q).
+\]
+The convention \(e(t)\) just rescales \(t\) by a constant.
+The parameter \(t/F\) tends uniformly to zero.
+
+For \(J=\lfloor P^\eta\rfloor\) average translates of this sum over
+\(\{1,\ldots,J\}^2\), and apply Cauchy--Schwarz in the lattice point.
+If \(S_{\boldsymbol h}\) denotes the correlation at the difference
+\(\boldsymbol h\), the support contains \(O(L^2)\) points even after
+translation. Each difference has multiplicity at most \(J^2\). Thus
+\[
+ |S|^2/L^4\ll J^{-2}
+   +J^{-2}\sum_{0<|\boldsymbol h|\le\sqrt2 J}
+                 |S_{\boldsymbol h}|/L^2 . \tag{3}
+\]
+For a nonzero shift the correlation has phase \(T\psi(q)\), with
+\(T=F|\boldsymbol h|/L\), and \(\psi\) the normalized first difference
+of \(\phi\). This phase has uniformly nondegenerate Hessian.
+Indeed, after a fixed linear change and a rotation, the directional
+derivative of \(1/Q\) is a bounded nonzero constant times
+\(r^{-3}\cos\vartheta\). This constant is bounded away from zero
+uniformly in the unit direction. In the orthonormal polar frame its
+Hessian, apart from this constant, is
+\[
+ r^{-5}
+ \begin{pmatrix}12\cos\vartheta&4\sin\vartheta\\
+                 4\sin\vartheta&-4\cos\vartheta\end{pmatrix}.
+\]
+The determinant is at most \(-16r^{-10}\).
+The normalized difference approaches this directional derivative in
+\(C^2\) with error \(O(J/L+|t|/F)=o(1)\) on the fixed annulus. Higher derivatives of any fixed order remain bounded.
+
+Poisson summation now gives the uniform bound
+\[
+ |S_{\boldsymbol h}|/L^2\ll T/L^2+1/L+1/T. \tag{4}
+\]
+In fact the \(O((1+T/L)^2)\) frequencies of size \(O(T/L)\)
+each contribute \(O(T^{-1})\) by the two-dimensional stationary-phase
+bound with nonsingular Hessian. The extra linear term in a Poisson
+frequency leaves this Hessian unchanged. One may use
+\href{https://talazard.perso.math.cnrs.fr/ABZ-stat.pdf}
+{Alazard--Burq--Zuily, Theorem 1}, after a finite partition of unity
+in the annulus. For larger frequencies \(\boldsymbol k\), integration
+by parts gives \(O_j((L|\boldsymbol k|)^{-j})\). Their sum is
+\(O(T^{-1})\) for \(j\ge4\).
+Here \(T\gg P^{1/2-2\nu}\gg1\).
+In (3), averaging \(|\boldsymbol h|\) and \(1/|\boldsymbol h|\) in
+two dimensions costs \(O(J)\) and \(O(1/J)\), respectively. We obtain
+\[
+ |S|^2/L^4\ll J^{-2}+\frac{FJ}{L^3}+\frac1L+\frac{L}{FJ}
+   \ll P^{-2\eta}.
+\]
+For the second term its exponent is at most
+\(-1/2-2\nu+5\eta=-2\eta\). The last two terms use
+\(3\eta\le1/2\) and \(2\nu+\eta\le1/2\).
+Fourier inversion and the sum over \(m\) give the Type I bound.
+
+\paragraph{Type II.}
+On dyadic blocks write \(m\asymp M,\ k\asymp K_1,\ MK_1\asymp P\),
+with \(M\gg\sqrt P,\ K_1\gg P^{2\eta}\), and coefficients bounded
+by \(O_\varepsilon(P^\varepsilon)\). Remove the coefficients at \(m\)
+by Cauchy--Schwarz and average one-dimensional shifts at \(k\) of
+length \(J_2\asymp P^{2\eta}\) with \(J_2\le K_1/2\).
+Pad every $k$-slice by zero to the same dyadic interval before differencing. Retain the real part of the weighted correlation until after summing over $m$. For fixed \(k\) and \(1\le j<J_2\) the two product restrictions
+intersect in one interval of \(m\). The difference phase is \(D/m\)
+with amplitude \(G=|D|/M\asymp Fj/K_1\). The second-derivative
+bound for the sum over \(m\), divided by \(M\), is
+\(O(\sqrt G/M+1/\sqrt G)\). Average this bound over \(j\)
+before taking its square root. For the bilinear sum \(S_{II}\) this gives
+\[
+ \frac{|S_{II}|^2}{(MK_1)^2}\ll_\varepsilon P^\varepsilon
+ \left(J_2^{-1}+M^{-1/2}
+ \left[(F/P)^{1/2}J_2^{1/2}+(F/P)^{-1/2}J_2^{-1/2}\right]\right).
+\]
+The last factor \(J_2^{-1/2}\) comes from the mean of \(j^{-1/2}\).
+The two off-diagonal exponents are at most
+\(-1/4-\nu+3\eta/2=-2\eta\) and
+\(-1/4+\nu-\eta\le-2\eta\), since \(\nu+\eta\le1/4\).
+This proves the exponential-sum bound on summing the dyadic blocks.
+
+\paragraph{Restoring the index.}
+The Vaaler approximation of degree \(H\) for the centered carry has
+coefficients \(O(1/\ell)\). Its positive Fej\'er error costs
+\(O_\varepsilon(P^\varepsilon(P/H+\max_{\ell\le2H}
+(\sqrt F+P/\sqrt F)))\), by extending to all integers on the block
+and using the second-derivative test for \(e(\ell n/m)\).
+Here \(F\gg P^{4/5}\) and \(F\ll P^{1+2/19+1/10}\), so the
+error is acceptable. The convention at jumps costs \(O(\log(2n))\).
+This proves (1). Up to \(P_0=n^{19/40}\) the total index contribution
+is \(O(P_0)\) by Chebyshev and the carry bound. For \(p>P_0\)
+only \(h(n/p)\) and \(h(n/p^2)\) occur. On every block the mean of
+the first is handled by \(O_\varepsilon(P^{7/8+\varepsilon})\).
+The square carry is supported on \(p\le\sqrt{2n}\), in
+\(O(1+n/P^2)\) intervals on the block. The ordinary prime-sum
+hypothesis bounds its contribution by
+\(O_\varepsilon(n^{7/16+\varepsilon}+n^{149/320+\varepsilon})\).
+Both exponents are less than \(19/40\). Summing (1) proves (2), and
+the endpoint identity is \(1/7+(5/9)(9/14)=1/2\).
+
+Using the classical prime ideal theorem alone gives, for every fixed
+\(0<\gamma<5/9\),
+\[
+ \sup_{u\le n^\gamma}\left|\sum_{p\le u,\ p\ne23}a_p\log p\,
+       \bigl(v_p(C_n)-\tfrac12\bigr)\right|=o_\gamma(\sqrt n).
+\]
+Indeed, (1) gives a power saving for the centered first carry, and primes
+up to \(P_0\) cost \(O(P_0)\). For fixed \(0<c<1\) the square carry
+below \(c\sqrt n\) costs \(O(c\sqrt n)\) by Chebyshev. Above this
+threshold it is the indicator of \(O(c^{-2})\) intervals with endpoints
+at most \(\sqrt{2n}\), to each of which the ordinary class-character
+prime ideal theorem applies with error \(o_c(\sqrt n)\), uniformly
+upon truncation. Let \(c\) tend to zero.
+
+\section{An all-orders heat-trace test for the level-23 character}
+Set \(C=\sqrt{23}/(2\pi)\),
+\(\Lambda(s)=C^s\Gamma(s)A(s)\), and
+\(P(x)=\Lambda(1/2+\sqrt{x})/\Lambda(1/2)\).
+Write \(z_j=g_j+i b_j\), \(g_j>0\), for one representative from each pair $z,-z$ of zeros of
+\(\Lambda(1/2+iz)\), with multiplicity. Nonreal conjugate members of this half are both included. The real-axis integral for \(\Lambda(s)\)
+excludes \(g_j=0\). The functional equation and order-one continuation
+give the genus-zero product \(P(x)=\prod_j(1+x/z_j^2)\).
+For \(t>0\) put \(K(t)=\sum_j e^{-z_j^2t}\), a real, locally
+uniformly convergent series, also after any fixed number of derivatives.
+
+\paragraph{The exact criterion.}
+RH for \(A\) is equivalent to \((-1)^mK^{(m)}(t)\ge0\) for
+every \(m\ge0\) and \(t>0\). Under RH this follows from the series.
+Conversely, complete monotonicity gives
+\(K(t)=\int_{[0,\infty)}e^{-ut}\,d\mu(u)\) with \(\mu\ge0\)
+by \href{https://doi.org/10.1515/9781400876457-005}{Bernstein--Widder}.
+For real \(x>1/4\), its Laplace transform is
+\[
+   \frac{P'(x)}{P(x)}
+   =\sum_j\frac{1}{x+z_j^2}
+   =\int_{[0,\infty)}\frac{d\mu(u)}{x+u}.
+\]
+Absolute convergence in the middle follows from
+\(\lvert b_j\rvert\le1/2\) and \(\sum_j|z_j|^{-2}<\infty\).
+The positive-measure transform on the right is holomorphic off
+\(({-}\infty,0]\). Hence every pole of the logarithmic derivative
+lies on this cut, proving the equivalence.
+
+\paragraph{All derivative orders at small heat times.}
+Without importing any zero-free half-plane or numerical zero list,
+for every \(m\ge0\) and \(0<t\le1/100\) one has
+\[
+ (-1)^mK^{(m)}(t)>
+      \frac{(1/2)_m}{8\sqrt\pi\,t^{m+1/2}}.
+\]
+Here \((a)_m\) is the rising factorial. To prove this write
+\(-A'/A=\sum_n\Lambda_A(n)n^{-s}\), with
+\(\lvert\Lambda_A(n)\rvert\le2\Lambda_{\mathbb Q}(n)\).
+The digamma integral and the Gaussian Laplace transform yield
+\[
+\begin{split}
+ 2\sqrt{\pi t}\,K(t)={}&\log C-\gamma_{\rm E}
+ +\int_0^\infty
+ \frac{e^{-u}-e^{-u/2}e^{-u^2/(4t)}}{1-e^{-u}}\,du\\
+ &-\sum_{n\ge2}\frac{\Lambda_A(n)}{\sqrt n}
+             e^{-(\log n)^2/(4t)} .
+\end{split}                                                    \tag{H}
+\]
+Indeed, taking the Laplace transform after division by
+\(2\sqrt{\pi t}\) gives
+\(\{\log C+\psi(s)+A'(s)/A(s)\}/(2\sqrt x)\), where
+\(s=1/2+\sqrt x\) and \(x>1/4\). Absolute convergence of the prime
+series there and cancellation in the numerator of the digamma
+integral justify the transform. Near \(u=0\) its absolute numerator
+is \(O(u+\min(1,u^2/t))\). Integration against
+\(e^{-xt}t^{-1/2}\) makes this \(O_x(u)\). Uniqueness of the
+Laplace transform proves (H).
+
+Normalize \((-1)^mK^{(m)}\) by dividing by
+\((1/2)_m t^{-m-1/2}/(2\sqrt\pi)\). This replaces each Gaussian
+multiplier in (H) by
+\[
+ Q_m(u,t)=
+ \frac{\int_{\mathbb R}v^{2m}e^{-tv^2+iuv}\,dv}
+      {\int_{\mathbb R}v^{2m}e^{-tv^2}\,dv},\qquad Q_m(0,t)=1.
+\]
+The bound \(\lvert Q_m(u,t)\rvert\le e^{-u^2/(12t)}\) is uniform
+in \(m\). Shift \(v\) upward by \(i h\), \(h=u/(6t)\) for
+\(u\ge0\). The modulus contributes \(e^{-uh+th^2}\) times the
+integral of \((v^2+h^2)^m e^{-tv^2}\). Relative to the unshifted
+moment this last integral is at most \(e^{2th^2}\), since
+\[
+ \binom{m}{k}\frac{(1/2)_{m-k}}{(1/2)_m}\le\frac{2^k}{k!}
+ \quad(0\le k\le m).
+\]
+This proves the bound. Differentiation is justified on compact
+subintervals of \(t>0\) by Gaussian decay. The difference in the
+integrand at \(u=0\) cancels for each derivative.
+
+
+In the normalized archimedean integral the integrand is
+\[
+ \frac{1}{e^u-1}-\frac{Q_m(u,t)}{2\sinh(u/2)}.
+\]
+It is bounded below by $1/(e^u-1)-e^{-u^2/(12t)}/u$. Integrating from $\epsilon$ to infinity gives $-\log(1-e^{-\epsilon})-\tfrac12 E_1(\epsilon^2/(12t))$, where $E_1(z)=\int_z^\infty e^{-r}\,dr/r=-\gamma_{\rm E}-\log z+O(z)$ as $z\downarrow0$. The limit is $(\gamma_{\rm E}-\log(12t))/2$. For $t\le1/100$ the prime contribution in absolute value is less than $2\sum_{n\ge2}n^{-5}<1/10$, since $\log n/\sqrt n\le1$ and $100\log2/12>5$. The total, including $\log C-\gamma_{\rm E}$, exceeds $1/4$. This proves the small-time bound for every derivative order.
+
+\paragraph{Forty thousand derivatives at every positive time.} We now prove the strict inequalities $(-1)^mK^{(m)}(t)>0$ for every $t>0$ and $0\le m\le40{,}000$. The result just proved handles $t\le1/100$. For larger $t$ all verified zeros contribute nonnegative terms to $\sum_j z_j^{2m}e^{-tz_j^2}$. Use the single positive zero in the certified bracket
+\[
+ l=128018/64<\gamma_0<128019/64=r.
+\]
+Let $Y=T^2=2048^2$. Since $|\Im z_j|\le1/2$ for all $j$, use the reciprocal-square bound of Section~1 to estimate the absolute contribution from \emph{all} uncertified zeros relative to $\gamma_0^{2m}e^{-t\gamma_0^2}$ by
+\[
+ 10\sup_{y\ge Y}(y+4)\left(\frac{y+1/4}{l^2}\right)^m
+          e^{-t(y-1/4-r^2)}.
+\]
+Here $y-1/4-r^2>0$ and $(y+1/4)/l^2>1$ throughout. The expression increases with $m$ and decreases with $t$, so use $m=40{,}000$ and $t=1/100$. Its logarithmic derivative in $y$ is $1/(y+4)+40000/(y+1/4)-1/100<0$ for $y\ge Y$. At $y=Y$ the logarithm including the factor $10$ is less than $-27.53$. The single known positive contribution dominates the entire absolute tail. This yields strict positivity through the stated order for all times.
+
+For example, order zero alone gives $P'/P(x)=\int_0^\infty e^{-xt}K(t)\,dt$ for $x>0$ with a strictly positive density. The same formula extends to $x>-\gamma_1^2$, with $\gamma_1$ the first positive ordinate, since every unverified term has $\Re z_j^2>2048^2-1/4$. Thus for $M_k(x)=(-1)^k(\log P)^{(k+1)}(x)$ all the Hankel matrices $[M_{i+j+\ell}(x)]_{0\le i,j<r}$ are positive definite for $r\ge1$ and $\ell\ge0$. Their quadratic forms integrate squared real polynomials against $t^\ell e^{-xt}K(t)\,dt$. These moments contain a factorial from Laplace transformation. The criterion for RH is complete monotonicity of $K$ itself. Derivative orders $m>40000$ at times $t>1/100$ remain open.
+
+\end{document}
