@@ -23,9 +23,16 @@ The December 1 notes study the odd cubic class character at discriminant −23 a
 | [Global jet index](output/level23_jet_index.pdf) | An ideal index with the exact binomial prime weights, an integer gcd, and an equivalent one-sided bound. | The upper bound at square-root precision for all indices. |
 | [Prime ranges and index oscillations](output/level23_index_bound.pdf) | Square-root control through $p \le n^{11/21}$ using Hu, unconditional oscillation of both signs, and a finite certificate through $10^7$. | The remaining large-prime sum at unbounded $n$. |
 | [CM jets and a finite zero count](output/level23_cm_jets_and_zeros.pdf) | Elliptic and quadratic Taylor lattices give the exact index away from eight explicit primes. All 4,143 positive zeros through height 2,048 are simple and on the line. | The global one-sided size bound, or a theorem covering every higher ordinate. |
+| [High zeros of the cubic class character](output/level23_high_ordinates.pdf) | A critical-line sign change in every sufficiently high interval of radius $T^{2/5+\varepsilon}$, with growing excursions of both signs. Explicit Jensen degree bounds from the finite certificate. | Excluding a single off-line pair above 2,048. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## Zeros above height 2,048
+
+The cubic splitting law and the short-polynomial estimate of Baier, Kotyada and Sangale force the real Hardy function to take both signs, with absolute size at least a constant times $(\log\log T)^{1/4}$, somewhere in every interval $|t-T|\le T^{2/5+\varepsilon}$ for sufficiently large $T$. The threshold depends on $\varepsilon$ and has no numerical value in this argument. Rezvyakova’s density estimate allows a sparse set of exceptions off the critical line. The full high-zero theorem remains open. [Research note](papers/level23_high_ordinates.tex) · [Short-polynomial estimate, Corollary 6.6 and §9](https://arxiv.org/html/2611.32154v1) · [Density estimate, Lemma 2](https://doi.org/10.4213/im9664e)
+
+The same note gives a different use of the finite certificate. Every Jensen polynomial of the normalized completion has only real negative roots through degree **4,194,304** at every derivative shift. Using Liu’s stated strip raises this to **7,523,293**. An unbounded sequence of degrees at shift zero would suffice for RH. [Sector-bound verification](scripts/check_level23_tail_sectors.py)
 
 ## Zeros through height 2,048 and the three-prime calculation
 

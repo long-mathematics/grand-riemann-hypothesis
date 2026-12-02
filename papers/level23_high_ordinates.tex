@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{High zeros at discriminant $-23$}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={High zeros of the cubic class character at discriminant -23}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries High zeros of the cubic class character\\[2pt] at discriminant $-23$}\par\vspace{6pt}
+1 December 2026
+\end{center}
+Let $K=\mathbb Q(\sqrt{-23})$, let $\chi$ be a nontrivial character of its class group of order three, and put $A(s)=L_K(s,\chi)$. Its conjugate character gives the same function. This is the weight-one newform $L$-function for $f(z)=\eta(z)\eta(23z)$ and the standard Artin factor of the splitting field of $X^3-X-1$. Its entire completion is $\Lambda(s)=C^s\Gamma(s)A(s)$ with $C=\sqrt{23}/(2\pi)$ and $\Lambda(s)=\Lambda(1-s)$. All references to zeros concern the nontrivial zeros, equivalently the zeros of $\Lambda$.
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_cm_jets_and_zeros.pdf}{height-$2048$ certificate} counts all $4143$ positive zeros up to that height and brackets them separately on the critical line. We examine whether the arithmetic or zero geometry gives control at every greater height. In sufficiently high short intervals the cubic coefficients force oscillations of both signs on the line. A density estimate controls how many zeros lie outside a shrinking strip. The possibility of even one off-line pair above the certificate remains open.
+
+\paragraph{The integer that must vanish.}
+For $U\ge2048$ let $N(U)$ count all positive zeros through $U$ with multiplicity and let $N_{\rm line}(U)$ count those on the line with multiplicity. Define
+\[
+ E(U)=N(U)-N_{\rm line}(U).
+\]
+We have $E(2048)=0$. Reflection $\rho\mapsto1-\bar\rho$ preserves the ordinate and multiplicity of each zero. Hence $E$ is nondecreasing, takes values in $2\mathbb Z_{\ge0}$, and increases by at least two when an off-line zero first appears. The desired theorem is equivalent to the existence of an unbounded increasing sequence of endpoints $U_j$ for which $E(U_j)<2$. The allowed endpoints may depend on $A$. A similar test using just distinct sign changes is sufficient and could miss line zeros of higher multiplicity.
+
+\section{Oscillations in every sufficiently high short interval}
+
+Put $C=\sqrt{23}/(2\pi)$ and define, with continuous log-gamma,
+\[
+ \theta(t)=t\log C+\Im\log\Gamma(1/2+it),\qquad
+ Z_A(t)=e^{i\theta(t)}A(1/2+it).
+\]
+The functional equation and real coefficients make $Z_A$ real, and
+$|Z_A(t)|=|A(1/2+it)|$.
+
+\paragraph{Consequence of the short-polynomial estimate.}
+For every $\varepsilon>0$ and all sufficiently large $T$, the interval
+$|t-T|\le T^{2/5+\varepsilon}$ contains positive and negative values of $Z_A$, each of absolute size
+$\gg_{\varepsilon}(\log\log T)^{1/4}$. In particular it
+contains a critical-line zero of odd multiplicity. The analytic input for
+$2/5$ is an intermediate bound in the November 24, 2026 preprint of
+Baier, Kotyada and Sangale (BKS). Their earlier paper supplies the
+same conclusion with $3/7$ in place of $2/5$. Both bounds hold beyond a threshold $T_0(\varepsilon)$ whose value the argument leaves unspecified.
+
+Let $Q_0=X^2+XY+6Y^2$ and $Q_1=2X^2+XY+3Y^2$, and
+$r_i(m)=\#\{(X,Y)\in\mathbb Z^2: Q_i(X,Y)=m\}$. The two
+nonprincipal classes are conjugate with identical representation
+numbers and $\mathcal O_K^\times=\{\pm1\}$. Thus the coefficients of
+$A$ satisfy $a_m=(r_0(m)-r_1(m))/2$, $a_1=1$ and
+$|a_m|\le d(m)$. Both forms have discriminant $-23$. For small
+$0<\delta<\min(1/80,\varepsilon/4)$ take
+\[
+ K=T^{3/5-2\delta},\qquad H=T^{2/5+4\delta},\qquad
+ G=HT^{-\delta},\qquad x_*=CT .
+\]
+Take a smooth cutoff $\eta(m)$ equal to $1$ on $|m-x_*|\le K/2$,
+supported on $|m-x_*|\le K$, obtained by translating and scaling a
+fixed bump function. BKS, \S9 and the first conclusion of Corollary
+6.6, give for each of the two definite forms, uniformly for $|t-T|\le H$,
+\[
+ \left|\sum_m \eta(m)r_i(m)m^{-1/2-it}\right|\ll(\log T)^{-2}.
+                                                        \tag{1}
+\]
+The common discriminant gives the same cutoff for both forms.
+Subtracting the polynomials in (1) gives the same bound with $a_m$
+as coefficients. This transfer takes place at the level of the polynomial estimates. For the $3/7$ assertion the corresponding estimate is
+BKS's earlier equation (2.16), with $K=T^{4/7-\delta}$,
+$HK=T^{1+2\delta}$ and again $G=HT^{-\delta}$.
+\href{https://arxiv.org/html/2611.32154v1}{BKS, Corollary 6.6 and \S9}, and
+\href{https://arxiv.org/pdf/1602.06069}{BKS, equation (2.16) and the end of \S4}.
+
+For the absolute first moment, shifting the vertical line of integration
+from $1/2$ to $2$ in an entire Gaussian Mellin integral gives exactly
+\[
+ \int_{\mathbb R} A(1/2+i(T+u))e^{-(u/G)^2}\,du
+  =\sqrt\pi G\sum_{m\ge1}a_m m^{-1/2-iT}e^{-(G\log m)^2/4}.
+\]
+Fixed-strip polynomial growth justifies the shift. The right side is
+$\sqrt\pi G(1+O(e^{-cG^2}))$ by the $m=1$ term. Restrict the
+left-hand weight to a nonnegative smooth
+$w(u)=e^{-(u/G)^2}\psi(u/H)$, where $0\le\psi\le1$, $\psi=1$ on
+$[-1/2,1/2]$ and $\psi=0$ outside $[-1,1]$. The discarded tail is
+$O_B(T^{-B})$ for each fixed $B>0$, by polynomial growth and
+$H/G=T^\delta$. Therefore
+\[
+ \int |Z_A(T+u)|w(u)\,du\ge (1-o(1))\sqrt\pi G.                    \tag{2}
+\]
+
+For the signed integral, BKS Lemma 6.2 applied to the two forms,
+with $X=T^3$ and $\xi=1/24$, expresses $A(1/2+it)$ as a Dirichlet
+polynomial of length $2X$ up to $O(T^{-3/8})$, uniformly on the
+window. The residues of both Epstein functions are $2\pi/\sqrt{23}$, so their pole terms cancel. The coefficient of
+$a_m m^{-1/2-it}$ is $1$ for $m\le X$ and is in $[0,1]$ for $X<m\le2X$.
+For the resonant part, inserting $\eta(m)$ and using (1) gives a contribution
+$O(G/(\log T)^2)$ to the signed integral. For the complementary terms
+$|m-CT|\ge K/2$, the phase $\varphi_m(t)=\theta(t)-t\log m$ has
+$|\varphi_m'(t)|\gg K/T$ on the window, by
+$\theta'(t)=\log(Ct)+O(1/t)$ and $H=o(K)$.
+Stirling also gives $\theta^{(j)}(t)\ll_j T^{1-j}$ for $j\ge2$.
+After putting $u=Gv$, the first derivative in $v$ is
+$\gg GK/T=T^\delta$, and all derivatives of order at least two are
+bounded since $G^2/T\ll1$. The Gaussian cutoff has bounded derivative
+$L^1$ norms of every fixed order in $v$. Repeated integration by
+parts gives $O_j(GT^{-j\delta})$ per term. Choosing $j$ large absorbs
+$\sum_{m\le2X}|a_m|m^{-1/2}\ll T^2$. Hence
+\[
+ \left|\int Z_A(T+u)w(u)\,du\right|\ll G/(\log T)^2.                 \tag{3}
+\]
+Since $\int w\sim\sqrt\pi G$, adding and subtracting (2) and (3)
+shows that the weighted means of the positive and negative parts
+of $Z_A$ are both at least $1/2-o(1)$.
+
+\paragraph{A growing lower bound for both signs.}
+Write $\langle F\rangle=(\int w)^{-1}\int F(T+v)w(v)\,dv$.
+Take $y=(\log T)/100$, and choose a fixed sufficiently large prime cutoff $p_0>23$.
+For $p_0<p\le y$, let $z_p=p^{-it}$, $u_p=a_p/(2\sqrt p)$ and put
+\[
+ B_p(z)=\frac{(1-u_pz)(1+u_pz^{-1}+u_p^2z^{-2})}{1+|u_p|^3},
+ \qquad B(t)=\prod_{p_0<p\le y} B_p(z_p).
+\]
+Since $u_p$ is real, on the unit circle $B_p$ is the product of
+$(1-u_pz)/(1-u_pz^{-1})$, of modulus one, and
+$(1-u_p^3z^{-3})/(1+|u_p|^3)$, of modulus at most one.
+Thus $|B(t)|\le1$ at every $t$.
+
+Expand $B(t)=\sum b_{R/S}(R/S)^{-it}$ over positive rationals
+in lowest terms. Each prime exponent is in $[-2,1]$, so
+$R,S\le\exp(2\sum_{p\le y}\log p)\le T^{1/25}$ for large $T$
+by the prime number theorem. Multiplication of coefficient norms
+gives $\sum|b_{R/S}|\le\exp(O(\sum_{p\le y}p^{-1/2}))
+\le\exp(O(\sqrt y))$. For any such frequency, the untruncated
+Gaussian Mellin shift above gives the kernel
+$e^{-G^2\log^2(mR/S)/4}$ on term $a_m m^{-1/2}(mR/S)^{-iT}$.
+The terms with $mR\ne S$ have total absolute contribution
+$O(T^{-10})$ even after summation over frequencies. Indeed for
+$1/2\le mR/S\le2$ one has $|\log(mR/S)|\ge1/(2S)$ and
+$m\le2T^{1/25}$. Outside this range, group $mR/S\ge2$ dyadically
+and use $|a_m|\le m$. The $j$th such shell costs at most
+$O(T^{3/50}2^{3j/2}e^{-cG^2j^2})$ for $j\ge1$.
+There are at most $T^{1/25}$ smaller $m$ with $mR/S<1/2$,
+all exponentially suppressed. Cutting down to $w$ costs
+$O(T^{-10})$ by $|B|\le1$, fixed-strip growth of $A$, and
+$H/G=T^\delta$.
+
+The diagonal $mR=S$ is the constant Laurent coefficient of the product
+$\prod_{p_0<p\le y} L_p(z_p)B_p(z_p)$, where
+$L_p(z)=(1-a_pz/\sqrt p+\chi_{-23}(p)z^2/p)^{-1}$. This
+identification uses unique factorization of rational integers and
+multiplicativity of $a_m$. In particular
+\[
+ \langle A(1/2+it)B(t)\rangle
+  = \prod_{p_0<p\le y}\left(1+\frac{a_p^2}{4p}
+                               +O(p^{-3/2})\right)+O(T^{-9}).
+\]
+Indeed, writing $u=u_p$, $v=a_p/\sqrt p$, $d=\chi_{-23}(p)/p$,
+the local constant term is exactly
+$[1+(v-u)u+(v^2-d-uv)u^2]/(1+|u|^3)$, and $u=v/2$.
+The Frobenius traces $2,0,-1$ occur with densities $1/6,1/2,1/3$.
+Mertens' theorem for the three Chebotarev sets gives
+$\sum_{p\le y}a_p^2/p=\log\log y+O(1)$.
+The local factors are positive for $p>p_0$. Their product is
+therefore $\asymp(\log y)^{1/4}\asymp(\log\log T)^{1/4}$.
+\href{https://arxiv.org/abs/2103.14747}{Arango-Pi\~neros, Keliher and Keyes, Theorem A}.
+
+Since $|B|\le1$, the estimate just proved gives
+$\langle |Z_A|\rangle=\langle |A|\rangle
+\ge|\langle A B\rangle|\gg(\log\log T)^{1/4}$.
+By (3), $\langle Z_A\rangle=o(1)$. The weighted means of the positive
+and negative parts of $Z_A$ are therefore both $\gg(\log\log T)^{1/4}$,
+which proves the asserted extrema.
+
+
+\section{How many zeros can escape the line?}
+Rezvyakova's Theorem~1 applies to a single nontrivial ideal class character. For all sufficiently large $T$ it yields $\gg_A T\log T$ distinct critical-line zeros on $[T,2T]$ by finding sign changes. Lemma~2 of the same paper bounds the number of zeros with $T\le\Im\rho\le2T$ and $\Re\rho\ge1/2+\delta$ by $O_A(T^{1-c\delta}\log T)$, for some $c>0$ and $0\le\delta\le1/2$. Combining this with reflection and the full dyadic count $\asymp T\log T$ gives, for any $\omega(T)\to\infty$,
+\[
+ \frac{\#\{\rho:T\le\Im\rho\le2T,\ |\Re\rho-1/2|\ge\omega(T)/\log T\}}
+ {\#\{\rho:T\le\Im\rho\le2T\}}\ll_A e^{-c\omega(T)} .
+\]
+For example $\omega=\log\log T$ gives a shrinking strip containing a proportion tending to one. The upper bound still allows exceptions at arbitrarily large heights and gives no upper bound of one on $E(U)$. See \href{https://doi.org/10.4213/im9664e}{Rezvyakova, Izvestiya (2026)} and \href{https://arxiv.org/abs/2411.18492}{the preprint, Theorem~1 and Lemma~2}.
+\paragraph{Unconditional excursions of the Gram-point discrepancy.}
+Write \(g_n\) for the high Gram points defined by \(\theta(g_n)=n\pi\).
+There is a constant \(c_A>0\) such that each sufficiently high dyadic
+block, enlarged at each end by one Gram interval, contains indices of
+both signs satisfying
+\[
+  N(g_n)-n> c_A\log\log T,\qquad
+  N(g_m)-m<-c_A\log\log T .
+\]
+In particular, infinitely many half-open Gram intervals $(g_n,g_{n+1}]$ contain no zero
+and infinitely many contain at least two zeros counted with
+multiplicity. The count here includes all nontrivial zeros in the strip.
+
+For the proof, take one function in
+\href{https://arxiv.org/abs/2102.12724}{Inoue--Li, Theorem~2.1 and
+Corollary~2.1}. Their Euler product and prime-power square-sum
+hypotheses follow from the finite-image representation, with
+\(\lvert b_A(p^k)\rvert\le 2/k\) for the Euler logarithm.
+Effective Chebotarev for this fixed field gives
+\(\sum_{p\le x}|a_p|^2/p=\log\log x+O_A(1)\), since
+the mean of \(|a_p|^2\) across the three classes is
+\(4/6+1/3=1\). There is no pairwise orthogonality condition for a
+single function. Summing Rezvyakova's dyadic estimate, after
+decreasing \(c\) to at most one, gives their hypothesis (A3)
+uniformly on \(1/2\le\sigma\le1\). The functional equation and
+finite-order continuation are those of \(A\).
+
+Taking their angles \(\pi/2\) and \(3\pi/2\) in Theorem~2.1 shows
+that \(\Im\log A(1/2+it)/\sqrt{(\log\log T)/2}\) has a standard
+normal limiting distribution for uniform \(t\in[T,2T]\). For
+the stated excursions use the lower bound (2.7) in their
+Corollary~2.1. In their notation \(r=1\), \(n_A=1\),
+\(\vartheta_A=0\), and \(\alpha_A=2\), so the allowed
+unnormalized threshold includes \(V=c_1\log\log T\) for a sufficiently
+small fixed \(c_1>0\). Both signs occur on sets of positive measure
+in every sufficiently high dyadic block.
+
+Their logarithm is continued horizontally from the Euler half-plane.
+Outside zero ordinates, the argument principle and the functional
+equation give \(N(t)-\theta(t)/\pi=\pi^{-1}\Im\log A(1/2+it)+C_0\),
+with a fixed constant from the lower edge of the counting rectangle.
+For \(g_n<t<g_{n+1}\), monotonicity of \(N\) and of the high
+gamma phase bounds the discrepancy between \(N(g_n)-n-1\) and
+\(N(g_{n+1})-(n+1)+1\). This proves the two Gram-point estimates.
+A sequence \(N(g_n)-n\) with both unbounded signs cannot be
+eventually monotone in either direction, which proves the claim about
+empty and multiply occupied Gram intervals.
+
+There is also a density statement at the Gram points themselves.
+Let \(D_n=N(g_n)-n\), \(D(t)=N(t)-\theta(t)/\pi\), and
+\(I_n=(g_n,g_{n+1})\). Up to the two boundary intervals, the total
+length of \(I_n\) with \(D_n>u\) is at most the measure of
+\(\{D(t)>u-1\}\), while the measure of \(\{D(t)>u+1\}\) is at most
+the total length of \(I_{n-1}\) with \(D_n>u\). Stirling gives
+\(\lvert I_n\rvert=(1+o(1))\pi/\log T\) uniformly on this dyadic
+block. The continuous Gaussian limit therefore also holds for
+\(D_n/\sqrt{\log\log T/(2\pi^2)}\) under uniform sampling among its
+Gram points. For every fixed \(M\), the fraction of these Gram points
+with \(\lvert N(g_n)-n\rvert\le M\) tends to zero.
+
+\section{What the certified height implies for the eta moments}
+Write \(\Xi(z)=\Lambda(1/2+iz)\) and
+\(H(w)=\Xi(i\sqrt w)/\Xi(0)\). Evenness makes $H$ entire, and $\Xi(0)>0$ follows from the positive eta kernel. Divide \(H\), if desired, by any
+chosen factors \(1+w/\gamma^2\) from the certified real ordinates
+\(\gamma>0\), and call the result \(G\). Define
+\[
+  J_{d,n}(X)=\sum_{j=0}^d\binom dj G^{(n+j)}(0)X^j .
+\]
+Suppose all zeros of \(\Xi\) of real part in \([-T,T]\) are real. Suppose $0<W<T$ and
+every nonreal zero is of the form \(\gamma+ib\), \(|b|\le W<T\).
+For every \(n\ge0\), \(J_{d,n}\) has only real negative zeros when
+\[
+ d\le D(T,W)=\left\lfloor\frac{(T^2+W^2)^2}{4T^2W^2}\right\rfloor .
+\]
+Indeed, \(G\) has order at most \(1/2\). Its genus-zero product has
+all zeros in the closed sector of half-angle
+\(\theta=2\arctan(W/T)\) about the negative real axis because a nonreal
+zero of \(G\) is \(-(\gamma+ib)^2\).
+The finite products formed by grouping conjugates have positive
+coefficients, since every grouped quadratic has positive linear
+and quadratic coefficients. Since there are infinitely many zeros, the infinite product has strictly
+positive coefficients at every order. By Gauss--Lucas and compact
+convergence, \(G^{(n)}\) is also a uniform limit on compact sets of
+polynomials with zeros in this convex sector. Chasse's sector theorem
+applied to \(G^{(n)}\) and \((1+X)^d\) gives hyperbolicity as soon
+as \(d\le\csc^2\theta\). Coefficient positivity makes the roots
+negative. See \href{https://doi.org/10.1080/17476933.2011.584250}
+{Chasse, Theorem~3.6} and
+\href{https://arxiv.org/pdf/1910.01227#page=12}
+{Griffin--Ono--Rolen--Thorner--Tripp--Wagner, Lemmas~5.1--5.2}.
+
+The corresponding bounds at \(T=2048\) are
+\[
+\begin{array}{lcc}
+\text{strip input}&W&D(2048,W)\\ \hline
+\text{classical critical strip}&1/2&4\,194\,304\\
+\text{Hu strip}&3/8&7\,456\,540\\
+\text{Liu strip, rounded outwards}&0.373332637445906&7\,523\,293
+\end{array}
+\]
+The improved rows use the results stated in \href{https://hexagonmath.org/2610.00216v2}{Hu, Theorem~1.2}, and \href{https://hexagonmath.org/2611.00741v1}{Liu, preprint, Theorem~7.33}, respectively. The last width rounds the upper endpoint outwards. The degree bounds
+hold simultaneously for all derivative shifts \(n\).
+
+\paragraph{A height-dependent zero-free region.}
+An independent improvement on the classical strip uses
+\(\zeta_{\mathbb Q(\alpha)}=\zeta A\), where \(\alpha^3-\alpha-1=0\).
+The degree and absolute discriminant are \(3\) and \(23\).
+By \href{https://arxiv.org/html/2506.19319v1#S1.Thmtheorem1}
+{Das--Gaba--Lee--Savalia--Wong, Theorem~1.1}, every zero
+\(\gamma+ib\) of \(\Xi\) with \(\gamma\ge2048\) satisfies
+\[
+ |b|<B(\gamma)=\frac12-\frac{1}{L(\gamma)},\qquad
+ L(t)=12.21124\log23+28.62531\log t-30.20841.
+\]
+Here the functional equation gives the second side of the strip.
+Since \(L(2048)>226\) and \(tB'(t)=28.62531/L(t)^2<B(t)\),
+the ratio \(B(t)/t\) decreases thereafter. Thus the sector angle
+for every unverified zero is at most \(2\arctan(B(2048)/2048)\).
+At \(T=2048\) this gives
+\[
+  4269423.65<
+   \frac{(T^2+B(T)^2)^2}{4T^2 B(T)^2}
+  <4269423.66 ,
+\]
+and proves hyperbolicity through degree \(4\,269\,423\) at all shifts.
+
+\paragraph{A sharp example.}
+The geometric cutoff is sharp for the stripped functions.
+Choose \(\gamma>T\) arbitrarily close to \(T\), \(0<b<W\) arbitrarily
+close to \(W\), and write \(v=(\gamma+ib)^{-2}=u+ih\). The conjugate
+pair \(Q(w)=(1+vw)(1+\overline v w)\) gives
+\[
+  J_{d,0}^Q(X)=1+2duX+d(d-1)(u^2+h^2)X^2,\qquad
+  \operatorname{disc}J_{d,0}^Q=4d\{u^2-(d-1)h^2\}.
+\]
+For \(d=D(T,W)+1\) this discriminant is negative if the pair is close
+enough to the boundary. Multiplying by any prescribed certified real
+factors exactly reproduces those low zeros and leaves \(Q\) after
+they are stripped. This geometric example changes the Euler-product data of the class character.
+
+\paragraph{The factorially normalized eta-moment minors.}
+Let \(c_k=[w^k]G(w)\), extended by zero for \(k<0\). Schoenberg's
+sector theorem gives
+\[
+   \det[c_{j_v-i_u}]_{u,v=1}^{m}\ge0
+   \quad\text{for}\quad m\le
+       \left\lfloor\frac{\pi}{2\arctan(W/T)}-1\right\rfloor
+\]
+for all increasing nonnegative row and column indices.
+Each finite product formed by grouping conjugates has positive
+coefficients and zeros at angles at most \(\pi/(m+1)\) from the
+negative axis. Apply the polynomial sector theorem and take the
+coefficientwise limit. For the three displayed widths at \(T=2048\)
+the respective orders guaranteed by this argument are \(6432,8577,8615\).
+This applies to the original normalized eta moments as well as
+coefficients after removal of any certified real factors.
+See \href{https://doi.org/10.2307/1970073}{Schoenberg (1955)}
+and \href{https://arxiv.org/abs/math/0505174}{Katkova's application}.
+
+For the example \(Q\), let \(\phi=|\arg v|\) and take rows
+\(0,\ldots,m-1\) and columns \(1,\ldots,m\).
+The resulting tridiagonal determinant is
+\(|v|^m\sin((m+1)\phi)/\sin\phi\), by the two-term continuant
+recursion. At the first excluded order it is negative for
+\(\phi\) sufficiently close to \(2\arctan(W/T)\).
+
+\paragraph{The fixed-center test sufficient for the full tail.}
+Take $G$ at the center $w=0$, with or without the $4143$ certified factors. It is enough to prove that $J_{d,0}$ has only real zeros for \emph{one unbounded sequence of degrees} $d$. Indeed
+\[
+ J_{d,0}(w/d)\longrightarrow G(w)
+\]
+locally uniformly. Each coefficient tends to the corresponding Taylor coefficient of $G$, and $\binom{d}{j}/d^j\le1/j!$ gives a summable majorant on each compact disk. If $G$ had a nonreal zero, a disk around it disjoint from the real line and with zero-free boundary would contain a zero of $J_{d,0}(w/d)$ for every sufficiently large $d$, by Rouch\'e's theorem. Thus any off-line zero forces failure for \emph{all} sufficiently large degrees at shift zero. Conversely, when all zeros of $G$ are real, its conjugation-stable products have negative real zeros and the sector theorem gives all degrees. The table bounds the first possible failure from below. A proof at unbounded degrees for this character still requires an estimate beyond the sector argument.
+\paragraph{A high quartet.}
+Let \(\Phi(t)=e^{t/2}f(ie^t/\sqrt{23})\), whose Fourier transform is
+\(\Xi\). Fix a strip half-width $W>0$ and $0<b<W$. For each sufficiently large \(Y\), put
+\[
+ v=(Y+ib)^{-2},\quad u=\Re v>0,\quad w=|v|^2,\quad
+ \widetilde\Xi(z)=(1-vz^2)(1-\overline v z^2)\Xi(z).
+\]
+This adds exactly the quartet \(\pm Y\pm ib\), counted with multiplicity.
+All previously certified zeros persist, and both main terms in the
+zero-counting formula persist since the counts differ by at most four.
+The even real function \(\widetilde\Xi\) is again the Fourier
+transform of a positive, strictly log-concave, even kernel of
+double-exponential decay. Explicitly,
+\[
+  \widetilde\Phi=\Phi+2u\Phi''+w\Phi^{(4)} .
+\]
+Indeed integration by parts gives this transform. On every fixed compact
+interval \(\widetilde\Phi\to\Phi\) in \(C^2\). The logarithm of the
+eta kernel has strictly negative second derivative there. Each
+\(\log(1-e^{-x})\) term in the eta product, with \(x=c e^t\), has
+second derivative \(x(e^x-1-xe^x)/(e^x-1)^2<0\), and its leading
+exponential contributes further negative curvature.
+
+For uniform control on the tails it suffices by evenness to consider
+\(t>0\). Write \(y=(2\pi/\sqrt{23})e^t\). The Fourier expansion of
+\(f\) starts with \(e^{-y}\), and \(|a_n|\le n\). Hence
+\((\log\Phi)''=-y+O(y^2e^{-y})\). For \(j=2,4\) the ratios
+\(P_j=\Phi^{(j)}/\Phi\) satisfy \(P_j=y^j+O_j(y^{j-1})\) and
+\(|P_j''|\ll_j y^j\). To see the derivative bounds write
+\(\Phi=e^{t/2-y}(1+\sum_{n\ge2}a_n e^{-(n-1)y})\) and differentiate
+with \(d/dt=y\,d/dy\). Each fixed derivative of the parenthesized
+remainder is \(O_k((1+y)^k e^{-y})\).
+For large \(y\) this gives \(R=\widetilde\Phi/\Phi
+\gg1+uy^2+wy^4\) and \(|R''|/R\ll1\), uniformly in \(u,w>0\).
+It follows that \((\log\widetilde\Phi)''
+\le(\log\Phi)''+|R''|/R<0\) on both tails.
+The compact convergence handles the remaining interval for sufficiently
+large \(Y\). The polynomial changes the arithmetic Dirichlet series. Thus even exact agreement with the low zero count and strict log-concavity leaves room for a high quartet unless the argument uses further information about $A$.
+
+\end{document}
