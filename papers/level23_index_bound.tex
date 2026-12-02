@@ -1,0 +1,430 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[colorlinks=true,linkcolor=blue!40!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{The binomial index at discriminant $-23$}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Prime ranges and oscillations of the binomial index at discriminant $-23$\par}
+\vspace{6pt}1 December 2026
+\end{center}
+Let $N_p$ count the roots of $X^3-X-1$ modulo $p$, let $C_n=\binom{2n}{n}$, and set
+\[
+ I_n=\prod_{p\ne23}p^{(3-N_p)v_p(C_n)},\qquad F(n)=\log I_n-2\log C_n .
+\]
+The previous \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_jet_index.tex}{lattice-index note} realizes $I_n$ as an additive index of ideals in the cubic field. Given RH for the rational zeta function, the estimate $F(n)\le C_\varepsilon n^{1/2+\varepsilon}$ for every $n$ is equivalent to RH for the cubic class character over $\mathbb Q(\sqrt{-23})$. Here we bound part of the actual index uniformly in $n$, determine the square-root contribution from Frobenius powers, and certify the full inequality $F(n)<6.32\sqrt n$ up to ten million. A one-sided estimate for the remaining large primes at arbitrarily large $n$ is open.
+\section{A square-root bound for a range of the actual index}
+
+Let $K=\mathbb Q(\sqrt{-23})$, let $\chi$ be either nontrivial cubic
+ideal class character, and, for $p\ne23$, let $a_p$ be the number of
+roots of $X^3-X-1$ modulo $p$, minus one. Put
+$C_n=\binom{2n}{n}$, $e(t)=\exp(2\pi i t)$ and
+$h(t)=\lfloor 2t\rfloor-2\lfloor t\rfloor$. All bounds below are
+uniform in the endpoints of the indicated intervals.
+
+\paragraph{Proposition.}
+For $n^{19/40}\le P\le n^{11/21}$ and $P<P'\le2P$,
+\[
+ \sum_{P<p\le P',\ p\ne23} a_p\log p\,
+       \big(h(n/p)-\tfrac12\big)
+       \ll_\varepsilon n^{1/13}P^{21/26+\varepsilon}.              \tag{1}
+\]
+This estimate uses no zero-free half-plane. If in addition
+$\sum_{p\le t,\ p\ne23} a_p\log p
+    \ll_\varepsilon t^{7/8+\varepsilon}$, then for
+$\sqrt{2n}\le Y\le n^{11/21}$,
+\[
+ \sup_{u\le Y}
+ \left|\sum_{p\le u,\ p\ne23}a_p v_p(C_n)\log p\right|
+       \ll_\varepsilon n^{1/13+\varepsilon}Y^{21/26}.              \tag{2}
+\]
+In particular the bound at $Y=n^{11/21}$ is
+$O_\varepsilon(n^{1/2+\varepsilon})$. For each fixed
+$0<\gamma<11/21$ there is a $\delta(\gamma)>0$ for which the bound up
+to $Y=n^\gamma$ is $O_\gamma(n^{1/2-\delta(\gamma)})$.
+The additional hypothesis on the ordinary prime sum follows from
+the $7/8$ zero-free half-plane for $L_K(s,\chi)$ asserted in
+\href{https://hexagonmath.org/2610.00216v2}{Hu, Theorem 1.2}.
+Indeed, for this fixed entire $L$-function the standard local
+partial-fraction expansion gives $L'/L\ll_\delta\log(2+|t|)$ on
+$7/8+\delta\le\sigma\le2$. Truncated Perron applied to $-L'/L$
+at half-integer abscissae with height $x^2$ then gives a prime-power
+sum $O_\delta(x^{7/8+\delta}\log^2(2x))$. The coefficients are
+$O(\log(2m))$ and supported on rational prime powers, so the cutoff
+error and removal of higher powers are admissible. This explains precisely
+the external analytic input in (2).
+
+\paragraph{The exponential sum.}
+Define parameters on each block by
+\[
+ \nu=1-\frac{\log n}{2\log P},\qquad
+ \eta=\frac{1/2+2\nu}{13},\qquad H_0=\lfloor P^\eta\rfloor .
+\]
+Here $-1/19\le\nu\le1/22$ and $15/494\le\eta\le1/22$.
+For $1\le\ell\le2H_0$ set $F=\ell n/P$, so
+$P^{1-2\nu}\le F\ll P^{1-2\nu+\eta}$. We prove
+\[
+ \sum_{P<p\le P',\ p\ne23}a_p\log p\,e(\ell n/p)
+          \ll_\varepsilon P^{1-\eta+\varepsilon},\qquad
+        P^{1-\eta}=n^{1/13}P^{21/26}.                             \tag{3}
+\]
+The corresponding sum over integral ideals $\mathfrak a$,
+with weights $\chi(\mathfrak a)\Lambda_K(\mathfrak a)$ and phase
+$e(\ell n/N\mathfrak a)$, differs by $O(\sqrt P\log^2(2P))$.
+Indeed the norm-$p$ coefficient equals $a_p\log p$ for $p\ne23$,
+by induction from the cubic character of the Hilbert class field
+of $K$. All further terms lie over prime powers of rational exponent
+at least two, apart from the one ramified prime.
+
+Use ideal convolution, with subscripts restricting the ideal norm.
+Writing $U=V=P^{2\eta}$ and $\log_N(\mathfrak a)=\log N\mathfrak a$,
+\href{https://doi.org/10.4064/aa-37-1-111-115}{Vaughan's convolution identity} is
+\[
+ \Lambda_K=(\Lambda_K)_{\le V}
+ +\mu_{\le U}*\log_N
+ -\mu_{\le U}*(\Lambda_K)_{\le V}*1
+ +\mu_{>U}*(\Lambda_K)_{>V}*1 .
+\]
+It follows by $\log_N=\Lambda_K*1$ and $\mu*1$ being supported on the
+unit ideal. Twisting commutes with convolution. The first term has
+empty support here. On grouping the other convolution variables by
+norm, all outside coefficients used below are $O_\varepsilon(P^\varepsilon)$.
+For each norm $d$ there are at most $\tau(d)$ ideals in a quadratic
+field, and the number of ordered factorizations into a fixed number
+of ideals is bounded by a fixed power of $\tau(d)$. The possible
+logarithm is absorbed in $P^\varepsilon$.
+
+\paragraph{Type I.}
+The second and third terms have outside integer norm $m\le UV$, with
+inner unweighted ideal character coefficients of norm $k\asymp X=P/m$.
+The extra $\log k$ in the second term is removed by partial summation.
+It suffices to bound the inner sum over every subinterval of
+$[X,2X]$ by $O_\varepsilon(XP^{-\eta+\varepsilon})$.
+If $r_Q(k)=\#\{(u,v)\in\mathbb Z^2:Q(u,v)=k\}$, then
+\[
+ \sum_{N\mathfrak a=k}\chi(\mathfrak a)
+   =\tfrac12(r_{Q_0}(k)-r_{Q_1}(k)),\quad
+ Q_0=u^2+uv+6v^2,\qquad Q_1=2u^2+uv+3v^2 .
+\]
+The three ideal classes give the principal form and the two conjugate
+forms, which have the same representation numbers. The only units are
+$\pm1$. Set $L=\sqrt X\ge P^{1/2-2\eta}$. For each form complete the square
+as $Q=A(y^2+z^2)$ with $y=u+bv$, $z=c|v|$ and constants $A,c>0$.
+For fixed $v$ the region $Q$ in the chosen interval consists of at most
+two real $y$-intervals, with $y^2+z^2\asymp L^2$ and $|v|,|y|\ll L$.
+The phase is $f(y)=B/(y^2+z^2)$ with $B=\ell n/(mA)\asymp FL^2$ and
+\[
+    f'''(y)=24B\frac{y(z^2-y^2)}{(y^2+z^2)^4}.
+\]
+Discarding the $LP^{-\eta}$ neighborhoods of $0,z,-z$ costs
+$O(LP^{-\eta}+1)$ terms. Elsewhere
+$FL^{-3}P^{-3\eta}\ll |f'''(y)|\ll FL^{-3}$.
+Subdividing dyadically by $|f'''|$ produces $O(\log(2P))$ intervals,
+since this rational function has bounded degree. On each where
+$|f'''|\asymp\lambda$, the third derivative test gives
+$O(L\lambda^{1/6}+L^{1/2}\lambda^{-1/6})$. This form follows also by
+one van der Corput differencing step of length $\asymp\lambda^{-1/3}$
+and the second derivative test on each shift. Very short intervals may
+use their length, since $L^{-3}\ll\lambda\ll1$.
+After division by $L$ the two terms are bounded by
+\[
+  (F/L^3)^{1/6}\ll P^{(-1/2-2\nu+7\eta)/6}=P^{-\eta},
+  \qquad (FP^{-3\eta})^{-1/6}\le P^{-(1-2\nu-3\eta)/6}
+                             \le P^{-\eta}.
+\]
+The last inequality uses $2\nu+9\eta\le 11/22$.
+Summing over $O(L)$ choices of $v$ gives the asserted inner bound.
+Summing $X=P/m$ with the outside weights gives
+$O_\varepsilon(P^{1-\eta+\varepsilon})$.
+
+\paragraph{Type II.}
+Group the last term as $(\mu_{>U}*1)*(\Lambda_K)_{>V}$ and split each
+norm into dyadic intervals. Interchange variables to take $M\ge K_1$,
+where $m\asymp M$, $k\asymp K_1$, $MK_1\asymp P$,
+$M\gg\sqrt P$, $K_1\ge\tfrac12 P^{2\eta}$. Each resulting sum is
+\[
+ S=\sum_{P<mk\le P'} c_m d_k e(\ell n/(mk)),\qquad
+    |c_m|+|d_k|\ll_\varepsilon P^\varepsilon ,
+\]
+with the displayed dyadic restrictions understood. Cauchy--Schwarz
+removes $c_m$. Apply the van der Corput shift inequality in $k$ with
+$J=\max(1,\lfloor P^{2\eta}/8\rfloor)$, extending each inner sequence
+by zero to the same full dyadic interval for every $m$, so that
+the prefactor in that inequality is independent of $m$. Retain the real parts of the shift
+correlations until after summing over $m$. For fixed $k$ and
+$1\le j<J$, the two product restrictions intersect in a single interval
+of $m$. Its phase difference is $D/m$ with amplitude
+$G=|D|/M\asymp Fj/K_1$. The second derivative test on this interval gives
+$O(\sqrt G+M/\sqrt G)$. Relative to $M$ this is
+\[
+ \ll M^{-1/2}\left((F/P)^{1/2}J^{1/2}
+                         +(F/P)^{-1/2}\right)
+ \ll P^{-1/4}\big(P^{-\nu+3\eta/2}+P^{\nu}\big)
+ \ll P^{-1/8}.
+\]
+Indeed $1/19+3/44<1/8$ and $\nu\le1/22$.
+Thus the diagonal and off-diagonal terms, after both applications of
+Cauchy--Schwarz and normalization, give
+\[
+ \frac{|S|}{MK_1}\ll_\varepsilon P^\varepsilon
+ \left(J^{-1/2}+P^{-1/16}\right)
+ \ll_\varepsilon P^{-\eta+\varepsilon}.
+\]
+The dyadic factors cost $O(\log^2(2P))$. This proves (3).
+
+\paragraph{Restoring the carry and summing the ranges.}
+Use $h(t)=\tfrac12+2\psi(t)-\psi(2t)$ with
+$\psi(t)=\{t\}-1/2$. \href{https://doi.org/10.1090/S0273-0979-1985-15349-2}{Vaaler's} degree-$H_0$ trigonometric approximation
+to $\psi$ has coefficients $O(1/\ell)$ and pointwise error bounded by
+a constant times $(H_0+1)^{-1}$ times the degree-$H_0$ Fej\'er kernel.
+The midpoint convention at integers can alternatively be corrected on
+$p\mid2n$ at cost $O(\log(2n))$. The nonconstant Fourier terms are
+bounded by (3). In the positive error kernel use
+$|a_p|\log p\le 2\log(2P)$ and extend to all integers $m\in(P,P']$.
+The resulting bound is
+\[
+ \ll \log(2P)\left(\frac{P}{H_0}
+   +\frac1{H_0}\sum_{\ell=1}^{2H_0}
+      \left|\sum_{P<m\le P'}e(\ell n/m)\right|\right)
+ \ll \log(2P)\left(P^{1-\eta}+P^{3/5}\right).
+\]
+For the last inequality the second derivative estimate is
+$\ll\sqrt F+P/\sqrt F$, with $P^{10/11}\le F\ll P^{1+2/19+1/22}$.
+This proves (1).
+
+Put $P_0=n^{19/40}$. The sum of absolute values for all $p\le P_0$
+is $O(P_0)$, since $v_p(C_n)\le \log(2n)/\log p$ and
+$\pi(P_0)\ll P_0/\log P_0$. For large $n$ and $p>P_0$, we have
+$p^3>2n$ and
+\[
+      v_p(C_n)=h(n/p)+h(n/p^2).
+\]
+Handle the first carry on doubling blocks starting at $P_0$, cutting the
+last one at $u$. Its mean term on a block is $O_\varepsilon(P^{7/8+\varepsilon})$,
+which is absorbed by (1), since $1-\eta\ge21/22$.
+The square carry is supported on $p\le\sqrt{2n}$. On such a block it is
+the indicator of a union of $O(1+n/P^2)$ intervals, as is seen by counting
+the half-integers crossed by $n/p^2$. By the ordinary prime-sum estimate
+its total on the block is
+\[
+    \ll_\varepsilon (1+n/P^2)P^{7/8+\varepsilon}
+       \ll_\varepsilon n^{7/16+\varepsilon}
+                            +n^{149/320+\varepsilon},
+\]
+using $P\ge P_0$ in the second term. These contributions and $P_0$
+are absorbed by $n^{1/13}Y^{21/26}$ for $Y\ge\sqrt{2n}$, since
+$149/320<19/40<25/52$.
+Summing (1) over the blocks proves (2).
+The endpoint follows from $1/13+(11/21)(21/26)=1/2$. For smaller
+fixed powers one takes $Y=\max(n^\gamma,\sqrt{2n})$ and chooses
+$\varepsilon$ strictly smaller than the resulting power saving.
+\paragraph{A consequence using only the classical prime ideal theorem.}
+For each fixed $0<\gamma<11/21$, uniformly in $u\le n^\gamma$,
+\[
+ \sum_{p\le u,\ p\ne23}a_p\log p\left(v_p(C_n)-\tfrac12\right)
+          =o_\gamma(\sqrt n).
+\]
+For $p\le P_0$ the trivial estimate is $O(P_0)$. For $p>P_0$ the
+centered first carry has a power saving on summing (1), since
+$1/13+21\gamma/26<1/2$. To treat the square carry, fix $0<c<1$.
+The primes below $c\sqrt n$ contribute $O(c\sqrt n)$ to that carry
+by Chebyshev. Above $c\sqrt n$ the indicator $h(n/p^2)$ is a union
+of $O(c^{-2})$ intervals with endpoints at most $\sqrt{2n}$.
+For this fixed nontrivial ideal class character the classical prime
+ideal theorem gives $\sum_{p\le t,\ p\ne23}a_p\log p=o(t)$.
+Consequently those intervals contribute $o_c(\sqrt n)$ uniformly
+even when truncated at $u$. Sending $c$ to zero proves the claim.
+\section{Frobenius squares produce a positive drift}
+Write $A(s)=\zeta_{\mathbb Q(\alpha)}(s)/\zeta(s)=L_K(s,\chi)$, where $\alpha^3-\alpha-1=0$, and let $\rho$ be the standard representation of the splitting group $S_3$. For $p\ne23$ let $g_p$ be a Frobenius element and $\lambda(p^j)=\tr\rho(g_p^j)\log p$. At $23$ use the trace on inertia invariants times $\log23$. For $x>0$ put
+\[
+ S(x)=\sum_{p,j\ge1}\lambda(p^j)h(x/p^j),\qquad
+ H(s)=\frac{(2^s-2)\zeta(s)}{s},\qquad
+ \kappa=(\sqrt2-2)\zeta(1/2)=0.8554558653\ldots .
+\]
+Then
+\[
+ F(n)=-S(n)+\kappa\sqrt n+o(\sqrt n).
+\]
+With the rational and quadratic Dirichlet critical-line theorems the error is $O(n^{2/5}\log^2(2n))$.
+Indeed $v_p(C_n)=\sum_{j\ge1}h(n/p^j)$. If $g_p$ is a transposition, $\tr\rho(g_p^j)-\tr\rho(g_p)$ is $2$ for even $j$ and zero otherwise. For a three-cycle the difference is $3$ for $3\mid j$ and zero otherwise. The identity contributes zero. The prime $23$ contributes $O(\log(2n))$. All $j\ge3$ together cost $O(n^{1/3}\log^2(2n))$, since $p^j\le2n$. Thus
+\[
+ F(n)+S(n)=\sum_{p\ne23}(1-\epsilon_{-23}(p))\log p\, h(n/p^2)+O(n^{1/3}\log^2(2n)).
+\]
+The summatory function of the prime weights on the right is $t+o(t)$ by the prime number theorem for progressions. For any fixed $0<\delta<1$, the carry on $t>\delta\sqrt n$ has only $O(\delta^{-2})$ intervals. Comparison with Lebesgue measure on those intervals has error $o_\delta(\sqrt n)$, while the remaining small $t$ cost $O(\delta\sqrt n)$. First let $n$ tend to infinity and then $\delta$ to zero. The integral giving the coefficient is
+\[
+ \int_0^\infty h(n/t^2)\dd t
+ =\tfrac12\sqrt n\int_0^\infty h(u)u^{-3/2}\dd u
+ =\tfrac12H(1/2)\sqrt n=\kappa\sqrt n.
+\]
+The Mellin identity for $h$ follows by integrating each floor for $\Re s>1$ and then extending to $\Re s>0$, using $0\le h\le1$ and $h=0$ on $(0,1/2)$.
+
+For the quantitative remainder, the Dirichlet result gives $t+O(\sqrt t\log^2(2t))$ for the same prime weights. Discard $t\le D=n^{2/5}$ at cost $O(D)$. The interval endpoints are $\sqrt{n/(k+1)}$ and $\sqrt{2n/(2k+1)}$ with $k\ll n/D^2$. Their errors sum to $O(n^{1/4}(1+n/D^2)^{3/4}\log^2(2n))$. This gives the stated bound. The factor of two from transpositions and the factor $1/2$ from their density are both essential to its sign and normalization.
+
+\section{Oscillation forced by a critical zero}
+For $\Re s>1$ direct Mellin transformation gives
+\[
+ \int_0^\infty S(x)x^{-s-1}\dd x=H(s)(-A'/A)(s).
+\]
+The right side is regular on the real axis for $s\ge1/2$. The apparent pole of $H$ at 1 is removable. For positive real $s$, the completed $A(s)$ is a Mellin integral of the strictly positive function $\eta(iy)\eta(23iy)$ and is positive. For $n\le x<n+1$, the possible additional jump of $S$ arises from $p^j\mid 2n+1$ and is $O(\log(2n))$.
+
+Suppose $A$ has a zero of multiplicity $m$ at $\rho_0=1/2+it_0$, $t_0>0$. Then
+\[
+ \limsup_{n\to\infty}\frac{F(n)}{\sqrt n}\ \ge\ \kappa+m|H(\rho_0)|,
+ \qquad
+ \liminf_{n\to\infty}\frac{F(n)}{\sqrt n}\ \le\ \kappa-m|H(\rho_0)|.
+\]
+To see the first inequality, take any real $c$ strictly greater than $\limsup F(n)/\sqrt n-\kappa$ when that upper limit is finite (if it is $-\infty$, take any real $c$). The drift and interpolation imply that $G(x)=S(x)+c\sqrt x$ is eventually nonnegative. Truncate the integral of $G$ below a sufficiently large $x_0$. This changes the meromorphic transform of $S$ by an entire function and adds $c x_0^{1/2-s}/(s-1/2)$. Landau's theorem for nonnegative Mellin integrals and regularity on the open real ray $s>1/2$ give convergence throughout $\Re s>1/2$. Consequently $|\widehat G(\sigma+it_0)|\le\widehat G(\sigma)$ there. Multiply by $\sigma-1/2$ and approach the line from the right. The real limit is $c$ and the modulus of the complex limit is $m|H(\rho_0)|$. This proves the claim by taking the infimum over $c$. Applying the same argument to $-S$ gives the other inequality. This use of a single ordinate is a version of Ingham's classical oscillation method. \href{https://personal.math.ubc.ca/~gerg/teaching/592-Fall2018/papers/1942.Ingham.pdf}{Ingham (1942)}. For the role of Frobenius powers in other prime biases see \href{https://numdam.org/articles/10.5802/jep.192/}{Fiorilli--Jouve}.
+\paragraph{A certified oscillation of both signs.}
+The Arb calculation in \texttt{check\_critical\_zero.py} encloses a sign change in the completed $A(1/2+it)$ at $t_0=5.11568332881511759855\ldots$ and certifies that $A(1/2+ikt_0)\ne0$ for $2\le k\le12$ for every possible zero in that interval. It gives $0.49230229194<|H(1/2+it_0)|<0.49230229196$. No multiplicity assumption is required.
+
+For $G$ equal to the nonnegative tail used above, the matrices
+\[
+ (\sigma-1/2)\big(\widehat G(\sigma+i(j-k)t_0)\big)_{0\le j,k\le12}
+\]
+are positive semidefinite by integration of a squared trigonometric polynomial. Their limit is a Hermitian tridiagonal matrix with diagonal $c$ and first off-diagonal entries of modulus $m|H(1/2+it_0)|$. All farther entries vanish by the harmonic checks. A diagonal unitary change of basis makes the off-diagonal entries real and positive. The smallest eigenvalue is $c-2m|H(1/2+it_0)|\cos(\pi/14)$, using the sine eigenvectors of the path with 13 vertices. Apply this bound with both signs of $S$ and use $m\ge1$. With strict outward rounding,
+\[
+ \boxed{\displaystyle
+ \limsup_{n\to\infty}\frac{F(n)}{\sqrt n}>1.81537435670,\qquad
+ \liminf_{n\to\infty}\frac{F(n)}{\sqrt n}<-0.10446262592 .}
+\]
+These inequalities use the ordinary prime number theorem for the drift and no zero-free half-plane for $A$.
+
+To reproduce the interval calculation, let $b=2\pi/\sqrt{23}$ and let $a_k$ be the coefficients of $\eta(z)\eta(23z)$. Splitting its Mellin integral at the Fricke fixed point, and substituting $y\sqrt{23}$ for the original imaginary coordinate, gives the real completed value
+\[
+ 2\Re\sum_{k\ge1}a_k(bk)^{-s}\Gamma(s,bk),\qquad s=1/2+it,
+\]
+up to a fixed nonzero normalization. The program computes $a_k$ exactly from the eta product and encloses this sum through $k=125$. The absolute tail is bounded by $2e^{-126b}/(b(1-e^{-b}))$, using $|a_k|\le d(k)\le k$ and the integral on $[1,\infty)$. It evaluates the completed value on each entire harmonic interval. All sign comparisons and both decimal oscillation bounds are certified with balls.
+
+\paragraph{Two ordinates.}
+The same certificate encloses a second sign change at $t_2=7.15926229054\ldots$. Write $t_1=t_0$. For the grid of frequencies $j t_1+k t_2$, $|j|,|k|\le4$, it certifies for all 38 conjugate pairs outside $0,\pm t_1,\pm t_2$ that the frequency is nonzero and $A$ is nonzero at that point of the line. These tests hold on the full two input intervals.
+
+In the positive Mellin matrix use the 25 frequencies $a t_1+b t_2$, $0\le a,b\le4$. Only nearest horizontal and vertical neighbors survive off the diagonal in its boundary limit. In direction $i$ their modulus is $r_i=m_i|H(1/2+it_i)|$, where $m_i$ is the zero multiplicity. A diagonal phase change along each axis makes both coefficients positive. The matrix is $cI+r_1(T\otimes I)+r_2(I\otimes T)$, with $T$ the adjacency matrix of the path on five vertices. The product of its two bottom sine eigenvectors gives the bound $c\ge 2\cos(\pi/6)(r_1+r_2)$. Using $m_i\ge1$ on both sides proves the stronger inequalities
+\[
+ \boxed{\displaystyle
+ \limsup_{n\to\infty}\frac{F(n)}{\sqrt n}>2.29171613440,\qquad
+ \liminf_{n\to\infty}\frac{F(n)}{\sqrt n}<-0.58080440362 .}
+\]
+This finite grid requires only the verified nonvanishing statements at its differences. It imposes no linear-independence conjecture on zero ordinates.
+
+For any fixed $0<\gamma<11/21$, use (2) to remove $p\le n^\gamma$ at cost $o(\sqrt n)$, and remove $p=23$ at cost $O(\log n)$. The signed tail $-\sum_{p>n^\gamma,\,p\ne23} a_p v_p(C_n)\log p$ therefore has the same two limit bounds when Hu's ordinary prime-sum estimate is used. This identifies a range where the missing large-prime comparison must allow fluctuations of both signs.
+\section{A finite one-sided certificate}
+For every integer $1\le n\le10^7$ the complete index satisfies
+\[
+   F(n)<6.32\sqrt n.
+\]
+The accompanying C++ program verifies the following integer inequalities with directed rounding for its logarithms. Set $c_{23}=-2$ and $c_p=1-N_p$ for $p\ne23$. A completely split good prime is represented by the principal form, equivalently $4p=u^2+23v^2$ for some $u,v$ of the same parity. Its coefficient is $-2$. The other split primes of $K$ have coefficient $1$, and the inert primes of $K$ have coefficient zero. Quadratic reciprocity gives the splitting test $(p/23)=1$, including the Kronecker convention at $2$ (which splits in $K$). The program also counts roots modulo every good prime up to $2000$ as a separate check.
+
+Take $B=2^{30}$, $t_p=\lfloor B\log p\rfloor$, and $g(k)=\sum_{p^j\mid k}c_pt_p$. The program encloses each logarithm that it uses from above and below using MPFR and requires both scaled endpoints to have the same floor. With $F_0^*=0$, compute
+\[
+ F_n^*=F_{n-1}^*+g(2)+g(2n-1)-g(n).
+\]
+The binomial quotient $C_n/C_{n-1}=2(2n-1)/n$ gives $F_n^*=\sum c_pv_p(C_n)t_p$. Hence $|BF(n)-F_n^*|\le2\sum_p v_p(C_n)\le4n$. The exact signed 128-bit comparisons give
+\[
+  10000\max(F_n^*+4n,0)^2<632^2 B^2 n
+  \qquad (1\le n\le10^7).
+\]
+As a floating-point diagnostic, the largest computed value of $F_n^*/(B\sqrt n)$ is $6.31481440006$ at $n=320186$. Only the integer comparisons enter the upper-bound certificate. The proof of the drift and the prime-range estimate apply beyond this finite interval.
+\section{Recovering the cubic character modulo 5}
+Put \(K=\mathbb Q(\sqrt{-23})\) and \(w=(1+\sqrt{-23})/2\).
+The class group has order three. For an integral ideal \(\mathfrak a\)
+prime to \(5\), choose \(\pi_{\mathfrak a}\) with
+\(\mathfrak a^3=(\pi_{\mathfrak a})\). The polynomial
+\(w^2-w+6=0\) is irreducible modulo \(5\), so the residue field is
+\(\mathbb F_{25}\). The rule
+\[
+  [\mathfrak a]\longmapsto \pi_{\mathfrak a}^{\,8}\bmod 5
+       \ \in\ \mu_3(\mathbb F_{25})
+\]
+is an isomorphism. Indeed, the eighth power removes the unit ambiguity
+\(\{\pm1\}\). Replacing \(\mathfrak a\) by \((t)\mathfrak a\) multiplies
+the result by \(t^{24}=1\bmod 5\), and multiplication of ideals respects
+the rule. For nontriviality, \(1+w\) has norm \(8\) and lies above
+only one of the two primes dividing \(2\), namely \((2,w-1)\).
+Thus \((1+w)=(2,w-1)^3\). In the residue field \((1+w)^2=3w\)
+and \((1+w)^8=-w\ne1\).
+
+Lift this character by the Teichm\"uller section to
+\(\chi:\mathrm{Cl}(K)\to\mu_3(K_5)\), where \(K_5\) is the
+completion at \(5\). Either identification of the cubic roots with
+their complex counterparts gives the same rational Dirichlet
+coefficients \(a_n=\sum_{N\mathfrak a=n}\chi(\mathfrak a)\), since
+conjugation of ideals inverts their classes. In particular, for
+\(p=\mathfrak p\overline{\mathfrak p}\) the trace \(a_p=N_p-1\)
+equals \(2\) when \(\pi_{\mathfrak p}^{\,8}=1\bmod 5\) and \(-1\)
+otherwise, where \(N_p\) counts the roots of \(X^3-X-1\bmod p\).
+These two possibilities lift the finite-field trace
+\(\mathrm{Tr}_{\mathbb F_{25}/\mathbb F_5}(\pi_{\mathfrak p}^{\,8})\).
+
+For \(r\ge0\) take the algebraic Hecke character
+\(\Psi(\mathfrak a)=\pi_{\mathfrak a}^{\,2}\), defined on all ideals
+by the same choice of generator, and put
+\(b_{r,n}=\sum_{N\mathfrak a=n}\Psi(\mathfrak a)^{4\cdot25^r}\).
+Conjugation pairs the summands, so \(b_{r,n}\in\mathbb Z\).
+For \(5\nmid n\) write \(\pi_{\mathfrak a}^8=\chi(\mathfrak a)(1+5u)\)
+in the local integer ring. Raising to \(25^r\) fixes the cubic root
+and gives \((1+5u)^{25^r}\equiv1\bmod 5^{2r+1}\) by the binomial theorem.
+Consequently
+\[
+   b_{r,n}\equiv a_n\pmod {5^{2r+1}}\qquad(5\nmid n).
+\]
+This compares the Dirichlet coefficients of the two series with their
+Euler factors above \(5\) removed. The omitted factor matters already
+at \(n=25\), where \(a_{25}=1\) and \(b_{r,25}=5^{24\cdot25^r}\).
+The complex theta-series weight of \(\Psi^{4\cdot25^r}\) is
+\(1+24\cdot25^r\). The congruence gives no bound uniform in this
+weight on the real sizes of the coefficients or their prime sums.
+\paragraph{An order-\(23\) Jacobi sum.}
+Let \(p\ne23\) be an odd prime split in \(K\).
+Write \(F=\mathbb Q(\zeta_{23})\), \(R=((\mathbb Z/23)^\times)^2\),
+\(f=\operatorname{ord}_{23}(p)\) and \(q=p^f\).
+Choose \(\mathfrak P\mid p\) in \(F\). On \(\mathbb F_q^\times\)
+let \(\xi(x)\) be the unique \(23\)rd root of unity congruent to
+\(x^{-(q-1)/23}\bmod\mathfrak P\), and set \(\xi(0)=0\).
+With \(\sigma_r(\zeta_{23})=\zeta_{23}^r\) put
+\[
+  J=\sum_{x\in\mathbb F_q}\xi(x)\xi(1-x),\qquad
+  D=\prod_{r\in R/\langle p\rangle}\sigma_rJ .
+\]
+Frobenius substitution gives \(\sigma_pJ=J\), so \(D\) is independent
+of the representatives and belongs to \(F^R=K\). Write \([t]_{23}\)
+for the least positive residue of \(t\). With
+\(v_{\mathfrak P}(p)=1\), the Jacobi-sum valuation formula gives
+\[
+  v_{\mathfrak P}(\sigma_rJ)
+    =\sum_{j=0}^{f-1}
+       \left\lfloor \frac{2[rp^j]_{23}}{23}\right\rfloor .
+\]
+This follows from \href{https://annals.math.princeton.edu/1979/109-3/p06}
+{Gross and Koblitz, Theorem~1.12 and (2.2)}, with numerator parameters
+\(r/23,r/23\) and denominator parameter \(2r/23\).
+Exactly four squares modulo \(23\) lie in the upper half,
+\(12,13,16,18\), and seven nonsquares do. Hence the valuations of \(D\)
+at the two primes over \(p\) are \(4,7\). Since \(J\overline J=q\)
+and \(|R|=11\), we have \(D\overline D=p^{11}\). Thus \(D/p^4\)
+generates the cube of one of the two primes, supplying
+\(\pi_{\mathfrak p}\) up to a sign and conjugation. Its complex
+absolute value is \(p^{3/2}\) for both splitting classes.
+\section{What a comparison using fixed CM fields can recover}
+Let $H_K$ denote the splitting field of $X^3-X-1$, so $H_K/K$ is cyclic of degree three. Let $M$ be any fixed compositum of Galois CM fields over $\mathbb Q$. Replacing $M$ by $MK$, we may suppose $K\subset M$. Complex conjugation is central in $\mathrm{Gal}(M/\mathbb Q)$. The intersection $M\cap H_K$ is $K$, since the only larger possibility is $H_K$ and its conjugation is a transposition in $S_3$. Consequently, conditional on any fixed Frobenius data in $M$ above a rational prime split in $K$, the three elements of $\mathrm{Gal}(H_K/K)$ are uniform. Here probability is uniform group measure on $\mathrm{Gal}(MH_K/\mathbb Q)$ and the assertions about primes follow from Chebotarev.
+
+Write $m=3-N_p$. Consider any real class function $r$ of the fixed auxiliary data with mean $2$, the mean of $m$. On primes split in $K$, $m$ takes the values $0,3$ with probabilities $1/3,2/3$ independently of $r$. At inert primes $m=2$. Put $u=\mathbb E(r\mid p\text{ split in }K)$, so its complementary conditional mean is $4-u$. Convexity gives
+\[
+ \mathbb E|m-r|\ \ge\ \tfrac12\left(\tfrac13|u|+\tfrac23|3-u|+|u-2|\right)\ \ge\ \tfrac23 .
+\]
+Equality is attained by $r=2$. Since the signed difference has mean zero, both $(m-r)_+$ and $(r-m)_+$ have mean at least $1/3$.
+
+For any fixed Frobenius class function $b$ on this group, omitting ramified primes,
+\[
+ \sum_p b(g_p)v_p(C_n)\log p=(\mathbb E b+o(1))\log C_n .
+\]
+Indeed for $p>\delta n$ only the first carry contributes at large $n$, on $O_\delta(1)$ intervals where fixed-field Chebotarev applies. The remaining primes have total absolute weight $O(\|b\|_\infty\delta n)$ for fixed $\delta>0$ by the carry bound and Chebyshev's estimate. Compare with $b=1$ and let $\delta\to0$. Thus each sign of the local comparison error costs at least $(1/3-o(1))\log C_n$ when estimated separately. A determinant argument using this class of fixed auxiliary data must recover cancellation between primes. This restriction concerns fixed fields. The mod-$5$ construction uses generators of global ideal cubes and hence has more information than auxiliary Frobenius classes alone. See \href{https://hexagonmath.org/2611.01389v1}{Swaminathan--Axiom, Proposition 4.10}, for the CM-type divisibility that motivates the comparison.
+
+\end{document}

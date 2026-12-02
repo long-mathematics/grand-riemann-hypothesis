@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.90in,top=0.80in,bottom=0.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!60!black,linkcolor=teal!60!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{Dihedral RH}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathrm e}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\csch}{\operatorname{csch}}\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\Cl}{\operatorname{Cl}}\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\hf}{\tfrac12}
+\newcommand{\sha}{298905c85188891b9bc67f511f681ec706f72498}
+\begin{document}
+\thispagestyle{plain}
+{\large Research note \hfill 1 December 2026}\par\vspace{4pt}
+{\LARGE\bfseries Weil positivity and a prime-window criterion\\[2pt] for cubic class characters}\par
+Let $K$ be imaginary quadratic of fundamental discriminant $-D$, let $\chi$ be a nontrivial cubic ideal-class character, and put $\rho=\operatorname{Ind}_{G_K}^{G_{\Q}}\chi$. Write $A(s)=L_K(s,\chi)$ and $F(s)=L(s,\operatorname{End}\rho)=\zeta_K(s)A(s)$. The first result extends the support theorem for the complete Weil form of $F$. The second reduces RH for the individual factor $A$ to a signed prime sum in a single prescribed moving window. The bound on that sum remains open.
+
+\textbf{Theorem 1.} In the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/\sha/papers/sections/support.tex}{repository's normalization}, for every such $(K,\chi)$,
+\[
+ Q_{D,L}(G)\ \ge\ \tfrac15\|G\|_2^2,\qquad 0<L\le\tfrac12\log5,
+ \qquad G\in C_c^\infty(-L,L;\mathbb C).
+\]
+The earlier bound $0.635\|G\|_2^2$ holds through $L=(\log3)/2$. The wider interval includes the correlations at $3$ and $2^2$. Our proof uses a finite interval-arithmetic certificate.
+
+\textbf{The continuous part.} It suffices to work at $L=(\log5)/2$ by zero extension. Put $I=(-L,L)$ and extend $G$ by zero. The conductor and archimedean contribution is
+\[
+ c_D\|G\|^2+\int_0^\infty k(t)\|G-G(\cdot-t)\|^2\dd t,\quad
+ k(t)=\csch(t/2),\quad c_D=2\log D-4\gamma-12\log2-4\log\pi.
+\]
+The signed pole term has kernel $2\cosh((u-v)/2)$. For $D_t=\int_{I\cap(I+t)}|G(u)-G(u-t)|^2\dd u$, splitting jumps at the boundary of $I$ and expanding the pole kernel give the following exact continuous part, including the conductor.
+\[
+ \int_I\! |G(u)|^2\big[c_D+K(L-u)+K(L+u)+8\sinh(L/2)\cosh(u/2)\big]\dd u
+ +\int_0^{2L}\![k(t)-2\cosh(t/2)]D_t\dd t,
+\]
+where $K(r)=\int_r^\infty k(t)\dd t=-2\log\tanh(r/4)$. Write $T=\asinh(1)$ and
+\[
+ J(r)=\int_0^r[2\cosh(t/2)-k(t)]_+\dd t
+ =\begin{cases}0&r\le T,\\
+ 4\big(\sinh(r/2)-\sinh(T/2)\big)+K(r)-K(T)&r>T.
+ \end{cases}
+\]
+On the negative part use $|a-b|^2\le2(|a|^2+|b|^2)$ and integrate over the two possible endpoints of each jump. On the positive part use $D_t\ge0$. The resulting lower bound is $\int_I V_D(u)|G(u)|^2\dd u$, with
+\begin{align}
+ V_D(u)={}&c_D+K(L-u)+K(L+u)+8\sinh(L/2)\cosh(u/2)\notag\\[-2pt]
+ &\hspace{2em}-2J(L-u)-2J(L+u). \label{eq:row}
+\end{align}
+Keeping the dependence on $u$ allows the boundary terms to pay for the jumps that actually reach $u$.
+
+\newpage
+\section*{The finite primes and the certificate}
+Write $-F'/F=\sum_{p,m} b(p,m)\log p\,p^{-ms}$. Only $n=p^m=2,3,4$ contribute. The shift at $5$ has overlap of measure zero. Put $t_n=\log n$, $w_n=b(p,m)\log p/\sqrt n$ and $v_c(u)=\exp(-cu^2)$. In the prime contribution $-2w_n\Re\int G(u)\overline{G(u-t_n)}\dd u$, use
+$2|ab|\le r|a|^2+r^{-1}|b|^2$ with $r=v_c(u-t_n)/v_c(u)$. As $w_n\ge0$, it suffices to bound below the even function
+\begin{equation}
+ V_D(u)-\sum_{n=2,3,4} w_n
+ \sum_{\substack{t=\pm t_n\\ |u+t|<L}}\exp\big(-ct(2u+t)\big). \label{eq:weighted}
+\end{equation}
+
+At good primes $b(p,m)=|\operatorname{tr}\rho(\Frob_p^m)|^2\le4$.
+At ramified primes the inertia subgroup is a transposition because the cubic extension over $K$ is unramified. Its normalizer in $S_3$ is itself. Averaging the squared trace over the inertia coset therefore gives $(4+0)/2=2$ for each $m$.
+
+Reduced primitive binary quadratic forms give exactly the following $D<195$ with $3\mid h(-D)$, as listed here.
+\[
+ \begin{array}{c|rrrrrrrrrr}
+ D&23&31&59&83&87&104&107&116&139&152\\
+ h(-D)&3&3&3&3&6&6&3&6&3&6
+ \end{array}
+\]
+At $D=23,31$, the primes above the split prime $2$ are nonprincipal, since a nonrational integer in $K$ has norm at least $D/4>2$. Thus $b(2,1)=b(2,2)=1$. The same norm argument gives $b(3,1)\le1$ since $3$ is split or inert. At $59$, $2$ is inert. For $59\le D<195$ in the table, a split prime $p\le3$ cannot have class in $\ker\chi$. Otherwise $\mathfrak p^2$ would be principal because the kernel has order at most two. A generator of norm $p^2<D/4$ must be rational and equal to $\pm p$, whose ideal is $\mathfrak p\bar{\mathfrak p}$, a contradiction. Consequently $b(p,1)\le2$ throughout these cases.
+
+\begin{center}
+\begin{tabular}{lrrrc}
+\toprule
+Cases & Lower $D$ used & Bounds on $(b_2,b_3,b_4)$ & $c$ & Certified floor\\
+\midrule
+$23,31$ & 23 & $(1,1,1)$ & 1 & $0.205$\\
+$59$ & 59 & $(0,2,4)$ & 0 & $1.000$\\
+$83\le D<195$ & 83 & $(2,2,4)$ & 0 & $0.700$\\
+$D\ge195$ & 195 & $(4,4,4)$ & 0 & $0.220$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $b_n=b(p,m)$ for $n=p^m$. From the repository root run \texttt{uv run scripts/verify\_support.py}. The script checks the reduced-form counts with integers and divides $[0,L]$ into 1,024 closed cells. On $[a,b]$ the two $K$ lower bounds are $K(L-a),K(L+b)$, the two $J$ upper bounds are $J(L-a),J(L+b)$, and $\cosh(u/2)\ge\cosh(a/2)$. Each possible shift is charged its largest exponential ratio, at $a$ for $t>0$ and $b$ for $t<0$. All comparisons use 160-bit Arb balls and cover entire cells. The smallest certified floor exceeds $1/5$. This proves Theorem 1.
+
+\textbf{A growing support bound.} The full archimedean jump energy is nonnegative. The negative odd pole term has operator norm $2(\sinh L-L)$, obtained by integrating $2\sinh^2(u/2)$ on $(-L,L)$. The absolute prime loss is at most $8\sum_{n\le\exp(2L)}\Lambda(n)/\sqrt n\ll\e^L$, by Chebyshev and partial summation. Thus, with an absolute constant $C$,
+\[
+ Q_{D,L}(G)\ge (2\log D-C\e^L)\|G\|_2^2 .
+\]
+For some absolute $C_0$ this gives $Q_{D,L}(G)\ge (\log D)\|G\|_2^2$ when $L\le\log\log D-C_0$. The criterion for RH requires unbounded $L$ for each \emph{fixed} $D$.
+
+\newpage
+\section*{A one-sided test for the individual Hecke factor}
+Set $h=(\log2)/16$, let $b_h=(2h)^{-1}\mathbf 1_{[-h,h]}$, and let $g=b_h^{*8}$ be its eightfold convolution on $\R$. For $\,p\nmid D$, put $a_p=\operatorname{tr}\rho(\Frob_p)$, equal to $2,0,-1$ on the identity, transpositions and three-cycles. Define
+\begin{equation}
+ B_\chi(x)=\sum_{p\nmid D} a_p\,\frac{\log p}{\sqrt p}\,
+                 g\!\left(\log\frac p x\right). \label{eq:window}
+\end{equation}
+Only $x/\sqrt2\le p\le\sqrt2 x$ occur. All constants below may depend on $(K,\chi)$.
+
+\textbf{Theorem 2.} Fix $0\le d<1/2$. Then $A(s)$ has no zeros in $\Re s>1/2+d$ if and only if there is $C\ge0$ such that $B_\chi(x)\ge-Cx^d$ for every $x\ge2$. In particular, a constant lower bound for this one prime sum is equivalent to RH for $A$.
+
+\textbf{Proof.} Let $S(v)$ be the sum in \eqref{eq:window} with $x=\e^v$ and all prime powers restored, including the ramified ones. Their terms use $a(p,m)\log p\,p^{-m/2}$ and $g(m\log p-v)$, where $a(p,m)$ is the trace on inertia invariants and $|a(p,m)|\le2$.
+Uniformly in $v\ge0$,
+\[
+ S(v)=B_\chi(\e^v)+O(1).
+\]
+Indeed the terms for $m\ge3$ are bounded by an absolutely convergent sum even without the window. For squares the primes are comparable to $\e^{v/2}$, and Chebyshev's $\sum_{p\le y}\log p\ll y$ bounds their weighted sum $\sum(\log p)/p$ in this fixed-ratio interval. The finitely many omitted first-power terms are bounded.
+
+The bilateral transform of $g$ is
+\[
+ W(z)=\int g(t)\e^{zt}\dd t=\left(\frac{\sinh(hz)}{hz}\right)^8,\qquad W(0)=1.
+\]
+It is positive on $\R$ and has no zero in $\Re z>0$. Since $8h<\log2$, $S(v)=0$ for $v\le0$. Absolute integration of the Euler series gives
+\begin{equation}
+ \int_0^\infty S(v)\e^{-zv}\dd v
+ =-W(z)\frac{A'}{A}(1/2+z),\qquad \Re z>1/2. \label{eq:laplace}
+\end{equation}
+Suppose the lower bound holds. Increase $C$ to make $S(v)+C\e^{dv}$ nonnegative for $v\ge0$. Its transform continues meromorphically by \eqref{eq:laplace}, with the additional term $C/(z-d)$. If its abscissa of convergence $\alpha$ exceeded $d$, Landau's theorem would force a singularity at the real point $\alpha$. There the only possible pole comes from a zero of $A$ of multiplicity $r$, and its residue is $-rW(\alpha)<0$. This contradicts nonnegativity of the transform as $z\downarrow\alpha$. Thus the transform is holomorphic in $\Re z>d$. Every zero of $A$ in $\Re s>1/2+d$ would give a pole there, since $W(s-1/2)\ne0$.
+
+Conversely, Mellin inversion in \eqref{eq:laplace}, shifted to $\Re z=-3/4$, gives for $v\ge0$
+\[
+ S(v)=-\sum_{\rho_A} W(\rho_A-1/2)\e^{(\rho_A-1/2)v}+O(\e^{-v/2}).
+\]
+The sum runs over the nontrivial zeros with multiplicity. On fixed vertical strips $W(z)\ll(1+|\Im z|)^{-8}$. The usual unit-height zero count $O_A(\log(2+|t|))$ gives absolute convergence and horizontal contours avoiding zeros with $A'/A\ll_A\log^2(2+|t|)$. On the new line the functional equation bounds $A'/A$ by $O_A(\log(2+|t|))$. The crossed trivial zero at $s=0$ contributes $O(\e^{-v/2})$. If $\Re\rho_A\le1/2+d$, this proves $|S(v)|\ll\e^{dv}$. The functional equation gives the RH assertion at $d=0$.\hfill$\square$
+
+\newpage
+\section*{Where the attempt to reach all supports stops}
+\textbf{The obstruction in the proof of Theorem 1.}
+For fixed $D$ and $L>T$, evaluating the continuous lower bound \eqref{eq:row} at the center gives
+\[
+ V_D(0)=c_D-2K(L)-8\sinh(L/2)+16\sinh(T/2)+4K(T).
+\]
+This tends to $-\infty$. The prime terms subtracted in \eqref{eq:weighted} can only decrease it. The continuous bound is already negative on a neighborhood for large $L$. An all-support proof needs to retain cancellation discarded when bounding the jumps. This calculation concerns the lower bound itself.
+
+\textbf{A single family of odd tests suffices.}
+Write $\phi=b_h^{*4}$, so its autocorrelation is exactly $g$. Let $Q_A$ be the Weil form for the individual factor $A$ and $H_v(u)=\phi(u-v/2)-\phi(u+v/2)$. For $v>8h$ the supports are disjoint. Their cross correlation gives
+\[
+ Q_A(H_v)=2Q_A(\phi)+2S(v)+\int_0^\infty k(t)g(t-v)\dd t .
+\]
+Indeed, the autocorrelation of $H_v$ is $2g(t)-g(t-v)-g(t+v)$. The conductor has no cross term, $A$ has no pole, and its one complex gamma factor gives jump kernel $k/2$. The integral is $O(\e^{-v/2})$ as $v\to\infty$. These compactly supported $C^2$ tests are admissible by smooth approximation in the explicit formula (their Fourier decay is more than sufficient). Under RH each $Q_A(H_v)$ is nonnegative. Conversely, even a uniform lower bound $Q_A(H_v)\ge-C$ for all large $v$ would give $S(v)\ge-O(1)$ and prove RH by Theorem 2. Positivity at short separation leaves this large-separation bound open.
+
+\textbf{Trying to prove the bound in Theorem 2.}
+For $D=23$ the standard representation is the permutation representation on the three roots of $X^3-X-1$ with its trivial summand removed. Hence, writing $N_p$ for the number of roots modulo $p$, the remaining assertion in this case is precisely
+\[
+ \inf_{x\ge2}\ \sum_{p\ne23}(N_p-1)\frac{\log p}{\sqrt p}\,
+                     g\!\left(\log\frac p x\right)>-\infty .
+\]
+Completely split primes and three-cycle primes have densities $1/6$ and $1/3$. Their leading terms cancel because $2(1/6)-1/3=0$. The error after that cancellation controls the infimum.
+
+To see the size of the gap, apply the Chebotarev estimate of Frei, Sofos and Widmer to the two classes in the normal closure, with a common zero-free boundary $\theta$ for its Dedekind zeta function. For this fixed field the counting errors are $O(x^\theta\log x)$. Partial summation on $[x/\sqrt2,\sqrt2 x]$ against $(\log t)g(\log(t/x))/\sqrt t$ therefore gives $O(x^{\theta-1/2}\log^2 x)$. Alternatively, the contour calculation in Theorem 2 gives $O(x^{\theta-1/2})$ directly from a boundary for $A$ alone. Liu's Hexagon preprint states $\theta\simeq0.873332637445905$, so this approach allows an error growing like $x^{0.3733326\ldots}$. The required constant lower bound remains unproved even at $D=23$.
+
+\textbf{Sources.}
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/tree/\sha}{Dihedral folding repository, revision 298905c} (Weil normalization, local factors and previous results).
+J. C. Lagarias, \href{https://doi.org/10.5802/aif.2311}{\emph{Li coefficients for automorphic $L$-functions}} (explicit formula).
+B. Liu, \href{https://arxiv.org/abs/2610.26835}{\emph{Zero-free half-planes for Hecke $L$-functions over number fields}} and \href{https://hexagonmath.org/2611.00741v1}{\emph{Mixed character moments and a zero-free half-plane for unitary Hecke $L$-functions}} (preprint boundaries).
+C. Frei, E. Sofos and M. Widmer, \href{https://arxiv.org/html/2610.18491v2}{\emph{Some applications of the quasi-Riemann hypothesis}}, Theorem 1.1. Theorems 1 and 2 above use none of the recent zero-free claims.
+
+\end{document}

@@ -40,3 +40,24 @@ clean:
 	cd papers && latexmk -C -outdir=../build dihedral_folding.tex
 	cd papers && latexmk -C -outdir=../build erh_transfer.tex
 	cd papers && latexmk -C -outdir=../build central_conjugation_descent.tex
+
+LEVEL23_NOTES := dihedral_rh level23_prime_bound level23_transfer level23_jet_index level23_index_bound
+.PHONY: level23-pdfs level23-check
+
+level23-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(LEVEL23_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(LEVEL23_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(LEVEL23_NOTES))) output/
+
+level23-check:
+	mkdir -p build
+	python3 scripts/check_level23_jet_index.py
+	uv run scripts/verify_support.py
+	uv run scripts/check_level23_floor.py
+	uv run scripts/check_critical_zero.py
+	$(CXX) -O2 -std=c++17 scripts/check_level23_index_bound.cpp -lmpfr -lgmp -o build/check_level23_index_bound
+	build/check_level23_index_bound

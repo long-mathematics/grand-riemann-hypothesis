@@ -10,16 +10,37 @@ The external scope comparison is pinned in [SOURCE_STATUS.md](SOURCE_STATUS.md).
 
 ## Current papers
 
-The papers are current and complementary.
+The December 1 notes study the odd cubic class character at discriminant −23 and the associated family of Weil forms.
 
 | Paper | Main contribution | What remains open |
 |---|---|---|
 | [Dihedral folding](output/dihedral_folding.pdf) | Uniform bounded-support Weil positivity, exact local folding, and kernel obstructions. | Positivity for arbitrary support; RH for the target family. |
 | [ERH transfer addendum](output/erh_transfer.pdf) | One-sided Landau criterion, level-23 entropy identity, arithmetic transfer analysis, and quasi-RH audit. | The required arithmetic determinant and residual decay; an improved zero-free boundary. |
 | [Central conjugation and prime traces](output/central_conjugation_descent.pdf) | Conditional Brauer descent for all Artin representations with central conjugation, obstruction for our odd family, and an exact Laguerre prime criterion inspired by the RP comparison. | The global finite-interval prime estimate; RH or an improved quasi-RH bound for our target. |
+| [Wider Weil support](output/dihedral_rh.pdf) | Uniform positivity through $L=(\log 5)/2$, with an Arb certificate. | Arbitrary support. |
+| [Prime-window lower bound](output/level23_prime_bound.pdf) | Two exact alternatives for the lower limit and localization to short cofactors. | Choosing the finite alternative. |
+| [Twists and combined cofactors](output/level23_transfer.pdf) | Averaging away the quadratic twist, cancellation of the even–odd difference, and all quadratic Jensen tests. | A constant lower bound for the full signed cofactor sum. |
+| [Global jet index](output/level23_jet_index.pdf) | An ideal index with the exact binomial prime weights, an integer gcd, and an equivalent one-sided bound. | The upper bound at square-root precision for all indices. |
+| [Prime ranges and index oscillations](output/level23_index_bound.pdf) | Square-root control through $p \le n^{11/21}$ using Hu, unconditional oscillation of both signs, and a finite certificate through $10^7$. | The remaining large-prime sum at unbounded $n$. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## The one-sided bound at discriminant −23
+
+Let $N_p$ count the roots of $X^3-X-1$ modulo $p$, set $C_n=\binom{2n}{n}$, and define
+
+$$
+ I_n=\prod_{p\ne23}p^{(3-N_p)v_p(C_n)}, \qquad F(n)=\log I_n-2\log C_n .
+$$
+
+The open target is $F(n)\le C_\varepsilon n^{1/2+\varepsilon}$ for every $n$ and every $\varepsilon>0$. Given rational RH, this is equivalent to RH for the odd dihedral Hecke factor. [Index criterion and proof](papers/level23_jet_index.tex)
+
+* For $p\le n^{11/21}$, the signed contribution to $F(n)$ is $O_\varepsilon(n^{1/2+\varepsilon})$. For $p\le n^{0.51}$ it is $O(n^{0.49})$. The classical part controls fluctuations of the binomial carry about its mean. The signed estimate also uses the ordinary prime-sum bound supplied by Hu’s Theorem 1.2. [Proof](papers/level23_index_bound.tex) · [Hu](https://hexagonmath.org/2610.00216v2)
+* Two certified critical-line zeros and the Frobenius-square term give $\limsup F(n)/\sqrt n>2.29171613440$ and $\liminf F(n)/\sqrt n<-0.58080440362$. This result uses the prime number theorem in progressions and interval arithmetic. [Proof](output/level23_index_bound.pdf) · [Arb certificate](scripts/check_critical_zero.py)
+* Every $1\le n\le10^7$ satisfies $F(n)<6.32\sqrt n$. The bound for this finite range uses exact integer comparisons and directed rounding for logarithms. [Certificate](scripts/check_level23_index_bound.cpp)
+
+The new note also gives a formula for the cubic class character modulo 5, a Jacobi-sum realization, and a lower bound for each sign of the error in a comparison based on fixed auxiliary CM fields. Run `make level23-check` to reproduce the computational certificates and `make level23-pdfs` to rebuild the five notes. [Dependencies and verification record](VERIFICATION.md)
 
 ## Langlands–Tunnell preprint and Ramanujan–Petersson connection
 
@@ -131,7 +152,7 @@ The unknown target occurs in
 $\zeta_E=\zeta L_K(\chi)$ and
 $\zeta_H=\zeta_K L_K(\chi)^2$.
 
-## Main proved estimate
+## Original bounded-support estimate
 
 For the **complete centered Weil form** of $F_D$, including the conductor,
 gamma, finite-prime, and signed endpoint-pole terms, the note proves

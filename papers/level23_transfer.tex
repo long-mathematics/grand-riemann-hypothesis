@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.87in,top=.75in,bottom=.78in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{Discriminant $-23$}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\F}{\mathbb F}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\N}{\mathrm N}\newcommand{\Tr}{\operatorname{tr}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\e}{\mathrm e}\newcommand{\eps}{\varepsilon}
+\newcommand{\repo}{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/298905c85188891b9bc67f511f681ec706f72498}
+\begin{document}\thispagestyle{plain}
+{\large Research note\hfill 1 December 2026}\par
+{\LARGE\bfseries Transferring a one-sided prime bound\\[2pt] to the cubic character at discriminant $-23$}\par
+Let $A(s)=L_K(s,\chi)$ for a nontrivial ideal-class character of $K=\Q(\sqrt{-23})$. Induction to $\Q$ gives the standard representation $\rho$ of the $S_3$ splitting field of $f(X)=X^3-X-1$. For $p\ne23$ write $a_p=\#\{x\in\F_p:f(x)=0\}-1$. Complex conjugation acts by a transposition. The cubic field has signature $(1,1)$, and its normal closure has noncentral conjugation. The stated totally real and CM theorems do not directly cover $A$. \href{https://hexagonmath.org/2611.01389v1}{Axiom Math, ERH}; \href{https://hexagonmath.org/pdf/2611.01371v3}{B. Liu, Theorem 1.2}.
+\section*{Averaging away the auxiliary quadratic twist}
+Take a nonnegative even smooth probability density $g$, supported in $[-B,B]$ with $B=(\log2)/2$, whose transform $W(z)=\int g(u)\e^{zu}\dd u$ has no zeros in $\Re z>0$. A specific choice appears on page 4. Put
+\[
+ w_x(p)=\frac{\log p}{\sqrt p}\,g(\log(p/x)),\quad
+ B_g(x)=\sum_{p\ne23}a_pw_x(p),\qquad M(x)=\sqrt x\,W(1/2).
+\]
+A constant lower bound for $B_g(x)$ is equivalent to RH for $A$. In brief, its prime-power completion differs by $1/2+o(1)$, and its one-sided Laplace transform in $\log x$ is $-W(z)A'(1/2+z)/A(1/2+z)$. An eventual lower bound and Landau's theorem exclude poles in $\Re z>0$: a real zero would give a negative residue for the transform shifted to be nonnegative. Conversely the smooth explicit formula gives a bounded sum under RH for $A$. The $1/2$ comes from the mean $1$ of $\Tr\rho(g^2)$ on $S_3$.
+
+\textbf{Transfer proposition.} Assume Dirichlet GRH. Let $Q=x(\log(2x))^6$. Average over primes $Q<q\le2Q$, $q\equiv3\pmod4$, with weights $\log q$ normalized to sum to one. Write $\eta_q=(\frac{-q}{\cdot})$. Then
+\begin{equation}
+\left\langle\sum_{p\nmid23q}(2-a_p)(1-\eta_q(p))w_x(p)\right\rangle_q
+             =2M(x)-B_g(x)+O_g(1).\tag{1}
+\end{equation}
+Thus an upper bound $2M(x)+O_g(1)$ for this \emph{average} suffices. Here $2-a_p$ counts the moved roots of the cubic, with possible values $0,2,3$.
+
+\textbf{Proof.} For odd $p$ in the window, $p<Q$ for large $x$. As a function of $q$, $(\frac{-q}{p})$ is a constant times the nonprincipal character $(\frac{q}{p})$. Multiplying by $(1-\chi_{-4}(q))/2$ selects the progression and leaves two nonprincipal characters of conductors at most $4p$. The Dirichlet explicit formula under GRH gives $O(\sqrt Q\log^2(4pQ))$ for each dyadic prime sum weighted by $\log q$, after removal of higher powers. The normalizing mass is $\sim Q/2$. Since $\sum_p w_x(p)\ll_g\sqrt x$, the twist contributes $O_g(\sqrt{x/Q}\log^2(xQ))=o(1)$. For the untwisted mass, RH for $\zeta$ and the smooth explicit formula give $\sum_p w_x(p)=M(x)+O_g(1)$: zero terms are absolutely summable, and prime squares cost $O_g(1)$. This proves (1).
+
+\newpage
+\section*{Allowing a restricted set of auxiliary primes}
+There is more flexibility if the objective is to prove RH and then recover the constant. At each $x$ let $\mathcal Q_x$ be any set of primes $2x<q\le4x$, $q\equiv3\pmod4$, with $|\mathcal Q_x|\ge x^{1-o(1)}$. The set may depend on $x$ and on the cubic. In this section $\langle\cdot\rangle$ denotes the unweighted mean over that set. Put
+\[
+ D_q(x)=\sum_{p\nmid23q}(2-a_p)(1-\eta_q(p))w_x(p).
+\]
+\textbf{Restricted-family criterion.} Assume RH for the Riemann zeta function. If for every $\delta>0$ and all sufficiently large $x$
+\begin{equation}
+ \langle D_q(x)\rangle\le 2M(x)+O_{g,\delta}(x^\delta),\tag{1a}
+\end{equation}
+then RH holds for $A$ and the original constant lower bound follows. Conversely RH for $A$ gives (1a) for every such set. In particular a density $1/\log^C x$ among the auxiliary primes, for any fixed $C$, suffices.
+
+\textbf{Proof.} Let $v_p=(2-a_p)w_x(p)$ for $p\ne 23$ in the window, and zero elsewhere. Its squared norm satisfies $\sum_p|v_p|^2\ll_g\log x$ by the prime number theorem. For odd $p$ and $q\equiv3\pmod4$, quadratic reciprocity gives $\eta_q(p)=(\frac{p}{q})$. Heath-Brown's quadratic large sieve for odd squarefree arguments gives, for any $\varepsilon>0$,
+\[
+ \sum_{q\in\mathcal Q_x}\left|\sum_p v_p\eta_q(p)\right|^2
+ \ll_{g,\varepsilon} x^{1+\varepsilon}\log x .
+\]
+Indeed one can enlarge the outer sum to all odd squarefree integers up to $4x$, extending the prime coefficients by zero. Dividing by $|\mathcal Q_x|$ and using Cauchy--Schwarz shows that the mean absolute twist is $O_{g,\delta}(x^\delta)$ for every $\delta>0$. This step is unconditional. The rational explicit formula on page 1 now yields
+\[
+ \langle D_q(x)\rangle=2M(x)-B_g(x)+O_{g,\delta}(x^\delta).
+\]
+Thus (1a) gives $B_g(x)\ge -O_{g,\delta}(x^\delta)$ for every $\delta>0$. For each fixed $\delta$, add a sufficiently large multiple of $\e^{\delta v}$ to the completed prime sum at $x=\e^v$ on $v\ge0$. The resulting function is nonnegative. The added term has Laplace transform $C/(z-\delta)$. Landau's argument on page 1 now excludes zeros of $A(1/2+z)$ for $\Re z>\delta$. Taking all $\delta>0$ and applying the functional equation proves RH. The converse follows from the smooth explicit formula for $A$ and the same mean absolute twist estimate. \href{https://doi.org/10.4064/aa-72-3-235-275}{D. R. Heath-Brown, Theorem 1 (1995)}.
+
+The coefficient $2-a_p$ in (1a) is essential. Replacing it everywhere by its density mean $2$ would also remove $B_g(x)$ from the identity. Including the analogous higher-power weights in $D_q$ changes it by $O_g(1)$ uniformly in $q$, since prime squares cost $O_g(1)$ and the higher powers are absolutely summable with the prescribed normalization.
+
+\newpage
+\section*{An integral calculation for the determinant}
+Set $R_p=\F_p[X]/(f)$, with $x_0$ the image of $X$. For $q\equiv3\pmod4$ let $h_q(Y)=Y^2-Y+(q+1)/4$, and let $D_{p,q}=\F_p[Y]/(h_q)$, with $y_0$ the image of $Y$. For $p\nmid23q$ these are finite étale algebras. Write $g_p$ for a Frobenius permutation on the three roots of $f$.
+
+\textbf{Local rank identity.} For every $j\ge1$, on the six-dimensional $\F_p$-algebra $R_p\otimes D_{p,q}$, multiplication by
+\[
+ (x_0^{p^j}-x_0)\otimes(y_0^{p^j}-y_0)
+\]
+has rank exactly
+\begin{equation}
+ (2-\Tr\rho(g_p^j))(1-\eta_q(p)^j).\tag{2}
+\end{equation}
+Indeed over $\overline{\F}_p$ the two multiplication maps are diagonal, indexed by their respective roots. A diagonal entry vanishes precisely when Frobenius to the $j$th power fixes the root. The ranks are the numbers of moved roots, and tensor product multiplies ranks. In the power bases, the same multiplication formulas give integral matrices before reduction. The rank counts precisely the unit elementary divisors over $\Z_p$. This gives an exact local quantity at each prime power, including the inert-prime sign used in (1). A single algebra endomorphism of the cubic ring cannot itself lift each nonidentity residue Frobenius: over $\Q$ the nonnormal cubic field $E$ has only the identity endomorphism as a $\Q$-algebra.
+
+\textbf{The missing global estimate.} The reported ERH argument compares the valuations and the archimedean size of a single determinant of theta lifts; its bounds share a leading term. Formula (2) constructs a matrix for each $p^j$. It still takes a global argument to realize these ranks with the needed multiplicities in a determinant, control its archimedean size, and obtain the upper bound in (1). The strong error in (1) uses the full dyadic family. Criterion (1a) also works for restricted families of the indicated size. It still requires the centered bound for the family actually constructed. The previously identified ERH comparison uses congruence filters and a different smoothing, which would also have to be matched. \href{\repo/papers/transfer_sections/arithmetic.tex}{Project analysis of the ERH lattice comparison}; \href{https://hexagonmath.org/2611.01389v1}{ERH determinant argument}.
+
+\textbf{A classical construction with a global object.} If $E=\Q[X]/(f)$, the factorial ideal with index $n$ in $\mathcal O_E$ is
+\[
+ \mathfrak F_E(n)=\prod_{\mathfrak p}\mathfrak p^{\sum_{j\ge1}\lfloor n/(\N\mathfrak p)^j\rfloor}.
+\]
+Its norm retains all residue degrees, including the distinction between principal and nonprincipal split primes of $K$. Write $b_n$ for the first difference of $\log\N\mathfrak F_E(n)-\log(n!)$, with value zero for the latter expression at $n=0$. As $\zeta_E=\zeta A$, differencing the floors gives
+\[
+ \sum_{n\ge1}b_n n^{-s}=-\zeta(s)A'(s)/A(s)\qquad(\Re s>1).
+\]
+In particular, under rational RH the extra $\zeta$ factor cannot mask an off-line zero of $A$ in $\Re s>1/2$. For $c=-A'(1)/A(1)$, a bound $\sum_{n\le X}b_n\le cX+O_\delta(X^{1/2+\delta})$ for every $\delta>0$ would imply RH for $A$: the Mellin transform of the centered sum is the displayed series divided by $s$, with its pole at $1$ removed. Landau applied to the nonnegative majorant minus this sum rules out a nonreal pole to the right of $1/2+\delta$ since $A$ has no real zero there (the positive eta integral on page 6). The factorial identity alone supplies no such bound. Lamoureux's number-field Stirling formula expressly retains a contribution from zeta zeros. \href{https://digitalcommons.lib.uconn.edu/dissertations/412/}{Lamoureux}; \href{https://arxiv.org/abs/1506.02696}{Byszewski--Fr\k{a}czyk--Szumowicz}.
+
+\newpage
+\section*{What cancels in the combined short-cofactor sum}
+Write $a_n=\sum_{\N\mathfrak m=n}\chi(\mathfrak m)$ and $c_n=\sum_{\N\mathfrak d=n}\mu_K(\mathfrak d)\chi(\mathfrak d)$, the coefficients of $A$ and $1/A$. Fix $\eps>0$, let $h_j=B j^{-1-\eps/2}/\zeta(1+\eps/2)$, and choose $g$ to be the convolution of the uniform probability measures on the intervals $[-h_j,h_j]$. Its transform is $\prod_j\sinh(h_jz)/(h_jz)$. Put $V(t)=t^{-1/2}g(\log t)$. For any fixed $N\ge1$ take $P_0=C_{N,\eps}(\log(2x))^{2+\eps}$ with $C_{N,\eps}$ sufficiently large. For $P_0\le P\le x$, define
+\[
+ T(x;P)=\frac1{\sqrt x}\sum_{d>x/P}\sum_{m\le\sqrt2 P}c_d a_m\log m\, V(dm/x).
+\]
+This agrees up to $O_N(x^{-N})$ with the full $d,m$ sum $S(x)$, the prime-power completion of $B_g(x)$. The estimate used here, for $Y\ge1$ and $J=V$ or $V\log$, is
+\begin{equation}
+ \left|\sum_m a_m J(m/Y)\right|\ll Y\exp(-cY^{1/(2+\eps)}).\tag{3}
+\end{equation}
+Indeed $2a_m$ is the difference of representation counts for $u^2+uv+6v^2$ and $2u^2+uv+3v^2$. Their equal determinants cancel the zero Poisson frequencies. The compact annulus weights have derivatives bounded by $C^{k+1}(k!)^{1+\eps/2}$ by differentiating the box convolution and composing with the quadratic form. Integrating by parts at the optimal order bounds each nonzero dual frequency by $O(\exp(-c|\sqrt{Y}\ell|^{2/(2+\eps)}))$. This proves (3). For the omitted $d$, $Y=x/d\ge P_0$, and $\sum_{d\le t}|c_d|\ll t$ by ideal counting.
+
+At fixed total ideal $\mathfrak n=\mathfrak d\mathfrak m$, the class phase of every decomposition is exactly $\chi(\mathfrak n)$. Its signed inner weight comes from $\mu_K(\mathfrak d)\log\N\mathfrak m$ with the norm cutoffs. The class phase can still vary between distinct total ideals.
+
+\textbf{Parity proposition.} Split $T=T_e+T_o$ according to the parity of the number of prime \emph{ideals} in the squarefree $\mathfrak d$, keeping the original Möbius sign in each part. Uniformly for $P_0\le P\le x$,
+\[
+ T_e(x;P)-T_o(x;P)=O_g((\log(2x))^{-1/3}).
+\]
+In particular each part equals $T(x;P)/2+o(1)$.
+
+\textbf{Proof.} In the difference the divisor weight becomes $|\mu_K|\chi$. The full convolution has Dirichlet series
+\[
+ -A'(s)\prod_{\mathfrak p}(1+\chi(\mathfrak p)(\N\mathfrak p)^{-s})
+ =-A'(s)A(s)/A(2s).
+\]
+Here $L_K(s,\chi^2)=A(s)$ by ideal conjugation. Estimate (3) permits completion of the difference as before, since its divisor coefficients have absolute values bounded by ideal counts. Let $H(Y)=\sum_{k,m}a_ka_m\log m\,V(km/Y)$. Its Mellin inversion has factor $-A'A$, entire and polynomially bounded on fixed vertical strips. Shifting to $\Re s=0$ gives $H(Y)\ll1$ uniformly, and support gives $H(Y)=0$ for $Y<1/\sqrt2$. Thus the full difference is $x^{-1/2}\sum_{r\le2^{1/4}\sqrt x} c_r H(x/r^2)$.
+
+\newpage
+\section*{Moving the contributing prime powers}
+For completeness $f_0(n)=|c_n|$ is multiplicative and $f_0(p)=2,0,1$ on the identity, transpositions and three-cycles. At good primes $f_0(p^2)=1$ and higher local coefficients vanish. Chebotarev--Mertens gives $\sum_{p\le y} f_0(p)/p=(2/3)\log\log y+O(1)$, hence $\sum_{m\le y} f_0(m)/m\ll(\log(2y))^{2/3}$ by the Euler product. Also
+\[
+ \sum_{n\le y} f_0(n)\log n
+ \le\sum_{m\le y}f_0(m)\sum_{p^j\le y/m}f_0(p^j)j\log p
+ \ll y(\log(2y))^{2/3}.
+\]
+Separating $n\le\sqrt y$ by ideal counting proves $\sum_{n\le y} f_0(n)\ll y(\log(2y))^{-1/3}$. Applied to the last sum on page 4 this proves the parity proposition. \href{https://arxiv.org/abs/2103.14747}{Arango-Pi\~neros--Keliher--Keyes, Chebotarev--Mertens}.
+
+\textbf{Localization proposition.} Let $\lambda_A(q)$ be the coefficients of $-A'/A$, supported on prime powers, including the local inertia factor at $23$. For the same $P$ and $P_0$,
+\begin{equation}
+ T(x;P)=\frac1{\sqrt x}
+ \sum_{P/P_0<q\le\sqrt2P}\lambda_A(q)
+ \sum_{k\le\sqrt2 P_0}a_k\sum_{d>x/P} c_d\,V(dkq/x)
+ +O_N(x^{-N}).\tag{4}
+\end{equation}
+Here $q$ is a prime power in the cofactor, independent of the auxiliary prime used on pages 1--3.
+
+\textbf{Proof.} The coefficient identity $a_m\log m=\sum_{qk=m}\lambda_A(q)a_k$ follows from $-A'=(-A'/A)A$. For $q\le P/P_0$, complete the $d,k$ sum. Since $c*a$ is the convolution identity, the completed sum equals $V(q/x)=0$ for large $x$. In the part subtracted, $d\le x/P$, so $Y=x/(dq)\ge P_0$. Estimate (3) gives exponential decay even after multiplying by $\lambda_A(q)$ and summing absolute values over these $q$. For example the total is $\ll x^{5/2}\exp(-cP_0^{1/(2+\eps)})$ by $\sum_{d\le x}|c_d|\ll x$ and $\sum_{q\le x}|\lambda_A(q)|\ll x$. In the part left, support forces $qk\le\sqrt2P$ and $k\le\sqrt2 P_0$. This proves (4).
+
+With $P=\sqrt x$, both $q$ and $d$ are near $\sqrt x$ up to logarithmic factors. The full contribution of the smaller marked prime powers has been removed to arbitrary power accuracy. With $P=P_0^2$, logarithmic-sized $q$ carry the same sum to the same accuracy. The two representations can agree even when their ranges of marked prime powers are disjoint.
+
+\textbf{The signed estimate still required.} For example, in the balanced version choose $k=1$ and distinct three-cycle primes $1.01\sqrt x<d<1.02\sqrt x$ and $.98\sqrt x<q<.99\sqrt x$. The character signs give $c_d=1$, $\lambda_A(q)=-\log q$. On this rectangle $V$ has a positive lower bound (the box convolution is positive on the interior of its support). Chebotarev gives a negative contribution of order $\sqrt x/\log x$. This estimate applies to a subset only. A constant lower bound must retain compensation from the rest of (4). The parity proposition proves that, on any sequence of large downward excursions, both signed parity sectors carry half the excursion.
+
+\newpage
+\section*{A classical positivity test for the Dirichlet transfer}
+The \href{\repo/papers/sections/eta_convolution.tex}{project's eta correlation} starts with $h(u)=\e^{u/4}\eta(i\e^u)$, whose Fourier transform at $z$ is $\Lambda(1/2+2iz,\chi_{12})$. Here $\chi_{12}=(12/\cdot)$ and $\Lambda$ is the usual Dirichlet completion. Euler's pentagonal identity and Mellin integration give this formula. At $b=(\log23)/2$, let $\Phi(u)=h(u-b)h(u+b)$. Its Fourier transform is
+\[
+ \Xi(z)=\Lambda_{23}(1/2+iz),\qquad
+ \Lambda_{23}(s)=\left(\frac{\sqrt{23}}{2\pi}\right)^s\Gamma(s)A(s).
+\]
+This uses $\eta(\tau)\eta(23\tau)=\sum a_n\e^{2\pi in\tau}$. The eta transformation makes $h$ and $\Phi$ even, positive, and rapidly decreasing at both ends. Thus $\Lambda_{23}(s)>0$ on the real axis. The project gives a counterexample to general transfer through shifted products using the same $h$ at level 95. The next inequality goes beyond ordinary log-concavity at level 23. \href{https://www.math.columbia.edu/~chaoli/EC4d.pdf}{Eta and theta identities, p. 19}; \href{https://www.math.kent.edu/~varga/pub/paper_157.pdf}{Csordas--Norfolk--Varga, Tur\'an inequalities}.
+
+\textbf{Kernel proposition.} The function $Q_*(y)=-\log\Phi(\sqrt y)$ is strictly convex on $y>0$.
+
+\textbf{Proof.} Put $F(u)=-\log\Phi(u)$. The desired sign is $uF''(u)-F'(u)>0$ for $u>0$. For $u\ge1$, use the original product of the two eta factors to write
+\[
+ F(u)=-u/2+(2\pi/\sqrt{23})\e^u+
+ \sum_{n\ge1}\sum_{v\in\{2\pi n/\sqrt{23},\,2\pi n\sqrt{23}\}}
+  -\log(1-\e^{-v\e^u}).
+\]
+Each summand has negative first and positive second derivative: for $s=v\e^u$, its first derivative is $-s/(\e^s-1)$ and $s/(\e^s-1)$ strictly decreases. The linear term contributes $1/2$ to $uF''-F'$, and the exponential contributes $(2\pi/\sqrt{23})\e^u(u-1)\ge0$.
+
+For $0\le u\le1$, invert the smaller eta argument using $\eta(i/y)=\sqrt y\,\eta(iy)$. With $a=\pi\sqrt{23}/6$, $B_1=2\pi\sqrt{23}$,
+\[
+ F(u)=\mathrm{const}+a\cosh u+
+ \sum_{n,k\ge1}\frac{\e^{-B_1nk\e^u}+\e^{-B_1nk\e^{-u}}}{k}.
+\]
+The fourth derivative of $\e^{-v\e^{\pm u}}$ is $\e^{-s}(s^4-6s^3+7s^2-s)$ with $s=v\e^{\pm u}$. Here $s\ge B_1/\e>6$, so every fourth derivative in this sum is positive. All the differentiated series converge uniformly on the compact interval. Since $F$ is even, $F'''(0)=F'(0)=0$. Integrating $F^{(4)}>0$ gives $F'''(u)>0$, hence $uF''(u)-F'(u)=\int_0^u tF'''(t)\dd t>0$. The identity $Q_*''(u^2)=(uF''(u)-F'(u))/(4u^3)$ completes the proof.
+
+\newpage
+\section*{All shifts of the quadratic Jensen test}
+Write $\Xi(i\sqrt w)=\sum_{n\ge0}\gamma_n w^n/n!$. The coefficients $\gamma_n$ are positive and satisfy
+\begin{equation}
+ \gamma_{n+1}^2>\gamma_n\gamma_{n+2}\qquad(n\ge0).\tag{5}
+\end{equation}
+Consequently every quadratic Jensen polynomial $\gamma_n+2\gamma_{n+1}X+\gamma_{n+2}X^2$ has distinct negative roots.
+
+\textbf{Proof.} Let $M_p=\int_0^\infty y^{p-1}\exp(-Q_*(y))\dd y$ for $p>0$. Evenness and the gamma duplication formula give
+\[
+ \gamma_n=\frac{n!}{(2n)!}\int_{\R}u^{2n}\Phi(u)\dd u
+          =\sqrt\pi\,4^{-n}\frac{M_{n+1/2}}{\Gamma(n+1/2)}.
+\]
+Integrating by parts shows that $pM_p/M_{p+1}$ is the expectation of $Q_*'(y)$ under the probability density proportional to $y^p\exp(-Q_*(y))$. Increasing $p$ by one weights this law by $y$. Since $Q_*'$ is strictly increasing, its covariance with $y$ is strictly positive. Thus $pM_p/M_{p+1}$ increases strictly on consecutive exponents, giving strict log-concavity of $M_p/\Gamma(p)$ there. This proves (5).
+
+\textbf{Toeplitz minors.} In the repository's normalization let $u_n=\gamma_n/(n!\gamma_0)$ for $n\ge0$ and zero for $n<0$. It follows that
+\[
+ u_n^2>\frac{n+1}{n}u_{n-1}u_{n+1}\qquad(n\ge1).
+\]
+The ratios $u_{n+1}/u_n$ therefore decrease, so all $2\times2$ minors of the Toeplitz matrix $(u_{j-i})$ are nonnegative. Indeed a positive antidiagonal product can be compared with the diagonal product by multiplying the intervening ratio inequalities; a zero antidiagonal product is immediate. This establishes orders one and two of the project's total nonnegativity criterion. Arbitrary orders are required for RH.
+
+\textbf{What the literature supplies at higher degree.} Wagner's Theorem 1.3 applies through his Definition 1.2: $t\mapsto\eta(it)\eta(23it)$ has a real exponential series in $\e^{-\pi t}$, zero constant term and the inversion $f(i/(23t))=\sqrt{23}\,t f(it)$. Thus for each fixed degree $d$ the Jensen polynomials are real-rooted for all sufficiently large shifts $n$. The result above handles every shift at degree two by an explicit kernel inequality. The missing condition can be stated solely at shift zero: for every degree $d$, $J^{d,0}(X)=\sum_{j=0}^d\binom dj\gamma_j X^j$ must have only real roots. Indeed $J^{d,0}(X/d)$ converges locally uniformly to $\Xi(i\sqrt X)$ as $d\to\infty$; the reverse direction is the classical Jensen criterion. Neither the prime-sum estimate (1) nor this all-degree condition has been proved here. \href{https://arxiv.org/abs/1905.11269}{Wagner, Definition 1.2 and Theorem 1.3}; \href{https://arxiv.org/abs/1902.07321}{Griffin--Ono--Rolen--Zagier, Jensen polynomials}.
+
+\end{document}
