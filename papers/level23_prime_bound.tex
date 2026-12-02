@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in,top=.78in,bottom=.8in]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!60!black,linkcolor=teal!60!black]{hyperref}
+\usepackage{fancyhdr}\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{The prime sum at discriminant $-23$}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\mathrm e}\newcommand{\dd}{\,\mathrm d}\newcommand{\csch}{\operatorname{csch}}
+\newcommand{\N}{\mathrm N}\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\cA}{\mathcal A}\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+{\large Research note\hfill 1 December 2026}\par\vspace{4pt}
+{\LARGE\bfseries Downward fluctuations at discriminant $-23$}\par
+Let $a_p=N_p-1$, where $N_p$ counts the roots of $X^3-X-1$ modulo $p$. For $h=(\log 2)/16$ let $g=b_h^{*8}$, with $b_h=(2h)^{-1}\mathbf1_{[-h,h]}$. The target is a constant lower bound for
+\[
+ B_g(x)=\sum_{p\ne23}a_p\,\frac{\log p}{\sqrt p}\,g(\log(p/x)),\qquad x\ge2.
+\]
+It is equivalent to RH for $A(s)=L_K(s,\chi)$, where $K=\Q(\sqrt{-23})$ and $\chi$ is either nontrivial class character. The following results determine the finite candidate for the lower limit and bound part of the sum unconditionally. The choice of the finite alternative remains open.
+
+\textbf{Proposition 1.} The lower limit has precisely two alternatives.
+\[
+ \liminf_{x\to\infty} B_g(x)=-\tfrac12-M\qquad\text{or}\qquad
+ \liminf_{x\to\infty} B_g(x)=-\infty .
+\]
+The first alternative is equivalent to RH for $A$. The following unconditional formula determines $M$.
+\begin{align*}
+ M={}&(\log23-2\gamma-6\log2-2\log\pi)g(0)
+       +\int_0^\infty\frac{g(0)-g(t)}{\sinh(t/2)}\dd t,\\
+ &-19.512122718543 < -\tfrac12-M < -19.512122718542 .
+\end{align*}
+
+\textbf{Proof.} Write $S_g(v)$ for the same window with $x=\e^v$ and all logarithmic-derivative prime powers of $A$ included. At every good $p$ the coefficient of $p^j$ is $\operatorname{tr}\rho(\Frob_p^j)\log p$, where $\rho$ is the standard representation of $S_3$. At a ramified prime use inertia invariants. The terms with $j\ge3$ tend to zero by dominated convergence since $\sum_{p,j\ge3}\log p/p^{j/2}<\infty$. The first-power ramified correction eventually vanishes. On identity, transpositions and three-cycles, $\operatorname{tr}\rho(\Frob_p^2)$ equals $2,2,-1$. Its Chebotarev mean is $(2+3\cdot2-2)/6=1$. Partial summation in the square window, using the fixed-field prime number theorem for these classes, gives
+\[
+ \sum_p \operatorname{tr}\rho(\Frob_p^2)\frac{\log p}{p}\,
+ g(2\log p-v) \longrightarrow \tfrac12\int_{\R} g(t)\dd t=\tfrac12 .
+\]
+Indeed the main integral is $\int g(2\log y-v)\dd y/y$ and the $o(y)$ error in the weighted prime count contributes $o(1)$ over this fixed-ratio interval.
+
+Set $W(z)=\int g(t)\e^{zt}\dd t=(\sinh(hz)/(hz))^8$. Under RH the explicit formula gives, as $v\to\infty$,
+\[S_g(v)=-\sum_\gamma W(i\gamma)\e^{i\gamma v}+o(1).\] Each weight is nonnegative and the sum is absolutely convergent. For any finite set of ordinates, recurrence on the torus gives arbitrarily large $v$ with all the phases arbitrarily close to $1$. Absolute convergence then gives $\liminf S_g=-\sum_\gamma W(i\gamma)$. The explicit formula at zero shift gives $\sum_\gamma W(i\gamma)=M$ under RH. Indeed $g$ is the autocorrelation of $b_h^{*4}$. There are no prime terms at zero shift since $8h<\log2$. The conductor and the single complex gamma factor give the integral above. \href{https://doi.org/10.5802/aif.2311}{Lagarias, explicit formula.}
+
+\newpage
+\section*{The one-sided criterion and the two norm forms}
+For completeness, the other implication in Proposition 1 follows by taking the Laplace transform in $v$. Since $8h<\log2$, $S_g(v)$ vanishes for $v\le0$, and on $\Re z>1/2$ its transform is $-W(z)A'(1/2+z)/A(1/2+z)$. If $B_g$ is bounded below, add a constant to $S_g$ on $[0,\infty)$ to make it nonnegative. Landau's theorem would force a real singularity at any positive abscissa of convergence. The only candidate there is a simple pole of residue $-mW(\alpha)<0$, coming from a real zero of multiplicity $m$. Such a residue contradicts nonnegativity. The transform therefore extends holomorphically on $\Re z>0$. Since $W$ has no zeros there, neither can $A(1/2+z)$. The functional equation completes the argument. Continuity on bounded $x$-intervals turns failure of the lower bound into $\liminf=-\infty$.
+
+The numerical enclosure is reproducible with \texttt{uv run check\_level23\_floor.py}. The certificate integrates the four polynomial pieces of $g$ on $[0,8h]$ with Arb balls, analytically removes the endpoint singularity, and integrates the remaining $\csch(t/2)$ tail in closed form. The numerical operation computes $M$ alone.
+
+\textbf{Arithmetic input.} Write $a_n$ and $c_n$ for the Dirichlet coefficients of $A$ and $1/A$. The two norm forms of discriminant $-23$ give
+\[
+ Q_0(u,v)=u^2+uv+6v^2,\quad Q_1(u,v)=2u^2+uv+3v^2,\qquad
+ a_n=\tfrac12(r_{Q_0}(n)-r_{Q_1}(n)),
+\]
+where $r_Q$ counts all integral representations. Also $c_n=\sum_{\N\mathfrak d=n}\mu_K(\mathfrak d)\chi(\mathfrak d)$ by ideal Möbius inversion. Thus $\sum_{n\le U}|c_n|\ll U$ for $U\ge1$: the number of ideals up to $U$ is $O(U)$ by lattice-point counting in the three ideal classes. For good primes $c_p=-a_p$; explicitly the local polynomial of $1/A$ is $1-a_pT+(p/23)T^2$ with the Legendre symbol. These identifications follow from the cubic field's Hilbert class field description. \href{https://www.math.mcgill.ca/goren/SeminarOnCohomology/Serre.pdf}{Serre, \emph{On a theorem of Jordan}, \S5.3.}
+
+Let $V(t)=t^{-1/2}g(\log t)$. For any $Z>0$ and $x\ge2$, Dirichlet convolution gives exactly
+\begin{equation}
+ S_g(\log x)=\frac1{\sqrt x}\sum_{d,m\ge1} c_d a_m\log(m/Z)V(dm/x).
+ \label{eq:divisor}
+\end{equation}
+The logarithmic derivative is $(1/A)(-A')$. Subtracting $\log Z$ changes only its coefficient at $n=1$, which lies outside the window.
+
+\textbf{Proposition 2.} Put $U=x^{7/8}$ and $Z=x/U$. The entire contribution of $d\le U$ to \eqref{eq:divisor} is $O(1)$ uniformly in $x$. Hence, for the original weight, a constant lower bound for the $d>U$ terms suffices. All their cofactors $m$ satisfy $m\le\sqrt2\,x^{1/8}$.
+
+\textbf{Proof.} For $H(t)=V(t)$ or $V(t)\log t$ and $Y\ge1$,
+\begin{equation}
+ \sum_m a_m H(m/Y)=O(Y^{-3}).\label{eq:poisson}
+\end{equation}
+In two-dimensional Poisson summation the zero frequencies of $H(Q_i(\cdot))$ cancel because both quadratic forms have determinant $23/4$. The nonzero frequencies contribute $O(Y\sum_{\ell\ne0}|\sqrt Y\ell|^{-8})$. Indeed both radial functions, in elliptical coordinates, are compactly supported on annuli and piecewise smooth with six continuous derivatives. Their eighth directional derivatives are finite measures of uniformly bounded total variation: the piecewise seventh derivatives have bounded jumps across finitely many smooth ellipses. Eight integrations by parts give the claimed Fourier decay.
+
+\newpage
+\section*{Localizing the unresolved sum}
+For $d\le U$ put $Y=x/d$. Then $\log(m/Z)=\log(m/Y)+\log(U/d)$. The absolute bound for this portion of \eqref{eq:divisor} is
+\[
+ \ll x^{-7/2}\sum_{d\le U}|c_d|d^3(1+\log(U/d))\ll x^{-7/2}U^4=1.
+\]
+The second inequality follows by dyadic summation from $\sum_{d\le t}|c_d|\ll t$. This proves Proposition 2.
+
+One can ask for a much shorter range of cofactors by changing the weight while keeping the same RH target. The following statement concerns a fixed weight independent of $x$.
+
+\textbf{Proposition 3.} For every $\eps>0$ there is an explicit smooth probability density $g_*$ supported on $[-B,B]$, $B=(\log2)/2$, with the following property. Set $V_*(t)=t^{-1/2}g_*(\log t)$. For some constant $C_\eps>0$ put $P=C_\eps(\log(2x))^{2+\eps}$. For all sufficiently large $x$,
+\begin{equation}
+ B_{g_*}(x)+\tfrac12+o(1)=
+ \frac1{\sqrt x}\sum_{2\le m\le\sqrt2 P}a_m\log m
+ \sum_{d>x/P} c_d V_*(dm/x).\label{eq:short}
+\end{equation}
+A constant lower bound for the right side is equivalent to RH for $A$ and hence to the desired lower bound for $B_g(x)$. This implication uses no comparison inequality between $g$ and $g_*$.
+
+\textbf{Proof.} Let $q=1+\eps/2$, $h_j=Bj^{-q}/\zeta(q)$, and let $g_*$ be the infinite convolution of the uniform probability measures on $[-h_j,h_j]$. The series of independent variables in those intervals converges absolutely and defines the convolution. Differentiating the first $k$ factors in the distributional sense and taking the sup norm of the next density shows
+\[
+ \|g_*^{(k)}\|_\infty\le (2h_{k+1})^{-1}\prod_{j=1}^k h_j^{-1}
+ \le C^{k+1}(k!)^q .
+\]
+The estimate at every order yields a smooth density. Its transform is $W_*(z)=\prod_{j\ge1}\sinh(h_jz)/(h_jz)$. It is positive for real $z$. All zeros of the factors are on the imaginary axis, and the tail converges locally to a nonvanishing product since $\sum h_j^2<\infty$. The one-sided proof on page 2 applies unchanged. Under RH the explicit formula bounds $S_{g_*}$ since $W_*$ decays rapidly in fixed vertical strips. The prime-square computation on page 1 gives $S_{g_*}(\log x)=B_{g_*}(x)+1/2+o(1)$.
+
+The functions $H(Q_i(y))$ for $H=V_*$ or $V_*\log$ inherit the same derivative bound on their compact annuli. To see this, restrict to a unit direction. All analytic inner functions and multipliers have derivative bounds $C^{j+1}j!$ on the annulus. In the composition formula for a derivative of order $k$, a term with $r$ outer derivatives is bounded after summing ordered compositions by $C^{k+1} k!(r!)^{q-1}\binom{k-1}{r-1}$. Summing over $r\le k$ gives the stated bound with a larger $C$. Integration by parts $k$ times and optimization at $k\asymp |\xi|^{1/q}$ now give $|\widehat{H\circ Q_i}(\xi)|\ll\exp(-c|\xi|^{1/q})$. Summing over the nonzero dual lattice points yields
+\[
+ \left|\sum_m a_m H(m/Y)\right|\ll Y\exp(-c'Y^{1/(2q)}),\qquad Y\ge1 .
+\]
+Apply \eqref{eq:divisor} with $g_*$ and $Z=1$. If $d\le x/P$, then $Y=x/d\ge P$ and $\log m=\log(m/Y)+\log Y$. The total absolute contribution after the inner sum is $\ll x^{3/2}(1+\log x)\exp(-c'P^{1/(2q)})=O(x^{-1})$ on choosing $C_\eps$ sufficiently large. For $d>x/P$, support gives $m\le\sqrt2 P$, and $m=1$ has zero logarithm. This proves \eqref{eq:short}.
+
+\newpage
+\section*{Testing the remaining cancellation}
+\textbf{A negative contribution already at $m=2$.} The integer $2$ is represented by $Q_1$, so $a_2=-1$. At every unramified three-cycle prime $p$, $c_p=1$. For all large $x$ the $m=2$, $d=p$ terms from these primes in \eqref{eq:short} sum to
+\[
+ -\frac{\log 2}{\sqrt x}\sum_{\Frob_p\,\text{a three-cycle}} V_*(2p/x)
+ \sim -\frac{\log2}{6}\left(\int_0^\infty V_*(u)\dd u\right)
+                     \frac{\sqrt x}{\log x}.
+\]
+This uses their density $1/3$ and the substitution $p=xu/2$. For $d=p$ completely split the sign reverses, the magnitude doubles and the density halves. Thus even for a single short cofactor, the two leading terms cancel exactly. Taking absolute values or discarding positive classes loses more than a constant. The displayed asymptotic applies to the selected negative terms only.
+
+\textbf{A limit on congruence comparisons.} Suppose $b$ is a fixed real periodic function modulo $q$ with $b(p)\le a_p$ at every sufficiently large good prime. Refine its modulus to $\operatorname{lcm}(q,23)$. The intersection of the corresponding cyclotomic field with the splitting field of the polynomial is exactly $K$: it contains $K$, and $K$ is the maximal abelian subextension of the $S_3$-extension. In every reduced residue class split in $K$, Chebotarev in the compositum therefore gives both identity and three-cycle Frobenius, so $b\le-1$ there. In every inert class, $b\le0$. Its mean on the reduced residue classes is at most $-1/2$; the function $-\mathbf1_{(p/23)=1}$ attains this mean. Replacing the trace by any such minorant lowers the weighted prime sum by at least
+\[
+ \big(\tfrac12 W(1/2)+o(1)\big)\sqrt x
+\]
+in the leading term for the original window. Here the trace itself has Chebotarev mean zero. For example, $13$ and $59$ are congruent modulo $23$ and have respectively zero and three roots of the cubic. This obstruction applies to pointwise periodic minorants.
+
+\textbf{What information a short cofactor retains.} Lattice-point counting in the two ellipses gives $\sum_{m\le y}a_m=O(\sqrt y)$: the area terms cancel and a boundary strip of fixed width costs $O(\sqrt y)$. Consequently, for any fixed $s$ with $\sigma=\Re s>1/2$,
+\[
+ \sum_{m\le M} a_m\log m\,m^{-s}
+ =-A'(s)+O_s\big(M^{1/2-\sigma}(1+\log M)\big).
+\]
+At a hypothetical simple zero in that half-plane the limiting value is nonzero, while the series for $c_d$ continues as $1/A(s)$ with a pole. Thus shortness of the cofactor alone gives no zero cancellation in the logarithmic derivative. The remaining task is a one-sided estimate for the combined signed sum in \eqref{eq:short}.
+
+\textbf{Scope check, 1 December 2026.} The cubic field has signature $(1,1)$, and its Galois closure has noncentral complex conjugation. Liu's December 1 revision concerns totally real and CM fields. Jaswal's nearby cubic example has discriminant $+148$ and is totally real. The recent arXiv work of Alamoudi and Alladi estimates rational Möbius sums weighted by the number of prime factors and least-prime conditions. The coefficients $c_d$ in \eqref{eq:short} retain the cubic class character. The partial estimates in this note use none of these new RH claims. \href{https://hexagonmath.org/2611.01371v3}{Liu, Hexagon}; \href{https://hexagonmath.org/2611.01307v1}{Jaswal, Hexagon}; \href{https://arxiv.org/abs/2611.41891}{Alamoudi--Alladi, arXiv}; \href{https://github.com/long-mathematics/grand-riemann-hypothesis}{project research notes}.
+\end{document}

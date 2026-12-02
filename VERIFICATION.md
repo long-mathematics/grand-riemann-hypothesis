@@ -1,7 +1,20 @@
 # Verification record
 
-Latest update: 30 November 2026. Earlier sections record the checks made
-on 29 November 2026.
+Latest update, 1 December 2026.
+
+## Binomial index and prime-range estimates
+
+`make level23-check` runs five independent programs. It requires Python 3.10 or newer, `uv`, a C++17 compiler with signed 128-bit integers, and the MPFR and GMP development libraries. The three Arb scripts pin `python-flint==0.9.0`. `make level23-pdfs` builds all five December 1 PDFs with the repository’s LaTeX setup.
+
+| Program | Scope of check |
+|---|---|
+| [verify_support.py](scripts/verify_support.py) | Enumerates the small discriminants and certifies every one of 1,024 cells in each of the four cases for the wider Weil support. |
+| [check_level23_floor.py](scripts/check_level23_floor.py) | Encloses the finite candidate for the lower limit of the smoothed prime window between −19.512122718543 and −19.512122718542. Selection of this alternative remains open. |
+| [check_level23_jet_index.py](scripts/check_level23_jet_index.py) | Checks the gcd and integer matrix formulas at 259 indices against direct cubic root counts. |
+| [check_critical_zero.py](scripts/check_critical_zero.py) | Certifies two sign changes, the carry multipliers, nonvanishing at harmonics 2 through 12 of the first ordinate, and 38 pairs of regular frequencies for the two-ordinate oscillation argument. Uses 352-bit ball arithmetic and an explicit eta-series tail. |
+| [check_level23_index_bound.cpp](scripts/check_level23_index_bound.cpp) | Certifies the upper bound with coefficient 6.32 for every index from 1 through 10,000,000. Integer comparisons use an explicit allowance for logarithm rounding. Cubic roots are counted directly at good primes up to 2,000 as a check on the form sieve. |
+
+The full-index run gave a largest rounded diagnostic of 6.31481440006 at index 320186. A separate calculation with directly factored central binomials and direct modular root counts checked the recurrence and its logarithm error for all indices up to 1,200. The pointwise analytic bound in the note also requires Hu’s fixed zero-free half-plane for the ordinary prime trace sum. The classical centered carry estimate and the two-ordinate oscillation theorem are independent of that premise. The proofs received mathematical review within this research session. The analytic lemmas are given as mathematical proofs in the note and have no accompanying proof-assistant formalization.
 
 ## Central conjugation and prime-trace follow-up
 

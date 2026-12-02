@@ -119,3 +119,11 @@ the distinction from infinite-height mean square. It incorporates our
 earlier trace-coherence discussion but supplies no new estimate for the
 actual prime sum. Our odd finite-image family already has local roots
 of unity; no new RP bound is needed for that local input.
+
+## Literature checked on 1 December 2026
+
+The Lean FRO and Mathlib Initiative published their joint verification of rational RH. Sutherland records independent exact-statement and proof checks for the Dirichlet results. Our rational and quadratic applications use these statements. [Joint verification](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Independent checks](https://math.mit.edu/~drew/grh/)
+
+The totally real and CM deductions do not cover the specific nontrivial cubic class character over the imaginary quadratic field of discriminant −23. The cubic subfield defined by $X^3-X-1$ has signature $(1,1)$. The separate discriminant $+148$ example is totally real. Hu’s $7/8$ zero-free half-plane does apply to the target and suffices for the ordinary prime sum used in the partial index bound. The strongest global index exponent located here is still approximately 0.873332637445905 via Liu’s Theorem 7.33 and rational RH. We used the authors’ statements and did not rebuild their formal archives. [Axiom](https://hexagonmath.org/2611.01389v1) · [Liu on totally real and CM fields](https://hexagonmath.org/2611.01371v3) · [Jaswal](https://hexagonmath.org/2611.01307v1) · [Hu](https://hexagonmath.org/2610.00216v2) · [Liu on unitary Hecke characters](https://hexagonmath.org/2611.00741v1)
+
+The index argument draws on Vaughan’s identity, derivative estimates for exponential sums, Vaaler’s trigonometric approximation, and Ingham’s oscillation method. The order-23 Jacobi-sum calculation uses the Gross–Koblitz valuation formula. The adjacent arXiv work on generalized factorial determinants gives a setting for local carry and global metric comparisons. [Vaughan](https://doi.org/10.4064/aa-37-1-111-115) · [Vaaler](https://doi.org/10.1090/S0273-0979-1985-15349-2) · [Ingham](https://personal.math.ubc.ca/~gerg/teaching/592-Fall2018/papers/1942.Ingham.pdf) · [Gross–Koblitz](https://annals.math.princeton.edu/1979/109-3/p06) · [Diaz](https://arxiv.org/abs/2607.26321) · [Diaz–Normanyo](https://arxiv.org/abs/2603.13720)
