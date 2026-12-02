@@ -2,6 +2,12 @@
 
 Latest update, 1 December 2026.
 
+## Upper bounds for the compact companions
+
+`make companion-check` reads the existing zero brackets through height 2,048. It uses 128-bit Arb intervals to bound 56 transform factors at every certified zero, the unknown zero tail, and the errors from replacing the compact sums by their prime-power completion. For the first numerical row the high zeros use only the classical strip. The second row uses Liu’s stated half-plane. The script also bounds the derivative of the completed eta integral on the first zero bracket, checks the cubic Euler factors and checks the longer-cutoff exponents with rational arithmetic. A growing-order contour estimate gives an explicit bound on the cutoff errors above $\log x=95$. This yields the all-center envelope (E) and the numerical threshold equivalent to RH. The central-value upper endpoint used in the derivative normalization comes from `make signed-cofactor-check`. [Numerical proof](papers/level23_companion_windows.tex) · [Verifier](scripts/check_level23_companion_upper.py)
+
+The squarefree and parity results and the two-prime criterion are analytic. The fixed-interval detection proof uses Rezvyakova’s Lemma 2. The two-prime converse applies without rational RH. The power savings at outer cutoff $x^{7/8}$ or $x^{6/7}$ use rational RH and the indicated Hecke zero-free strip. Compile both new papers with `make companion-pdfs`. [Cofactor arithmetic](papers/level23_companion_packets.tex)
+
 ## Signed cofactors and the heat trace
 
 Run `make signed-cofactor-check` to reproduce the arithmetic in the [cofactor note](papers/level23_signed_cofactors.tex). The script computes 96 coefficients independently from the eta product and the two norm forms, bounds the remaining central-value series by less than $10^{-54}$, and uses 192-bit Arb intervals. It checks $0.17403632698793418<A(1/2)<0.17403632698793419$ and encloses the Gaussian cofactor limit between −0.061668279489765 and −0.061668279489764. Exact rational comparisons check the exponents used in the extension of the pointwise prime range. Through degree 96 it also checks cancellation for the truncated reciprocal and the compact-window convolution coefficient at each prime logarithm, using root counts of the cubic modulo each unramified prime.

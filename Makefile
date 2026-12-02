@@ -125,3 +125,18 @@ endif
 
 signed-cofactor-check:
 	uv run scripts/check_level23_cofactors.py
+
+COMPANION_NOTES := level23_companion_packets level23_companion_windows
+.PHONY: companion-pdfs companion-check
+
+companion-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(COMPANION_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(COMPANION_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(COMPANION_NOTES))) output/
+
+companion-check:
+	uv run scripts/check_level23_companion_upper.py

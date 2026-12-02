@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.92in,right=.92in,top=.87in,bottom=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{Bounds and sign changes}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={Bounds and sign changes for the level-23 companions}}
+\allowdisplaybreaks[1]
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Bounds and sign changes for the level-23 companions}\par\vspace{5pt}1 December 2026\end{center}
+For an explicit compact window, the original companion sum has absolute value less than $33.898$ at every real $x$ with $52\le\log x\le95$. At unbounded $x$ a positive kernel from the level-23 eta product gives values of both signs in explicit multiplicative intervals. We also show that an off-line pair would force the positive and negative parts to have large integrals on every sufficiently high interval of a fixed multiplicative length. For this window the last section fixes an explicit threshold, $33.690336$, whose validity at every $x\ge e^{52}$ is equivalent to RH for the character. The uniform bound remains open.
+
+Let $A(s)=L_{\mathbb Q(\sqrt{-23})}(s,\chi)=\sum a_m m^{-s}$ for a nontrivial cubic class character. Its unramified prime trace $a_p$ is the number of roots of $X^3-X-1$ modulo $p$ minus one. Fix $\varepsilon>0$, $k=2+\varepsilon$, $q_0=k/2$, $B=(\log 2)/2$. Let $g$ be the convolution of the uniform probability densities on $[-h_i,h_i]$, with $h_i=B i^{-q_0}/\zeta(q_0)$. Write $V(t)=t^{-1/2}g(\log t)$ and $W(t)=\int_{\log t}^\infty 2Bg(2Bu-B)\,du$. The coefficients of $1/A$ are $c_d$, and those of $-A'/A$ are $\Lambda_A(n)$. With $P(y)=D(\log(2y))^k$, put
+\begin{align*}
+ S(y)&=\sum_{n\ge2}\frac{\Lambda_A(n)}{\sqrt n}g(\log(n/y)),\\
+ T(y;P)&=\frac1{\sqrt y}\sum_{d>y/P}\ \sum_{n\le\sqrt2 P}c_d a_n\log n\,V(dn/y),\\
+ U(x;Y)&=\sum_{2\le m\le eY}\frac{a_m W(m/Y)}{\sqrt m}\,T(x/m;P(x/m)).
+\end{align*}
+The original cutoff is $Y=P(x)$, in which case we write $U(x)=U(x;P(x))$. For each $N$ and sufficiently large fixed $D$, the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_signed_cofactors.tex}{compact identity (C)} gives $U(x)=-T(x;P(x))+O(x^{-N})=-S(x)+O(x^{-N})$. A uniform upper bound for $U$ is equivalent to RH for $A$. We write $\widehat g(z)=\int g(v)e^{zv}\,dv$.
+
+\section{A fixed interval that detects an off-line zero}
+Put
+$F(v)=-S(e^v)$ with $S$ as above.
+Then $U(e^v)=F(v)+O(e^{-v})$ as $v\to\infty$. Write
+$\widehat g(z)=\int g(u)e^{zu}\,du$, $z_\rho=\rho-1/2$, and
+$w=\sup_\rho\Re z_\rho$. For $v\ge1$, the compact explicit formula gives
+\[
+ F(v)=\sum_{\rho}\widehat g(z_\rho)e^{v z_\rho}+O_g(e^{-v/4}),
+ \qquad |F'(v)|\ll_g e^{wv}.
+\]
+Indeed shift the Mellin integral in the original $L$-function variable
+to $\Re s=-1/4$, crossing the trivial zero at $s=0$, whose term is
+$O_g(e^{-v/2})$. On the negative line the functional equation gives
+logarithmic growth, and each differentiation multiplies by
+$s-1/2$. The rapidly decreasing $\widehat g$ absorbs all such powers on
+fixed strips. Safe horizontal edges follow from the unit-interval
+zero count and the local partial fractions. The zero sum and all its
+fixed derivatives converge absolutely there for each $v$. Its
+coefficients satisfy $\sum_\rho(1+|z_\rho|)|\widehat g(z_\rho)|<\infty$.
+
+Suppose $w>0$ and fix $0\le r<w$. There exist $b\in(r,w]$,
+$K>1$, and $c>0$ such that for every sufficiently large $X$,
+\[
+  \int_X^{KX} U(x)_+\,\frac{dx}{x}\ge cX^b,\qquad
+  \int_X^{KX} (-U(x))_+\,\frac{dx}{x}\ge cX^b.
+  \tag{D}
+\]
+One may take $b$ to be any real displacement $>r$ of a zero.
+Use the zero on that vertical line of least positive ordinate
+$\gamma_0$, and put $z_0=b+i\gamma_0$. Choose $0<d<b$.
+By \href{https://arxiv.org/abs/2411.18492}{Rezvyakova, Lemma~2},
+the number of zeros with $\Re z_\rho>d$ and $T<\Im\rho\le2T$
+is $O_A(T^{1-c_A d}\log T)$ uniformly for $0<d\le1/2$. Thus
+\[
+ H(d)=\sum_{\substack{\Re z_\rho>d\\\Im z_\rho>0}}
+              \frac{\pi}{\Im z_\rho}\ll_A d^{-2}
+\]
+by splitting into dyadic ordinates. For each distinct $z'=d'+i\gamma'$
+in this sum other than $z_0$, form a probability measure on
+$\{0,h'\}$ with $h'=\pi/\gamma'$ and with mass ratio
+$e^{-d'h'}$ at $h'$ relative to $0$. Its transform
+\[
+ B_{z'}(z)=\frac{1+e^{(z-d')h'}}{1+e^{-d'h'}}
+\]
+vanishes at $z'$ and its conjugate, and has no zero at $z_0$:
+for $d'=b$, the other ordinate $\gamma'$ is larger than
+$\gamma_0$. The convolution of these measures is a probability
+supported in $[0,H(d)]$, since the sum of their support widths
+converges. Its transform is the product of their transforms by
+dominated convergence. This product is nonzero at $z_0$ since
+$|B_{z'}(z_0)-1|\ll_{z_0}h'$. Convolve once more with a smooth
+nonnegative probability density supported in $[0,\min(1,1/\gamma_0)]$.
+Its transform at $z_0$ is nonzero by positive real part.
+The resulting density $h$ is smooth, bounded, has mass one
+and is supported in $[0,H(d)+1]$.
+
+Integrate $F(v+u)h(u)$ in $u$. Apart from $z_0$ and its conjugate,
+all zeros with real displacement $>d$ disappear. The remaining
+zeros give $O_{g,h}(e^{dv})$ for $v\ge1$, since their coefficient
+sum is absolutely convergent and the transform of $h$ is bounded
+throughout the closed critical strip. At $z_0$, $\widehat g(z_0)\ne0$
+by the infinite box product with all zeros on the imaginary axis.
+Consequently the smoothed expression is
+\[
+  2|c_0|e^{bv}\cos(\gamma_0 v+\arg c_0)+O_{g,h}(e^{dv}),
+  \qquad c_0=\mathrm{mult}(\rho_0)\widehat g(z_0)\int h(u)e^{z_0 u}\,du\ne0.
+\]
+In the interval $[\log X,\log X+2\pi/\gamma_0]$ the cosine
+takes both extreme values. Positivity, boundedness and bounded support
+of $h$, and the uniform $O(x^{-1})$ cutoff error, now give (D).
+For $d=b/2$, one can take $\log K\ll_A b^{-2}$.
+If the supremum $w$ is unattained, $H(d)\to0$ as $d\uparrow w$
+by dominated convergence from $H(w/2)<\infty$. The least ordinate
+among $\Re z_\rho>d$ tends to infinity. Keeping the actual support
+width of the final smooth bump shows that every prescribed $K>1$
+is then possible in (D), with $b>r$.
+
+Given $0<\delta<1$, choose $b>\max(r,w-\delta/2)$ in (D).
+After enlarging $K$ by a constant factor, each $[X,KX]$ contains
+an interval $[y,y+y^{1-\delta}]$ of each sign on which
+$\pm U(x)>x^r$ throughout: (D) supplies a point of magnitude
+$\gg y^b$ with the correct sign, and the derivative bound for $F$
+allows only $O(y^{w-\delta})$ variation over the proposed interval.
+The discontinuities of the cutoff contribute only $O(y^{-1})$.
+In particular an upper bound just on the values at
+$x=n^3-n-1$ in arbitrarily far multiplicative stretches of unbounded
+ratio would suffice for RH. Consecutive values of the cubic are
+$O(x^{2/3})$ apart. Every unramified prime dividing such a value
+admits a root of the cubic and has $a_p\ge0$.
+
+
+Related oscillation results from scalar Mellin transforms appear in \href{https://personal.math.ubc.ca/~gerg/teaching/592-Fall2018/papers/1986.Kaczorowski_1.pdf}{Kaczorowski--Pintz, Theorem~1 and Corollary~1}. The compact positive measure here uses the zero-density estimate for this class character.
+
+\section{A positive average that retains the first zero}
+Write $c=\sqrt{23}/(2\pi)$, $\Lambda(s)=c^s\Gamma(s)A(s)$, and $\Xi(t)=\Lambda(1/2+it)$. Let $\gamma_1$ be the first positive ordinate. It lies in $[327/64,328/64]$ and is simple by the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_2048.json}{certified zero count}. For the compact window with $\varepsilon=1/2$, and the taper constant $D=10^{17}$, the actual companion sum exceeds $0.02$ somewhere and falls below $-0.02$ somewhere in
+\[
+  [\,x/(0.72\log x),\; 0.72x\log x\,]
+\]
+for every sufficiently large $x$. The interval bounds concern individual values of the original sum. The starting $x$ here is unspecified.
+
+For $v\in\mathbb R$ set
+\[
+ \Phi(v)=e^{v/2}\eta(ie^v/\sqrt{23})\eta(i\sqrt{23}e^v),
+ \qquad h(v)=\frac1{\gamma_1}\int_{|v|}^\infty
+           \Phi(u)\sin(\gamma_1(u-|v|))\,du.
+\]
+The eta transformation makes $\Phi$ even, and the product makes it positive. It is strictly log-concave. Indeed, in the eta product each factor contributes $\log(1-e^{-a e^v})$ with derivative $y/(e^y-1)$, $y=a e^v$, strictly decreasing in $v$. The leading exponential contributes $-e^v/c$ to the logarithm. The differentiations converge locally uniformly. Thus $\Phi$ decreases strictly for $v>0$. Pair consecutive positive and negative half periods of the sine to see that $h>0$. The equation $h''+\gamma_1^2h=\Phi$ holds also at zero, since $h'(0+)=-\int_0^\infty\Phi(u)\cos(\gamma_1u)\,du=-\Xi(\gamma_1)/2=0$. Bilateral Laplace transformation gives
+\[
+ \int_{\mathbb R} h(v)e^{zv}\,dv=
+      \frac{\Lambda(1/2+z)}{z^2+\gamma_1^2}.
+\]
+In particular $\int h=\Lambda(1/2)/\gamma_1^2$. The apparent singularities at $\pm i\gamma_1$ are removable, with nonzero limits.
+
+Convolve $-S(e^v)$ with $h/\int h$. Mellin inversion multiplies its transform by the displayed ratio divided by $\int h$. After cancelling $A(s)$, the integrand has the factors $c^s\Gamma(s)A'(s)\widehat g(s-1/2)/((s-1/2)^2+\gamma_1^2)$. Shifting to $\Re s=-1/2$ crosses only the simple pair and the gamma pole at zero. The result is a sinusoid of frequency $\gamma_1$ with amplitude $\gamma_1|\widehat g(i\gamma_1)\Xi'(\gamma_1)|/\Lambda(1/2)$, plus $O(e^{-v/2})$. Absolute convergence and the shift follow from the rapid decay of the compact transform, Stirling's formula and the double-exponential tails of $h$.
+
+For $u\ge0$ we have $\Phi(u)\le\exp(u/2-e^u/c)$ and $h(u)\le\gamma_1^{-1}\int_u^\infty\Phi(w)\,dw$. Chebyshev gives $|S(e^t)|\ll e^{t/2}$ everywhere, with an identically empty sum at small $e^t$. Truncating the convolution at $|u|\le\log((c/2+\delta)v)$ costs $o(1)$ for any fixed $\delta>0$. Indeed, after $y=e^{|u|}$ the tail is bounded by a polynomial in $v$ times $\exp(v/2-(c/2+\delta)v/c)$. Each extreme of the sinusoid has a center within $\pi/\gamma_1$ of $v$. The numerical calculation below gives an amplitude above $0.02283$ and $(c/2)\exp(\pi/\gamma_1)<0.72$. Positivity of the averaging density then gives the two assertions, choosing small fixed $\delta$ and using the uniform transfer $U(x)=-S(x)+o(1)$ throughout the interval.
+
+\section{A finite bound for the compact statistic with its actual cutoffs}
+In (C) choose $q_0=5/4$ and $D=10^{17}$, so $\varepsilon=1/2$ and both cutoffs use the power $5/2$. Write $v=\log x$ and $U(x)$ for the signed sum over $m\ge2$ in (C). The following are bounds on the actual sums at every real $v$ in the stated intervals:
+\[
+ \begin{array}{c|c|l}
+ v & \max(|T(x;P(x))|,|U(x)|)&\text{input on zeros beyond 2048}\\ \hline
+ {[52,95]}&<33.898&0\le\Re\rho\le1\\
+ {[52,128]}&<33.968&|\Re\rho-1/2|\le0.373332637445906 .
+ \end{array}
+\]
+The second line uses \href{https://hexagonmath.org/2611.00741v1}{Liu, Theorem~7.33}. The finite estimates use the given $D$ directly. The smallest dilated argument $x/(eY)$ exceeds $6.99$ throughout both ranges. Indeed its logarithmic derivative with respect to $v$ is $1-(5/2)/(v+\log 2)>0$ there.
+
+\paragraph{The prime-power completion.}
+Put $G(z)=\widehat g(z)$ and $S(e^v)=\sum\Lambda_A(n)n^{-1/2}g(\log n-v)$. For $v>B$, the compact explicit formula reads
+\[
+ S(e^v)=-\sum_\rho e^{v(\rho-1/2)}G(\rho-1/2)
+ -\sum_{k\ge0} e^{-(k+1/2)v}G(-k-1/2).
+\]
+For example, move the logarithmic-derivative contour to the half-integers $\Re s=-K-1/2$. On these lines the functional equation and the digamma recurrence give $|A'/A(s)|\ll\log(2+K+|\Im s|)$. Two integrations by parts in the compact test bound its transform by $O((1+K)^2e^{(K+1)B}(1+|\Im s|)^{-2})$. The new line vanishes in the limit since $v>B$. Horizontal lines at suitable heights avoid the zeros; each trivial zero is simple by the functional equation and positivity of the completion on the real line. The total absolute contribution of these trivial zeros is at most $e^{(B-v)/2}/(1-e^{B-v})$.
+
+At each certified low pair use twice the product of upper bounds for the first 56 absolute sinc factors $|\sin(h_j\gamma)/(h_j\gamma)|$, since all further factors have modulus at most one. Summing on the 4,143 interval brackets gives less than $33.690336$. For $|\gamma|>H=2048$ and $|\delta|=|\Re\rho-1/2|\le w\le1/2$,
+\[
+ |G(\delta+i\gamma)|\le e^{B/2}\frac{(56!)^{5/4}}{(h_1|\gamma|)^{56}}.
+\]
+For the first 56 factors use $|\sinh(h_j(\delta+i\gamma))|\le e^{h_j|\delta|}$, and for the remaining factors use the probability integral. Since $\sum_\rho(4+\gamma^2)^{-1}<10$ by the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_gaussian_index.tex}{centered Hadamard product evaluated at $s=2$}, the high-zero sum is bounded by $4.879\cdot10^{-22}e^{wv}$. The verifier retains the unrounded coefficient.
+
+\paragraph{Effective transfer to both sums.}
+For $Z\ge1$ let $J(r)$ range over $V(r)$, $V(r)\log r$, and $V(r)(1-W(br))$ for arbitrary $b>0$. We claim
+\[
+ \left|\sum_m a_m J(m/Z)\right|\le E Z^{-4},\qquad E=2\cdot10^{43}.
+\]
+Indeed $|A(-4+it)|\le 2(|t|+4)^9$ by its functional equation: the modulus of the gamma quotient is $|t|\prod_{k=1}^4(t^2+k^2)$ and $|A(5-it)|\le\zeta(5)^2<2$. On the shifted Mellin line the transform is the Fourier transform of $F(u)=e^{-4u}J(e^u)$ supported on $[-B,B]$. Both its zeroth and twelfth derivative have $L^1$ norm at most $M=5\cdot16\cdot64^{12}(13!)^{5/4}$. To see this, $h_1>1/16$ and the box convolution gives
+\[
+ \|g^{(j)}\|_\infty\le16^{j+1}((j+1)!)^{5/4},\qquad
+ \|(W\circ\exp)^{(j)}\|_\infty\le16^j(j!)^{5/4}\quad(j\ge1).
+\]
+The second inequality follows from the definition of $W$ and $2B<1$. Shifts in its argument do not affect it. The exponential factor is $e^{-9u/2}$ with derivatives bounded by $5\cdot5^j$, and the optional multiplier $u$ has itself and its first derivative bounded by one on the support. Leibniz's formula, $2B<1$, and the factorial product bound give $M$. For $|t|\le1$ bound the transform by $M$, and outside by $M |t|^{-12}$. Integration costs less than $8\cdot5^9 M<E$, proving the claim.
+
+Fix $52\le v\le V_0$, let $L=V_0+2$. The full convolution of $a_m S(x/m)/\sqrt m$ is bounded by $E(1+52)e^{-9\cdot52/2}$ by the identity with $a_n\log n$ and the claim, since $(1+v)e^{-9v/2}$ decreases. Removing $1-W(m/Y)$ costs at most $2E e^{V_0/2}(\sqrt2/D)^5 L^2$: for each prime power $q$ the nonzero omitted sum has $Z=x/q\ge Y/\sqrt2$, and $Z^{-4}\le Z(\sqrt2/D)^5$. Use $\sum_{q\le2x}|\Lambda_A(q)|/q\le 2L^2$. For $y=x/m$, the difference $T(y;P(y))-S(y)$ comes from $d\le y/P(y)$, so $Z=y/d\ge P(y)\ge D$. The factor $\log n$ costs $1+\log y$ via the two tests $V$ and $V\log$. Since $|c_d|,|a_d|\le\tau(d)$ and $\sum_{d\le y}\tau(d)/d\le(1+\log y)^2$, the entire replacement summed over $m\le eY$ costs at most $E e^{V_0/2}D^{-5}L^5$. This also bounds the error for $m=1$ alone. Combining these quantities with the explicit formula gives the two rows in the table.
+
+\paragraph{A certified amplitude for the first pair.}
+For $q_0=5/4$ the normalized first-pair amplitude described above is
+$\gamma_1 |G(i\gamma_1)\Xi'(\gamma_1)|/\Lambda(1/2)>0.02283$. In the first interval $[327/64,328/64]$, $G(i\gamma_1)\ge1-\gamma_1^2 B h_1/6$ by the individual sinc bound and $\sum h_j^2\le B h_1$. To bound $-\Xi'(\gamma_1)$, integrate $2u\Phi(u)\sin(\gamma_1 u)$ using interval evaluation on cells of length $1/1024$ in $[0,4]$. Use the first 30 eta coefficients and bound the remaining absolute sum by $r^{31}(31-30r)/(1-r)^2$ at $r=e^{-1/C}$. For the remaining integral set $b=e^4/C-1/2$ and use $2e^{2-e^4/C}(4/b+1/b^2)$, by the elementary eta product bound $\Phi(u)\le e^{u/2-e^u/C}$. The central-value enclosure in the cofactor note supplies an upper bound for the denominator. The verifier evaluates these inequalities with outward-rounded Arb balls.
+
+\paragraph{An explicit bound for all larger centers.}
+The same cutoff constant gives a pointwise upper envelope for every $x\ge e^{52}$. With $w=\sup_\rho(\Re\rho-1/2)$,
+\[
+ \max\bigl(|U(x)|,|T(x;P(x))|\bigr)
+ <33.690336+4.879\cdot10^{-22} x^w .                             \tag{E}
+\]
+If RH holds for $A$, the unrounded estimates give the bound $33.690336$ itself. Consequently $U(x)\le33.690336$ for every $x\ge e^{52}$ is equivalent to RH for $A$. This fixes the numerical threshold for the chosen window. It leaves the uniform inequality unproved.
+
+Here are uniform large-center bounds for the cutoff errors. For an integer $k\ge100$ shift the compact test to $\Re s=-k$ and put $r=2k+4$. The functional equation gives $|A(-k+it)|\le2(k+|t|)^{2k+1}$. The amplitude $F(u)=e^{-ku}J(e^u)$ satisfies
+\[
+ \|F\|_1\le16e^{B(k+1/2)},\qquad
+ \|F^{(r)}\|_1\le16e^{B(k+1/2)}48^r(r+1)^{(5/4)(r+1)} .
+\]
+For the last bound apply Leibniz to the exponential, the density and the optional translated taper or factor $u$. Each derivative of the exponential costs at most $r+1$, and the density derivatives cost at most $16^{j+1}(r+1)^{(5/4)(j+1)}$ at order $j\le r$. The taper has the same bound without the extra $16(r+1)^{5/4}$. The multinomial sum costs at most $48^r$ after these factors have been collected. Split the integral at $|t|=k$ and use $r$ integrations by parts outside. Before multiplication by $Z^{-k}$ its absolute value is bounded by
+\[
+ 32 e^{B(k+1/2)}\left[k(2k)^{2k+1}
+    +2^{2k+1}48^r(r+1)^{(5/4)(r+1)} k^{-2}\right].
+\]
+This is at most $(10^8 k^{5/2})^k$ for $k\ge100$. For example $r+1\le2.05 k$. Divide by $k^{5k/2}$; in the second summand one may majorize the result by
+\[
+ (4e^B48^2\,2.05^{5/2})^k
+       \;64 e^{B/2}48^4\,2.05^{25/4}\,k^{25/4}.
+\]
+The $k$th root of the last factor decreases for $k\ge100$, and the numerical comparisons for both summands are checked in the verifier.
+
+For $v=\log x\ge95$ we have $eY\le x^{3/5}$, since $1+\log D+(5/2)\log(v+\log2)\le3v/5$ at $95$ and its derivative is decreasing. For $y=x$ or $y=x/m$ on the cofactor support, $y\ge x^{2/5}\ge e^{38}$. Choose $k=\lceil4\log(2y)\rceil$, between $100$ and $5\log(2y)$. When $Z\ge D(\log(2y))^{5/2}/\sqrt2$, the bound for the inner sum is at most $(2y)^{-40}$ since $10^8\sqrt2\,5^{5/2}/D<e^{-10}$. For the full convolution $Z=x$ meets the same condition. In $T(y)-S(y)$ the sum of $|c_d|$ up to $y$ is at most $y(1+\log y)$; the logarithm multiplier costs $1+\log y$ and the normalization is $1/\sqrt y$. Thus $|T(y)-S(y)|<y^{-35}$. Summing this error over $m$ costs at most $eY(1+\log(eY))\le x$, giving $x^{-13}$. In the full tapered relation the discarded prime powers $n\le2x$ have total absolute coefficient at most $4x\log(2x)$, and the full convolution costs at most $(1+v)(2x)^{-40}/\sqrt x$. Together these give $|U(x)+S(x)|<x^{-12}$. For $52\le v\le95$ use the preceding table's fixed-order cutoff errors, keeping the unknown zero tail separate. The low zeros, trivial zeros and cutoff errors in either range sum to less than $33.6903359$. The unknown zero tail is at most $4.879\cdot10^{-22}x^w$. These estimates give (E) and the stated RH threshold.
+
+\end{document}

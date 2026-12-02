@@ -27,9 +27,19 @@ The December 1 notes study the odd cubic class character at discriminant −23 a
 | [The binomial index and high zeros](output/level23_gaussian_index.pdf) | Square-root precision for primes through $n^{5/9}$. Gaussian averages of the full index converge as the center tends to infinity for each integer width parameter from 2 through 2,896. | An upper bound for the signed prime sum in (L) for unboundedly many width parameters. |
 | [Signed cofactor sums](output/level23_signed_cofactors.pdf) | An explicit limit for a weighted sum of Gaussian prime windows, a relation between dilates of the original compact cofactor sum, and square-root precision in the index through $n^{500/899}$ using Hu. | A bound for the companion terms after isolating the original sum. |
 | [Heat derivatives and zero density](output/level23_heat_density.pdf) | Positivity at all sufficiently large orders for growing heat times, and a lower bound on the fraction of integer tests a displaced zero would violate. | Positivity on a sufficient fraction of the full integer boxes. |
+| [Which cofactors carry the prime sum?](output/level23_companion_packets.pdf) | Bounds for nonsquarefree cofactors, a parity obstruction at the original cutoff, and a criterion involving only products of two primes. | A one-sided estimate for the combined squarefree terms or for the two-prime sum. |
+| [Bounds and sign changes for the companions](output/level23_companion_windows.pdf) | A finite uniform bound for both original compact sums, and localized excursions forced by any off-line pair. | An upper bound at every sufficiently large center. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## The signed companions in the compact window
+
+Write $U(x)$ for the sum over $m\ge2$ in (C). At the original logarithmic cutoff, cofactors divisible by a prime square save a power of $\log x$ relative to the bound from the rightmost zeros. At cutoff $x^{7/8}$ their whole contribution is $O(x^{-1/160})$ using rational RH and Hu’s strip. Assuming RH for the target and rational RH, the even and odd squarefree cofactors each have positive and negative excursions at least of order $\log\log x$, while their sum stays bounded. [Arithmetic proof, (NS) and (P)](papers/level23_companion_packets.tex)
+
+For $\varepsilon=1/2$ and cutoff constant $D=10^{17}$, both $|U(x)|$ and $|T(x;P(x))|$ are below **33.898** throughout $52\le\log x\le95$. The error bound covers every real center in the interval. For all $x\ge e^{52}$, both absolute values are below $33.690336+4.879\cdot10^{-22}x^w$, where $w$ is the supremum of the real parts of the nontrivial zeros of $A$, minus $1/2$. The bound $U(x)\le33.690336$ throughout this whole half-line is equivalent to RH for $A$. Using Liu’s stated strip gives **33.968** through $\log x=128$ with the same lower endpoint. [Proof and parameters](output/level23_companion_windows.pdf) · [Arb verifier](scripts/check_level23_companion_upper.py)
+
+A test on just two primes also suffices. Restrict the cofactor prime to a smooth interval at $M=D(\log(2X))^{2+\varepsilon}$ and the second prime to the compact window for their product near $x$. A one-sided $O_\delta(X^\delta)$ bound, for every $\delta>0$ and all $X\le x\le X\log X$ with $M$ held fixed, would prove RH for this character. [Two-prime criterion (B)](papers/level23_companion_packets.tex)
 
 ## Cancellation across cofactors at discriminant −23
 
