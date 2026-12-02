@@ -29,9 +29,18 @@ The December 1 notes study the odd cubic class character at discriminant −23 a
 | [Heat derivatives and zero density](output/level23_heat_density.pdf) | Positivity at all sufficiently large orders for growing heat times, and a lower bound on the fraction of integer tests a displaced zero would violate. | Positivity on a sufficient fraction of the full integer boxes. |
 | [Which cofactors carry the prime sum?](output/level23_companion_packets.pdf) | Bounds for nonsquarefree cofactors, a parity obstruction at the original cutoff, and a criterion involving only products of two primes. | A one-sided estimate for the combined squarefree terms or for the two-prime sum. |
 | [Bounds and sign changes for the companions](output/level23_companion_windows.pdf) | A finite uniform bound for both original compact sums, and localized excursions forced by any off-line pair. | An upper bound at every sufficiently large center. |
+| [Two-prime cancellation](output/level23_two_prime.pdf) | A logarithmic saving for the signed prime pair, an equivalent excess count on the principal quadratic form, and a uniform finite certificate. | The subpower upper bound at unbounded centers. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## The signed two-prime sum
+
+For the trace $a_p$ of $X^3-X-1$, summing both prime variables with their signs gives $|B_M(x)|\ll x^w/\log M$, where $w$ is the supremum of the real parts of the nontrivial zeros of the level-23 character minus $1/2$. At $M=D(\log(2X))^k$ this saves a factor of order $\log\log X$. Even after summing the cofactor primes, the separate completely split and three-cycle contributions from the large prime each have excursions of both signs of size $X^{1/2-o(1)}$ along sequences. The signed estimate still allows $w>0$. [Double explicit formula (A) and class decomposition](papers/level23_two_prime.tex)
+
+With RH for $\zeta$ and the quadratic Dirichlet character modulo 23 as inputs, it suffices to bound the excess count of pairs in which **both primes are represented by $u^2+uv+6v^2$**. The main term uses the actual cofactor primes represented by that form. A one-sided $O_\delta(X^\delta)$ bound for this centered count for every $\delta>0$ would prove RH for the cubic class character. [Positive counting criterion (I)](output/level23_two_prime.pdf)
+
+For the smooth cofactor weights in (F), $k=5/2$ and $D=1$, interval arithmetic gives **$|B_M(x)|<5.963$** for every $64\le\log(2X)\le96$ and $X\le x\le X\log X$. At $M=32768$ the narrower smoothings give $B_M(e^{64.540})<-1.18$ and $B_M(e^{64.795})>1.13$. [Finite proof](output/level23_two_prime.pdf) · [Verifier](scripts/check_level23_two_prime.py)
 
 ## The signed companions in the compact window
 
