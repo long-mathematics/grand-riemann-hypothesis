@@ -61,3 +61,24 @@ level23-check:
 	uv run scripts/check_critical_zero.py
 	$(CXX) -O2 -std=c++17 scripts/check_level23_index_bound.cpp -lmpfr -lgmp -o build/check_level23_index_bound
 	build/check_level23_index_bound
+
+.PHONY: cm-jets-pdf cm-jets-check zero-height-check
+
+cm-jets-pdf:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	cd papers && tectonic --outdir ../build --keep-logs level23_cm_jets_and_zeros.tex
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build level23_cm_jets_and_zeros.tex
+endif
+	cp build/level23_cm_jets_and_zeros.pdf output/
+
+cm-jets-check:
+	python3 scripts/check_level23_cm_theta.py
+	uv run scripts/check_level23_cm_sigma.py
+	gp -fq scripts/check_level23_formal_jets.gp
+
+zero-height-check:
+	mkdir -p build
+	uv run scripts/check_level23_zero_height.py --height 2048 --grid 64 --json build/level23_zeros_2048.json
+	cmp build/level23_zeros_2048.json output/level23_zeros_2048.json

@@ -1,0 +1,435 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{CM jets and zeros at discriminant $-23$}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\cO}{\mathcal O}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries CM theta derivatives, a formal group index,\\[2pt] and a finite zero count at discriminant $-23$}\par\vspace{6pt}
+1 December 2026
+\end{center}
+
+For $K=\mathbb Q(\sqrt{-23})$ let $A(s)=L_K(s,\chi)$ for either nontrivial cubic ideal class character. For $p\ne23$ let $N_p$ be the number of roots of $X^3-X-1$ modulo $p$. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_jet_index.tex}{earlier jet-index criterion} reduces RH for $A$, given rational RH, to an upper bound for
+\[
+ I_n=\prod_{p\ne23}p^{(3-N_p)v_p(C_n)},\qquad C_n=\binom{2n}{n}.
+\]
+We compute two specific determinants of derivatives on the three CM curves. We then give an elliptic formal group construction with a quadratic supplement whose finite-place index equals $I_n$ away from eight specified primes, for every $n$. This supplies a geometric description of the local factors. The global estimate $\log I_n\le2\log C_n+O_\varepsilon(n^{1/2+\varepsilon})$ is still missing.
+
+Independently, interval arithmetic and the argument principle certify exactly $4{,}143$ positive-ordinate zeros of $A$ through height $2{,}048$. Each is simple and lies on the critical line. Conjugation gives another $4{,}143$ negative-ordinate zeros. There are no real zeros of the completion. The zero count does not use the index criterion.
+
+\section{The calculation at three primes}
+The CM curves have classes represented by the forms $[1,1,6]$, $[2,1,3]$, and $[2,-1,3]$. The action of either prime above $2$ cycles through the three via horizontal degree-two isogenies. The computations below compare values on their conjugate models using specified frames. We do not assume an isometry of theta sections transported across an isogeny. See \href{https://arxiv.org/abs/1208.5370}{Sutherland, isogeny volcanoes}.
+
+At \(n=36\), each of \(41,43,59\) divides \(\binom{72}{36}\) exactly
+once. Their Frobenius permutations on the roots of \(X^3-X-1\) have
+cycle types \((3),(1,2),(1,1,1)\), so the three required local index
+exponents \(3-N_p\) are \(3,2,0\). We can compare these directly with
+invariant derivatives on the three CM curves.
+
+Take every root \(j\) of the
+\href{https://pari.math.u-bordeaux1.fr/Events/PARI2026/talks/elliptic.pdf}{class
+polynomial}
+\[
+ H(J)=J^3+3491750J^2-5151296875J+12771880859375.
+\]
+Put \(q=j/(j-1728)\) and
+\(E_j:y^2=x^3+Ax+B\), with \(A=-3q\), \(B=-2q\).
+This model has invariant \(j\) and good reduction at all three test
+primes, since both \(H(0)\) and \(H(1728)\) are units there.
+We use the complete degree-two theta system \(H^0(E_j,\mathcal O(2O))\).
+Its section \(1\) has divisor \(2O\), and its companion section \(x\)
+is a frame at \(O\). In that frame the first section is \(u=1/x\).
+This choice specifies which local jets we compare. Write \(D\) for the
+derivation dual to \(dx/(2y)\) and \(D^{[r]}=D^r/r!\) in characteristic
+zero. The local values of \(D^{36}u\) and \(D^{72}u\) are integral.
+Indeed, \((Du)^2=4(u+Au^3+Bu^4)\) gives
+\[
+ D^2u^k=2k(2k-1)u^{k-1}
+       +2k(2k+1)A u^{k+1}+4k(k+1)B u^{k+2}\qquad(k\ge1).
+\]
+Iterate this recurrence from \(u\) and take the constant coefficient.
+The companion script computes exactly in the local cubic algebra of
+\(q\), using \((q-1)^3H(1728q/(q-1))\) modulo \(p^3\).
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+\(p\)&\(3-N_p\)&\(v_p(D^{36}u(O))\)&
+\(v_p(D^{72}u(O))\)&\(v_p(D^{[72]}u(O))\)\\ \hline
+41&3&\((0,0,0)\)&\((0,0,0)\)&\((-1,-1,-1)\)\\
+43&2&\((0,0,0)\)&\((1,1,1)\)&\((0,0,0)\)\\
+59&0&\((0,1,0)\)&\((0,0,0)\)&\((-1,-1,-1)\)
+\end{tabular}
+\end{center}
+
+Entries are shown per geometric embedding, with \(v_p(p)=1\).
+At \(59\) the sheets are ordered by \(j=44,42,20\bmod59\).
+For a check on divisibility beyond the first power, the two factors at
+\(43\) are \(q-26\) and \(q^2+17q+6\) modulo \(43\).
+The units \(D^{72}u(O)/43\) have residues \(30\) and \(38\) there.
+The identity
+\[
+  (D^{[36]})^2u=\binom{72}{36}D^{[72]}u
+\]
+shows exactly what the binomial factor contributes. As \(36!\) is a
+unit, the three summed valuations of its left side are \(0,3,0\).
+The summed denominator exponents of the individual \(72\)-jets on the
+right are \(3,0,3\). Neither choice gives \(3,2,0\). In particular
+the lower-order jet distinguishes one sheet at \(59\), but that
+distinction disappears at order \(72\). This tests a specified
+scalar section and frame.
+
+There is nevertheless an exact class-sensitive operation on the same
+jets. Set \(b=D^{36}u(O)\) in the cubic algebra. Its residue is
+\(14+23q+23q^2\) in the cubic residue field at \(41\). At \(43\)
+its residues are \(4\) and \(13+28q\) on the linear and quadratic
+factors. Consequently multiplication by \(b^p-b\) has ranks
+\(3,2,0\) on the cubic algebras over \(\mathbb F_p\): in each field
+factor it has full rank exactly when \(b\) lies outside the prime
+field. Thus the order-\(36\) jet recovers the target on comparison
+with its Frobenius conjugate.
+In fact the recurrence gives \(D^6u(O)=-432q\).
+Away from \(2,3\) and the primes dividing
+\(H(0)H(1728)\operatorname{disc}(H)\), this fixed jet separates
+all three geometric sheets. For every \(r\ge1\), multiplication by
+\((D^6u(O))^{p^r}-D^6u(O)\) consequently has rank equal to the
+number of sheets moved by the \(r\)-th Frobenius power. Here the CM
+class polynomial and \(X^3-X-1\) give the same three-sheet Galois
+set, since their common splitting field is the Hilbert class field
+of \(\mathbb Q(\sqrt{-23})\) and the order-two subgroups of
+\(S_3\) are conjugate.
+For a direct three-sheet determinant, let its rows be
+\(D^2u(O), D^{36}u(O), D^{72}u(O)\) evaluated on the three curves.
+The coefficient determinant in the basis \(1,q,q^2\) differs from
+the evaluation determinant by a Vandermonde unit. Its valuations are
+\(0,1,0\), with respective unit residues \(13,40,21\) in that basis.
+Dividing the rows by \(2!,36!,72!\) shifts each valuation by \(-1\).
+The Frobenius rank therefore supplies the desired local statistic,
+while this particular global determinant has different valuations.
+\section{Recovering the index in every degree}
+Put $F=\mathbb Q(j)$, isomorphic to the cubic field of $X^3-X-1$, and write $\mathcal E/F$ for the curve with $A_e=-3q$, $B_e=-2q$, $q=j/(j-1728)$. Here $A_e,B_e$ are Weierstrass coefficients. The marking will be the fixed sixth derivative $b=-432q$ computed above. Invert the finite set
+\[
+ S=\{2,3,5,7,11,17,19,23\},
+\]
+the primes dividing $6H(0)H(1728)\operatorname{disc} H$. The model is smooth thereaway and $b$ generates each residue field of $F$ over its prime field: the three $j$-values remain distinct and $j\mapsto-432j/(j-1728)$ is an invertible fractional linear map there.
+
+Choose the local parameter $T$ at the origin with $x=T^{-2}$ and $y=-T^{-3}\sqrt{1+A_e T^4+B_e T^6}$. This parameter is integral away from $S$, as follows by taking the square root with constant term one in the usual parameter $-x/y$. The formal logarithm and the formal map used here are
+\[
+ L(T)=\int_0^T\frac{dt}{\sqrt{1+A_e t^4+B_e t^6}},\qquad
+ U(T)=L^{-1}(bL(T)).
+\]
+The inverse is for composition. We take a scalar map of the formal group in characteristic zero. Multiplication by $b$ need not be an algebraic CM endomorphism of the complex elliptic curve.
+
+For $m\ge0$, over the indicated rings of $S$-integers, define the two fractional ideals
+\[
+ B_m=\big( [T^k]U^r\mid 0\le r\le k\le m\big),
+ \qquad Q_m=\big(\tbinom{w}{k}\mid 0\le k\le m\big),
+ \qquad w=(1+\sqrt{-23})/2.
+\]
+Thus $B_m$ is the ideal generated by all entries of pullback on the truncated local power series ring; it includes the coefficient $1$. In this definition the input and output use integral coordinates at the origin. An invertible integral change of either coordinate changes bases by invertible triangular matrices over the local ring and preserves the ideal generated by all entries. It is essential to keep the powers $U^r$.
+
+\paragraph{The all-order local identity.}
+Let $J_m=B_m\times Q_m$ in the product ring. Then $J_n^2\subseteq J_{2n}$, and the additive index satisfies
+\[
+ [J_{2n}:J_n^2]=\prod_{p\notin S}p^{(3-N_p)v_p(C_n)}.
+\]
+In particular its logarithm differs from $\log I_n$ by $O_S(\log(2n))$. Multiplying by the explicit factors of $I_n$ at $S\setminus\{23\}$ restores equality for all $n$.
+
+\emph{Split primes of $K$.} The reductions of $\mathcal E$ are ordinary by the CM reduction theorem. After extending the unramified local coefficient ring to $W(\overline{\mathbb F}_p)$, its one-dimensional formal group is integrally isomorphic to the formal multiplicative group. This is the height-one case of the deformation theorem: the special fiber is isomorphic to the multiplicative formal group and has no deformation parameters. See \href{https://www.numdam.org/item/BSMF_1966__94__49_0/}{Lubin--Tate, Theorem 3.1}, or \href{https://web.math.princeton.edu/~nmk/old/highercong.pdf}{Katz, Appendix II}. Conjugation by such an isomorphism preserves the tangent multiplier $b$, hence takes $U$ to $(1+T)^b-1$. Its integral basis changes preserve the content ideal $B_m$. An unramified extension preserves the valuation normalized by $v(p)=1$.
+
+On a degree-one cubic component $b\in\mathbb Z_p$, all binomial coefficients are integral by continuity from the nonnegative integers. On a component where $\bar b\notin\mathbb F_p$, all factors $b-i$ are units, and $\binom bm$ attains valuation $-v_p(m!)$. Every coefficient of $((1+T)^b-1)^r$ through order $m$ has valuation at least this large: expand the power as an integral linear combination of $(1+T)^{ab}$ for $0\le a\le r$. The valuation of $B_m$ is consequently zero on the degree-one components of a completely split prime, and $-v_p(m!)$ on the degree-three component of a three-cycle. The quadratic ideal $Q_m$ is integral over split primes.
+
+\emph{Inert primes of $K$.} At such a prime the cubic completions have residue degrees $1,2$ and are unramified. Inside a chosen $\overline{\mathbb Q}_p$, each is contained in the unramified quadratic extension $K_p$. Hence $b\in\cO_{K_p}$ on both components. After a finite extension defining the CM action, all elements of $\cO_K$ act integrally on the good elliptic curve, by extension of endomorphisms of an abelian scheme over a DVR. See \href{https://link.springer.com/book/10.1007/978-3-642-51438-8}{Bosch--L\"utkebohmert--Raynaud, \S1.2, Proposition 8}. The image of $\cO_K$ under the tangent CM embedding is dense in $\cO_{K_p}$. Choose elements with tangent scalars tending to $b$. In each fixed degree the coefficient of $L^{-1}(aL(T))$ is a polynomial in $a$ over the local field. Its values at these CM scalars are integral and converge coefficientwise. This proves integrality of $U$ in every degree and descends to the original coefficient field. On the quadratic component $\bar w\notin\mathbb F_p$. Thus $Q_m$ has valuation $-v_p(m!)$ and residue degree two.
+
+These local formulas show $J_n^2\subseteq J_{2n}$ and give the asserted index by taking norms. Each omitted prime changes its logarithm by $O(\log(2n))$ since $v_p(C_n)\log p\le\log(2n)$. The quadratic supplement records the inert contribution by a definition independent of $n$ and of the test primes.
+
+\paragraph{A direct check at $n=36$.}
+If $n<p\le 2n$, put $h=[T^{p-1}]L'(T)$. Comparing degree $p$ in $L(U)=bL$, with all lower coefficients integral, gives
+\[
+    p[T^p]U(T)\equiv h(b-b^p)\pmod p .
+\]
+As $[T^{p-1}]L'(T)$ is the Hasse invariant modulo $p$, this already separates an ordinary nonprincipal prime from an ordinary completely split prime. For $p<k\le2p-2$, induction from the same equation bounds denominators by $p$. In the exceptional term $[T^k]U^p/p$, only coefficients of $U$ below degree $p$ can occur, and its numerator vanishes modulo $p$ in these degrees by Frobenius. If $[T^p]U$ is integral, all subsequent coefficients through $2p-2$ are integral as well. The GP certificate uses exact formal reversion over $F$ through order 72. It computes the ideal generated by $1$ and the individual coefficients modulo each $p$, after clearing one possible denominator. In this first layer, the higher powers have no larger denominator by the same degree bound. The result is
+\[
+\begin{array}{c|rrr}
+p&41&43&59\\ \hline
+\text{elliptic denominator exponent}&3&0&0\\
+\text{quadratic denominator exponent}&0&2&0\\
+\text{sum}&3&2&0 .
+\end{array}
+\]
+
+\paragraph{What is missing at the archimedean places.}
+Write the full pullback on monomials as a square matrix. Its entries are $[T^k]U^r$. The matrix is triangular, so its determinant is $b^{m(m+1)/2}$. At all $p\notin S$ this scalar is a unit. The varying finite-place index above is carried by the ideal of \emph{all entries}. Taking the determinant of the substitution matrix loses it. For a global proof we would need an archimedean comparison for this ideal, with main term $2\log C_n$ in the dyadic quotient and the required one-sided error. The finite-place theorem supplies no such estimate.
+
+For a multi-carry check, $13$ is ordinary with cubic residue degree three. The exact series gives units $13^a[T^{13a}]U^a\bmod13$ at $a=2,5$, for $m=36,72$ respectively. The elliptic denominator norm exponents are $6,15$ and their dyadic difference is $3$. Here the bound in the opposite direction follows from $k![T^k]U\in\cO_{F,13}$ through 72 (checked directly); products satisfy the same factorial bound by the integral multinomial coefficients.
+
+The tangent scalar $b$ generates the cubic field and lies outside $\mathrm{End}^0(\mathcal E)=K$. In particular the formal map is not the germ of an isogeny. Even an algebraic subgroup of $\mathcal E^2$ containing its formal graph would have to be the entire surface: a one-dimensional such subgroup projects isogenously to the first factor, forcing its tangent slope to lie in $K$. A geometric estimate must therefore handle this formal map or supply a different correspondence.
+\section{A finite-height certificate for the Hecke factor}
+Write $f(z)=\eta(z)\eta(23z)=\sum_{n\ge1}a_ne^{2\pi inz}$ and
+$A(s)=\sum a_nn^{-s}$. This is the nontrivial cubic ideal class
+character $L$-function of $\mathbb Q(\sqrt{-23})$. Set
+$C=\sqrt{23}/(2\pi)$, $\Lambda(s)=C^s\Gamma(s)A(s)$ and
+\[
+  \Phi(u)=e^{u/2}f(ie^u/\sqrt{23}),\qquad
+  \Lambda(\tfrac12+z)=\int_{-\infty}^\infty\Phi(u)e^{zu}\,du .
+\]
+The standard inversion $\eta(-1/z)=\sqrt{-iz}\,\eta(z)$ makes
+$\Phi$ even, and $\Phi$ is positive on the real axis. Double-exponential
+decay implies an entire completion, real and strictly positive on the
+real axis. Evenness and real coefficients give
+$\Lambda(s)=\Lambda(1-s)$ and
+$\Lambda(s)=\overline{\Lambda(1-\bar s)}$.
+
+\paragraph{Uniform Mellin quadrature.}
+Fix an integer $T\ge4$. For $|\Re z|\le3/2$, $|\Im z|\le T$, set
+$F_z(u)=\Phi(u)e^{zu}$. From the ideal character,
+$|a_n|\le d(n)\le n$. On $u=v\pm i$ with $v\ge0$,
+$(2\pi/\sqrt{23})\cos(1)>7/10$ implies
+$|\Phi(u)|\le4 e^{v/2}\exp(-(7/10)e^v)$, since the geometric
+derivative sums to $r/(1-r)^2$ and $e^{7/10}>2$.
+Evenness treats $v<0$. The integral of $|F_z|$ over each shifted line
+is therefore at most
+$8e^T\int_0^\infty e^{2v}e^{-(7/10)e^v}\,dv<17e^T$.
+With $h=2\pi/M$, Poisson summation and shifts by $\pm i$ thus bound
+the error in the infinite trapezoidal rule by $34e^T/(e^M-1)$.
+For the real-axis tails the same estimate holds with $7/10$ replaced
+by $1$. If $Jh\ge B>1$, the positive and negative discarded tails of
+the rule are at most $8(1+e^B)e^{-e^B}$, by comparison with the
+integral of the decreasing majorant $4e^{2v}e^{-e^v}$. Consequently,
+writing $w_j=h\Phi(jh)$, uniformly on the whole rectangle,
+\[
+ \left|\Lambda(\tfrac12+z)-\sum_{|j|\le J}w_j e^{zjh}\right|
+ \le E=\frac{34e^T}{e^M-1}+8(1+e^B)e^{-e^B}.                     \tag{1}
+\]
+The script takes $M$ a power of two greater than $3T+96$,
+$B=\lceil\log(4T+256)\rceil$, $J=\lceil B/h\rceil$, and computes the
+weights directly by Arb's modular eta routine on the positive imaginary
+axis.
+
+\paragraph{Critical-line signs.}
+The $w_j$ are real, positive and symmetric. At each height $k/q$ the
+finite sum in (1) is entry $k$ of the discrete Fourier transform
+of the weights padded with zeros to length $Mq$. Reflection of the
+indices makes the sign convention of the transform immaterial.
+After adding $[-E,E]$ to the real ball for each entry, the program
+requires definite signs at every grid point from $0$ through $T$.
+Each sign change encloses at least one zero on the critical line.
+
+\paragraph{Contour count and simplicity.}
+Use the rectangle $-1\le\Re s\le2$, $0\le\Im s\le T$. The Euler
+product keeps the right edge zero-free, and reflection treats the left.
+On the top mesh the program encloses the image of each \emph{entire}
+interval $0\le x\le3/2$ under $Q(x)=e^{\pi T/2}\Lambda(1/2+x+iT)$.
+Its Taylor polynomial is obtained by expanding $e^{xjh}$ in the finite
+sum (1). For degree $D$ a uniform error bound is
+\[
+ e^{\pi T/2}\left[E+\left(\sum_{|j|\le J}w_j\right)
+ e^b b^{D+1}/(D+1)!\right],\qquad b=3Jh/2 .
+\]
+By symmetry the even coefficients are real and the odd ones are purely
+imaginary. Bisection and interval Horner evaluation certify that
+each top subinterval maps into an open coordinate half-plane; no top
+zero is possible. For a subinterval $[a,b']$ the top, traversed leftwards,
+therefore has argument change equal to the principal argument of
+$Q(a)/Q(b')$, since a branch of the argument with range of length $\pi$
+exists on that half-plane. Sum these changes to get $\Delta$.
+
+On the right edge the continuous argument of the archimedean factor
+from $2$ to $2+iT$ is $G=T\log C+\Im\log\Gamma(2+iT)$, where
+log-gamma is the holomorphic branch real on the positive axis.
+At every point of this edge, absolute convergence and unitarity bound
+the imaginary part of the Euler logarithm of $A$ by
+$2\log\zeta(2)<\pi/2$. Thus the right-edge argument change is
+$G+\arg(e^{-iG}Q(3/2))$, with the remaining argument on its principal
+branch. The bottom is positive. By reflection the winding number of the
+full boundary is
+\[
+ N(T)=\frac{G+\arg(e^{-iG}Q(3/2))+\Delta}{\pi}.
+\]
+The code requires its ball to contain exactly one integer, then requires
+this integer to equal the number of disjoint sign-change brackets.
+The argument principle counts multiplicities. Equality therefore
+certifies one simple zero per bracket and excludes every additional
+zero. The Euler product and functional equation also exclude any
+further completed zeros outside the two vertical sides. Complex
+conjugation gives the reflected assertion below the real axis.
+
+\paragraph{Certified run and earlier work.}
+At $T=2048$, $q=64$, $M=8192$, $B=10$ and $J=13038$, the run used
+5312-bit working precision. Degree $1022$ sufficed on the top edge,
+covered by 11 intervals. The argument count enclosed the integer
+$4143$ to within $3\times10^{-25}$, and there were $4143$ distinct
+sign changes. The first and last ordinate brackets were respectively
+$(327/64,328/64)$ and $(131069/64,131070/64)$. Thus all $8286$
+nontrivial zeros of $A$ with $|\Im s|\le2048$ are simple and on the
+critical line. Nathan Ng, \href{https://www.cs.uleth.ca/~nathanng/RESEARCH/phd.thesis.pdf}{\emph{Limiting distributions and zeros of
+Artin $L$-functions}}, UBC thesis (2000), \S4.3.5, had already reported
+1736 zeros of this same function up to $972.2$; the present brackets
+give exactly that count at his endpoint. The first ten positive ordinates
+displayed by LMFDB entry \texttt{2-23-23.22-c0-0-0} also fall in their
+matching brackets. These two comparisons were done after the certificate
+and furnished no input to it.
+\section{What a Helfgott-style combination would require}
+Helfgott's analytic argument for ternary Goldbach covers every odd integer above an explicit threshold. The verification of Helfgott and Platt reaches $8.875\times10^{30}$, overlapping that range. In the present problem a theorem putting all zeros with $|\Im s|>T_0$ on the critical line would combine with the zero certificate whenever $T_0\le2048$. No such high-ordinate theorem for this character follows from the current arguments. A fixed zero-free half-plane still leaves a vertical strip adjacent to $1/2$ at every unbounded height. See \href{https://arxiv.org/abs/1312.7748}{Helfgott}, \href{https://arxiv.org/abs/1305.3062}{Helfgott--Platt}, and \href{https://hexagonmath.org/2611.00741v1}{Liu's zero-free bound}.
+
+For the alternative index approach, an eventual estimate with a field-dependent implied constant already suffices for RH. Finitely many remaining indices can be absorbed into that constant. The finite index check and the finite zero count therefore have different logical roles. The latter proves the full zero statement on an explicit region, including completeness. It can serve directly as the finite part of a future high-ordinate theorem.
+\section{Cross-check with the Weierstrass sigma section}
+Let \(H(X)=X^3+3491750X^2-5151296875X+12771880859375\)
+be the class polynomial for the three reduced forms of discriminant \(-23\).
+Write \(E=\mathbb Q(\alpha)\), \(\alpha^3-\alpha-1=0\).
+The discriminant \(-23\) gives \(\mathcal O_E=\mathbb Z[\alpha]\), and
+\[
+  j=-820750\alpha^2-1084125\alpha-616750,\qquad H(j)=0 .
+\]
+The attached calculation checks this identity exactly. It also encloses
+the three singular moduli by Arb at the three reduced forms and
+recovers the integer coefficients of \(H\).
+
+The cubic generator itself has a theta description. At
+\(\tau=(-1+i\sqrt{23})/2\) put \(f_2(\tau)=\sqrt2\,\eta(2\tau)/\eta(\tau)\).
+Then the real root is \(\alpha=e^{-\pi i/24}/f_2(\tau)\).
+In fact \(f_2\) has phase \(-\pi/24\) by its product
+\(\sqrt2\,q^{1/24}\prod_{n\ge1}(1+q^n)\), and \(|f_2|<1\).
+The Weber identity \(j=(f_2^{24}+16)^3/f_2^{24}\) shows that
+the right-hand side is a real \(x>1\) with
+\(-(16-x^{-24})^3x^{24}=j\). The same relation holds for \(\alpha\)
+by reduction modulo its cubic. This expression decreases strictly
+for \(x>1\). For the classical class-invariant theory see
+\href{https://doi.org/10.1090/S0025-5718-97-00854-5}
+{Yui and Zagier, On the singular values of Weber modular functions}.
+
+For a CM fiber in Weierstrass form let
+\(\Delta=g_2^3-27g_3^2\), \(j=1728g_2^3/\Delta\).
+Use the elliptic sigma section with \(\sigma'(0)=1\) and
+\(-(\log \sigma)''=\wp\), and the additive coordinate \(z\)
+of the invariant differential. For \(r=36,72\) put
+\[
+ U_r=\Delta^{-r/12}[z^r]\,\sigma(z)/z,\qquad D_r=r!U_r .
+\]
+Weight homogeneity makes each quantity independent of rescaling the
+invariant differential. Each is a rational polynomial in \(j\).
+In fact, in weight \(12m\) the monomials in \(g_2,g_3\) have the
+form \(g_2^{3a}g_3^{2b}\) with \(a+b=m\). After division by
+\(\Delta^m\) these become \((j/1728)^a((j/1728-1)/27)^b\).
+
+For reproducibility, write \(z^2\wp(z)=1+\sum c_k z^k\),
+\(\sigma(z)/z=\sum s_k z^k\). The differential equation
+\(\wp''=6\wp^2-g_2/2\) and the sigma normalization give
+\begin{align*}
+ c_4&=g_2/20,\qquad c_6=g_3/28,\\
+ c_k&=\frac{6}{(k-6)(k+1)}\sum_{i=4}^{k-4}c_i c_{k-i}\qquad(k>6),\\
+ s_k&=-\frac1k\sum_{i=4}^k\frac{c_i}{i-1}s_{k-i},
+\end{align*}
+with \(s_0=1\), zero odd coefficients and \(c_0=c_2=0\) in the
+convolution sums. These formulas determine all values by rational
+arithmetic. Background on sigma Taylor coefficients is given by
+\href{https://arxiv.org/abs/1003.2927}{\^Onishi, Universal elliptic functions}.
+
+\paragraph{The mixed determinant.}
+Use the coefficients of \(1,D_{36},D_{72}\) in the basis \(1,j,j^2\)
+as the columns of \(M\). Evaluation at the three CM points left-multiplies
+\(M\) by their Vandermonde matrix. Its determinant is a unit at
+\(41,43,59\). In these three residue fields, the reduced columns
+at orders \(36,72\) respectively are
+\[
+\begin{array}{c|cc}
+ p&D_{36}&D_{72}\\ \hline
+ 41&28j^2+23j+33&18j^2+39\\
+ 43&27j^2+24j+8 &24j^2+25j+4\\
+ 59&5j^2+4j+15 &23j^2+16j+20 .
+\end{array}
+\]
+The three local elementary exponents of \(M\) are \((0,0,0)\) in every
+row. Replacing the derivative columns by the ordinary Taylor columns
+gives \((-1,0,0)\) in every row. At \(43\) the CM curves have
+supersingular reduction and \(H=(X+2)(X^2+19X+16)\bmod 43\) is
+separable. Genuine collisions occur at \(5,7,11,17,19\).
+In the maximal integral basis \(1,\alpha,\alpha^2\), the local
+exponents for the derivative columns at those primes are respectively
+\((0,5,6),(0,2,5),(0,0,2),(0,0,2),(0,0,1)\).
+For comparison \(1,j,j^2\) has exponents
+\((0,3,6),(0,2,4),(0,0,2),(0,0,1),(0,0,1)\).
+
+\paragraph{An integral change of theta frame.}
+On \(y^2=4x^3-g_2x-g_3\) let \(t=-2x/y\), an integral uniformizer
+at the origin for our odd primes. Put \(R=g_2^2/g_3\).
+The polynomial \(H\) is coprime to \(j(j-1728)\) at all three primes.
+For example the good model \(g_2=3q,g_3=q\) with
+\(q=j/(j-1728)\) has \(R=9q\) a unit.
+Multiply the local expression of the section by the algebraic unit
+\[
+   1+\lambda R^{18}t^{36},\qquad \lambda\in\mathbb Z.
+\]
+This changes the local frame while preserving the section, its
+divisor, and the order-one normalization. The expression has weight
+zero and is integral in the Weierstrass parameter.
+For \(W=z^2\wp(z)\), direct substitution gives
+\(V=t(z)/z=W/(W-zW'/2)\). The change in \(D_r\) is therefore
+\[
+   \lambda r! R^{18}\Delta^{-r/12}
+          [z^{r-36}](\sigma(z)/z)V^{36}.
+\]
+The mixed determinant is a rational polynomial of degree at most two
+in \(\lambda\). Its reductions in the power basis \(1,j,j^2\) are
+\(25\lambda+4\bmod41\), \(34\lambda+30\bmod43\), and
+\(26\lambda+12\bmod59\). These polynomials have simple roots
+\(31,32,54\), respectively. Hensel's lemma and the Chinese remainder
+theorem therefore allow its valuations at all three primes to be
+prescribed independently as arbitrary nonnegative integers. The
+effect concerns the selected three columns: a change of local frame
+acts invertibly on the full integral jet module.
+
+\paragraph{A factorial index from a fixed sigma jet.}
+The integral class invariant \(B=2^{27}3^9D_{36}\) generates \(E\):
+the exact denominator in \(1,\alpha,\alpha^2\) is \(2^{27}3^9\),
+and the determinant of \(1,D_{36},D_{36}^2\) is a unit at \(41\).
+Let \(C_n=\binom{2n}{n}\) and let \(T_n\) be multiplication by
+\(\prod_{k=0}^{2n-1}(B-k)\) on \(\mathcal O_E/C_n\mathcal O_E\).
+For the eight primes
+\[
+ \mathcal S=\{5,7,11,17,19,13565694590209,6124284661364087,
+                         6302367840978109\},
+\]
+the relation is exact for every \(n\):
+\[
+  \log I_n=\log |\operatorname{im} T_n|
+       +2\sum_{p\in\mathcal S} v_p(C_n)\log p .
+\]
+Indeed, outside the primes dividing \(23[\mathcal O_E:\mathbb Z[B]]\),
+\(B\) generates every residue field. In a higher-degree component
+each factor is a unit. In a degree-one component \(B\in\mathbb Z_p\)
+and the product is divisible by \((2n)!\), since
+\(\binom{B}{2n}\in\mathbb Z_p\). This gives exactly
+\((3-N_p)v_p(C_n)\) for the local log image in units of \(\log p\).
+
+For the finite calculation write \(B=a+b\alpha+c\alpha^2\).
+The power-basis determinant has absolute value \(|b^3-bc^2-c^3|\).
+Its factorization is
+\begin{multline*}
+  5^{15}7^6 11^2 17^2 19^2\cdot23\cdot13565694590209\\
+  {}\cdot6124284661364087\cdot6302367840978109\cdot555130052975090731 .
+\end{multline*}
+For every displayed prime \(p\), reduction in
+\(\mathbb F_p[X]/(X^3-X-1)\) gives \(B^p=B\).
+Thus every block of \(p\) consecutive factors in the falling
+product is zero modulo \(p\mathcal O_E\), including for \(p=23\).
+There are \(\lfloor2n/p\rfloor\ge v_p(C_n)\) complete blocks:
+the carry formula bounds \(v_p(C_n)\) by the number of powers
+of \(p\) at most \(2n\), which is at most \(\lfloor2n/p\rfloor\).
+The image is therefore trivial at all ten primes. The cubic has one
+root at each prime in \(\mathcal S\) and three at the last prime.
+The definition of \(I_n\) omits \(23\).
+The script verifies the factorization, primality, Frobenius congruences
+and root counts. The correction lies between \(0\) and \(16\log(2n)\).
+For \(n=36\) the exact local exponents of the unscaled, locally integral
+product \(\prod_{k=0}^{71}(D_r-k)\), for either \(r=36\) or \(72\),
+are \((0,0,0),(0,0,2),(1,1,1)\) at \(41,43,59\).
+The clipped image ranks are \(3,2,0\).
+The factorial index thus retains the splitting types of the CM curves.
+Its required archimedean upper estimate remains open.
+
+\end{document}
