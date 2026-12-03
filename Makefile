@@ -169,3 +169,23 @@ endif
 primitive-parity-check:
 	python3 scripts/check_level23_primitive_parity.py --lower 10000 --limit 10000000
 	uv run scripts/check_level23_parity_residue.py
+
+.PHONY: marked-transfer-pdf marked-transfer-check zero-height-4096-check
+
+marked-transfer-pdf:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	cd papers && tectonic --outdir ../build --keep-logs level23_marked_transfer.tex
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build level23_marked_transfer.tex
+endif
+	cp build/level23_marked_transfer.pdf output/
+
+marked-transfer-check:
+	python3 scripts/check_level23_marked_transfer.py
+	uv run scripts/check_level23_marked_residue.py
+
+zero-height-4096-check:
+	mkdir -p build
+	uv run scripts/check_level23_zero_height.py --height 4096 --grid 64 --json build/level23_zeros_4096.json
+	cmp build/level23_zeros_4096.json output/level23_zeros_4096.json
