@@ -1,0 +1,334 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,hmargin=.92in,top=.85in,bottom=.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Nm}{\mathrm{N}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\begin{center}{\LARGE\bfseries Orders of the cubic unit at irreducible primes}\\[4pt]
+Long Mathematics
+\end{center}
+Let $\alpha>1$ be the real root of $x^3-x-1$, and let $\beta,\gamma$
+be its other roots. All three are units and $\alpha\beta\gamma=1$.
+An \emph{irreducible prime} is one at which the polynomial is irreducible.
+For such a prime $p$ let $m_p$ be the multiplicative order of any one
+of its roots in $\F_{p^3}$. Frobenius permutes the three roots cyclically
+so the order is independent of the choice.
+\begin{theorem}\label{thm}
+Uniformly for real $Y\to\infty$,
+\[
+     S(Y)=\sum_{\substack{p\ {\rm irreducible}\\m_p\le Y}}\log p
+                   =o(Y^{3/2}).
+\]
+An elementary effective bound is
+\[
+     S(Y)\le K Y^{3/2}+O(Y\log(2Y)),\qquad
+     K=\frac{2\log\alpha}{9\sqrt3\,\zeta(2)}<0.021933.
+\]
+\end{theorem}
+The little-$o$ estimate uses the S-unit greatest common divisor theorem
+of Corvaja and Zannier. In particular it supplies no effective rate.
+At $Y=cX^{2/3}$, for each fixed $c>0$, it shows that irreducible primes
+$p\le X$ with $m_p\le c p^{2/3}$ have total log weight $o(X)$.
+Since irreducible primes have natural density $1/3$ by Chebotarev,
+$m_p/p^{2/3}$ consequently tends to infinity in relative density.
+For each fixed $c>0$, every irreducible prime with
+$m_p\le c p^{1/3}$ can be deleted from the six-cofactor logged
+prime product with $o(N^{5/2})$ change in its logarithm. Its critical
+scale is $N^{5/2}$. This leaves the original eventual sign problem for
+the primes of larger order and the completely split primes.
+
+\paragraph{Orders and short relations.}
+Let $L$ be the splitting field, of group $S_3$, and let
+$\tau=(\alpha\,\beta\,\gamma)$. The absolute values of the two nonreal
+roots are $\alpha^{-1/2}$. The units $\alpha,\beta$ are multiplicatively
+independent: taking absolute values at embeddings where $\alpha$ or
+$\beta$ is the real root gives $a-b/2=b-a/2=0$ if $\alpha^a\beta^b=1$.
+Each prime ideal over an irreducible $p$ has norm $p^3$ and decomposition
+group $\langle\tau\rangle$. Choose a prime $\mathfrak P$ with Frobenius
+$\tau$, so $\beta\equiv\alpha^p\bmod\mathfrak P$. The norm-one condition
+gives $m=m_p\mid p^2+p+1$. In particular evaluation at $p$ defines a
+surjection
+\[
+  \Z[\omega]\longrightarrow\Z/m\Z,\qquad \omega\mapsto p,
+  \quad \omega^2+\omega+1=0 .
+\]
+The kernel has index $m$. The Eisenstein integers are Euclidean, so
+the kernel has a generator $a+b\omega$, with
+$a^2-ab+b^2=m$ and $\alpha^a\beta^b\equiv1\bmod\mathfrak P$.
+Its two integer coordinates are coprime. Indeed the columns of the
+multiplication matrix are $(a,b)$ and $(-b,a-b)$, so the first Smith
+invariant is $\gcd(a,b)$, while the quotient is cyclic.
+
+Permuting the exponents $(a,b,0)$ and subtracting their minimum
+preserves the norm form $a^2-ab+b^2$ and coprimality of the two exponent
+differences. In the relation this permutes the three conjugate units
+and moves $\mathfrak P$ to another prime over $p$; translation of all
+three exponents has no effect by $\alpha\beta\gamma=1$.
+After sorting we have $a\ge b\ge0$. Inversion, followed by the same
+operation, replaces $(a,b)$ by $(a,a-b)$ if desired. Thus each $p$
+can be assigned to a primitive pair with $a\ge2b\ge0$ and
+$a^2-ab+b^2=m_p$. For
+\[
+ u=\alpha^a\beta^b,\qquad v=\tau u=\alpha^{-b}\beta^{a-b}
+\]
+both $u-1$ and $v-1$ lie in the resulting prime ideal:
+$\tau$ belongs to the decomposition group at either prime over $p$.
+Neither unit is one at a nonzero pair. Consequently for each assigned
+pair the sum of $\log p$ over its primes is bounded by
+\begin{equation}
+  \tfrac13\log\Nm_{L/\mathbb Q}(u-1,v-1)
+       \ \le\ \tfrac13\log\big|\Nm_{L/\mathbb Q}(u-1)\big| .
+  \label{bound}
+\end{equation}
+In the first expression $(u-1,v-1)$ is the integral ideal generated
+by its two entries. Distinct rational primes supply distinct prime
+ideals to this bound.
+
+\paragraph{The elementary constant.}
+The archimedean bound for the principal norm is
+\[
+ \log|\Nm_{L/\mathbb Q}(u-1)|\le 6\log2+(2a-b)\log\alpha .
+\]
+In fact the six embeddings give each of the log absolute values
+$(a-b/2)\log\alpha$, $(b-a/2)\log\alpha$, and
+$-(a+b)\log\alpha/2$ twice; only the first can be positive in the
+chosen sector. Put
+$\mathcal D=\{(a,b)\in\mathbb R^2:a\ge2b\ge0,\ a^2-ab+b^2\le1\}$.
+Changing to $(x,y)=(a-b/2,\sqrt3\,b/2)$ identifies it with a unit
+circular sector of angle $\pi/6$, and gives
+$\int_{\mathcal D}(2a-b)\,da\,db=2/(3\sqrt3)$.
+The sum of this linear weight over integer points in $R\mathcal D$
+is its integral times $R^3$ with error $O(R^2)$ for $R\ge1$:
+boundary unit squares number $O(R)$, and the variation of the weight
+on any unit square is bounded. Möbius inversion removes nonprimitive
+pairs, dividing the main coefficient by $\zeta(2)$ and costing
+$O(R^2\log(2R))$. At $R=\sqrt Y$ equations above prove the explicit
+bound in Theorem~\ref{thm}.
+
+\paragraph{Galois conjugation and the greatest common divisor.}
+Use Proposition 4, equation (2.23), of Corvaja and Zannier \cite{cz},
+with the number field $L$, the archimedean places for $S$, and both
+polynomials equal to $X-1$. For any $\delta>0$, outside finitely many
+points and finitely many translates of proper one-dimensional subtori,
+it gives
+\[
+ \log\Nm_{L/\mathbb Q}(u-1,v-1)
+       \le [L:\mathbb Q]\delta\max(h(u),h(v))
+\]
+for units $u,v$, with the usual absolute logarithmic Weil height $h$.
+The degree factor converts normalized finite-place logarithms to the
+logarithm of the absolute ideal norm.
+
+Each exceptional translate has an equation $u^r v^s=c_0$ with
+$(r,s)\ne(0,0)$. Its intersection with our pairs has at most one
+element: the two exponents on $\alpha,\beta$ in this equation are
+$ra-sb$ and $sa+(r-s)b$. Their linear map has determinant
+$r^2-rs+s^2>0$, and the two generating units are independent.
+A finite exceptional set of points likewise has finite preimage.
+Since $h(u),h(v)\ll |a|+|b|$, the left side is $o(|a|+|b|)$
+uniformly as a pair tends to infinity. There are $O(Y)$ pairs in the
+sector for $m\le Y$ and each has $|a|+|b|\ll\sqrt Y$.
+Summing \eqref{bound}, treating a fixed initial range separately, proves
+the little-$o$ assertion.
+
+For a single inert prime the same argument gives
+$\log p=o(\sqrt{m_p})$ as $p\to\infty$: the assigned pair must leave
+every fixed finite set by \eqref{bound}. The elementary version is
+$3\log p\le6\log 2+2\sqrt{m_p}\log\alpha$.
+
+\paragraph{A bound with just the cubic field.}
+For comparison $m_p\mid p^2+p+1$ implies $9\nmid m_p$ and
+each prime divisor of $m_p$ other than $3$ is $1\bmod 3$.
+For such a divisor $\ell\ne3$, $p\bmod\ell$ has order three,
+and $p^2+p+1$ is either $3\bmod 9$ or coprime to $3$.
+The number of these possible orders through $Y$ is
+$O(Y/\sqrt{\log(2Y)})$. Indeed, put $g(n)=1$ when $n$ has no
+prime divisor $2\bmod3$, zero otherwise. Mertens' estimate in the
+fixed progression $1\bmod3$ gives $\sum_{m\le Y}g(m)/m\ll\sqrt{\log(2Y)}$.
+Using $\log n=\sum_{p^j\mid n}\log p$ and the elementary Chebyshev
+bound gives
+\[
+ \sum_{n\le Y} g(n)\log n
+  \le \sum_{m\le Y}g(m)\sum_{p^j\le Y/m}\log p
+  \ll Y\sqrt{\log(2Y)} .
+\]
+The terms $n>\sqrt Y$ now give the stated count.
+In $\mathbb Q(\alpha)$ we also have
+$p^3\mid|\Nm\Phi_{m_p}(\alpha)|$.
+The logarithm of this norm is $\varphi(m_p)\log\alpha+O(1)$:
+in the cyclotomic product formula the errors are bounded by the
+convergent logarithmic tails at $\alpha^{-1},\beta,\gamma$, all of
+absolute value less than one. Thus even the one-unit calculation
+gives $S(Y)\ll Y^2/\sqrt{\log(2Y)}$, though the two-unit theorem
+is stronger.
+
+\paragraph{The actual prime-product error.}
+Let $C=27/2$, let $a_p$ denote the cubic Artin trace (it is $-1$ at
+irreducible primes), and put
+\[
+   W(y)=\tfrac12\sum_{m\in\{1,2,3,6,8,13\}}
+                 a_m(1-m/y)_+^2\quad(1\le y\le C),\qquad
+   a_1=a_6=a_8=1,\quad a_2=a_3=a_{13}=-1 .
+\]
+Set $W=0$ outside $[1,C]$. The arithmetic product of \cite{fixed} satisfies
+$\log G(N)=2N^2R(N)$, where $R(N)=\sum_p a_p\log p\, W(N/p)$.
+Removing any subset of the irreducible terms with $m_p\le c p^{1/3}$
+changes $R(N)$ by at most $\|W\|_\infty S(cN^{1/3})=o_c(\sqrt N)$,
+uniformly in that subset and in the cutoff. The effective estimate is
+$O(N^{1/2-3\delta/2})$ for the stricter order bound
+$m_p\le p^{1/3-\delta}$ with fixed $0<\delta<1/3$.
+On cubic RH \cite{fixed} gives $R(N)/\sqrt N<-0.0120090$
+eventually, so the order deletion preserves the sign.
+Conversely an eventual upper bound $O(\sqrt N)$ for the remaining
+$R(N)$ yields the same bound for the original, and hence cubic RH.
+The same statements hold on every fixed-power sequence $N=j^d$.
+The primes of order exceeding $cp^{1/3}$ are still present at unbounded
+cutoffs.
+
+There is a numerical one-sided estimate even without the S-unit theorem.
+Let $T_c(N)$ be the contribution of the deleted terms to $R(N)$.
+For any subset as above,
+\[
+ -0.002839\,c^{3/2}+o_c(1)\ \le\ \frac{T_c(N)}{\sqrt N}\
+                         \le\ 0.000571\,c^{3/2}+o_c(1).
+\]
+To see this, define $F_\pm(y)=\max_{1\le z\le y}(\pm W(z))_+$ for
+$y\ge1$. At an order $m\le cN^{1/3}$ the admissible primes obey
+$N/p\le c^3N/m^3$. Abel summation of the elementary bound of
+Theorem~\ref{thm} against $F_\pm(c^3N/m^3)$ bounds the contribution
+in either direction by
+\[
+     K c^{3/2}\sqrt N\, I_\pm+O_c(N^{1/3}\log(2N)),
+ \qquad I_\pm=\int_0^1 F_\pm(t^{-2})\,dt .
+\]
+Here $I_+$ bounds $-T_c$ and $I_-$ bounds $T_c$, since $a_p=-1$.
+The positive lobe peaks at $y=3$ with value $1/6$. The negative lobe
+has largest magnitude $3/44$ at $y=44/5$, by the piecewise polynomials
+in \cite{fixed}. Integration gives
+\begin{align*}
+ I_+&=\frac4{15}(1-1/\sqrt2)+\frac4{45\sqrt3},\\
+ I_-&=\frac{3a}{44}+
+ \int_a^b(-1/2+10t^2-44t^4)\,dt+\int_b^d(2t^2-12t^4)\,dt,\\
+ &\hspace{20mm}a=\sqrt{5/44},\quad b=1/\sqrt8,\quad d=1/\sqrt6 .
+\end{align*}
+Thus even the elementary estimate permits $c=5/2$ while preserving
+a strict eventual negative margin on RH. The earlier Pell unit \cite{pell}
+gives, independently, a small-order error $O(Y^2)$ for torus order at
+most $Y$, and detects the cubic splitting class by the index in that torus.
+
+\paragraph{Completely split primes.}
+For any good prime put $d_p=\operatorname{ord}(x\bmod(p,x^3-x-1))$
+in the unit group of the full cubic algebra. It equals $m_p$ when the
+cubic is irreducible. At a completely split prime it is the least common
+multiple of the three root orders. At any one prime ideal above this $p$,
+the subgroup of $\F_p^\times$ generated by $\alpha,\beta$ contains
+$\gamma=(\alpha\beta)^{-1}$ and has order exactly $d_p$ by cyclicity.
+Consequently the lattice of relations on $\alpha,\beta$ has index $d_p$.
+
+In coordinates $(a-b/2,\sqrt3\,b/2)$ this lattice has covolume
+$\sqrt3\,d_p/2$. Its shortest nonzero vector has squared length at most
+$d_p$. Indeed a shortest vector of length $\ell$ extends to a lattice
+basis; reduce the other vector's parallel projection to at most $\ell/2$
+in modulus. Its length is at least $\ell$, so the perpendicular
+component is at least $\sqrt3\,\ell/2$. This proves the assertion by
+the covolume. Permuting and inverting as before assigns $p$ to the
+same sector $a\ge2b\ge0$ with $a^2-ab+b^2\le d_p$. At a split prime
+we use $p\mid\Nm(u-1)$ and sum over all lattice pairs, without a
+primitivity restriction. The preceding integral thus gives
+\[
+ \sum_{\substack{p\ {\rm completely\ split}\\ d_p\le Y}}\log p
+  \le K_{\rm s}Y^{3/2}+O(Y),\qquad
+  K_{\rm s}=2\log\alpha/(3\sqrt3)<0.108234 .
+\]
+For the six-cofactor product, deleting split terms increases $R(N)$ only
+on the negative lobe of $W$, since $a_p=2$ on this class. The increase
+for any subset with $d_p\le cp^{1/3}$ is at most
+$(2K_{\rm s}I_-c^{3/2}+o_c(1))\sqrt N$ by the same Abel summation.
+In particular $2K_{\rm s}I_-<0.0056314$ and
+$2K_{\rm s}I_-(8/5)^{3/2}<0.01139715$.
+Combining this with the irreducible little-$o$ bound proves that any
+subset of \emph{all} good primes with $d_p\le(8/5)p^{1/3}$ can be
+deleted while retaining an eventual negative margin greater than
+$0.00061$ for $R(N)/\sqrt N$ on RH. The other good primes are
+transpositions and have trace zero. An eventual one-sided square-root
+bound for the remaining sum therefore still detects RH.
+
+\paragraph{The original compact prime bound and its two-prime version.}
+For a fixed bounded compactly supported $g$ the trace sum of \cite{prime} is
+\[
+ B_g(x)=\sum_{p\ne23}\frac{a_p\log p}{\sqrt p}\,g(\log(p/x)).
+\]
+Its support restricts $p\asymp_g x$. Deleting any subset of the irreducible
+terms with $m_p\le cp^{1/3}$ thus costs
+$O_{c,g}(x^{-1/2} S(O_{c,g}(x^{1/3})))=o_{c,g}(1)$ in absolute
+value, uniformly as $x\to\infty$. The original liminf and its
+constant-lower-bound criterion for RH are preserved.
+With the completely split primes of $d_p\le cp^{1/3}$ also removed,
+the difference is $O_{c,g}(1)$, which still preserves the constant-lower-bound
+criterion for each fixed $c$, without identifying the liminf.
+
+For the compact two-prime sum of \cite{two}, write
+\[
+ B_M(x)=\sum_{p,q\ne23}
+ \frac{a_p a_q\log q}{\sqrt{pq}}\,\psi(p/M)g(\log(pq/x)),
+ \qquad Q=x/M ,
+\]
+where $\psi$ is bounded and supported in $[1/2,1]$.
+Then $q\asymp Q$ and $\sum_{M/2\le p\le M}p^{-1/2}\ll\sqrt M/\log M$
+by the prime count. For any order bound $Y$, the absolute contribution
+of pairs with irreducible $q$ and $m_q\le Y$ is therefore
+\[
+ O_{\psi,g}\!\left(\frac{\sqrt M}{\log M}\frac{S(Y)}{\sqrt Q}\right).
+\]
+For $M=D(\log(2X))^k$ with fixed $D>0$, $k>2$, uniformly for
+$X\le x\le X\log X$, this is $o(1)$ on deleting any subset with
+$m_q\le c(q/M)^{1/3}(\log M)^{2/3}$: choose
+$Y\asymp_{c,g}(Q/M)^{1/3}(\log M)^{2/3}$ and use Theorem~\ref{thm}.
+For the fixed smaller exponent $m_q\le q^{1/3-\delta}$ it is
+$O_{\delta,\psi,g}(Q^{-3\delta/2}\sqrt M/\log M)$.
+At the full threshold $cq^{1/3}$ the absolute cofactor factor remains
+and this argument gives only $o(\sqrt M/\log M)$.
+
+\paragraph{A finite calculation.}
+There is no irreducible prime $p\le4{,}096{,}000{,}000{,}000$ with
+$m_p\le(5/2)p^{1/3}$. For $m_p\le10p^{1/3}$ the only examples
+through $p\le64{,}000{,}000{,}000$ are $p=2,3$ with orders $7,13$.
+In the full algebra no prime $p\le15{,}625{,}000{,}000{,}000$
+has $d_p\le(8/5)p^{1/3}$.
+Thus the order deletion does not account for the observed sign changes
+of $G(N)$ at the early integer cutoffs. The theorem does not establish
+that such primes occur at arbitrarily large cutoffs.
+
+For verification let $g_m$ be the integer gcd of the three coefficients
+of the remainder of $x^m-1$ modulo $x^3-x-1$. If $m_p=m$, then
+$p\mid g_m$ but $p\nmid g_{m/q}$ for each prime $q\mid m$.
+Remove from $g_m$ all common prime factors with these $g_{m/q}$ by
+repeated gcd and division. The surviving positive integer $b_m$ must
+be at least $p\ge(m/c)^3$ at a prime with $m_p\le cp^{1/3}$.
+At $m\le40{,}000$ the verifier \cite{check} checks only orders with
+the necessary prime-divisor restriction. For $c=5/2$ no $b_m>1$
+passes the size test; for $c=10$ the only surviving pairs are
+$(m,b_m)=(7,2),(13,3)$. Both primes and their orders are checked
+directly. For the full algebra, omit the prime-divisor restriction on $m$:
+no $b_m>1$ satisfies $512b_m\ge125m^3$. The prime ranges above ensure $cp^{1/3}\le40{,}000$.
+
+\begin{thebibliography}{9}\small
+\bibitem{cz} P. Corvaja and U. Zannier, \emph{A lower bound for the height
+of a rational function at $S$-unit points}, Monatsh. Math. 144 (2005),
+203--224, \href{https://arxiv.org/abs/math/0311030}{arXiv:math/0311030}, Proposition 4.
+\bibitem{fixed} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_fixed_smooth_intervals.tex}{Positive runs of smooth norm counts in every power interval}.
+\bibitem{pell} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_pell_ranks.tex}{Pell orders and the common denominator at discriminant $-23$}.
+\bibitem{check} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_cubic_unit_orders.py}{Exact cubic-order gcd calculation}.
+\bibitem{prime} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_prime_bound.tex}{The compact prime-trace bound}.
+\bibitem{two} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_two_prime.tex}{Two-prime cancellation at discriminant $-23$}.
+\end{thebibliography}
+\end{document}

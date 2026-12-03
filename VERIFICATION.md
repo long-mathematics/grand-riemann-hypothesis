@@ -2,6 +2,14 @@
 
 Latest update, 3 December 2026.
 
+## Cubic orders, finite witnesses and heat repulsion
+
+Run `make cubic-witness-check CUBIC_WORKERS=8` and `make cubic-witness-pdfs`. The order sweep checks all orders through 40,000 by exact gcds. It excludes irreducible primes of order at most 2.5 times the cube root of the prime through 4,096,000,000,000. The heat verifier uses interval arithmetic for the uniform exterior probe and the initial contraction bound. The finite-witness endpoint is proved analytically from the cutoff transform, a zero-count estimate, and a contour around a cluster. [Order proof](papers/level23_cubic_unit_orders.tex) · [Heat verifier](scripts/check_level23_heat_repulsion.py) · [Finite-witness proof](papers/level23_finite_prime_witness.tex)
+
+## Sixteen critical-line certificates and Bessel prime signs
+
+The class theta verifier compares a full-rectangle argument-principle count with disjoint critical-line sign brackets in each field. It reproduces the 77,866 positive-ordinate brackets through height 2,048. The finest required mesh has spacing 1/128 for discriminant −499. The prime-sign verifier encloses both sums on 120 panels in each field for logarithmic centers from 0 to 30. For centers from 30 to exp(2048), it uses the explicit formula with the finite zero certificates and a bound on the entire unchecked tail. [Certificate](output/class_three_zeros.json) · [Zero verifier](scripts/check_class_three_zero_height.py) · [Prime-sign verifier](scripts/check_class_three_prime_signs.py) · [Proof](papers/class_three_prime_signs.tex)
+
 ## Long six-cofactor runs and fixed Bessel prime signs
 
 Run `make sparse-cubic-check` and rebuild the five notes with `make sparse-cubic-pdfs`. The fixed-point prime-product sweep certifies the sign at every real cutoff from 1 through one million using piecewise quadratics, and resolves both crossings above 2. The two-frequency estimate uses the 142 regular differences and two certified zero brackets. The sparse-sample verifier compares its windows with the exact integer smooth-norm run. [Product](scripts/check_level23_six_prime_product.py) · [Peak bound](scripts/check_level23_fixed_smooth_spectrum.py) · [Sample intervals](scripts/check_level23_sparse_samples.py)

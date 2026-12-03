@@ -359,3 +359,23 @@ sparse-cubic-check:
 	uv run scripts/check_level23_fixed_smooth_spectrum.py
 	uv run scripts/check_level23_fixed_bessel_prime.py
 	uv run scripts/check_level23_bessel_initial.py
+
+CUBIC_WITNESS_NOTES := level23_finite_prime_witness level23_cubic_unit_orders class_three_prime_signs level23_heat_repulsion
+CUBIC_WORKERS ?= 2
+.PHONY: cubic-witness-pdfs cubic-witness-check
+cubic-witness-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(CUBIC_WITNESS_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(CUBIC_WITNESS_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(CUBIC_WITNESS_NOTES))) output/
+
+cubic-witness-check:
+	mkdir -p build
+	python3 scripts/check_level23_cubic_unit_orders.py
+	uv run scripts/check_level23_heat_repulsion.py
+	uv run scripts/check_class_three_zero_height.py --workers $(CUBIC_WORKERS) --json build/class_three_zeros.json
+	cmp build/class_three_zeros.json output/class_three_zeros.json
+	uv run scripts/check_class_three_prime_signs.py --workers $(CUBIC_WORKERS)
