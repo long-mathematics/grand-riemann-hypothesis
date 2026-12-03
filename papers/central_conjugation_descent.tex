@@ -28,7 +28,7 @@ pdfauthor={Research working note prepared with ChatGPT}}
 \title{Central conjugation, Brauer descent,\\
 and a prime-trace criterion for the odd dihedral family}
 \author{Research working note prepared with ChatGPT}
-\date{30 November 2026}
+\date{30 November 2026, revised 2 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -40,6 +40,9 @@ apart from the expected pole at~1 and without an advance
 Artin-holomorphy assumption. Possible poles on the
 critical line remain. The odd $S_3$ target is outside this descent, and
 no finite representation retaining it can centralize complex conjugation.
+For the three elliptic ideal classes of discriminant $-23$, we compute
+the local Cartier gain a proposed change of CM type would require
+and show that ordinary reduction rules it out.
 Revisiting our Ramanujan--Petersson trace-comparison discussion, we give a
 short proof that a specified Laguerre prime sum has subexponential
 finite-interval $L^2$ norm exactly when the target half-plane is zero-free.
@@ -220,6 +223,129 @@ symmetric power, permutation representation, or twist. It does not
 exclude an auxiliary CM arithmetic construction with class-sensitive
 labels; that route still needs the divisibility and metric estimates
 identified in~\cite{transfer}.
+
+\subsection{CM types and the three ordinary elliptic curves}
+
+Now take $K=\Q(\sqrt{-23})$. Let $E_i$ be the three complex elliptic
+curves $\C/\mathfrak a_i$ for the ideal classes of $\mathcal O_K$,
+indexed by $i\in\mathbb Z/3\mathbb Z$, with the multiplication action
+of $\mathcal O_K$. Work at primes of good reduction after a common
+finite extension, and omit any fixed finite exceptional set in sums.
+Call a rational prime $p$ active if its Frobenius in $H/\Q$ is a
+three-cycle. It splits in $K$ and either prime above it acts on the
+three classes by a cyclic shift.
+
+We use the unramified normalization of Swaminathan--Axiom. In their
+rank-one, maximal-order CM construction let $g$ permute the local
+embeddings and let $\Phi$ be the set of marked embeddings giving the Lie
+space. If $i\in\Phi$, an \emph{exit} at $r$ means $g^r i\notin\Phi$.
+Its contribution to the raw Cartier gain on that axis is $p^{-r}$,
+with $v_p(p)=1$. A Frobenius orbit of length $f$ contributes $p^f$
+to the length of the connected $p$-kernel precisely when it contains
+a mark. Indeed the corresponding factor has height $f$, and any nonzero
+rational \'etale quotient has dimension at least $f$ over $\Q_p$
+because it is a module over the unramified local field of degree $f$.
+A positive-dimensional Lie part therefore excludes an \'etale quotient.
+This is the orbit computation prior to Schur projections, clipping and
+comparison of determinant bounds. See
+\href{https://github.com/AxiomMath/erh-preprint/blob/529cccf451fbbf53b29e4b93b6ef904cb2327567/sections/inputs.tex\#L1290-L1355}{Section~4.4 of the ERH preprint}
+and its \href{https://github.com/AxiomMath/erh-preprint/blob/529cccf451fbbf53b29e4b93b6ef904cb2327567/sections/inputs.tex\#L2505-L2577}{Proposition~4.10, first-exit coefficient}.
+
+\begin{proposition}
+At an active prime, the product $E_0\times E_1\times E_2$ has
+$p$-rank three and connected $p$-kernel of length $p^3$.
+Every abelian variety geometrically isogenous to this product has the
+same invariants at common places of good reduction. In contrast,
+assigning a nonconstant sign to the three ideal classes while keeping
+the action $g(i,s)=(i+1,s)$ on their six signed sheets gives two
+occupied orbits of length three. The rank-one CM orbit rule would
+require a connected $p$-kernel of length $p^6$.
+\end{proposition}
+\begin{proof}
+Write $\mathcal O_K\otimes\mathbb Z_p=\mathbb Z_p\times\mathbb Z_p$.
+On the $p$-divisible group of each elliptic curve the two factors
+have height one and Lie dimensions one and zero. Thus each $E_i$ is
+ordinary. Their product has connected height three; isogeny of the
+geometric reductions preserves the rational $p$-divisible group and
+hence its \'etale height. This also covers finite descent twists which
+become isomorphic after extension. The abstract signed-sheet action
+has one orbit for each sign, and a nonconstant sign marks at least
+one sheet in both. Their required lengths multiply to $p^6$.
+\end{proof}
+
+One can change the convention for the CM action independently on
+each class. If the change sends $(i,s)$ to $(i,t_i s)$,
+$t_i\in\{1,-1\}$, then the honest action on the new coordinates sends
+$(i,s)$ to $(i+1,t_i t_{i+1}s)$. It carries the mark $(i,t_i)$ to
+$(i+1,t_{i+1})$. Consequently there are no exits at any power of
+an active prime for this change of convention. Taking the inverse
+cyclic shift has the same effect.
+
+The quantitative discrepancy is explicit. With the unchanged cyclic
+action and a nonconstant sign assignment, exactly two of the three
+marks exit at every step $r$ coprime to three, and none at multiples of
+three. The putative total gain over the three marks is
+\[
+ \Gamma_p=2\sum_{\substack{r\ge1\\3\nmid r}}p^{-r}
+           =\frac{2(p+1)}{p^2+p+1}.
+\]
+Hence
+\[
+ \sum_{\substack{p\le Y\\p\ {\rm active}}}\Gamma_p\log p
+                  =\frac23\log Y+O(1).
+\]
+Indeed $\Gamma_p=2/p+O(p^{-2})$ and the prime number theorem for a
+fixed Chebotarev set, applied by partial summation, gives
+$\sum_{p\le Y,\,p\ {\rm active}}(\log p)/p=\tfrac13\log Y+O(1)$.
+The displayed normalization sums all three heavy axes once; averaging
+over the three axes divides it by three. It measures the discrepancy
+for the raw local expression. The determinant bounds of the source
+involve further operations and additional geometric data.
+
+\paragraph{Pairing the two class characters.}
+Let $W=\{(a,b,c)\in\mathbb Z^3:a+b+c=0\}$ and let $\sigma$
+cyclically permute the coordinates. Then $\det(1-\sigma\mid W)=3$.
+At $p>3$ the two Fourier summands become integral direct summands
+after adjoining $\omega=e^{2\pi i/3}$. Their generators
+$(1,\omega,\omega^2)$ and $(1,\omega^2,\omega)$ pair to 3 under
+the bilinear dot product, a $p$-adic unit. Thus this contraction of
+the inverse-character lines supplies no extra power of an active $p>3$.
+
+More generally, let $M(T)$ be a $d$-by-$d$ matrix over
+$\mathbb Z[T]/(T^3-1)$, fixed at the cutoff under consideration.
+At every active prime, either cyclic orientation on $W$ gives the
+same determinant on $W^d$,
+\[
+ D=\det M(\sigma)=\det M(\sigma^2)
+     =N_{\Q(\omega)/\Q}\det M(\omega).
+\]
+This follows by diagonalizing $\sigma$ over $\Q(\omega)$.
+If the sum of absolute coefficients in each row (using representatives
+of degree at most two) is at most $B$, Hadamard's inequality gives
+$|D|\le B^{2d}$. Either the witness vanishes in characteristic zero,
+or all these prime valuations together cost at most
+$\sum_{p\ {\rm active}}v_p(D)\log p\le2d\log B$.
+
+At $p=3$ the group-algebra Fourier projectors contain a factor $1/3$.
+On $W\otimes\mathbb Z_3[\omega]$ the projector onto the
+$\omega$-line is $(\sigma-\bar\omega I)/(\omega-\bar\omega)$.
+The numerator has a unit off-diagonal entry in the basis below,
+so the exact denominator on $W$ is a uniformizer of
+$\mathbb Z_3[\omega]$, of valuation $1/2$. On the integral lattice $W$,
+$1-\sigma$ has Smith invariants $1,3$; in the basis
+$e_1-e_2,e_2-e_3$ its columns are $(1,-1)$ and $(1,2)$.
+Its $j$th power therefore contributes exactly $j\log3$ to the log
+determinant, accounted for by the archimedean equality
+$|(1-\omega)(1-\bar\omega)|^j=3^j$.
+If retained in the raw sum, this prime contributes exactly
+$\Gamma_3\log3=(8/13)\log3$ to the raw sum above.
+These statements allow the scale, the matrix and its rank to vary.
+They concern operations on the class-label lattice. For example,
+allowing the rational prime as a separate input gives a different
+local operator $pI+I+\sigma_p+\sigma_p^2$ on $W$, with determinant
+$p^2$ for a three-cycle and $(p+3)^2$ for the identity.
+Patching such prime-dependent operators into one nonzero global
+determinant with a suitable archimedean bound remains open.
 
 \section{What the Ramanujan--Petersson method contributes}
 

@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in,top=.84in,bottom=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Factorials in a complex cubic field}\rhead{Discriminant $-23$}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\Nm}{\mathrm N}\newcommand{\OO}{\mathcal O}
+\hypersetup{pdftitle={Cubic factorials and the level-23 prime race}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Cubic factorials and the level-23 prime race}\\[6pt]2 December 2026\end{center}
+Let $E=\Q(\alpha)$ with $\alpha^3-\alpha-1=0$, let $K=\Q(\sqrt{-23})$, and write $A=\zeta_E/\zeta$. The ring of integers of $E$ is $\Z[\alpha]$ because the polynomial discriminant is squarefree. For $T=E,K$, denote by $d_T(n)^{-1}\Z$ the set of coefficients of $X^n$ attained by rational polynomials of degree at most $n$ taking $\OO_T$ into itself. It contains $\Z$ and is contained in $(n!)^{-1}\Z$, by restriction to the rational integers and finite differences. Write $\mathfrak f_E(n)$ for the usual Bhargava factorial ideal, the inverse of the leading-coefficient ideal when polynomials with coefficients in $E$ are allowed. At $n=0$ all factorials are one.
+
+\paragraph{Theorem.} For every $n\ge0$ there is an exact identity of positive rationals
+\[
+ \frac{\Nm\mathfrak f_E(n)}{n!}=23^{\delta_n}\frac{d_E(n)^3}{d_K(n)},
+ \qquad \delta_n=v_{23}(n!)\bmod2\in\{0,1\}.                  \tag{1}
+\]
+The integer $d_K(n)/d_E(n)$ is supported only on the primes where $X^3-X-1$ is irreducible. The dyadic ratio
+\[
+ R(n)=\frac{\Nm(\mathfrak f_E(2n)\mathfrak f_E(n)^{-2})}{\binom{2n}{n}}
+\]
+includes all Frobenius powers with their exact traces. Assuming RH for the rational zeta function, RH for $A$ is equivalent to
+\[
+          \log R(n)\ge -O_\eta(n^{1/2+\eta})
+           \quad\text{for every }\eta>0.                          \tag{2}
+\]
+An upper bound with the same exponent also suffices. More generally, if $A$ is zero-free in $\Re s>\theta$ with $1/2\le\theta<1$, then $|\log R(n)|\ll_{\theta,\eta}n^{\theta+\eta}$. This implication uses no hypothesis on $\zeta$. The half-planes stated by \href{https://hexagonmath.org/2610.00216v2}{Hu, Theorem~1.2}, and \href{https://hexagonmath.org/2611.00741v1}{Liu, Theorem~7.33}, give $\theta=7/8$ and $\theta=0.873332637445906$ respectively, rounding the latter outwards. Unconditionally $R(n)$ exceeds $\exp(1.43\sqrt n)$ infinitely often and is below $\exp(-1.43\sqrt n)$ infinitely often.
+
+\section*{Local characteristic ideals}
+Put $w_q(n)=\sum_{j\ge1}\lfloor n/q^j\rfloor$. In a local field with residue field of order $q$ and normalized integer valuation, the unrestricted characteristic ideal in degree $n$ has valuation $-w_q(n)$. Indeed write $0,1,\ldots,n$ in base $q$ and map each digit to a residue representative, replacing each power of $q$ by the corresponding power of a uniformizer. The product of differences of the last point from the preceding points has valuation $w_q(n)$ by counting congruences at each digit length. The product of $X$ minus those preceding points has valuation at least $w_q(n)$ at every integral input, since every residue class modulo the $j$th power contains at least $\lfloor n/q^j\rfloor$ preceding points. The normalized products form a basis for integer-valued polynomials by successive interpolation. See \href{https://www.sciencedirect.com/science/article/pii/S0022314X9892220X}{Bhargava's factorial and fixed-divisor theory}.
+
+For an unramified local field with $q=p^f$, rational $p$-adic polynomials attain the same leading valuation. The operator $B(X)=(X^q-X)/p$ preserves the local integers. The $j$th iterate has degree $q^j$ and leading valuation $-(q^j-1)/(q-1)$. Multiplying the iterates with multiplicities given by the base-$q$ digits of $n$ gives degree $n$ and leading valuation $-w_q(n)$.
+
+\newpage
+For good $p$ let $b$ be the order of Frobenius in the cubic splitting field and $a$ its order in $\mathrm{Gal}(K/\Q)$. The completions of $E$ at $p$ are unramified of degrees $(1,1,1)$, $(1,2)$ or $(3)$. In each case the unramified degree-$b$ completion contains copies of all the others, so a rational polynomial can be tested on its integers alone. The corresponding degree for $K$ is $a$. This gives
+\[
+       v_p(d_E(n))=w_{p^b}(n),\qquad v_p(d_K(n))=w_{p^a}(n).
+\]
+A locally optimal rational $p$-adic polynomial can be approximated coefficientwise modulo $\Z_p$ by one in $\Z[1/p][X]$. Its values remain locally integral, it is integral at every other rational prime, and a negative leading valuation is preserved. When the optimal valuation is zero take $X^n$. The same local characterization for the unrestricted factorial follows by approximation in $E$ with denominators allowed only at the chosen prime ideal.
+
+At $p=23$ we have $E\otimes\Q_{23}=\Q_{23}\times K_{23}$. Modulo $23$ the cubic has a simple and a double root. Hensel lifting splits off the linear factor and the remaining quadratic discriminant has the same square class as $-23$, by the discriminant product formula. Both fields thus impose the same rational test on the ramified quadratic integers. Put $w=w_{23}(n)$. The unrestricted leading valuation there is at least $-w$, so the rational valuation is at least $-\lfloor w/2\rfloor$. To attain it, multiply a locally optimal polynomial by an integral scalar so its leading coefficient is exactly $23^{-\lfloor w/2\rfloor}$. Average it with its Galois conjugate. Both preserve local integrality and $2$ is a unit. The average is rational $23$-adic with the same leading coefficient. Both rational exponents therefore equal $\lfloor w/2\rfloor$.
+
+\paragraph{Proof of (1).} At $p$ the absolute norm of the full factorial has exponent $\sum_i f_iw_{p^{f_i}}(n)$ for residue degrees $f_i$. At every good prime inspection of the three cycle types gives
+\[
+        \sum_i f_i\mathbf1_{f_i\mid k}-1
+       =3\mathbf1_{b\mid k}-\mathbf1_{a\mid k}
+       =\mathrm{tr}\,\rho(\mathrm{Frob}_p^k),
+\]
+with $\rho$ the standard two-dimensional representation. Summing against $\lfloor n/p^k\rfloor$ proves (1) locally. At $23$ both residue degrees are one, so the full norm exponent is $2w$. Removing the ordinary factorial leaves $w=2\lfloor w/2\rfloor+\delta_n$. At good primes $a\mid b$ and $a=b$ except at three-cycles. This proves the asserted support of $d_K/d_E$.
+
+\paragraph{Separating the prime products.}
+Put $B_T(p)=d_T(p)/d_T(p-1)$. At a good rational prime $p$ we have $B_E(p)=p$ exactly at complete splitting and $1$ otherwise. Likewise $B_K(p)/B_E(p)$ is $p$ exactly at three-cycles and $1$ otherwise. All other rational primes contribute no jump at degree $p$, by the floors above. For any finitely supported nonnegative integral weights $e_p$ at good primes, including those of the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_sparse_prime_race.tex}{sparse prime race}, we obtain
+\[
+ \frac{\prod_{\rm irreducible}p^{e_p}}{\prod_{\rm split}p^{2e_p}}
+         =\frac{\prod_p B_K(p)^{e_p}}{\prod_p B_E(p)^{3e_p}}.           \tag{3}
+\]
+The jump is the order of the cyclic group $d_T(p)^{-1}\Z/d_T(p-1)^{-1}\Z$. Take the direct sums with multiplicities $e_p$. A split prime with $e_p>0$ gives an elementary abelian $p$-group of rank $e_p$ in both fields. Three copies of the cubic group cannot inject additively into the quadratic one, since the $p$-ranks would be $3e_p$ and $e_p$. Equation (3) asks for an absolute size comparison across primes.
+
+\newpage
+\section*{The dyadic norm and its Mellin transform}
+Let $\lambda(p^k)=\mathrm{tr}\,\rho(\mathrm{Frob}_p^k)\log p$ at good primes and $\lambda(23^k)=\log23$ on the inertia invariants. With $h(u)=\lfloor2u\rfloor-2\lfloor u\rfloor$ put $S(x)=\sum_{p,k\ge1}\lambda(p^k)h(x/p^k)$. The local calculation for the full norm gives $S(n)=\log R(n)$ exactly, including at $23$. Equivalently, the correction to the dyadic comparison of rational leading denominators is $23^{\delta_{2n}-2\delta_n}$. The ordinary and number-field binomial factorials in $R(n)$ are integral, by nonnegativity of the carry at every prime power.
+
+For $\Re s>1$ absolute summation gives
+\[
+ \int_0^\infty S(x)x^{-s-1}\,dx
+     =H(s)\left(-\frac{A'}{A}\right)(s),\qquad
+ H(s)=\frac{(2^s-2)\zeta(s)}s .
+\]
+Rescaling to $S(x/2)$ gives the multiplier $(1-2^{1-s})\zeta(s)/s$. For $n\le x<n+1$ the only possible extra jump is at $n+1/2$, of size at most $2\sum_{p^k\mid2n+1}\log p=2\log(2n+1)$. Thus the integer and real versions of (2) are equivalent. The Mellin integral of the strictly positive function $\eta(iy)\eta(23iy)$ gives $A(s)>0$ for real $s>0$, and $H$ is regular at $1$.
+
+Suppose either one-sided bound holds. For $0<\eta<1/2$ add $Cx^{1/2+\eta}$ on $x\ge1$ to $S(x)$ or $-S(x)$ so that the result is nonnegative there, increasing $C$ on an initial compact interval if necessary. Landau's theorem forces the abscissa of convergence of its Mellin transform to be at most $1/2+\eta$, since the continuation has no singularity farther right on the real axis. Removing $0<x<1$ changes the original transform by an entire function because $S$ vanishes below $1/2$. Under rational RH the multiplier is nonzero in $1/2<\Re s<1$. Taking $\eta$ arbitrarily small excludes zeros of $A$ in that open half-strip. The functional equation gives RH for $A$.
+
+Suppose $A$ is zero-free in $\Re s>\theta$, where $1/2\le\theta<1$. Fix $\sigma=\theta+\delta<1$ with $\delta>0$. The coefficients of $\zeta(-A'/A)$ are $b_m=\sum_{p^k\mid m}\lambda(p^k)$, with $|b_m|\le2\log m$. On $\sigma\le\Re s\le2$ the local zero expansion for the fixed $L$-function gives $A'/A(s)\ll_\delta\log(2+|\Im s|)$, since each nearby zero has horizontal distance at least $\delta$. Apply truncated Perron at a half-integer $x\ge5/2$ and height $T=x^2$, starting at $1+1/\log x$. The coefficient bound and the distance to integers give truncation error $O(x\log^3(2x)/T)$. Shift left to $\sigma$. The classical mean square $\int_V^{2V}|\zeta(\sigma+it)|^2dt\ll_\sigma V$ ($V\ge2$) and Cauchy--Schwarz bound each dyadic block of the new vertical integral by $O_{\delta,\sigma}(x^\sigma\log(2V))$. The sum is $O_{\delta,\sigma}(x^\sigma\log^2 T)$. Convexity for $\zeta$ bounds the horizontal integrals by $O_{\delta,\epsilon}(xT^{-1+(1-\sigma)/2+\epsilon}\log T)$. The pole at $1$ contributes $-(A'/A)(1)x$. Taking $x=n+1/2$ gives the linear term in $\sum_{m\le n}b_m$ with error $O_{\theta,\eta}(n^{\theta+\eta})$ for every $\eta>0$. It cancels in the dyadic difference. In particular RH for $A$ alone implies both square-root-scale bounds.
+
+\paragraph{Exact finite check.}
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_cubic_factorials.py}{integer checker} counts roots of the cubic modulo each prime and accumulates the jumps of the full norm and both rational factorials. It verifies (1) through degree $10000$. Of the $5000$ dyadic ratios $R(1),\ldots,R(5000)$, exactly $2062$ exceed one and $2938$ are below one. For example $R(1)=1/2$, $R(2)=1/6$, $R(4)=4$, $R(12)=46/13$, and $R(23)=25/958334$.
+
+In fact $R(n)\ne1$ for every sufficiently large $n$. The prime number theorem in the fixed class $1\bmod23$ supplies $n<p\le2n$ there. This prime splits in $K$, so the cubic trace is $2$ or $-1$. Since $p^2>2n$, that trace is exactly $v_p(R(n))$.
+
+\newpage
+\section*{Unconditional fluctuations of the factorial ratio}
+The argument in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_index_bound.tex}{index-bound calculation, section on oscillations forced by a critical zero}, applies directly to our full $S(x)$. It gives
+\[
+ \limsup_{n\to\infty}\frac{\log R(n)}{\sqrt n}>1.43,
+ \qquad \liminf_{n\to\infty}\frac{\log R(n)}{\sqrt n}<-1.43.
+\]
+The positive shift in the index-bound paper belongs to its first-power approximation to $-S$. For $S$ itself the Mellin transform is regular at the real point $1/2$ and no shift occurs.
+
+Indeed suppose $S(x)\le C\sqrt x$ eventually and take the nonnegative tail $C\sqrt x-S(x)$. By real-axis regularity and Landau's theorem its Mellin integral converges for $\Re s>1/2$. At $1/2$ the continued transform has residue $C$. At $1/2+i\gamma$ for a zero of multiplicity $m_\gamma$ its residue has modulus $m_\gamma|H(1/2+i\gamma)|$. All regular frequencies contribute zero after multiplication by $\sigma-1/2$ and passage to the boundary. For a lower bound on $S$ use $C\sqrt x+S(x)$ instead.
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_critical_zero.py}{Arb certificate} encloses zeros at $\gamma_1=5.1156833\ldots$ and $\gamma_2=7.1592622\ldots$. For $|j|,|k|\le4$ all combinations $j\gamma_1+k\gamma_2$ apart from the origin and the four designated fundamental modes are nonzero and give regular points of the transform. Integrate the squared modulus of a trigonometric polynomial in the $25$ frequencies $a\gamma_1+b\gamma_2$, $0\le a,b\le4$, against the nonnegative tail with Mellin weight, using the variable $\log x$ in the polynomial. The resulting matrix is positive semidefinite. Multiply by $\sigma-1/2$ and take $\sigma\downarrow1/2$. The diagonal tends to $C$ and only nearest horizontal and vertical neighbors give nonzero off-diagonal entries. Removing the two residue phases by diagonal unitary changes gives
+\[
+ C I+r_1(T\otimes I)+r_2(I\otimes T),\qquad
+ r_i=m_{\gamma_i}|H(1/2+i\gamma_i)|,
+\]
+where $T$ is the path adjacency matrix on five vertices. Its smallest eigenvalue gives $C\ge\sqrt3(r_1+r_2)>1.43$ by the certificate. A finite initial interval makes no change to the residues. This proves both fluctuation statements using the integer interpolation bound above. A one-sided estimate $o(\sqrt n)$ for $\log R(n)$ is therefore impossible.
+
+\section*{Size of the reduced numerator and denominator}
+Write $R(n)=U_n/V_n$ in lowest terms. Then
+\[
+             \log U_n\sim\log V_n\sim\tfrac23(\log2)n .
+\]
+In fact, with $\mathfrak B_T(n)=\mathfrak f_T(2n)\mathfrak f_T(n)^{-2}$ for the usual factorial of $T$, we have $\Nm\mathfrak B_K(n)=U_n V_n^2 D_n^3$ with $D_n$ a positive integer and $\log D_n\ll n^{1/3}$.
+
+To see this write $C_j(p)=\sum_{k\ge1}h(n/p^{jk})$. At a split prime, transposition, or $23$, the valuation of $R(n)$ is respectively $2C_1$, $2C_2$, or $C_1$. The same holds for $\Nm\mathfrak B_K(n)$, including at the ramified prime by its residue degree one. At a three-cycle the valuations are $3C_3-C_1$ and $2C_1$. After subtracting $v_p(U_n V_n^2)$ the difference is $3\min(2C_3,C_1-C_3)\ge0$. Hence $D_n$ exists and $\log D_n\le2\sum_{p^k\le(2n)^{1/3}}\log p\ll n^{1/3}$ by Chebyshev.
+
+For every fixed number field $T$ the prime ideal theorem gives
+\[
+ \log\Nm\mathfrak B_T(n)=\sum_{\mathfrak p,k\ge1}\log\Nm\mathfrak p\,h(n/\Nm\mathfrak p^k)\sim 2n\log2.
+\] Indeed, for $\Nm\mathfrak p^k\ge n/M$ there are finitely many carry intervals for each fixed $M$. On each the weighted mass differs from the corresponding rational mass by $o_M(n)$. The remaining terms total $O_T(n/M)$ in either field. Take $M\to\infty$ and use $\log\binom{2n}{n}\sim 2n\log2$ over $\Q$. Applying this first to $E$ gives $\log(U_n/V_n)=o(n)$, and applying it to $K$ gives $\log(U_n V_n^2)\sim2n\log2$. Solving these two relations proves the assertion.
+
+\end{document}

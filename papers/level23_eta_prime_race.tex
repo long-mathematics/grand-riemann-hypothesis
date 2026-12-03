@@ -1,0 +1,341 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{The cubic class character of discriminant $-23$}
+\rhead{An eta-weighted prime race}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\one}{\mathbf1}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries An eta-weighted prime race at discriminant $-23$}\\[6pt]2 December 2026\end{center}
+Let $A(s)=\sum a_n n^{-s}$ be the $L$-function of a nontrivial cubic ideal
+class character of $\mathbb Q(\sqrt{-23})$.
+At $p\ne23$, $a_p$ is the number of roots of $T^3-T-1$ modulo $p$ less one.
+The eta product for $A$ gives a strict inequality for a sum over all prime
+powers and all ideal cofactors at every positive scale. A positive average
+of the race between irreducible and completely split primes has an asymptotic
+expansion. The squares and cubes give positive terms and the sixth powers
+give a negative term. The expansion uses no Riemann hypothesis.
+The eventual sign of the original $5:3$ race remains open.
+
+\section{An exact sign for the cofactor convolution}
+Put $C=\sqrt{23}/(2\pi)$, $b=1/C$, and
+\[
+ \theta(t)=\sum_{n\ge1}a_n e^{-nt}
+ =e^{-t}P(t),\qquad P(t)=\prod_{j\ge1}(1-e^{-jt})(1-e^{-23jt}).
+\]
+This is $\eta(z)\eta(23z)$ at $z=it/(2\pi)$.
+The two ideal-class theta series giving this identity and the prime
+splitting law are described by
+\href{https://www.math.mcgill.ca/goren/SeminarOnCohomology/Serre.pdf}{Serre, \S5.3}.
+The eta transformation gives $\theta(t)=(b/t)\theta(b^2/t)$.
+In particular $P$ increases strictly from zero to one.
+
+Write $D_A=-A'/A=\sum\Lambda_A(q)q^{-s}$, including all powers of $23$.
+For every $t>0$, the following identity gives a positive quantity:
+\begin{align}
+ B(t)&=-\sum_{m,q\ge1}a_m\Lambda_A(q)e^{-tmq}
+      =-\sum_{n\ge1}a_n\log n\,e^{-nt}\notag\\
+     &=e^{-t}\int_0^\infty e^{-v}\frac{P(t+v)-P(t)}v\,dv,
+       \qquad 0<B(t)\le36e^{-t}.                              \label{eq:B}
+\end{align}
+Indeed $a*\Lambda_A$ has coefficients $a_n\log n$. Apply
+$\log n=\int_0^\infty(e^{-v}-e^{-nv})\,dv/v$ and interchange by
+$\sum |a_n|\log n\,e^{-nt}<\infty$. To check the constant, on $t\ge1$
+logarithmic differentiation gives
+$P'(t)\le24\sum_{j\ge1}j e^{-j}/(1-e^{-1})<36$.
+For $0<t\le1$, put $u=b^2/t>1$.
+The coefficient bound $|a_n|\le d(n)\le n$ yields
+$|\theta'(u)|\le6e^{-u}$. Differentiate $P(t)=e^t(b/t)\theta(u)$,
+drop the nonpositive term, and use $u^3e^{-u}\le(3/e)^3$. This gives
+$P'(t)\le1+162/(e^2 b^3)<36$.
+Dominated convergence and the Mellin identity for $A$ now give
+\[
+ B(0+)=\int_0^\infty\theta(v)\,dv/v=A'(0)>0.
+\]
+Indeed $\int\theta(v)v^{s-1}dv=\Gamma(s)A(s)$ and $A$ has a simple zero
+at zero by this integral and the residue of $\Gamma$.
+
+The cofactor sum at each fixed $q$ also has an exact sign:
+$\sum_{m\ge2}a_m e^{-tmq}=-e^{-tq}(1-P(tq))<0$.
+A sharp cofactor cutoff can reverse it. At $tq\to0$ the sum through
+$m=27$ tends to $1$. The nonzero coefficients in $[2,27]$ are $-1$ at
+$2,3,13,16,24$ and $1$ at $6,8,23,25,26,27$, by multiplying the eta
+product through degree $27$.
+
+
+\newpage
+\section{A sign for each short cofactor marginal}
+Use the taper $W$ from the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_signed_cofactors.tex}{compact cofactor identity}.
+It takes values in $[0,1]$, equals one on $[0,1]$, vanishes on $[e,\infty)$,
+and is Gevrey of order $s_0=1+\varepsilon/2>1$. Set $\alpha=1/(2s_0)$.
+Uniformly for $M\ge4$ and $u>0$,
+\[
+ \sum_{m\ge2}a_m W(m/M)e^{-um}
+ =-e^{-u}(1-P(u))+O_W\big(e^{-2u-c M^\alpha}\big).               \tag{M}
+\]
+As $1-P(u)\ge e^{-u}$, the left side is at most $-e^{-2u}/2$ for every
+$u>0$ once $M$ is large enough. In particular, the sign holds at
+every prime power $q$, with $u=q/X$. It persists for any positive
+mixture of exponentials for which the sums converge.
+
+To prove (M), write $a=uM$. If $a\ge M^\alpha$, the omitted absolute
+sum divided by $e^{-2u}$ is at most
+\[
+ \sum_{m>M}m e^{-u(m-2)}
+ \ll (M+1)(1+1/u)^2 e^{-u(M-2)}\ll e^{-cM^\alpha}.
+\]
+If $a<M^\alpha$ then $u<M^{\alpha-1}$ and
+$\theta(u)\ll u^{-1}e^{-b^2/u}\ll e^{-c M^{1-\alpha}}$ by Fricke.
+It remains to bound $\sum_{m\ge1}a_m W(m/M)e^{-um}$.
+This is half the difference of the two lattice sums for
+$Q_0(x,y)=x^2+xy+6y^2$ and $Q_1(x,y)=2x^2+xy+3y^2$.
+For either form $Q$, scale the lattice by $M^{-1/2}$ and put
+$f_Q(z)=W(Q(z))$. The compactly supported function $f_Q$ has derivatives
+of order $j$ bounded by $C_1^{j+1}(j!)^{s_0}$, by composition with the
+quadratic polynomial on its support. Integration by parts and optimization
+in $j$ give $|\widehat f_Q(\xi)|\ll e^{-c|\xi|^{1/s_0}}$.
+
+The Fourier transform of $f_Q(z)e^{-aQ(z)}$ is the convolution of
+$\widehat f_Q$ with a centered Gaussian probability density of width
+$\asymp\sqrt a$. Split at Gaussian displacements of length $|\xi|/2$.
+The first part uses the bound on $\widehat f_Q$ and the second uses its
+supremum and the Gaussian tail. Hence the transform is
+\[
+ \ll e^{-c|\xi|^{1/s_0}}+e^{-c|\xi|^2/a}.
+\]
+The integrals at frequency zero for the two forms agree by their equal
+determinants. Poisson summation over the nonzero dual frequencies
+$\xi=\sqrt M\,k$, $k\in\mathbb Z^2\setminus\{0\}$, now costs
+$O(M e^{-cM^\alpha}+M e^{-c M/a})=O(e^{-c'M^\alpha})$.
+Here $M/a\ge M^{1-\alpha}$ and $\alpha<1/2$. Since $u<1$, the
+factor $e^{-2u}$ costs a bounded constant. This proves (M).
+
+For $0\le\beta\le1$ and all sufficiently large $M$ one also has
+\[
+ \sum_{m\ge2}m^\beta a_m W(m/M)e^{-um}\le-2^{\beta-2}e^{-2u}.
+\]
+For $\beta=1$ the full sum is $-e^{-u}(1-P(u)+P'(u))\le-e^{-2u}$.
+The cutoff error has the same bound as in (M) after reducing $c$.
+In the large-$a$ tail use $m^2$ in place of $m$; in the small-$a$
+estimate insert $M Q$ in $f_Q$ and use the differentiated Fricke identity
+for $\theta'(u)$. The polynomial factors are absorbed by the exponential,
+and the equal-determinant cancellation still holds. Thus the truncated sum
+for $\beta=1$ is at most $-e^{-2u}/2$. For $\beta<1$ integrate this bound
+at $u+v$ against $v^{-\beta}\,dv/\Gamma(1-\beta)$, obtaining the claim.
+This includes the windows $z^\beta e^{-tz}$ with an interior maximum
+when $0<\beta\le1$ and $t>0$.
+
+For any fixed $N>0$ choose $M=D(\log(2X))^{2+\varepsilon}$ with
+sufficiently large fixed $D$. Including the $m=1$ term in (M) gives
+the following pointwise estimate for the exponential window:
+\[
+ X^{-1/2}\sum_{m,q}a_mW(m/M)\Lambda_A(q)e^{-mq/X}
+ =-X^{-1/2}B(1/X)+O_{N,W}(X^{-N}).
+\]
+Indeed the summed absolute error is $\ll X^{1/2}e^{-cM^\alpha}$ by
+Chebyshev. The main term is asymptotic to $-A'(0)/\sqrt X$.
+The individual signed prime-power multipliers $\Lambda_A(q)$ take both
+signs. Furthermore the compact window of the original statistic is
+positive on an interval and zero outside it, so it cannot itself be
+a positive mixture of real exponentials on the positive half-line.
+
+\newpage
+\section{The original companions under a positive average}
+Define $\Xi_A(s)=C^s\Gamma(s)A(s)$ and the probability density
+\[
+ h(v)=\frac{e^{v/2}\theta(e^v/C)}{\Xi_A(1/2)},\qquad
+ \int_{\R}h(v)e^{zv}\,dv=\frac{\Xi_A(1/2+z)}{\Xi_A(1/2)}.
+\]
+It is positive, even, and $\Xi_A(1/2)h(v)\le\exp(|v|/2-e^{|v|}/C)$.
+For a nonnegative compactly supported continuous $g$ of mass one let
+$S_g(y)=\sum_q\Lambda_A(q)q^{-1/2}g(\log(q/y))$. Substitution
+$w=\log(q/X)-v$ and \eqref{eq:B} give the all-scale upper and lower bounds
+\begin{align}
+ 0< -\int h(v) S_g(Xe^v)\,dv
+ &=\frac1{\sqrt X\,\Xi_A(1/2)}
+    \int g(w)e^{-w/2} B\big(1/(CXe^w)\big)\,dw\notag\\
+ &\le \frac{36\widehat g(-1/2)}{\sqrt X\,\Xi_A(1/2)},\qquad
+ \widehat g(z)=\int g(w)e^{zw}\,dw.                              \label{eq:S}
+\end{align}
+All exchanges are absolutely convergent by exponential decay.
+The same integral is asymptotic to
+$A'(0)\widehat g(-1/2)/(\sqrt X\,\Xi_A(1/2))$.
+
+For the compact window in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_signed_cofactors.tex}{signed cofactor identity (C)},
+let $U(y)$ be its actual signed sum over $2\le m\le eY(y)$.
+Its transfer gives $U(y)=-S_g(y)+O(y^{-2})$ for $y$ sufficiently large
+with the taper constant chosen for that accuracy.
+For any fixed $D>C$, put $V=\log(D\log X)$. Then
+\[
+ \int_{-V}^{V}h(v)U(Xe^v)\,dv
+ \sim\frac{A'(0)\widehat g(-1/2)}{\sqrt X\,\Xi_A(1/2)}.             \tag{C}
+\]
+Here $Y(y)$ and the cutoff inside each summand are evaluated at the
+original shifted scale. Indeed Chebyshev and $|\Lambda_A|\le2\Lambda$
+give $|S_g(y)|\le K_g\sqrt y$ globally. More generally, every statistic
+with $|F(y)|\le K\sqrt y$ satisfies
+\[
+ \int_{|v|>V}h(v)|F(Xe^v)|\,dv
+ \le \frac{2CK\sqrt X}{\Xi_A(1/2)}\exp(-e^V/C),\qquad V\ge0,       \tag{T}
+\]
+by substituting $z=e^{|v|}$. This is $o(X^{-1/2})$ here. The integrated
+cutoff error is $O(X^{-2}(D\log X)^2)$.
+
+Fix $r>1$. Put $w_r(u)=r-1$ for $u\le0$,
+$w_r(u)=r e^{-u}-1$ for $0<u<\log r$, and $w_r(u)=0$ thereafter.
+The prime race and its completion are
+\[
+ J_r(X)=-\sum_{p\ne23}a_p\log p\,w_r(\log(p/X)),\qquad
+ J^{\rm all}_r(X)=-\sum_q\Lambda_A(q)w_r(\log(q/X)).
+\]
+Use $g(u)=e^{u/2}w_r(u)$ in the identity in \eqref{eq:S}.
+It applies by truncation and dominated convergence: at $u\to-\infty$ the
+arithmetic exponential at $t=1/(CXe^u)$ gives integrable decay even
+for the absolute series. Consequently for every $X>0$
+\[
+ 0<\int h(v)\frac{J^{\rm all}_r(Xe^v)}{\sqrt{Xe^v}}\,dv
+ =\frac{\int w_r(u)B(1/(CXe^u))\,du}{\sqrt X\,\Xi_A(1/2)}
+ \ll_r\frac{1+\log^+X}{\sqrt X}.
+\]
+The upper bound follows by splitting the integral at $u=-\log(CX)$
+and using \eqref{eq:B}. Positive normalized prime-only bias at large
+$X$ therefore comes from removing prime powers and the ramified prime.
+
+\newpage
+\section{The square bias and the higher Frobenius powers}
+The individual race has a different analytic obstruction. Write
+$R_r(X)=J_r(X)/\sqrt X$. The
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_sparse_prime_race.tex}{two-interval explicit formula} gives
+\[
+ R_r(X)=2(r-\sqrt r)+
+ \sum_{\rho}\frac{(r-r^\rho)X^{\rho-1/2}}{\rho(1-\rho)}
+ +O_{r,\delta}(X^{-1/16+\delta}).
+\]
+The sum is over the nontrivial zeros of $A$ with multiplicity and
+$\sum_\rho |\rho(1-\rho)|^{-1}<\infty$. Their contributions integrate
+to zero against $h$ by its displayed transform. To justify this for all
+shifts, the formula has the stated error for $Xe^v\ge2$; for
+$Xe^v<2$ the elementary bound on $R_r$ and the zero series give
+$O_r((Xe^v)^{-1/2}+1)$. The latter region contributes less than
+any inverse power of $X$, by the double-exponential majorant for $h$.
+Integrating the first region uses a fixed exponential moment of $h$.
+Thus, in the zero-free strip established in the cited calculation,
+\[
+ \int h(v) R_r(Xe^v)\,dv
+ =2(r-\sqrt r)+O_{r,\delta}(X^{-1/16+\delta}).
+\]
+In particular for each $D>C/2$ some $y\in[X/(D\log X),DX\log X]$
+has $R_r(y)\ge2(r-\sqrt r)-o(1)$ as $X\to\infty$. Apply (T) using
+$|R_r(y)|\ll_r\sqrt y$ and the unit mass of $h$.
+
+A different positive density isolates successively smaller prime-power
+terms without any critical-strip estimate. Let $\epsilon=(\frac{-23}{\cdot})$,
+$L=L(\cdot,\epsilon)$,
+\[
+ \xi_0(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad
+ \Xi_\epsilon(s)=(23/\pi)^{(s+1)/2}\Gamma((s+1)/2)L(s).
+\]
+Fix $K\ge2$ and put
+\[
+ H_K(s-1/2)=\prod_{k=1}^K
+ \frac{\Xi_A(ks)\xi_0(ks)\Xi_\epsilon(ks)}
+      {\Xi_A(k/2)\xi_0(k/2)\Xi_\epsilon(k/2)}.
+\]
+There is a positive probability density $h_K$ with bilateral transform
+$H_K$. For $\xi_0(1/2+z)$ the density before normalization is the even
+Riemann theta kernel. On $v\ge0$ it is proportional to
+\[
+ \sum_{n\ge1} (2\pi n^2 e^{2v}-3)\pi n^2e^{5v/2}
+                         \exp(-\pi n^2 e^{2v})>0 .
+\]
+This follows by applying $\partial_v^2-1/4$ to
+$e^{v/2}\sum_{n\ge1}e^{-\pi n^2 e^{2v}}$ and using the theta
+transformation (the elementary terms $e^{\pm v/2}$ disappear).
+For the quadratic character put $d=\pi/23$. Its kernel is proportional to
+$e^{3v/2}\sum_{n\ge1}n\epsilon(n)\exp(-d n^2 e^{2v})$.
+Its Mellin transform gives the stated completion. Quadratic Poisson
+summation with the odd quadratic Gauss sum $i\sqrt{23}$ gives evenness.
+At $v\ge0$ the signs for $1\le n\le4$ are positive. Relative to the
+$n=1$ term, the absolute tail from $5$ is at most
+$e^{-24\pi/23}\sum_{j\ge0}(5+j)e^{-11\pi j/23}<1$.
+All three central kernels $\phi$ decay doubly exponentially.
+To replace $s$ by $ks$ take $k^{-1}e^{(k-1)v/(2k)}\phi(v/k)$.
+Convolution and normalization give $h_K$ and all its exponential moments.
+
+\newpage
+\section{An unconditional expansion}
+For $1/(K+1)<\sigma<1/2$ with $1/\sigma$ nonintegral, define
+$m_k=\one_{2\mid k}+\one_{3\mid k}$. Then
+\begin{align}
+ \int h_K(v)R_r(Xe^v)\,dv
+ &=\sum_{2\le k<1/\sigma} c_{k,r}X^{1/k-1/2}
+       + O_{r,K,\sigma}(X^{\sigma-1/2}),                          \label{eq:main}\\
+ c_{k,r}&=-\mu(k)m_k\frac{k}{k-1}(r-r^{1/k})H_K(1/k-1/2).\notag
+\end{align}
+For example, choose $K=6$ and $1/7<\sigma<1/6$. The three terms are
+\begin{align*}
+ 2(r-\sqrt r)
+ &+\tfrac32(r-r^{1/3})H_6(-1/6)X^{-1/6}\\
+ &-\tfrac{12}{5}(r-r^{1/6})H_6(-1/3)X^{-1/3}.
+\end{align*}
+Every real value of $H_K$ is positive. The constants are explicit
+positive-kernel integrals; the density changes when $K$ changes.
+
+To prove \eqref{eq:main}, let $g_p$ be Frobenius in $S_3$ and let
+$\tau$ be its standard character. Define $F_k$ by the virtual character
+$g\mapsto\tau(g^k)$. The character table gives the following factors:
+\[
+\begin{array}{c|cccc}
+ \gcd(k,6)&1&2&3&6\\ \hline
+ F_k&A&\zeta A/L&\zeta L&\zeta^2
+\end{array}
+\]
+In each factor omit the Euler factor at $23$, denoting the result by
+$F_k^{(23)}$. Its logarithmic derivative at $ks$ contains for $p^j$
+the trace $\tau(g_p^{kj})\log p$. Thus, for $\Re s>1$,
+\[
+ D_P(s)=\sum_{p\ne23}a_p\log p\,p^{-s}
+          =\sum_{k\ge1}\mu(k)D_{F_k^{(23)}}(ks),
+ \qquad D_F=-F'/F.
+\]
+Indeed the multiplier at exponent $n$ is $\sum_{k\mid n}\mu(k)$.
+The tail $k>K$ is normally convergent for $\Re s>1/(K+1)$, since the
+traces have modulus at most two and the terms are $O_\sigma(2^{-k\sigma})$
+for large $k$ on $\Re s\ge\sigma$. This power-map inversion also occurs in
+\href{https://arxiv.org/html/2607.23150v1#S2.SS1}{Hayani, \S2.1},
+for prime-ideal races.
+
+Mellin inversion on $\Re s>1$ gives the integral of
+\[
+ X^{s-1/2} H_K(s-1/2)\frac{r-r^s}{s(s-1)}D_P(s)
+\]
+with measure $ds/(2\pi i)$. Indeed $J_r(X)=rP_1(X)-P_1(rX)$ for
+$P_1(X)=\sum_{p\ne23}a_p\log p\,(X/p-1)_+$.
+The factor at $s=1$ is removable. In shifting to $\Re s=\sigma$,
+all logarithmic-derivative singularities at nontrivial zeros for
+$k\le K$ are canceled by the corresponding completion in $H_K$.
+The corrections for $23$ are holomorphic for $\Re s>0$.
+The zeta pole remains, since $\xi_0(1)$ is nonzero, and
+$D_{F_k^{(23)}}(ks)$ has residue $m_k/k$ at $s=1/k$ when $m_k>0$.
+There are no other real-axis contributions in this strip, by positivity
+of the completions. Stirling's formula gives exponential decay on
+horizontal and vertical lines: multiplying a logarithmic derivative by its
+completion expresses the product in terms of the completion and its
+derivative, with a gamma logarithmic derivative and rational factors.
+The underlying fixed-degree $L$-functions and their derivatives have
+polynomial growth in bounded strips. This justifies the shift through
+arbitrary heights sufficiently far from the real axis. The residues
+give \eqref{eq:main}.
+
+A positive average does not bound the pointwise negative part. For every
+zero $\rho$ of $A$, integration against any of the above densities kills
+$\Re(c\,e^{(\rho-1/2)u})$ and all its translates, for every complex $c$.
+A hypothetical displaced zero would supply an exponentially growing
+oscillation invisible in these averages. In particular (C) does not
+establish a uniform upper bound for $U(y)$ at individual $y$.
+\end{document}

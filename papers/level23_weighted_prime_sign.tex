@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.92in,top=.88in,bottom=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,booktabs}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{A weighted prime inequality at discriminant $-23$}\rhead{Every real cutoff}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newcommand{\e}{\mathrm e}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries A sharp one-sided prime inequality\\[2pt] at discriminant $-23$}\\[6pt]2 December 2026\end{center}
+For $p\ne23$ let $a_p$ be the number of roots of $z^3-z-1$ modulo $p$, minus one. Its values at completely split primes, transpositions and irreducible primes are $2,0,-1$, respectively. Define
+\[
+ S_s(x)=\sum_{p\le x,\,p\ne23}\frac{a_p\log p}{p^s}.
+\]
+\textbf{Theorem.} At every real $x\ge2$ and every real $s\ge9/10$,
+\[
+                        S_s(x)\le-\frac{\log 2}{2^s}.                 \tag{1}
+\]
+Equality holds exactly for $2\le x<3$. Thus the irreducible primes outweigh twice the completely split primes at every cutoff, also for exponents strictly below one. On the finite interval $2\le x\le10^8$ the same sharp bound holds for every $s\ge1/2$.
+
+The proof uses the cubic zero-free half-plane of \href{https://hexagonmath.org/2610.00216v2}{Hu}, the project certificate placing the first $9188$ positive zeros on the critical line through height $H=4096$, and interval arithmetic. It does not assume RH for the cubic character. Even a constant upper bound on $S_{1/2}(x)$ for all sufficiently large $x$ would imply RH for this character. The exponent $1/2$ at unbounded cutoffs remains open.
+
+\section*{A real-variable inequality for the prime series}
+Let $A(s)=L_{\mathbb Q(\sqrt{-23})}(s,\chi)$ for a nontrivial cubic ideal class character. Write $D_A=-A'/A$ and $P_1(s)=\sum_{p\ne23}a_p(\log p)p^{-s}$ initially on $\Re s>1$. The meromorphic continuation of $P_1$ is strictly negative at every real $s>1/2$. The ordinary series converges on $\Re s>7/8$ by Hu's strip and partial summation of the prime ideal theorem error. Below this region the distinction matters.
+\[
+ A(s)=\frac1{\Gamma(s)}\int_0^\infty t^{s-1}\theta(t)\,dt,\qquad
+ \theta(t)=\e^{-t}\prod_{j\ge1}(1-\e^{-jt})(1-\e^{-23jt}).
+\]
+The integrand factor $\theta$ is log-concave in $t$: each $\log(1-\e^{-bt})$ is concave, and the products converge locally. The normalized Mellin transform of a nonnegative integrable log-concave function is log-concave on the positive real axis. This is the $s=0$ case in \href{https://perso.math.u-pem.fr/fradelizi.matthieu/pdf/frad-li-mad-arxiv-v2.pdf#page=6}{Fradelizi, Li and Madiman, Section 3}, using their concavity parameter. Consequently $D_A(s)\le D_A(2s)$ for real $s>0$. Also $0<A(s)<1$ there, by $0<\theta(t)<\e^{-t}$.
+
+At a good prime let $t=p^{-s}$, and in the logarithmic Euler trace subtract its first power and the entire trace with $t$ replaced by $t^2$. The following rational function $C_p(t)$ remains. At $23$ subtract only the doubled trace, since $P_1$ omits that prime:
+\[
+\begin{array}{c|cccc}
+ &\text{completely split}&\text{transposition}&\text{irreducible}&23\\ \hline
+ C_p(t)&2t^3/(1-t^2)&2t^2/(1-t^4)&t^3(2+t^2)/(1+t^2+t^4)&t/(1-t^2).
+\end{array}
+\]
+Indeed the trace sequences repeat with periods $1,2,3$ according to Frobenius order and have values $2$; $0,2$; and $-1,-1,2$, respectively. The inertia-invariant line at $23$ has trace one. We obtain
+\[
+ P_1(s)=D_A(s)-D_A(2s)-\sum_p C_p(p^{-s})\log p.                    \tag{2}
+\]
+The correction converges normally on $\Re s>1/2$ and every summand is positive on the real axis there. This proves the sign. In particular if $S_{1/2}(x)$ is bounded above on a tail, Landau's theorem applied to a constant minus $S_{1/2}$ forces $P_1(1/2+z)/z$ to have no poles in $\Re z>0$: the Mellin transform for large $\Re z$ has this factor and the continuation has no real singularity there. The other terms of (2) are holomorphic for $\Re s>1/2$, except for $D_A(s)$, whose poles detect zeros. This proves the stated implication to RH. A sign for the real continuation by itself does not control the sharp prefixes.
+
+\section*{Passing from the certificate to a sharp cutoff}
+Write $x_0=10^8$, $\delta=1/10$, $L=\log x$, $C=\sqrt{23}/(2\pi)$ and $\Xi(s)=C^s\Gamma(s)A(s)$. Set
+\[
+ d=\sum_{n=23\ \text{or}\ n=p^k,\,k\ge2}\frac{\Lambda_A(n)}n,
+ \qquad \lambda=(A'/A)(1)+d,\qquad E(x)=S_1(x)+\lambda ,
+\]
+where the sum defining $d$ includes each indicated $n$ once. Let
+\[
+ Q(x)=\sum_{n\le x}\Lambda_A(n)(x/n-1)+(A'/A)(1)x .
+\]
+At every $x\ge x_0$, with the derivative from the right, $E(x)=Q'_+(x)+D(x)$, where $D$ is the tail beyond $x$ in $d$. For $y\ge10^7$,
+\[
+ |D(y)|\le4.1(\log y+1)y^{-1/2}.                                   \tag{3}
+\]
+Indeed, write $u=\sqrt y$. For $p\le u$ the first omitted reciprocal power is at most $1/y$, and the geometric tail is at most twice that. For $p>u$ sum from exponent two. Including $|\Lambda_A(p^k)|\le2\log p$ gives the total bound $4[(\log(u-1)+1)/(u-1)+(\log u)/u]$ by the integral test and the trivial prime count. This is below (3).
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_weil_intervals.tex}{two-interval explicit formula} gives exactly
+\[
+ Q(x)=\sum_\rho\frac{x^\rho}{\rho(1-\rho)}
+     + x\log x-(x-1)\log(x-1)+\gamma_E-\log C-S_0/2 .
+\]
+The same paper bounds the normalized zero sum by
+$S_0+B(\cosh(3L/8)-1)$ with $S_0<0.34$ and $B<0.002029$. It follows that
+\[
+ |Q(x)|\le0.00137 x^{7/8}\qquad(x\ge x_0),                         \tag{4}
+\]
+using $|x\log x-(x-1)\log(x-1)+\gamma_E-\log C-S_0/2|\le\log x+3$ and $\cosh t-1\le e^t/2$ for $t\ge0$.
+Partial summation gives
+\[
+ S_{9/10}(x)=S_{9/10}(x_0)+x^\delta E(x)-x_0^\delta E(x_0)
+                      -\delta\int_{x_0}^x t^{\delta-1}E(t)\,dt.       \tag{5}
+\]
+Integration by parts in the $Q'$ contribution and (3) bound the absolute value of the last term in (5) by
+\[
+ .00137\delta x_0^{\delta-1/8}\left(2+\frac{1-\delta}{1/8-\delta}\right)
+ +4.1\delta x_0^{\delta-1/2}
+  \left(\frac{\log x_0+1}{1/2-\delta}+\frac1{(1/2-\delta)^2}\right)<.019 .
+\]
+The two boundary values from the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_weighted_race.py}{interval calculation} satisfy $S_{9/10}(x_0)<-1.7209$ and $E(x_0)>0$. It remains to bound the single endpoint $x^\delta E(x)$.
+
+\section*{Smoothing the endpoint}
+Take $c=0.22$ and $\eta=c x^{-1/10}$. Let $V$ be the sum of two independent uniform variables on $[-\eta,\eta]$. At most eleven nonzero residue classes modulo $23$ can have $a_p\ne0$, since these primes split in the quadratic field. Set
+\[
+ D_L=0.9+\frac{\log(c/8)-\log23-2\eta}{L}.
+\]
+For $x\ge x_0$, the \href{https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf}{Montgomery--Vaughan Brun--Titchmarsh theorem} gives
+\[
+ x^\delta|S_1(x)-\mathbb E S_1(xe^V)|
+ \le \frac{3c\,e^{2\eta}(1+2\eta/L)}{D_L}
+                    \left(\tfrac13+\tfrac1{256}\right).              \tag{6}
+\]
+To see this, on the positive half of the triangular distribution replace $v$ by $w=\max(v,\eta/8)$ for a prime-count upper bound. Its half-side first moment is $\eta/3$, and its density is at most $1/(2\eta)$, so the integral of $w$ on this half increases by at most $\eta/256$. The two interval lengths are $x|e^{\pm w}-1|\ge x e^{-2\eta}\eta/8$, so $\log(\text{length}/23)\ge D_L L>0$ for either interval. Summing Brun--Titchmarsh over the eleven classes bounds the number of primes by the interval length divided by that logarithm. On the left of $x$ an upward trace is at most two, on the right a downward trace costs one; for the reverse comparison interchange the two. Combining the interval length with its largest weight $(\log p)/p$ costs at most $w e^{2\eta}(L+2\eta)$ on either side. This proves (6), with the endpoint conventions also valid at primes.
+
+Put $T=1/\eta$, $W(t)=t^{-1}\min(1,T^2/t^2)$, and $M(T)=\sum_{\Im\rho>H} W(\Im\rho)$. Differentiating the zero formula in the sense of distributions and integrating against the triangular law gives the multiplier
+\[
+ \frac{x^{\rho-1}}{1-\rho}
+ \left(\frac{\sinh((\rho-1)\eta)}{(\rho-1)\eta}\right)^2 .
+\]
+Indeed the original zero series converges locally uniformly, so integration by parts against the compact piecewise linear density (including the smooth change from $x$ to $\log x$) justifies termwise evaluation. The resulting series is absolutely convergent. The squared factor is bounded by $e^{2\eta}\min(1,(\eta|\Im\rho|)^{-2})$. The certified low pairs give $\sum_{|\Im\rho|\le H}|\Im\rho|^{-1}<20.27$. For the other zeros, reflection across the critical line and conjugation group the weights: if $1/8\le\beta\le7/8$, then $x^{\beta-1}+x^{-\beta}\le x^{-1/8}+x^{-7/8}$. The differentiated elementary term is $\log(y/(y-1))\le2/y$ here. Applying these estimates and (3) to the average gives
+\[
+ x^\delta E(x)\le
+ e^{2\eta-L/40}(1+e^{-3L/4})M(T)
+ +\frac{3c\, e^{2\eta}(1+2\eta/L)}{D_L}(\tfrac13+\tfrac1{256})
+ +[20.27e^{2\eta}+4.1e^\eta(L+2)+3]e^{-2L/5}.                     \tag{7}
+\]
+A bound using only the total high-zero mass would grow too quickly at this endpoint. We need its distribution in height.
+
+\section*{An explicit bound for the high zeros}
+Put $B_0=100$, $h=\log H$ and $q=\log T$. Then $M(T)\le K(q)/3.10$, where
+\[
+ K(q)=\begin{cases}
+  (0.408+(h+1/2)/2)e^{2(q-h)}, &q\le h,\\
+  0.408+(q^2-h^2)/2+(q+1/2)/2,&q\ge h .
+ \end{cases}                                                        \tag{8}
+\]
+For the proof use $\Re\Xi'/\Xi(2+it)=\sum_\rho(2-\Re\rho)/|2+it-\rho|^2$ by the symmetric Hadamard product. For a zero of ordinate $\gamma>H$, the integral of its summand over $|t-\gamma|\le B_0$ is at least $2\arctan(B_0/2)>3.10$. The nonincreasing function $k(t)=W(\max(H,t-B_0))$ dominates $W(\gamma)$ on this interval. Hence
+\[
+ 3.10 M(T)\le \int_{H-B_0}^\infty k(t)\Re(\Xi'/\Xi)(2+it)\,dt .
+\]
+The Euler-product part $\Re(A'/A)(2+it)$ has primitive $\Im\log A(2+it)$ of absolute value at most $2\log\zeta(2)<1$. Integration by parts bounds its contribution by $2W(H)$. The gamma part satisfies
+\[
+ \log C+\Re\psi(2+it)\le\log\max(H,t-B_0)\qquad(t\ge H-B_0).
+\]
+For instance the first Euler--Maclaurin formula for the digamma function gives
+$|\psi(z)-\log z+1/(2z)|\le\frac12\int_0^\infty |z+v|^{-2}dv\le\pi/(4t)$ at $z=2+it$. Since $C<0.77$, even $t$ up to $100$ beyond the logarithm's argument satisfies the displayed inequality. Splitting at $H+B_0$ and substituting $u=t-B_0$ gives the numerator
+\[
+ (2B_0\log H+2)W(H)+\int_H^\infty W(u)\log u\,du .
+\]
+The head coefficient divided by $H$ is below $0.408$. Direct integration at $T$ gives (8).
+
+The verifier bounds (7) with (8) by $1.318$ over $L\ge\log x_0$. It uses monotone endpoint bounds in intervals of length at most $1/20$ up to $L=300$. Beyond $300$, $q\ge31$ and $0.1K'(q)<K(q)/40$ by (8), so the spectral term decreases. The other terms decrease there as well. Thus (5) gives $S_{9/10}(x)<-1.7209+1.318+0.019<-\log(2)/2^{9/10}$ for $x\ge x_0$.
+
+On $2\le x\le x_0$ the same verifier accumulates the signed prime weights with outward rounding, independently at $s=1/2$ and $9/10$. The sharp maximum is $-(\log2)/2^s$ on $[2,3)$. At $s=1/2$ the maximum from $3$ onwards occurs on $[3,13)$ and is smaller by $(\log3)/\sqrt3$. Finally partial summation with the positive decreasing multiplier $p^{-(s-s_0)}$ transfers a nonpositive partial sum after $p=2$ at $s_0$ to every $s\ge s_0$. Strict negativity of the tail past $2$ is preserved. Applying this with $s_0=9/10$ globally, and with $s_0=1/2$ on the finite interval, proves (1).
+
+
+\section*{A two-prime consequence at every cofactor cutoff}
+Let $s\ge9/10$, $M\ge2$ and $x\ge4$. The same theorem gives a one-sided estimate with both arithmetic signs in each prime variable:
+\[
+ \sum_{\substack{p\le M,\ pq\le x\\p,q\ne23}}
+        \frac{a_pa_q\log q}{(pq)^s}\log\frac{x}{pq}
+                   \ \ge\ \frac{\log 2}{4^s}\log\frac x4.             \tag{9}
+\]
+The primes are ordered and may coincide. This applies even with $M$ held fixed over a range of $x$, or with a logarithmic cofactor cutoff. Indeed partial summation with $1/\log p$ in (1) gives
+\[
+ U_s(y)=\sum_{p\le y,p\ne23}\frac{a_p}{p^s}\le -2^{-s}\qquad(y\ge2).
+\]
+The left side of (9) is exactly $\int_0^{\log x}U_s(\min(M,e^v)) S_s(xe^{-v})\,dv$: a pair contributes for $\log p\le v\le\log(x/q)$. Both nonzero prefixes have the strict sign. The integrand is at least $(\log 2)/4^s$ throughout $\log2\le v\le\log(x/2)$ and vanishes elsewhere. This proves (9). At $1/2\le s<9/10$ the finite certificate proves the same statement whenever $4\le x\le2\cdot10^8$, since both nonzero prefixes in the integral are tested at most at $x/2$. The logarithmic taper in (9) weights every product below $x$. The compact window of the original cofactor problem restricts products to a neighborhood of $x$, where the double-prefix identity no longer has a fixed sign.
+
+\end{document}

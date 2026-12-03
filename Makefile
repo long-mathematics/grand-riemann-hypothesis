@@ -284,3 +284,19 @@ dihedral-packet-check:
 level23-prime-race-check:
 	uv run scripts/check_level23_centered_primes.py --limit 100000000
 	uv run scripts/check_level23_sparse_prime_race.py --limit 100000000
+
+
+PRIME_SIGN_NOTES := level23_weighted_prime_sign level23_cubic_factorials level23_eta_prime_race
+.PHONY: prime-sign-pdfs prime-sign-check
+prime-sign-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(PRIME_SIGN_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(PRIME_SIGN_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(PRIME_SIGN_NOTES))) output/
+
+prime-sign-check:
+	uv run scripts/check_level23_weighted_race.py
+	python3 scripts/check_level23_cubic_factorials.py

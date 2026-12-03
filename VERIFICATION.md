@@ -2,6 +2,10 @@
 
 Latest update, 2 December 2026.
 
+## Sharp weighted prime prefixes and cubic factorials
+
+Run `make prime-sign-check`. The first verifier checks every nonzero prime step through $10^8$ at $s=1/2,9/10,1$ and then bounds the analytic tail at $s=9/10$ for every real cutoff. It reads the height-4096 zero certificate and recomputes the Fricke ratio and the centering constant. The bounds for the endpoint envelope and the integrated term are respectively below 1.318 and 0.019. The factorial checker verifies the local identities through degree 10,000 and the dyadic binomial comparison through degree 5,000. Of these 5,000 ratios, 2,062 exceed one and 2,938 are smaller. Rebuild the three new notes with `make prime-sign-pdfs`. [All-cutoff proof](papers/level23_weighted_prime_sign.tex) · [Factorial proof](papers/level23_cubic_factorials.tex) · [Cofactor proof](papers/level23_eta_prime_race.tex)
+
 ## Weighted prime race at discriminant −23
 
 Run `make level23-prime-race-check` to reproduce the interval certificates. The centered sum is positive at all 959,887 completely split primes through $10^8$. Its normalized minimum over those primes occurs uniquely at 58,100,557. The uncentered comparison at $X$ and $5X/3$ checks 4,069,111 upward slope jumps and the endpoint. Concavity extends both positive signs to all real cutoffs in their stated ranges. The separate zero calculation proves an asymptotic margin greater than 0.00198 under RH. [Proof](papers/level23_sparse_prime_race.tex) · [Centering verifier](scripts/check_level23_centered_primes.py) · [Prime-race verifier](scripts/check_level23_sparse_prime_race.py)
