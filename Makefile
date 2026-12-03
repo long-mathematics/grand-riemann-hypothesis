@@ -240,3 +240,25 @@ rough-prime-check:
 	python3 scripts/check_level23_rough_prime_factors.py
 	python3 scripts/check_level23_partial_parity.py
 	python3 scripts/check_level23_pell_ranks.py
+
+THETA_NOTES := level23_weil_intervals level23_harmonic_prime_trace level23_mod_four level23_oriented_theta level23_class_seesaw level23_frobenius_graphs level23_squarefree_quaternion level23_quaternion_prime_powers level23_prime_three_orientations
+.PHONY: theta-determinant-pdfs theta-determinant-check
+
+theta-determinant-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(THETA_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(THETA_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(THETA_NOTES))) output/
+
+theta-determinant-check:
+	python3 scripts/check_level23_harmonic_prime_trace.py
+	python3 scripts/check_level23_mod_four.py
+	python3 scripts/check_level23_class_seesaw.py
+	python3 scripts/check_level23_oriented_theta.py
+	python3 scripts/check_level23_squarefree_quaternion.py
+	python3 scripts/check_level23_quaternion_prime_powers.py
+	python3 scripts/check_level23_prime_three_orientations.py
+	uv run scripts/check_level23_weil_intervals.py --limit 100000000

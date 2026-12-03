@@ -1,0 +1,121 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=.92in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\I}{\mathfrak I}
+\newcommand{\J}{\mathfrak J}
+\newcommand{\p}{\mathfrak p}
+\setlength{\emergencystretch}{2em}
+\title{Pairing ideals of equal norm at discriminant $-23$}
+\author{Research working note prepared with ChatGPT}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A bijection on integral ideals gives all the pairwise Rankin convolutions of the three ideal-class theta series. The mixed convolution of the invariant and cubic modes is the square of the cubic $L$-function up to an explicit factor. The determinant of their coefficient Gram matrix has nonnegative Dirichlet coefficients and has zeros of positive lower linear density in a strip to the right of $1$. The analogous class-group matrix for the Weil form has a different determinant. Its sign still depends on the cubic Weil form.
+\end{abstract}
+
+\section{An ideal-count identity}
+Write $K=\mathbb Q(\sqrt{-23})$, $C=\Cl(K)=\{1,g,g^2\}$, and let $b_c(n)$ count integral ideals of norm $n$ and class $c$. Set $Z_c(s)=\sum_{n\ge1}b_c(n)n^{-s}$ and $D(s)=(1+23^{-s})\zeta(2s)$. Class inversion preserves norms by conjugation. The class number and theta series follow from the three reduced forms of discriminant $-23$ \cite{zagier}.
+\begin{theorem}\label{th:ideal}
+For every $c,d\in C$ and $\Re s>1$,
+\begin{equation}\label{eq:pair}
+ D(s)\sum_{n\ge1}\frac{b_{cd^{-1}}(n)b_{cd}(n)}{n^s}=Z_c(s)Z_d(s).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Given integral ideals $\I,\J$ in classes $c,d$, remove the largest rational ideal factor $(\ell)$ from $\I$. The remaining exponent at the unique prime $\p=(\sqrt{-23})$ over $23$ is $e\in\{0,1\}$. Write $\I=(\ell)\p^e\I_0$. The ideal $\I_0$ is coprime to $23$, has no inert prime factor and contains at most one prime from each split pair in its factorization. Output $(\ell,e,U,V)$ with
+\[
+ U=\I_0\overline\J,\qquad V=\I_0\J,\qquad
+ NU=NV=m,\qquad N\I\, N\J=\ell^2 23^e m.
+\]
+Here $[U]=cd^{-1}$ and $[V]=cd$ because $\p$ is principal.
+
+Conversely, at a split prime let $(a_1,a_2)$ and $(b_1,b_2)$ be the exponents of $U,V$ in the same ordering. Equal norms give $a_1+a_2=b_1+b_2$. The exponents of $\I_0$ and $\J$ are uniquely given by
+\[
+ (x,y)=\big((a_1-b_2)_+,(b_2-a_1)_+\big),\qquad
+ (z,w)=(b_1-x,b_2-y).
+\]
+Indeed $x\le b_1$, $y\le b_2$, $xy=0$, $(x+w,y+z)=(a_1,a_2)$ and $(x+z,y+w)=(b_1,b_2)$. At an inert or ramified prime, equal norms force identical exponents in $U,V$ and $\J$ receives that exponent. Then $[\I_0]^2=[U][V]=c^2$ and $[\J]^2=[V]/[U]=d^2$. Squaring permutes $C$, completing the inverse. Summing over $(\ell,e)$ supplies $D(s)$.
+\end{proof}
+For instance, $D\sum b_1(n)b_g(n)n^{-s}=Z_g^2$ by taking $c=d=g$. The change $(c,d)\mapsto(cd^{-1},cd)$ mixes the two class labels. In the input coordinates the right side of \eqref{eq:pair} is an outer product. This change of labels does not assert rank one for the coefficient Gram matrix below.
+
+\newpage
+\section{The mixed Rankin convolution and its Gram determinant}
+Set $Z=\zeta_K=Z_1+2Z_g$, and $A=L_K(s,\chi)=Z_1-Z_g$ for either nontrivial character of $C$. Write $e_n=b_1(n)+2b_g(n)$ and $a_n=b_1(n)-b_g(n)$. Let $R(s)=\sum_{n\ge1}(e_n,a_n)^{\mathsf T}(e_n,a_n)n^{-s}$. Applying \eqref{eq:pair} to the three class pairings gives, for $\Re s>1$,
+\begin{equation}\label{eq:gram}
+ D(s)R(s)=\begin{pmatrix} Z(s)^2&A(s)^2\\ A(s)^2&Z(s)A(s)\end{pmatrix}.
+\end{equation}
+In fact the three pairings of $(b_1,b_g)$ are $Z_1^2,Z_g^2,Z_1Z_g$ after multiplication by $D$. At $23$ both $e_{23^j}$ and $a_{23^j}$ equal $1$ for $j\ge0$. The corresponding factor of $D$ is $(1+23^{-s})/(1-23^{-2s})=(1-23^{-s})^{-1}$, accounting for the ramified factor of each product in \eqref{eq:gram}.
+
+For a period interpretation put $q=e^{2\pi iz}$, $z=x+iy$, $E_1=3/2+\sum e_nq^n$, $f=\sum a_nq^n=\eta(z)\eta(23z)$, with both sums over $n\ge1$. In terms of the principal and a nonprincipal binary theta series $\theta_1,\theta_g$, these are $(\theta_1+2\theta_g)/2$ and $(\theta_1-\theta_g)/2$ \cite{zagier}. For $\Gamma=\Gamma_0(23)$ take $E_\infty(z,s)=\sum_{\Gamma_\infty\backslash\Gamma}\Im(\gamma z)^s$, with $-I\in\Gamma_\infty$. Unfolding the mixed period gives
+\begin{equation}\label{eq:unfold}
+ \int_{\Gamma\backslash\mathbb H} E_\infty(z,s) E_1(z)\overline{f(z)}\,y\,\frac{dx\,dy}{y^2}
+ =\frac{\Gamma(s)}{(4\pi)^s}\frac{A(s)^2}{D(s)} .
+\end{equation}
+The product decays at the cusps since $f$ is cuspidal. The $x$-integral extracts matching coefficients and the $y$-integral gives $\Gamma(s)/(4\pi n)^s$. The calculation can first be made for $\Re s$ large, then continued to $\Re s>1$ where both sides are holomorphic. Already $e_2a_2=-2$. A square of an $L$-value in this mixed period supplies no pointwise sign for its integrand.
+
+\begin{proposition}\label{prop:zeros}
+The following Dirichlet series has nonnegative coefficients. Its number of zeros, counted with multiplicity, in $6/5<\Re s<2$, $0<\Im s<T$ is $\gg T$ as $T\to\infty$.
+\begin{equation}\label{eq:det}
+ \det R(s)=\sum_{m<n}\frac{(e_ma_n-e_na_m)^2}{(mn)^s}
+ =\frac{A(s)\big(Z(s)^3-A(s)^3\big)}{D(s)^2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Cauchy--Binet and \eqref{eq:gram} give \eqref{eq:det}. Let $P$ be the primes that split in $K$ into nonprincipal ideals, equivalently those with $X^3-X-1$ irreducible modulo $p$. At the other primes the Euler factors of $Z$ and $A$ agree. Thus
+\[
+ H=Z/A=\prod_{p\in P}h(p^{-s}),\qquad
+ h(z)=(1+z+z^2)/(1-z)^2 .
+\]
+Flip the sign of $2^{-s}$ in this product, obtaining $H_*(s)$. Direct factorization of the cubic gives $2,3,13,29,31,41\in P$ and $5,7,11\notin P$. At $s=6/5$ the factor at $2$ exceeds $h(-1/2)=1/3$. For the five listed odd primes $p$, the successive integers $d=4,22,57,62,87$ satisfy $p^6<d^5$. Since $h$ increases on $[0,1)$, the product of their factors exceeds $\prod_d h(1/d)=16719487380817/5437173305088>3$. The other factors exceed one, so $H_*(6/5)>1$. At $s=2$ the first two factors give $h(-1/4)h(1/9)=1183/1600$. Using $\log h(t)\le3t/(1-t)$ for $0<t<1$, the logarithm of the remaining product is at most $3(1-13^{-2})^{-1}\int_{12}^\infty u^{-2}\,du=169/672$. Since $e^v\le(1-v)^{-1}$ for $0\le v<1$, this gives $H_*(2)\le(1183/1600)(672/503)<1$.
+
+Thus $H_*-1$ has an isolated real zero in $(6/5,2)$. Choose a closed disk about this zero inside $6/5<\Re s<2$ on whose boundary $H_*-1$ is nonzero. The Euler tails converge uniformly there. Kronecker approximation for the rationally independent logarithms of finitely many primes gives relatively dense $t>0$ for which $H(s+it)$ uniformly approximates $H_*(s)$ on the disk to any prescribed accuracy. Relative density follows by compactness from the density of the translation flow on the finite torus. Rouch\'e's theorem gives a zero of $H-1$ in every corresponding translated disk. Choosing disjoint disks with bounded gaps proves the count, since $A,D$ have no zeros or poles there.
+\end{proof}
+
+\newpage
+\section{Projection of the Weil pairing}
+Alp\"oge describes determinants of periods and chains of theta lifts whose length grows with the test scale \cite{alpoge}. A seesaw identity in its classical form equates periods of theta lifts \cite{kudla}. To identify which sign would yield the cubic result here, one can compute the class-group Weil matrix directly.
+
+For $h\in C_c^\infty(\mathbb R)$ put $\widehat h(z)=\int_{\mathbb R}h(u)e^{zu}\,du$. For $F=Z,A$ use the centered Weil form
+\[
+ Q_F(h)=\sum_{\rho}\widehat h(\rho-\tfrac12)\,
+     \overline{\widehat h(\tfrac12-\overline\rho)},
+\]
+over the nontrivial zeros with multiplicities. The sum converges absolutely by rapid vertical decay. Using counting measure on $C$, let $v_0=\mathbf1_{\{1\}}$ and $v_+=\mathbf1_{\{g,g^2\}}$. The class-group Weil form $Q_C$ is defined by diagonalizing in the orthonormal characters $\xi/\sqrt3$ and using $Q_{L_K(\cdot,\xi)}$ on the corresponding test function. Fourier inversion on $C$ gives
+\begin{equation}\label{eq:weil}
+ 3Q_C(v_0\phi+v_+\psi)=Q_Z(\phi+2\psi)+2Q_A(\phi-\psi).
+\end{equation}
+This formula also applies to separate smooth cutoffs in the norm variable. For the same test $h$ on both strata, write $z=Q_Z(h)$ and $a=Q_A(h)$. In the ordered basis $(v_0h,v_+h)$ the matrix and determinant are
+\begin{equation}\label{eq:weil2}
+ M_h=\frac13\begin{pmatrix} z+2a&2(z-a)\\2(z-a)&4z+2a\end{pmatrix},
+ \qquad \det M_h=2za .
+\end{equation}
+The off-diagonal entry for separate tests is $2(B_Z(\phi,\psi)-B_A(\phi,\psi))/3$, where $B_F$ polarizes $Q_F$. A literal multiplicity two on the second stratum replaces $\psi$ by $2\psi$ in \eqref{eq:weil}.
+
+The prime powers give an arithmetic check. Write $S$ for translation by $g$ on functions on $C$. The following operators group prime ideals by norm $p^j$, with the factor $\log p$ suppressed. Their eigenvalues in the last two columns are the coefficients of the corresponding negative logarithmic derivatives divided by $\log p$.
+\[
+\begin{array}{llll}
+\toprule
+\text{type of }p&\text{class operator}&Z&A\\\midrule
+\text{principal split}&2I&2&2\\
+\text{nonprincipal split}&S^j+S^{-j}&2&2\ (3\mid j),\ {-1}\ (3\nmid j)\\
+\text{inert}&2\mathbf1_{2\mid j} I&2\mathbf1_{2\mid j}&2\mathbf1_{2\mid j}\\
+23&I&1&1\\\bottomrule
+\end{array}
+\]
+Only the nonprincipal split case with $3\nmid j$ gives a nonzero mixed matrix entry between $v_0$ and $v_+$, namely $2$. Consequently positivity for the invariant mode gives one eigenvalue. On tests with $Q_Z(h)>0$, the missing cubic sign is exactly the sign of $\det M_h$. The positive coefficient identity \eqref{eq:det} concerns a different matrix. Proposition~\ref{prop:zeros} shows that its zeros can originate in the extra factor $Z^3-A^3$ even in the region of absolute Euler convergence. A period determinant controlling \eqref{eq:weil2} on all test scales would require an additional identity or estimate.
+
+\begin{thebibliography}{9}\small
+\bibitem{alpoge} L. Alp\"oge, \href{https://alpo.ge/remark.pdf}{\emph{Remark}}, pp.~3--4 (2026), and
+\href{https://x.com/__alpoge__/status/2127854463473815749}{the author's account of the Weil pairing and theta lifts}.
+\bibitem{kudla} S. S. Kudla, \href{https://wiki.epfl.ch/tan/documents/1984\%20kudla-1.pdf}{Seesaw dual reductive pairs}, in \emph{Automorphic Forms of Several Variables}, Progr. Math. 46 (1984), 244--268, \S1.
+\bibitem{zagier} D. Zagier, \href{https://www.its.caltech.edu/~matilde/Zagier123ModularForms.pdf}{Elliptic modular forms and their applications}, in \emph{The 1-2-3 of Modular Forms} (2008), the discriminant $-23$ example following Proposition~14.
+\end{thebibliography}
+\end{document}

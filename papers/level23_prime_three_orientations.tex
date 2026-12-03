@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs}
+\usepackage[letterpaper,margin=.91in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\mathrm{tr}}
+\setlength{\emergencystretch}{2em}
+\title{All orientations at the primes two and three\\for the nonprincipal lattice of discriminant $-23$}
+\author{Research working note prepared with ChatGPT}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+Set $G=\left(\begin{smallmatrix}4&1\\1&6\end{smallmatrix}\right)$, $G_m=G^{\oplus m}$. The cubic $X^3-X-1$ is irreducible at both $2$ and $3$. We determine the signs and counts of all full-rank representations of $pG_m$ by $G_m$ at these two primes.
+\paragraph{Theorem.} For $p=2,3$ every integral solution of $M^tG_mM=pG_m$ has determinant $(-p)^m$. Write $b_m(p)$ for the signed number of image lattices, counting each sublattice once, and set $b_0(p)=1$. Then
+\begin{align}
+ \sum_{m\ge0}(-1)^m b_m(2)\frac{z^m}{m!}&=\exp(z+z^2/2),\label{eq:2}\\
+ \sum_{m\ge0}(-1)^m b_m(3)\frac{z^m}{m!}&=\exp(z+z^2+z^4/3).\label{eq:3}
+\end{align}
+In particular $b_m(3)$ begins $1,-1,3,-7,33,-121,\ldots$. The fully scaled coefficient of the determinant-weighted theta series, normalized by the order of the isometry group, is $p^m b_m(p)$.
+
+\section*{The possible binary blocks}
+The diagonal binary quadratic form is $Q(x,y)=2x^2+xy+3y^2$. Its vectors of norms $2$ and $3$ are respectively $\pm(1,0)$ and $\pm(0,1)$. For $G_m$ this remains a blockwise list because every nonzero block costs at least two. The cross pairings of these vectors recover the $m$ blocks, so all isometries are block permutations and simultaneous sign changes within blocks. Their determinants are positive and their number is $2^m m!$. Dividing the number of embedding matrices by this factor counts the images.
+
+Write $M$ in $2\times2$ blocks $D$. Since $|\det M|=p^m$ and $p\ne23$, the matrix $pM^{-1}=G_m^{-1}M^tG_m$ is integral. Indeed its denominator divides both a power of $p$ and $23$. Consequently $D^*=G^{-1}D^t G$ is integral. The column identity also gives $D^tGD\le pG$ as quadratic forms. The complete list of possibilities at $p=3$ is
+\[
+ 0,\quad \pm I,\quad \pm B,\quad\pm C,\qquad
+ B=\begin{pmatrix}1&-1\\-1&-1\end{pmatrix},\qquad
+ C=\begin{pmatrix}1&2\\1&-1\end{pmatrix}.
+\]
+Their Gram multiples are $0,1,2,3$ respectively. At $p=2$ only the first three types occur.
+
+Here is a finite enumeration of the list. For $D=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ set $(U,V,W)=(2Q(a,c),4ab+ad+bc+6cd,2Q(b,d))$. Retain $U\le4p$, $W\le6p$ and $(4p-U)(6p-W)\ge(p-V)^2$. Every entry has absolute value at most $\lfloor\sqrt{2p}\rfloor$ since the smaller eigenvalue of $G$ is $5-\sqrt2>3$. Keep the matrices for which all four entries of $\left(\begin{smallmatrix}6&-1\\-1&4\end{smallmatrix}\right)D^tG$ are divisible by $23$. These integer tests yield the list above, and direct multiplication gives $B^*=B$, $C^*=C$, $B^2=2I$, $C^2=3I$.
+
+\newpage
+\section*{Components and their signs}
+The block row identities also hold since $M M^*=pI$. A block of multiplier $p$ saturates its row and column, leaving a component of size one. Such a block is $\pm C$ for $p=3$ and $\pm B$ for $p=2$, each of negative orientation. Binary block permutations preserve orientation.
+
+At $p=2$ the remaining matrix is $P\otimes I$ where each row of $P$ has two nonzero entries $\pm1$, and $P^tP=2I$. A row meeting a given row must share both of its columns for orthogonality. Each column has two entries, so this splits $P$ into $2\times2$ components. Their doubled determinants are positive.
+
+At $p=3$ the remaining matrix is $P\otimes I+R\otimes B$ for integer matrices $P,R$ with disjoint supports. On diagonalizing the self-adjoint $B$ this gives two real matrices $P\pm\sqrt2R$, conjugate over $\mathbb Q(\sqrt2)$, each satisfying $U^tU=3I$. If their order is $d$, then $\det U=\pm3^{d/2}$. Since $\sqrt3\notin\mathbb Q(\sqrt2)$, $d$ is even. The determinant is then rational, both conjugates agree, and the product is positive. The number of negative singletons consequently has parity $m$, proving the sign assertion at both primes.
+
+To count at $3$, consider the entries of $P+\sqrt2R$. A row containing a signed $\sqrt2$ has one more signed unit. The column of the $\sqrt2$ contains one signed unit in another row. Its inner product with the first row can vanish only if a signed $\sqrt2$ occurs in their other shared column. This gives a saturated $2\times2$ component. The remaining rows and columns each have three signed units. A row supported on $\{a,b,c\}$ can meet another row in zero or two columns. The other rows meeting its support use $ab,ac,bc$ exactly once each, since each column meets two further rows. Those three rows must use a common fourth column for pairwise orthogonality. This gives a saturated $4\times4$ component with zeros on a permutation matrix.
+
+\section*{Counting the components}
+For fixed labeled row and column sets, there are two possible signings of a singleton. At $2$, the $2\times2$ all-unit component has eight signings: choose its first row and the first sign of its second row. At $3$, the placement of its two $\sqrt2$ entries gives two more choices, for sixteen signed components.
+
+For a $4\times4$ component there are $4!$ placements of the zeros. Its twelve nonzero positions form the edges of the cube graph $K_{4,4}$ minus a perfect matching. The orthogonality of each of the six pairs of rows requires the sign product on its corresponding square face to be $-1$. There is a single relation among the six face boundaries over $\mathbb F_2$: a collection with zero boundary must include both or neither face at each edge, and the dual graph is connected. The six minus signs satisfy that relation. Hence each placement has $2^{12-5}=128$ signings.
+
+If $s_j$ counts the components on fixed labeled sets of size $j$, matching the row and column set partitions with $k_j$ components gives
+\[
+ (m!)^2\prod_j\frac{s_j^{k_j}}{(j!)^{2k_j}k_j!},\qquad \sum_j j k_j=m .
+\]
+After division by $2^m m!$ the exponential generating function has exponent $\sum_j s_j z^j/(2^j(j!)^2)$. The values just computed give \eqref{eq:2} and \eqref{eq:3}.
+
+\newpage
+\section*{Divisibility beyond the determinant factor}
+Write $a_m(p)=(-1)^m b_m(p)$. Formula \eqref{eq:2} is the exponential generating function for involutions, so $I_m=a_m(2)$ satisfies $I_0=I_1=1$ and $I_m=I_{m-1}+(m-1)I_{m-2}$. For $k\ge0$ its exact valuations are
+\[
+ (v_2(I_{4k}),v_2(I_{4k+1}),v_2(I_{4k+2}),v_2(I_{4k+3}))
+       =(k,k,k+1,k+2).
+\]
+Indeed suppose $v_2(I_{4k})=k$. The difference $I_{4k+1}-I_{4k}=4k I_{4k-1}$ is divisible by $2^{k+3}$ by the preceding block, and equals zero for $k=0$. Thus $u=2^{-k}I_{4k}$ and $v=2^{-k}I_{4k+1}$ are odd and congruent modulo eight. The next two normalized values are $v+(4k+1)u$ and $(4k+1)u+(4k+3)v$, with respective valuations one and two. The recurrence gives $v_2(I_{4k+4})=k+1$ since its two summands have unequal valuations, completing the induction.
+
+Formula \eqref{eq:3} makes $a_m(3)$ the number of set partitions of $m$ labels into singletons, pairs and four-element blocks with respectively one, two and eight colors. For $m=3k+r$, $0\le r\le2$, let a product of $k$ cyclic groups independently rotate $k$ disjoint triples. Nonfixed orbits have size divisible by three. In a fixed partition a triple lies in three singleton blocks or in one four-element block with one of the $r$ fixed labels. Indeed a rotation permuting three blocks forces all those blocks to be singletons, since it fixes every outside label. If a triple lies in one block, the fourth label cannot move under any of the other independent rotations. Thus, with $(r)_j=r!/(r-j)!$,
+\[
+ a_{3k+r}(3)\equiv\sum_{j=0}^{\min(k,r)}\binom kj(r)_j8^j a_{r-j}(3)
+ \equiv\begin{cases}1&r=0,\\1-k&r=1,\\k^2&r=2\end{cases}\pmod3 .
+\]
+The exact valuation is $v_3(b_m(3))=\mathbf1_{m\equiv2,4\; (\mathrm{mod}\,9)}$. To see that no additional power divides, write $A_m=a_m(3)$. Differentiating \eqref{eq:3} gives $A_{n+1}=A_n+2nA_{n-1}+8\binom n3 A_{n-3}$. Its coefficients have period $27$ modulo $9$ by Vandermonde's identity. Iteration gives $(A_{27},\ldots,A_{30})\equiv(1,1,3,7)=(A_0,\ldots,A_3)\pmod9$, hence $27$ is a period. The six residues $A_2,A_{11},A_{20},A_4,A_{13},A_{22}$ are $3,3,3,6,6,6$ modulo nine. This gives the exact valuation of $[3G_m]$ by adding $m$.
+
+\section*{Two orientations in degree six}
+At the larger irreducible prime $13$, both orientations occur. The same holds at the completely split prime $59$. Here are two embedding matrices, specified by their transposes:
+\[
+ M_{13}^t=\begin{pmatrix}
+ 0&2&-1&-1&-2&0\\ 3&0&-2&1&-1&2\\ 2&0&2&-2&1&0\\
+ 0&2&3&1&0&1\\1&1&-1&1&2&-2\\2&-1&1&1&-2&-2
+ \end{pmatrix},\qquad
+ M_{59}^t=\begin{pmatrix}
+ 0&2&-2&-1&-2&-5\\-4&5&-3&4&4&-2\\1&-2&1&5&-3&-1\\
+ -8&-2&2&0&-2&-1\\1&0&6&-1&4&-3\\-1&5&6&-1&-4&2
+ \end{pmatrix}.
+\]
+They satisfy $M_p^t G_3 M_p=pG_3$, with determinants $13^3$ and $-59^3$. For the opposite signs, take three copies of
+$\left(\begin{smallmatrix}1&-4\\-3&-1\end{smallmatrix}\right)$ at $13$ or
+$\left(\begin{smallmatrix}5&-6\\4&7\end{smallmatrix}\right)$ at $59$. Appending copies of these binary blocks yields both orientations at each prime for every $m\ge3$.
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_prime_three_orientations.py}{integer verifier} finds all $48$ positive and $139$ negative images at $13G_3$ by enumerating compatible column pairs. It also checks the block list, the sign counts through $m=6$ at both small primes, and the displayed frames.
+\end{document}
