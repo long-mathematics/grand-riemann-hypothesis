@@ -2,6 +2,10 @@
 
 Latest update, 3 December 2026.
 
+## Principal-form crossings and cubic-field prime products
+
+Run `make prime-product-check` and `make prime-product-pdfs`. The segmented sieve and Arb check the normalized product at 8,474,030 represented primes through one billion and identify exactly fourteen upward crossings. The family verifier encloses residues and zero masses for all sixteen discriminants, evaluates thirteen finite prime sums, and verifies two additional phase bounds from disjoint critical-line brackets. It uses PARI/GP for initial ordinates and Arb to certify the signs needed from them. The cofactor verifier independently encloses the central value after the local factors are removed and checks the interpolation and Euler-factor identities. [Crossings](scripts/check_level23_principal_crossings.py) · [Sixteen fields](scripts/check_class_three_prime_products.py) · [One long prime](scripts/check_level23_one_long_prime.py)
+
 ## Class-group weighted cofactors and the moving two-prime sum
 
 Run `make cofactor-moment-check` for four independent finite calculations and `make cofactor-moment-pdfs` to build the notes. The moment verifier checks all 243 local configurations on five primes and encloses the limiting mean and root mean square at three positive scales using Arb. The residual-layer checker verifies 192,864 identities, including the signs of the Stirling weights. The square-tail checker compares 100,000 coefficients at each of three cutoffs and uses rational bounds for its nonvanishing estimates. The Dedekind prime-product verifier certifies the sign at all 443,275 occupied prime-ideal norm levels in $[5,10^7]$. Its maximum occurs on the final plateau starting at 9,999,991. [Moment check](scripts/check_level23_torsion_cofactor_moments.py) · [Residual layers](scripts/check_level23_residual_layers.py) · [Square tail](scripts/check_level23_hard_square_tail.py) · [Prime product](scripts/check_level23_prime_product.py)

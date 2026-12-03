@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.87in,vmargin=.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Q}{\mathbb Q}\newcommand{\N}{\mathrm N}
+\newcommand{\Real}{\operatorname{Re}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}{\LARGE\bfseries Prime-ideal products for sixteen cubic fields\\
+and their Galois closures}\par\smallskip Long Mathematics\quad$\cdot$\quad 3 December 2026\end{center}
+
+For each imaginary quadratic field $K$ of class number three, let $H$ be its Hilbert class field and $E$ any cubic subfield of $H$. Thus $E$ has signature $(1,1)$, $H$ has signature $(0,3)$ and $\mathrm{Gal}(H/\Q)=S_3$. For either field $F$ consider the prime-ideal product of \href{https://arxiv.org/html/2612.01091v1}{Alkan, Section~1.3},
+\[
+ f_F(x)=e^\gamma\kappa_F\log\vartheta_F(x)
+   \prod_{\N\mathfrak p\le x}\left(1-(\N\mathfrak p)^{-1}\right),\qquad
+ \kappa_F=\mathop{\rm Res}_{s=1}\zeta_F(s),\quad
+ \vartheta_F(x)=\sum_{\N\mathfrak p\le x}\log\N\mathfrak p .
+\]
+We use this expression for large real $x$, where $f_F(x)>0$. Write
+$U_F(x)=\sqrt x\log x\log f_F(x)$. For each of the sixteen cubic fields, RH for $\zeta_E$ is equivalent to $f_E(x)<1$ for all sufficiently large $x$. On RH the common upper bound is $U_E(x)\le-0.35170013+o(1)$. In contrast, for all fourteen sextic closures with $|\mathrm{disc}(K)|\ge59$ one has $f_H(x)>1$ for arbitrarily large $x$, without a hypothesis on zero ordinates. For the ten closures with $d=|\mathrm{disc}(K)|\ge211$ even the positive critical allowance $\tau^H_{3/2}(x)$ below is exceeded by $\log f_H(x)$ for arbitrarily large $x$. The proof combines Alkan's explicit formula with a prime-product oscillation argument and finite interval certificates.
+
+\paragraph{Zero mass and data.}
+Put $d=|\mathrm{disc}(K)|$ and $A_d=L_K(s,\xi)$ with $\xi$ either nontrivial class character. The other character has the same Hecke function. With $\varepsilon$ the primitive quadratic Dirichlet character of conductor $d$ one has
+\[
+ \zeta_E=\zeta A_d,\qquad
+ \zeta_H=\zeta L(s,\varepsilon) A_d^2,\qquad |\mathrm{disc}(H)|=d^3 .
+\]
+The identities follow respectively from the permutation and regular representations of $S_3$, and the discriminant formula for the unramified cubic extension $H/K$.
+For each factor define $S=\sum_{\rho}1/(\rho(1-\rho))$ over all nontrivial zeros with multiplicity. This absolutely convergent real invariant is additive for products. On RH it is a sum of positive terms. The sixteen $d$ exhaust the \href{https://doi.org/10.1090/S0025-5718-03-01517-5}{class-number-three list of Watkins}. Every numerical entry is independently enclosed by the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_class_three_prime_products.py}{Arb verifier} and rounded to the nearest displayed decimal. The last two columns use the kernel in (3).
+\begin{center}\small
+\begin{tabular}{r@{\qquad}rrrrrr}
+\toprule
+$d$&$\kappa_E$&$S_{A_d}$&$S_E$&$S_H$&$x_0$&$K_H(\log x_0)$\\\midrule
+23&.368409&.339438&.385630&1.294375&--&--\\
+31&.431361&.405279&.451470&1.666476&--&--\\
+59&.647027&.541980&.588171&2.419481&--&--\\
+83&.717734&.650032&.696224&3.125144&2399&$-2.026876$\\
+107&.762952&.741727&.787919&3.772114&29&$-2.365334$\\
+139&.886563&.793244&.839436&4.040823&41&$-2.077038$\\
+211&.967893&.956317&1.002508&5.283855&59&$-3.712009$\\
+283&1.046793&1.060596&1.106788&6.097187&83&$-4.102684$\\
+307&1.060793&1.096514&1.142706&6.404846&89&$-4.601958$\\
+331&1.038036&1.159633&1.205824&7.032698&113&$-5.057385$\\
+379&1.056225&1.226023&1.272214&7.652946&137&$-5.047689$\\
+499&1.089600&1.368033&1.414225&9.064615&3719&$-6.655979$\\
+547&1.173203&1.349199&1.395391&8.719082&179&$-4.933745$\\
+643&1.168855&1.458095&1.504286&9.903719&9151&$-7.579437$\\
+883&1.246914&1.588423&1.634615&11.264462&38833&$-6.623149$\\
+907&1.251002&1.602108&1.648300&11.420538&193247&$-6.792179$\\\bottomrule
+\end{tabular}\end{center}
+
+\newpage
+\paragraph{Certifying the masses.}
+Let $c=2\pi/\sqrt d$ and $\Xi_d(s)=c^{-s}\Gamma(s)A_d(s)$. For $Q_0$ the reduced principal form and $Q_1$ a nonprincipal form of discriminant $-d$, put $a_n=(r_{Q_0}(n)-r_{Q_1}(n))/2$, where $r_Q$ counts integer representations by $Q$. Denote $h(y)=\sum_{n\ge1}a_n e^{-cny}$. The Fricke functional equation and the symmetric Hadamard product give
+\[
+ \begin{aligned}
+ \Xi_d(1)&=\int_1^\infty h(y)(1+y^{-1})\,dy,&
+ \Xi'_d(1)&=\int_1^\infty h(y)(1-y^{-1})\log y\,dy,\\
+ \kappa_E&=c\Xi_d(1),&
+ S_{A_d}&=2\Xi'_d(1)/\Xi_d(1).
+ \end{aligned} \tag{1}
+\]
+For the last identity subtract the Hadamard logarithmic derivatives at $0$ and $1$ and use reflection. The rational factor has mass $S_\zeta=2+\gamma-\log(4\pi)$. The odd quadratic factor similarly gives $S_\varepsilon=\log(d/\pi)-\gamma+2L'(1,\varepsilon)/L(1,\varepsilon)$, evaluated by an Arb Taylor series.
+
+In (1) retain $n\le M=230$ and $y\le Y=230$. Since $|a_n|\le d(n)\le n$ and each weight is at most $2y$, both omitted parts together have absolute value at most
+\[
+ \frac{2}{c}\left(1+\frac1{c(M+1)}\right)
+ \frac{e^{-c(M+1)}}{1-e^{-c}}+
+ \frac{2(Y/c+1/c^2)e^{-cY}}{(1-e^{-c})^2}.
+\]
+This follows by integrating each exponential and summing the geometric bounds. Integer enumeration of the forms gives the finite coefficients. Ball integration includes quadrature error. In particular $S_E<1.64829987$ for every $d$.
+
+\paragraph{The criterion on the cubic fields.}
+Alkan's Theorem~1.5 states, assuming RH for $\zeta_F$,
+\[
+ U_F(x)=-2-K_F(\log x)+O_F(1/\log x),\qquad
+ K_F(u)=\sum_{\zeta_F(1/2+i\gamma_j)=0}
+           \frac{e^{i\gamma_j u}}{1/4+\gamma_j^2}.
+ \tag{2}
+\]
+Thus $|K_F(u)|\le S_F$. This proves the asserted common upper bound, since the list is finite. It also gives eventual strict negativity of $\log f_H$ for $d=23,31$ on RH. The finite margins are positive across the cubic family; $d=23$ has the largest margin furnished by this mass bound.
+
+For the converse put
+$\tau_\beta^F(x)=-\sum_{\N\mathfrak p>x}\log(1-(\N\mathfrak p)^{-\beta})$ for $\beta>1$. The prime ideal theorem and partial summation give $\tau_\beta^F(x)\sim x^{1-\beta}/((\beta-1)\log x)$. Write $\Theta_F=\sup_\rho\Real\rho$. If $\Theta_F>1/2$ and there are no real zeros in $(1/2,1)$, the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_prime_product_crossings.tex}{Dedekind version of Nicolas' shifted-barrier argument, Eq.~(5)}, applied to Alkan's Lemmas 6.2--6.5, gives $\log f_F(q)>q^{-b}$ at arbitrarily large prime-ideal norm levels whenever $b>1-\Theta_F$. This includes $\Theta_F=1$, and rules out eventual $f_F<1$. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_primitive_parity.tex}{class theta comparison, (8)}, gives $\Xi_d(s)>0$ for real $s$. The alternating eta series shows $\zeta(s)<0$ on $(0,1)$. For $H$, \href{https://arxiv.org/abs/1305.3087}{Platt's Thm.~7.1} excludes real zeros off the line for every $L(s,\varepsilon)$ here because all sixteen primitive moduli are at most $907$. Only this finite verification for the quadratic factor enters the real-zero argument. With the rational zeta critical-line theorem, RH for $\zeta_E$ is equivalent to RH for $A_d$.
+
+\newpage
+\paragraph{The finite kernel in a sextic closure.}
+Let $\gamma_H$ be the constant term of $\zeta_H'/\zeta_H(s)+1/(s-1)$ at $1$. The completed Dedekind Hadamard identity (Alkan, Prop.~8.2) gives
+\[
+ 2\gamma_H=S_H-2-3\log d+6(\gamma+\log(2\pi)).
+\]
+For $x>1$ write $T_H(x)=\sum_{n\le x}\Lambda_H(n)(x/n-1)$ using the coefficients of $-\zeta_H'/\zeta_H$. The continuation of the kernel $K_H$ in (2) off RH is $\sum_\rho e^{(\rho-1/2)u}/(\rho(1-\rho))$, absolutely convergent at each real $u$. Its exact formula is
+\[
+ \sqrt x K_H(\log x)=T_H(x)-x\log x+(1+\gamma_H)(x-1)
+    -2\log x+S_H+3(x-1)\log(1-1/x).\tag{3}
+\]
+Indeed integrate $-(\zeta'_H/\zeta_H)(s)x^s/(s(s-1))$ from a line to the right of $1$. At $1$ the residue is $x(\log x-1-\gamma_H)$, and each nontrivial zero contributes $x^\rho/(\rho(1-\rho))$ with its multiplicity. At $0$ the zero of order two gives $2\log x$ plus a constant. At $s=-m$ for $m\ge1$ the zero has order three, giving $-3x^{-m}/(m(m+1))$. The shift is justified along heights separated from zero ordinates using the local zero count $O_H(\log T)$ and the quadratic denominator; on the far left take negative half-integer lines and use the functional equation. The integrated prime kernel vanishes at its endpoint, so this holds at integer $x$ too. Let $x\downarrow1$ to eliminate the constant using $T_H(1)=0$ and $K_H(0)=S_H$. Summing the negative-integer terms gives (3).
+
+For good $p$ the residue degree is the order $f$ of Frobenius, which is $1,3,2$ at trace $2,-1,0$. Thus $\Lambda_H(p^j)=6\log p$ for $f\mid j$, and is zero otherwise. At $p=d$ inertia is a transposition, and its normalizer inside $S_3$ is the same subgroup; hence $e=2,f=1$ and $\Lambda_H(d^j)=3\log d$ for all $j\ge1$. These formulas suffice to check each $x_0$ in the table. No location of high zeros is used to evaluate (3).
+
+\paragraph{Infinitely many violations.}
+Under RH the series (2) converges absolutely and uniformly in $u$. For every fixed $u_0$, there exist $u_n\to\infty$ with $K_H(u_n)\to K_H(u_0)$. Indeed simultaneous Dirichlet approximation gives arbitrarily large near-periods for each finite list of frequencies, and the omitted absolute mass tends to zero. This needs no linear independence. A witness $K_H(\log x_0)<-2$ therefore implies $\limsup U_H>0$. A witness below $-4$ implies $\limsup U_H>2$, which exceeds the limiting value of $\sqrt{x}\log x\,\tau^H_{3/2}(x)$. Recurrence at $u_0=0$ also gives $\liminf U_H=-2-S_H$ under RH.
+
+If RH fails, choose $1-\Theta_H<b<1/2$. The preceding barrier estimate gives $\limsup U_H=+\infty$. Together with the two additional phase witnesses on the next page, these alternatives give all fourteen and ten infinite-violation results. Equivalently, for $d\ge59$ Alkan's threshold $\beta_c(H)$ equals $2-\Theta_H$ whether or not RH holds: on RH, (2) bounds $U_H$ and its positive limsup forces failure of every allowance with $\beta>3/2$; off RH use his Theorem~1.2 when $\Theta_H<1$. When $\Theta_H=1$, the barrier estimate with $0<b<\beta-1$ violates every allowance $\beta>1$ arbitrarily far out, giving the endpoint $\beta_c(H)=1$. For every cubic $E$, the threshold equals $+\infty$ on RH and $2-\Theta_E<3/2$ off RH. For the five $d\le107$, $S_H<4$ makes $U_H\le S_H-2+o(1)<2$ on RH, whereas off RH $\limsup U_H=+\infty$. Thus eventual $\log f_H(x)<\tau^H_{3/2}(x)$ is itself equivalent to RH in those five cases. The critical allowance at $d=139$, where $S_H$ is only slightly above four, is undetermined by our witnesses. The ordinary-product violations concern the Galois closure and are compatible with RH for its cubic factor.
+
+\newpage
+\paragraph{Two additional phases with certified zeros.}
+The rational cutoffs in the table give all but two of the sign comparisons just used. To settle the remaining sextic ordinary-product case $d=59$, and the critical allowance at $d=211$, take $u=2\pi m$ with the following positive integers. The first integer is split across two lines; the two strings of decimal digits are concatenated.
+\[
+ \begin{array}{ll}
+ d=59:&\mathtt{58661381482600567455331816463879406449761}\\[-1mm]
+      &\mathtt{312804009493927724823268513668791802136666},\\
+ d=211:&m=4593262 .
+ \end{array}
+\]
+Under RH every omitted zero has nonnegative contribution to $S_H-K_H(u)$. For any collection of disjoint positive-ordinate brackets within each factor, take one zero $\gamma$ from each bracket. Then
+\[
+ K_H(u)\le S_H-\sum_{\gamma} \frac{2e_\gamma(1-\cos(u\gamma))}{1/4+\gamma^2},
+ \qquad
+ e_\gamma=\begin{cases}2 &\text{for }A_d,\\1&\text{for }\zeta
+   \text{ and } L(s,\varepsilon).\end{cases}\tag{4}
+\]
+Any coincidences between different factors add with their respective multiplicities. The second column below counts the positive brackets in the order $L(s,\varepsilon),A_d,\zeta$. The upper bounds use interval evaluation of (4) over the whole brackets.
+\[
+ \begin{array}{rcc}
+ d & \text{number of brackets} & \text{strict upper bound on }K_H(2\pi m)\\ \hline
+ 59 & (59,74,16) & -2.0106\\
+ 211 & (70,83,14) & -4.1672
+ \end{array}
+\]
+For reproducibility, PARI/GP suggests ordinates below $68$ and $65$ respectively. For $\ell$ the number of decimal digits in $m$, round each suggestion to the nearest multiple of $10^{-(\ell+12)}$ and extend one such unit in either direction. The verifier checks disjointness in each factor and strictly opposite signs of its real completed function at every pair of endpoints, using 650-bit Arb arithmetic. The Riemann and odd Dirichlet functions are evaluated with their gamma factors directly. The cubic function is evaluated as the cosine transform of the Fricke theta series, using the symmetric Poisson sum and explicit truncation and aliasing bounds in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/class_three_prime_signs.tex}{common zero certificate}. Its height parameter $128$ exceeds the largest endpoint tested here. Thus missed ordinates, or approximations from PARI that suggested a location without a zero, cannot create a false certificate. Only the signed enclosures, the mass, and (4) enter the proof; the integers $m$ were found by numerical inhomogeneous lattice reduction.
+
+\paragraph{Scope of recent critical-line results.}
+For every $d$ here complex conjugation acts on $\mathrm{Gal}(H/K)$ by inversion. It is a noncentral transposition in $S_3$, so the splitting field is neither totally real nor CM. \href{https://arxiv.org/html/2612.00545v1}{Liu's splitting-field theorem, Sections~25--26}, and \href{https://manvirjaswal.github.io/papers/rh-dedekind-cubic/}{Jaswal's discriminant $+148$ example} therefore leave these cubic factors outside their stated scope. In the \href{https://hexagonmath.org/pdf/2612.00155v2}{2 December cutoff formula, Thm.~1.4}, identification of the harmonic-measure trace with Weil's distribution in such a sector is itself equivalent to RH. None of these results establishes eventual negativity of the sixteen cubic prime products.
+\end{document}

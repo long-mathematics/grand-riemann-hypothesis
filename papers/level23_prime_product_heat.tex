@@ -1,0 +1,317 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\title{A one-sided Gaussian bound for the Dedekind prime product at discriminant $-23$}
+\author{}\date{3 December 2026}
+\begin{document}\maketitle\vspace{-2em}
+Let $F=\mathbb Q(\alpha)$ with $\alpha^3-\alpha-1=0$.
+Write $Z=\zeta_F=\zeta A$, where $A$ is the nontrivial cubic
+class-character function of $\mathbb Q(\sqrt{-23})$. Let
+$\theta(x)=\sum_{N\mathfrak p\le x}\log N\mathfrak p$,
+$\psi(x)=\sum_{j\ge1}\theta(x^{1/j})$ and
+$\Theta=\sup_{Z(\rho)=0,\ 0<\Re\rho<1}\Re\rho$.
+Set $v_0=\log5$. For $v\ge v_0$ put
+\[
+ N(v)=e^{v/2}v\log f_F(e^v),\qquad
+ f_F(x)=e^\gamma\mathop{\rm Res}_{s=1} Z(s)\,
+  \log\theta(x)\prod_{N\mathfrak p\le x}(1-(N\mathfrak p)^{-1}).
+\]
+Write $\HH_a h(U)=\E[h(V)\mathbf1_{V\ge v_0}]$ for
+$V$ normal with mean $U$ and variance $2aU$. The results concern
+a signed average of the logarithm of the actual prime product.
+The needed low zeros are certified by
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{the cubic argument-principle count} and
+\href{https://arxiv.org/abs/2004.09765}{Platt and Trudgian's zeta verification}.
+In particular $|\Im\rho|>1$ for every nontrivial zero of $Z$ and
+all those with $|\Im\rho|\le4096$ lie on the critical line.
+
+\paragraph{A sign at every sufficiently large center.}
+For $a=3\cdot10^{-8}$ one has
+\[
+                         \HH_a N(U)\le-2+o(1).                       \tag{1}
+\]
+If $\Theta<3/4$ the average tends to $-2$. For $\Theta>3/4$ put
+$\alpha=2\Theta-3/2$. With $t_+=\max(t,0)$,
+\[
+ \limsup_{U\to\infty}\frac{\log\bigl(1+(-\HH_a N(U))_+\bigr)}{U}
+                        =\alpha+a\alpha^2.                           \tag{2}
+\]
+For $\Theta\le3/4$ the same upper limit is zero. Thus a subexponential
+lower bound for this narrow average excludes zeros to the right of
+$3/4$. Its eventual upper bound (1) uses only classical inputs and the
+finite-height certificate.
+
+\paragraph{An elementary subtraction at variance $2U$.}
+Define $k(t)=(1+\log t)/(t^2\log^2t)$ and set
+\[
+ P(t)=\sum_{2\le m\le\log t/\log2}\mu(m)t^{1/m},\qquad
+ B(v)=e^{v/2}v\int_{e^v}^\infty P(t)k(t)\,dt .
+\]
+This correction involves no primes of $F$. Put $D(U)=\HH_1(N-B)(U)$.
+There is a constant $C>0$ giving the unconditional one-sided bound
+\[
+                          D(U)\le C(1+U)e^{-U/4}.          \tag{3}
+\]
+The matching lower bound $D(U)\ge-C'(1+U)e^{-U/4}$ for some $C'>0$
+on even one sequence $U_j\to\infty$ is equivalent to RH for
+$Z$. Under RH the bound holds for every sufficiently large $U$. If $\Theta>1/2$, then, with $\log0=-\infty$,
+\[
+ \lim_{U\to\infty}\frac{\log((-D(U))_+)}{U}
+                     =-\tfrac14+4(\Theta-\tfrac12)^2.               \tag{4}
+\]
+Upon using rational RH these are criteria for $A$. The wide-average
+criterion needs only $|\Im\rho|>1$ as finite zero information.
+
+\section*{The linear part and the square of the error}
+Write $r(x)=\theta(x)-x$, $e(x)=r(x)/x$.
+\href{https://arxiv.org/abs/2612.01091}{Alkan's Lemma 4.1} gives
+\[
+ \log f_F(x)=\int_x^\infty r(t)k(t)\,dt + Q(x)+O(x^{-1}),\qquad
+ Q(x)=\log\!\left(1+\frac{\log(1+e(x))}{\log x}\right)
+                          -\frac{e(x)}{\log x}\le0 .
+\]
+The prime ideal theorem gives $e(x)\to0$. Taylor expansion, including
+the case $e(x)=0$ by continuity, yields
+\[
+ -e^{v/2}vQ(e^v)=\bigl(\tfrac12+o(1)\bigr)h(v),\qquad
+ h(v)=e^{-3v/2}r(e^v)^2.                                            \tag{5}
+\]
+In particular the large negative values measured in (2) and (4)
+arise from this square. The $O(x^{-1})$ remainder, after normalization,
+costs $O(ve^{-v/2})$.
+
+We need an integrated zero expansion. For a fixed integer $m\ge1$ put
+\[
+ J_m(v)=e^{v/2}v\int_{e^v}^\infty
+           (\psi(t^{1/m})-t^{1/m})k(t)\,dt .
+\]
+At $v\ge m\log 2$ one has
+\begin{align}
+ J_m(v)={}&-\sum_\rho \frac{e^{(\rho/m-1/2)v}}{\rho(1-\rho/m)}
+  +\frac1m\sum_\rho\int_0^\infty
+       \frac{e^{(\rho/m-1/2-y)v}}{(1-\rho/m+y)^2}\,dy
+       +O_m(ve^{-v/2}).                                             \tag{6}
+\end{align}
+The sums count multiplicities. To justify the expansion without a
+fixed zero-free strip, start with the classical integrated explicit
+formula, also stated as Eq.~(8.1) of Alkan:
+\[
+ \int_0^u(\psi(w)-w)dw
+    =-\sum_\rho\frac{u^{1+\rho}}{\rho(1+\rho)}+O(u\log(2u)).
+\]
+Use $u=t^{1/m}$ and integrate by parts first between finite endpoints.
+The transformed weight $m u^{m-1}k(u^m)$ and its derivative there
+are $O_m(u^{-m-1}/\log u)$ and $O_m(u^{-m-2}/\log u)$ for $u\ge2$.
+The integrated-formula remainder contributes $O_m(e^{-v})$ before
+normalization, including the boundary term. For an individual zero
+the resulting contribution is $-1/\rho$ times the integral of
+$t^{\rho/m}k(t)$. Write
+$1/t'+1/(t')^2=\int_0^\infty(1+y)e^{-t'y}dy$ at $t'=\log t$.
+Integration in $\log t$, then integration by parts in $y$, gives (6).
+In particular, each unnormalized integral divided by $\rho$ at
+lower endpoint $e^v$ is $O_m((1+|\Im\rho|)^{-2}/v)$ for $v\ge1$,
+using $\Re\rho/m\le1$. This is summable and tends to zero at the
+upper endpoint, justifying passage to infinity also for $m=1$.
+The zero sum on any initial bounded $v$-interval above $v_0$ is
+bounded there; inserting (6) there would change the function by only
+a bounded term depending on $m$.
+
+\section*{Two Gaussian estimates}
+For $z=d+it$ the full Gaussian moment is
+$\exp((z+az^2)U)$. At $a=3\cdot10^{-8}$, omitting
+$V<v_0$ from this moment costs $O(e^{-cU})$ uniformly for
+$-3/2\le d\le1/2$. Indeed the density on that half-line contains
+$e^{-U/(4a)}e^{(d+1/(2a))v-v^2/(4aU)}$, with $d+1/(2a)$ bounded
+below by a positive constant. For the first sum of (6) at $m=1$,
+every exponent has strictly negative real part after averaging.
+For central zeros this is $-a(\Im\rho)^2$. At the other zeros it
+is bounded above by $1/2+a(1/4-4096^2)<0$.
+In the second sum for $0\le y\le1$ the exponent decreases upon
+subtracting $y$, since $d\mapsto d+ad^2$ is increasing on the
+range in question. The same conclusion follows. For $y>1$ one can
+retain $e^{-(y-1)v_0}$ and bound the remaining real exponential by
+$e^{-v/2}$ on $v\ge v_0$. All implied bounds are summable in $\rho$
+using $O((1+|\Im\rho|)^{-2})$. Thus $\HH_a J_1(U)=o(1)$.
+Also $\psi(t)-\theta(t)=\theta(\sqrt t)+O(t^{1/3}\log t)
+=(1+o(1))\sqrt t$ by the prime ideal theorem. Direct integration gives
+$e^{v/2}v\int_{e^v}^\infty(\psi-\theta)(t)k(t)dt=2+o(1)$.
+Gaussian averaging preserves this limit. Together with (5) and its
+nonpositive sign in $N$, this proves (1).
+
+At $a=1$, let $v_m=\max(v_0,m\log2)$ and include the lower cutoff
+$V\ge v_m$. For $z=\rho/m-1/2-y$ the truncated moment satisfies
+\[
+       |\E[e^{zV}\mathbf1_{V\ge v_m}]|\ll e^{-U/4}
+                       \qquad(0\le y\le1),                           \tag{7}
+\]
+uniformly in $m$. The density times $e^{zv}$ is
+$e^{-U/4}e^{(\rho/m-y)v-v^2/(4U)}/\sqrt{4\pi U}$.
+If $y\ge\Re\rho/m$, take absolute values on $v\ge v_m$.
+If $y<\Re\rho/m$, use the full moment and subtract $v<v_m$.
+Its full modulus after extracting $e^{-U/4}$ is
+$\exp(U((\Re\rho/m-y)^2-(\Im\rho/m)^2))\le1$ because
+$|\Im\rho|>1>\Re\rho$. On the missing half-line the real
+exponential $e^{(\Re\rho/m-y)v}$ is at most $e^{v_m/m}=O(1)$.
+For $y>1$ retain $e^{-(y-1)v_m}$ and apply the direct estimate
+at $y=1$. Both coefficients inside the sums in (6), including
+the $1/m$ on its integral, are $O(m/(1+|\Im\rho|)^2)$.
+
+The remainder in (6) is in fact $O(ve^{-v/2})$ uniformly for
+$v\ge v_m$. The transformed weight is exactly
+$u^{-m-1}((\log u)^{-1}+1/(m(\log u)^2))$, bounded by
+$C u^{-m-1}/\log u$, with derivative bounded by
+$C(m+1)u^{-m-2}/\log u$ for $u\ge2$. Its integral against
+the explicit-formula remainder is bounded after integration by parts
+by the endpoint error $O(u_0^{-m})$ and
+$O((m+1)\int_{u_0}^\infty u^{-m-1}du)=O(u_0^{-m})$,
+where $u_0=e^{v/m}$. The resulting $ve^{-v/2}$ term costs
+$O(\sqrt Ue^{-U/4})$ by integrating the tilted density.
+
+Define $J_m^*$ by using lower endpoint $\max(e^v,2^m)$ in the
+definition of $J_m(v)$. When $v_0\le v<v_m$ and $m\ge2$, its integral
+before normalization is $O(2^{-m}/m)$, since
+$|\psi(t^{1/m})-t^{1/m}|\ll t^{1/m}$ and $t\ge2^m$.
+In that range the heat of the normalized integral costs
+$O(e^{-U/4}/\sqrt U)$, using
+$\int_0^{m\log2}ve^v dv\ll m2^m$. Thus
+$|\HH_1 J_m^*(U)|\ll(m+\sqrt U)e^{-U/4}$ for $U\ge1$.
+
+Möbius inversion gives $\theta(t)=\sum_{m\le\log t/\log2}
+\mu(m)\psi(t^{1/m})$. Hence the linear part of $N-B$ is exactly
+$\sum_{m\ge1}\mu(m)J_m^*(v)$. For the tail $m>M$ before integration
+there are $O(\log t)$ indices, each with discrepancy
+$\ll t^{1/(M+1)}$. Multiplying by $k(t)$, integrating and normalizing
+bounds this tail by $O((1+v)e^{(1/(M+1)-1/2)v})$, with an absolute
+implied constant for $M\ge1$. Taking $M=\lfloor\sqrt U\rfloor$,
+completion of the square shows its heat costs $O((1+\sqrt U)e^{-U/4})$:
+the remaining tilted Gaussian has mean $2U/(M+1)$ and factor
+$\exp(U/(M+1)^2)$. The first $M$ terms cost $O((1+U)e^{-U/4})$.
+This also bounds the normalized $O(x^{-1})$ error and proves (3).
+
+\section*{Recovering the rightmost zero from the square}
+Write $\alpha=2\Theta-3/2$, so $-1/2\le\alpha\le1/2$.
+For both Gaussian variances used above, the square $h$ has
+the exact exponential rate
+\[
+ \limsup_{U\to\infty}\frac{\log(\HH_a h(U))}{U}
+                            =\alpha+a\alpha^2.                      \tag{8}
+\]
+First, the Laplace abscissa of the nonnegative function $h$ on
+$[v_0,\infty)$ is $\alpha$. The upper bound follows from
+$r(x)\ll_\eta x^{\Theta+\eta}$ for every $\eta>0$. For $\Theta<1$
+this follows by the standard truncated explicit formula with cutoff
+of order $x$ (or the Perron shift a fixed distance to the right of
+the zeros), subtracting the higher prime powers
+$O(\sqrt x\log(2x))$. For $\Theta=1$ use Chebyshev.
+If the abscissa were less than $2\Theta-3/2$, Cauchy--Schwarz would
+give absolute local uniform convergence of the Laplace transform
+of $e^{-3v/4}r(e^v)$ to the right of some
+$\Theta-3/4-\eta$, $\eta>0$. Yet at any zero $\rho$ with
+$\Re\rho>1/2$ this transform has a pole at $\rho-3/4$. Indeed in
+$\Re w>1$ the Mellin transform of $r(x)$ from $1$ to infinity is
+$w^{-1}\sum_{\mathfrak p}(\log N\mathfrak p)(N\mathfrak p)^{-w}
+ -1/(w-1)$. Its prime series differs from $-Z'/Z(w)$ by a function
+holomorphic for $\Re w>1/2$. Removing a bounded initial interval
+adds an entire function. If $\Theta=1/2$, the same pole occurs at any
+central zero of nonzero ordinate: by Möbius inversion the omitted
+square contribution is $-Z'/Z(2w)$ plus a locally holomorphic
+correction there, since $\Re(2w)=1$ is zero-free and $2w\ne1$.
+All powers of order at least three converge absolutely in this
+neighborhood. This proves the abscissa assertion.
+
+The pointwise upper bound for $h$ and the Gaussian moment give the
+upper bound in (8), letting $\eta\downarrow0$. For the lower bound
+use Tonelli and the elementary Gaussian integral to obtain for real
+$s>-1/(4a)$
+\[
+ \int_0^\infty e^{-sU}\HH_a h(U)dU
+  =\frac{1}{\sqrt{1+4as}}\int_{v_0}^\infty
+     h(v)\exp\!\left[-v\frac{\sqrt{1+4as}-1}{2a}\right]dv .
+\]
+Equality allows infinite values. When $\alpha>-1/(2a)$, the right
+side diverges for every $s$ strictly between $-1/(4a)$ and
+$\alpha+a\alpha^2$, which gives the required lower bound. At
+the endpoint $a=1$, $\alpha=-1/2$, integrating $h$ over any
+bounded interval where it has positive integral gives the lower
+bound $e^{-U/4}U^{-1/2}$ directly. The same rates hold on cutting
+away any fixed initial interval. By (5), the heat of $-e^{v/2}vQ$
+has the same rate as well. For (2), the remaining terms equal
+$-2+o(1)$; for (4) they are
+$O((1+U)e^{-U/4})$. If $\Theta>1/2$ the exponent in
+(8) at $a=1$ strictly exceeds $-1/4$, so along a sequence these
+errors are smaller than the negative contribution from (5), and the
+upper rate follows from the triangle inequality. For $\Theta=1/2$ we record the polynomial improvement at the endpoint.
+Under RH the explicit formula for $e^{-v/2}(\psi(e^v)-e^v)$ has
+zero terms $-e^{i\gamma v}/\rho$ plus $O((1+v)e^{-v/2})$ for
+$v\ge v_0$, as a distribution (or by the symmetrically truncated
+formula away from jumps). These sums are uniformly bounded in
+$L^2$ on unit intervals. Indeed majorize an interval by a translate
+of a fixed smooth compact bump and expand the square. The Fourier
+transform of the bump decays quadratically, so the integral is
+$O(\sum_n b_n^2)$ with
+$b_n=\sum_{n\le\gamma<n+1}|1/\rho|$ by convolution with the
+summable sequence $(1+|j|)^{-2}$. This applies to tails too,
+since $b_n\ll\log(2+|n|)/(1+|n|)$. It justifies the
+distributional passage to $L^2$. The higher prime powers are
+$O(\sqrt x)$ by Chebyshev, hence
+$\int_j^{j+1} e^{-v}r(e^v)^2dv\ll1$ for $j\ge v_0$.
+The tilted Gaussian formula now gives $\HH_1h(U)\ll e^{-U/4}$:
+sum the unit-interval bounds against $e^{-v^2/(4U)}/\sqrt{4\pi U}$.
+Equation (5) and the linear bound yield $|D(U)|\ll(1+U)e^{-U/4}$.
+
+\paragraph{The converse at arbitrarily sparse centers.}
+For any zero with $\Re\rho=1/2+b>1/2$, there is $C_b$ such that
+at all sufficiently large $v$
+\[
+ \int_v^{v+C_b}|e^{-w/2}r(e^w)|^2dw\gg_b e^{2bv}.                 \tag{9}
+\]
+Here the constant may also depend on the chosen field.
+Take the zero of least positive ordinate $\gamma$ on this line.
+There are no real zeros in $(1/2,1)$, by the positive eta-product
+Mellin formula for $A$ and the alternating zeta series.
+For $0<d<b$, the zeros with $\Re\rho>1/2+d$ have a convergent
+sum of reciprocal positive ordinates, by
+\href{https://doi.org/10.1093/qmath/os-11.1.201}{Ingham's
+zero-density estimate for $\zeta$} and
+\href{https://arxiv.org/abs/2411.18492}{Rezvyakova, Lemma~2, for $A$}.
+Use the compact probability construction of the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_windows.tex}{fixed-interval cofactor theorem}.
+For each other distinct pair at displacement $b'$ and positive
+ordinate $\gamma'$, convolve a two-point probability supported
+at $0$ and $h=\pi/\gamma'$ with mass ratio $e^{-b'h}$ at $h$.
+The sum of widths is finite. Each factor annihilates the unwanted
+pair and preserves the selected one: at the same displacement all
+other ordinates are larger. At the target each factor differs from
+one by $O_\rho(h)$, so the product is nonzero. Convolve with a
+sufficiently narrow smooth probability to obtain a bounded density
+$k_b$ on $[0,H_b]$ with the same properties and rapid Fourier decay.
+
+Apply $k_b$ to $e^{-w/2}r(e^w)$ on $w=t+[0,H_b]$.
+The compactly smoothed explicit formula for $\psi$ has terms
+$-e^{(\rho-1/2)t}\int e^{(\rho-1/2)u}k_b(u)du/\rho$,
+counting multiplicity; it follows also by integrating the
+once-integrated formula by parts against the smooth kernel.
+The $\psi-\theta$ correction is $O(1)$ after normalization.
+Only the selected conjugate pair survives above displacement $d$,
+and rapid decay bounds the remaining sum by $O(e^{dt})$.
+The pair gives $c e^{bt}\cos(\gamma t+\phi)$ with $c\ne0$.
+On $[v,v+2\pi/\gamma]$ take a maximizing phase and use
+Cauchy--Schwarz with $k_b$ to obtain (9).
+
+At $a=1$, the integral for $\HH_1h(U)$ becomes
+$e^{-U/4}/\sqrt{4\pi U}$ times the integral of
+$|e^{-v/2}r(e^v)|^2 e^{-v^2/(4U)}$ on $[v_0,\infty)$.
+Insert (9) at $v=4bU$. This bounds the heat below by
+$c_b U^{-1/2} e^{(-1/4+4b^2)U}$ at every large center.
+The same argument applies to (5), since this interval tends to
+infinity. The unconditional linear error is
+$O((1+U)e^{-U/4})$. Thus $D(U)<0$ eventually if RH fails,
+and the lower exponential rate in (4) holds even for the limit
+inferior by taking $b$ up to $\Theta-1/2$. This proves (4) and
+the sparse equivalence.
+\end{document}

@@ -1,0 +1,334 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\tht}{\vartheta}
+\newcommand{\RR}{\mathbb R}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A prime-product test at crossings of the discriminant $-23$ principal form}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 3 December 2026
+\end{center}
+Let $H$ be the splitting field of $X^3-X-1$ and let $\PP$ consist of its
+completely split unramified rational primes. These are precisely the odd
+primes $p\ne23$ represented by $u^2+23v^2$. Indeed a represented odd
+prime for the principal form $x^2+xy+6y^2$ has $y=2v$, and completing
+the square gives $u=x+v$. Put
+\[
+ \tht(x)=6\sum_{p\in\PP,\ p\le x}\log p,\qquad
+ f_{\PP}(x)=C_{\PP}\log \tht(x)
+      \prod_{p\in\PP,\ p\le x}(1-1/p)^6\qquad (x\ge59).
+\]
+Write $\tht(q-)$ for the left limit. An \emph{upward crossing} is a represented
+prime $q$ such that $\tht(q-)\le q\le \tht(q)$. Equivalently,
+\[
+ \prod_{p\in\PP,\ p<q}p\le e^{q/6}\le \prod_{p\in\PP,\ p\le q}p.
+\]
+The constant $C_{\PP}>0$ is specified below using the field and
+absolutely convergent Euler factors.
+
+\paragraph{Theorem.}
+RH for $\zeta_H$ is equivalent to $f_{\PP}(q)<1$ at all sufficiently
+large upward crossings. One may also use the fractional product
+\[
+ f_{\PP}^*(q)=C_{\PP}\log q\,(1-1/q)^{(q-\tht(q-))/\log q}
+                         \prod_{p\in\PP,\ p<q}(1-1/p)^6 .
+\]
+Only factors from the single principal form occur in either finite
+product. Under RH the following bound holds at every sufficiently large
+real cutoff:
+\[
+ \sqrt x\log x\log f_{\PP}(x)\le -6.7056+o(1).
+\]
+The equivalent crossing tests apply to the cubic class character upon
+taking RH for the two abelian factors of $\zeta_H$ as input.
+The converse for $\zeta_H$ uses no fixed zero-free vertical strip.
+
+Through $10^9$ there are $8{,}474{,}030$ represented primes, of which exactly
+fourteen are upward crossings. The first is $249{,}708{,}961$ and the
+last in this range is $249{,}754{,}543$. Interval arithmetic proves
+$f_{\PP}<1$ throughout $[59,10^9]$ and
+$\log f_{\PP}^*(q)<-0.00002627$ at all fourteen crossings.
+A bound at the remaining crossings would settle this case.
+
+\section*{The degree-two prime ideals and the bias}
+Put $F=\mathbb Q(\alpha)$, $\alpha^3-\alpha-1=0$, and
+$A=\zeta_F/\zeta$. Write $\epsilon=(-23/\cdot)$.
+For the transposition and three-cycle prime classes use subscripts
+$2$ and $3$, respectively. Then
+\[
+ C_{\PP}=e^\gamma\kappa_H(1-1/23)^3
+             \prod_{p\in\PP_2}(1-p^{-2})^3
+             \prod_{p\in\PP_3}(1-p^{-3})^2,
+ \quad \kappa_H=L(1,\epsilon)A(1)^2.
+\]
+Indeed $\zeta_H=\zeta L(\cdot,\epsilon)A^2$.
+The good residue degrees in $H$ are the orders of the Frobenius elements;
+at $23$ the inertia group is a transposition and equals its normalizer,
+so there are three primes of norm $23$. The quadratic class number formula
+gives $L(1,\epsilon)=3\pi/\sqrt{23}$. The
+\href{https://www.lmfdb.org/NumberField/3.1.23.1}{cubic field data}
+and class number formula give $A(1)=2\pi\log\alpha/\sqrt{23}$ with
+$\alpha>1$. This accounts for all excluded Euler factors.
+
+For a number field $E$ let $\tht_E(x)=\sum_{N\mathfrak p\le x}\log N\mathfrak p$
+and let $f_E$ be Alkan's product with $e^\gamma\kappa_E$, $\log\tht_E$
+and one factor $1-1/N\mathfrak p$ for each prime ideal.
+The standard fixed-field prime ideal theorem and Chebotarev give,
+without RH,
+\[
+ \tht_H(x)-\tht(x)=(3+o(1))\sqrt x,\qquad
+ \log\frac{f_{\PP}(x)}{f_H(x)}
+             =\frac{-6+o(1)}{\sqrt x\log x}.                         \tag{1}
+\]
+In the first formula the degree-two contribution is
+$6\sum_{p\in\PP_2,\ p\le\sqrt x}\log p$ with density $1/2$.
+Degree three costs $O(x^{1/3})$. Thus replacing
+$\log\log\tht_H$ by $\log\log \tht$ costs $(-3+o(1))/(\sqrt x\log x)$ by the
+mean value theorem. The remaining terms in the log ratio are the omitted
+Euler tails. Partial summation of the same density gives
+$3\sum_{p\in\PP_2,\ p>\sqrt x}\log(1-p^{-2})
+=(-3+o(1))/(\sqrt x\log x)$. The cubic tail is $O(x^{-2/3})$.
+
+Under RH, \href{https://arxiv.org/html/2612.01091v1}{Alkan, Theorem 1.5},
+therefore gives
+\[
+ \sqrt x\log x\log f_{\PP}(x)
+  =-8-\sum_{\rho=1/2+i\gamma_j}\frac{x^{i\gamma_j}}{1/4+\gamma_j^2}+o(1),
+                                                                       \tag{2}
+\]
+where the zeros of $\zeta_H$ occur with multiplicity.
+Their total mass under RH is below $1.2944$ by the companion
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/class_three_prime_products.tex}{mass computation for sixteen fields}.
+This proves the asserted uniform margin. At an upward crossing both
+$|\log q-\log \tht(q)|=O(\log q/q)$ and the last modified exponent is in
+$[0,6]$. Hence replacing $f_{\PP}$ by $f_{\PP}^*$ costs $O(1/q)$ in the
+logarithm, sufficiently small for the same RH bound.
+
+\section*{An exact remainder at a crossing}
+The following argument applies both to prime ideals with their usual
+multiplicities and to the weighted rational primes above. Write
+$\tht(x)=\sum_{n\le x}m_n\log n$, with bounded positive multiplicities
+at the occupied integer levels $n\ge2$ and zero elsewhere.
+For the moment consider these two systems only.
+They satisfy $\tht(x)\sim x$ with the classical fixed-field
+prime-number-theorem error $O(xe^{-c\sqrt{\log x}})$ at large $x$.
+Let $f(x)=C\log \tht(x)\prod_{n\le x}(1-1/n)^{m_n}$, where the normalization
+used above gives $f(x)\to1$ by the number field Mertens theorem and (1).
+Put
+\[
+ k(t)=\frac{1+\log t}{t^2\log^2t},\quad
+ J(x)=\int_x^\infty (\tht(t)-t)k(t)\,dt,\quad
+ R(x)=\sum_{n>x}m_n\{-\log(1-1/n)-1/n\}.
+\]
+For large $x$ the exact identity is
+\[
+ \log f(x)=J(x)+R(x)
+ +g(\tht(x))-g(x)-g'(x)(\tht(x)-x),\quad g(x)=\log\log x.                \tag{3}
+\]
+This follows by partial summation of $\sum_{n\le x}m_n/n$ using
+$k(t)=-(1/(t\log t))'$, adding the convergent higher logarithmic terms,
+and determining the constant by the common limit zero. This is the
+positive-tail form of Alkan's Lemma 4.1; related Mertens decompositions
+for primes in progressions occur in
+\href{https://arxiv.org/abs/1810.11524}{Akbary and Francis, Section 3}.
+The term involving $g$ is nonpositive by concavity. If
+$\tht(x)=x+o(x)$ it is $O((\tht(x)-x)^2/(x^2\log x))$.
+Partial summation and the prime number theorem for $\tht$ yield
+\[
+                  R(x)\sim\frac{1}{2x\log x}.
+\]
+Indeed $\sum_{n\le x}m_n\sim x/\log x$, the quadratic term contributes
+$\tfrac12\sum_{n>x}m_n/n^2$ and the higher terms are $O(x^{-2})$.
+
+At a crossing $q$, $0\le \tht(q)-q\le m_q\log q$. Thus the curvature
+term in (3) is $O(\log q/q^2)=o(R(q))$. Removing the excess multiplicity
+$(\tht(q)-q)/\log q$ gives the exact identity
+\[
+ \log f^*(q)=J(q)+R(q)+
+      \frac{\tht(q)-q}{\log q}\{-\log(1-1/q)-1/q\}.                   \tag{4}
+\]
+Every positive value of $J(q)$ at a sufficiently large crossing is
+therefore a violation of both prime-product inequalities.
+
+\section*{Locating the positive excursions}
+Suppose a Dedekind zeta function has a nonreal zero of real part
+$\sigma>1/2$ exceeding the supremum of its real zeros in $(1/2,1)$
+if any exist. For each $1-\sigma<b<1/2$, the prime-ideal integral $J$
+exceeds $C x^{-b}$ and falls below $-C x^{-b}$ at arbitrarily large
+$x$, for each $C>0$. This follows from
+\href{https://arxiv.org/html/2612.01091v1}{Alkan, Lemmas 6.2--6.5}.
+In detail, its Mellin transform near $s=\rho-1$ has a nonremovable
+logarithmic branch from the pole $-m_\rho/\rho$ of the transformed
+prime error at $\rho$. It is regular along the real interval extending
+to the right of both the shifted real zeros and $-b$. Applying
+Landau's theorem to $Cx^{-b}-J(x)$ or $Cx^{-b}+J(x)$ would force an
+analytic continuation over the nonreal branch if either function
+were eventually nonnegative. The argument uses no upper bound below
+one on the supremum of the real parts of nonreal zeros.
+For the principal-prime system the same oscillation follows from that
+of $J_H$, since $J_H(x)-J(x)=O(x^{-1/2}/\log x)$ by the first part of (1).
+For $d=23$ the real line presents no obstruction: the eta-product
+Mellin integral for $A$ is positive there; over the period of length
+$23$ the prefix sums of $\epsilon$ are nonnegative, so
+$L(s,\epsilon)>0$ for $s>0$ by partial summation; and
+$\zeta(s)<0$ on $(0,1)$.
+
+Between occupied levels $J'(x)=k(x)(x-\tht(x))$.
+Every interior stationary point on such a gap is a minimum since
+$\tht$ is constant. A positive maximum between two negative values of
+$J$ must therefore be attained at an occupied $q$ with
+$\tht(q-)\le q\le \tht(q)$. The two-sided oscillation gives arbitrarily
+large such positive maxima. Equations (3)--(4) then exclude an
+off-line zero if either crossing inequality holds eventually.
+This proves the theorem.
+
+\paragraph{The quantitative converse without a fixed strip.}
+Under the same hypothesis on a nonreal zero, take $1-\sigma<b<1/2$.
+There are infinitely many occupied levels $q$ with
+\[
+ \log f(q)>q^{-b},\qquad
+ \tht(q-)\le q+\frac{2b q^{1-b}\log^2 q}{1+\log q}\le \tht(q).         \tag{5}
+\]
+This is the shifted-barrier argument of
+\href{https://doi.org/10.1016/0022-314X(83)90055-0}{Nicolas (1983), end of
+Section 4, pp.~386--387}, used for arithmetic progressions by
+\href{https://opus.uleth.ca/server/api/core/bitstreams/f2d89dcd-7480-478a-83e3-7e04373e90ed/content\#page=75}{Francis (2017), Theorem 5.6}.
+Apply it to the Dedekind and principal-form multiplicities here.
+Form $J(x)-2x^{-b}$, which again has arbitrarily large positive
+maxima between negative values. Its derivative between levels has the
+sign of $x+2b x^{1-b}\log^2 x/(1+\log x)-\tht(x)$.
+The smooth term before $-\tht(x)$ is strictly increasing for large $x$.
+The one-sided derivatives therefore give the inequalities in (5).
+At such a maximum the curvature term in (3) is
+$O(q^{-2b}\log q)=o(q^{-b})$, while $J(q)>2q^{-b}$ and $R(q)>0$.
+For larger $b$ first use a smaller admissible exponent. This proves
+the oscillation conclusion of Alkan's Proposition 6.6 including the
+case when the supremum of the real parts of the zeros is one.
+It also generalizes the crossing argument to any of the cubic
+prime-ideal products with total critical-line zero mass below two
+and no real zeros in $(1/2,1)$. For all sixteen cubic fields the
+companion mass computation verifies these hypotheses concerning the
+mass invariant and real zeros.
+
+\section*{Testing the crossing inequality in widely separated intervals}
+Assume RH for the two abelian factors $\zeta,L(\cdot,\epsilon)$.
+Let $\Theta$ be the supremum of the real parts of the nontrivial zeros
+of $\zeta_H$. For this section take as additional input $\Theta<1$,
+as supplied for example by the stated Hecke zero-free half-plane of
+\href{https://hexagonmath.org/2611.00741v1}{Liu, Theorem~7.33}.
+Fix any $\lambda>1$. Then RH for $A$ is equivalent to the following:
+there exists a sequence $X_j\to\infty$ on which $f_{\PP}(q)<1$
+at every upward crossing in $[X_j,X_j^\lambda]$. The same statement
+holds with $f_{\PP}^*$.
+In particular if a displaced cubic zero exists, there is a failing
+crossing in \emph{every} sufficiently large interval $[X,X^\lambda]$.
+The fixed-strip input is used only in localizing the future maximum.
+
+Put $I(x)=\int_x^\infty(\tht(t)-t)t^{-2}dt$. The classical integrated
+explicit formula for $\psi_H$ gives, for $v=\log x\to\infty$,
+\[
+ e^{v/2} I(e^v)=-8-
+  \sum_{\rho}\frac{e^{(\rho-1/2)v}}{\rho(1-\rho)}+o(1).            \tag{6}
+\]
+This identity itself uses no RH. Indeed $\psi_H(t)-\tht(t)=(4+o(1))\sqrt t$,
+since $\psi_H(t)-\tht_H(t)=(1+o(1))\sqrt t$ and (1) accounts for
+the degree-two prime ideals. Apply the integrated explicit formula
+(Alkan, Eq.~8.1) by parts against $t^{-2}$. Its $O(t\log t)$ remainder
+after one integration gives $O((1+\log x)/x)$ in the unnormalized
+tail. Each zero contributes $-x^{\rho-1}/(\rho(1-\rho))$;
+the upper endpoint tends to zero by dominated convergence since
+$\sum_\rho 1/|\rho(1-\rho)|<\infty$. This proves (6).
+
+If a zero has real part $\beta>1/2$, there are $C_1>1$, $c_1>0$
+such that in every $[X,C_1X]$ for sufficiently large $X$,
+$I(y)>c_1 X^{\beta-1}$ somewhere and $I(y)<-c_1 X^{\beta-1}$
+somewhere. Here is the isolation argument for the absolute zero series.
+Among zeros on $\Re\rho=\beta$ select the least positive ordinate
+$\gamma_0$. For $1/2<d<\beta$, the other displaced pairs with
+$\Re\rho>d$ have $\sum 1/|\Im\rho|<\infty$ by
+\href{https://arxiv.org/abs/2411.18492}{Rezvyakova, Lemma 2},
+applied to the fixed class character; the abelian factors are on the
+line by hypothesis. For each other distinct pair $\beta'\pm i\gamma'$
+in this region take the probability on $\{0,\pi/\gamma'\}$ with
+ratio $\exp(- (\beta'-1/2)\pi/\gamma')$ of the second mass to the first.
+Their convolution has bounded support, kills each unwanted exponential
+in (6), and preserves the chosen pair. Indeed each factor at the
+selected exponent differs from one by $O_{\rho_0}(1/\gamma')$,
+and could vanish only at $\beta'=\beta$ with
+$\gamma_0/\gamma'$ an odd integer, excluded by minimality.
+Averaging (6) at $v+u$ with this probability gives
+$c e^{(\beta-1/2)v}\cos(\gamma_0 v+\phi)+O(e^{(d-1/2)v})$
+with $c>0$. Two opposite phases and positivity give the asserted
+two signed values of $I$ in a fixed multiplicative interval.
+
+Choose $\beta$ sufficiently close to $\Theta$ so that
+$\lambda(1-\Theta)>1-\beta$.
+By (6), $I(t)\ll t^{\Theta-1}$ for large $t$ when $\Theta>1/2$.
+Consequently $\sup_{t\ge X^\lambda}|I(t)|=o(X^{\beta-1})$.
+Take a point of negative $I$ after $X$ and a subsequent point
+of positive $I>c_2 X^{\beta-1}$ before $C_1^2X$.
+The maximum of $I$ over all points after that negative point is
+attained at an interior point $q<X^\lambda$. As
+$I'(t)=(t-\tht(t))/t^2$ between levels, $q$ is an upward crossing.
+Write $h(t)=(1+\log t)/\log^2t$, which is positive and decreasing.
+A second partial integration gives
+\[
+ J(q)=\int_q^\infty(-h'(t))\big(I(q)-I(t)\big)dt
+       \ \ge\ \tfrac12 h(X^\lambda) I(q)
+       \ \gg\ X^{\beta-1}/\log X .
+\]
+Indeed the integrand is nonnegative by choice of $q$ and for
+$t\ge X^\lambda$ its second factor exceeds $I(q)/2$.
+Thus (3) and (4) yield violations of both inequalities in the stated
+interval. The converse under RH was already proved at every large
+crossing by (2).
+
+\paragraph{A classical interval and a uniform family version.}
+With the same abelian inputs the assumption $\Theta<1$ can be
+dropped if the upper endpoint is
+$Y=\exp(\eta(\log X)^2)$ for any fixed $\eta>0$.
+When $\Theta<1$ the preceding result suffices. If $\Theta=1$, the
+fixed-field prime ideal theorem gives $I(t)\ll e^{-c\sqrt{\log t}}$
+by integration, reducing $c>0$ if needed. Choose an individual zero
+with $1-\beta<c\sqrt\eta$. Then $\sup_{t\ge Y}|I(t)|=o(X^{\beta-1})$.
+The future maximum again gives $J(q)\gg h(Y)X^{\beta-1}>0$ in the
+specified interval. This version uses no uniform zero-free half-plane
+for cubic Hecke functions.
+
+The same proof gives the interval tests for all sixteen mixed-signature
+cubic fields using their ordinary prime-ideal products. In that case
+(6) has constant $-2$ from $\psi_E-\tht_E\sim\sqrt t$, and every
+$S_E<2$. For the completely split rational primes in their splitting
+fields, the constant in (6) is always $-8$. Thus the strict principal
+prime test also holds in each of the eleven fields with $d\le379$,
+where $S_H<8$. Use the principal form of the respective field.
+In all sixteen, $S_H<11.421$ and a common test is
+\[
+       \log f_{\PP}(q)<\frac{4}{\sqrt q\log q}
+\]
+on the selected crossings, with the local normalization appropriate
+to that field. The proof on RH is (2); off RH the positive lower
+bound $\gg h(Y)X^{\beta-1}$ exceeds this allowance since $q\ge X$
+and $\beta>1/2$. The same conclusion holds for the fractional product.
+
+\paragraph{Computational certificate.}
+The segmented sieve represents an odd prime as $u^2+23v^2$ by marking
+$v\ge1$, $u\ge0$ of opposite parity in the exact integer range for
+each segment. An ordinary prime sieve removes composite values, and
+$23$ is excluded. All logarithms in the sign test use Arb enclosures.
+For each consecutive block of primes the integers $\prod p$ and
+$\prod(p-1)$ give endpoint sums and products. The final log-log factor
+and the initial product bound every intermediate $f_{\PP}$ from above.
+A block contains no crossing if its final $\tht$ is below the first
+prime, or its initial $\tht$ is above the last prime. Ambiguous blocks
+are bisected until a strict interval comparison is possible, with each
+remaining single prime checked individually. For $C_{\PP}$ the tail
+of the logarithmic correction beyond $y=2{,}000{,}000$ is between
+$-4/y$ and zero, since each excluded unramified prime contributes at
+most $4/p^2$ in absolute value. The crossing and sign checks include
+all initial factors from the first represented prime $59$. This finite
+verification leaves the inequalities at unbounded cutoffs open.
+\end{document}

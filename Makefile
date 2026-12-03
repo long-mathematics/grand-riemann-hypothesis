@@ -462,3 +462,19 @@ cofactor-moment-check:
 	python3 scripts/check_level23_residual_layers.py
 	python3 scripts/check_level23_hard_square_tail.py
 	uv run scripts/check_level23_prime_product.py
+
+PRIME_PRODUCT_NOTES := level23_prime_product_crossings level23_prime_product_heat class_three_prime_products level23_one_long_prime
+.PHONY: prime-product-pdfs prime-product-check
+prime-product-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(PRIME_PRODUCT_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(PRIME_PRODUCT_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(PRIME_PRODUCT_NOTES))) output/
+
+prime-product-check:
+	uv run scripts/check_level23_principal_crossings.py
+	uv run scripts/check_class_three_prime_products.py
+	uv run scripts/check_level23_one_long_prime.py
