@@ -338,4 +338,77 @@ $\Re(c\,e^{(\rho-1/2)u})$ and all its translates, for every complex $c$.
 A hypothetical displaced zero would supply an exponentially growing
 oscillation invisible in these averages. In particular (C) does not
 establish a uniform upper bound for $U(y)$ at individual $y$.
+
+\newpage
+\section{Removing a single prime logarithm}
+For $j=0,1$ put $E_j(X)=\sum_{p\ne23} a_p(\log p)^j\theta(p/(CX))$
+and $Z=\Xi_A(1/2)>0$. The sums converge absolutely for fixed $X>0$.
+Unconditionally, $E_1(X)\sim-Z\sqrt X/2$.
+For the very same eta weight, the three assertions
+\[
+ \text{RH for } A,\qquad E_0(X)\sim-\frac{Z\sqrt X}{2\log X},
+ \qquad E_0(X)\le0\ \text{eventually}
+                                                                  \tag{P}
+\]
+are equivalent. Thus a proof of the eventual sign after removing one
+prime logarithm would settle the cubic case.
+
+To prove the first assertion put $U=\log X$ and use the even density
+$h$ above. Then $E_j(X)/(Z\sqrt X)$ is exactly
+$\sum a_p(\log p)^j p^{-1/2}h(\log p-U)$. In the full
+prime-power measure for $j=1$, direct substitution gives
+\[
+ \sum_n\Lambda_A(n)n^{-1/2}h(\log n-U)
+ =-\frac{B(1/(CX))}{Z\sqrt X}.
+\]
+This follows from the convolution identity on the first page and tends
+to zero. In removing the squares,
+the trace of squared Frobenius has class mean one. Partial summation
+of fixed-field Chebotarev then gives
+$\sum_{p\ne23}\mathrm{tr}(\mathrm{Frob}_p^2)(\log p)p^{-1}
+h(2\log p-U)\to\int h(t)dt/2=1/2$.
+This is first immediate for a fixed compact test and then for $h$:
+the absolute mass of squares in each unit interval of $\log(p^2)$ is
+uniformly bounded by Chebyshev. On unit intervals tending right the
+total absolute mass from powers of orders at least three is
+$O((1+u)^2 e^{-u/6})$, where $u$ is their left endpoint. The ramified
+powers likewise give $o(1)$ after translation. The double exponential
+tails of $h$ justify summing over unit intervals. Subtracting the
+squares proves the unconditional formula.
+
+Assume cubic RH. The smooth prime explicit formula gives a uniform
+$O(\|f\|_{C^r})$ bound for the signed, log-weighted prime measure
+tested against a translate of any smooth $f$ of fixed support, with
+a fixed $r$. For translates far to the left the measure vanishes.
+See the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_two_prime.tex}{compact prime estimate (1)}.
+In the log-weighted sum replace $h(t)$ by $Uh(t)/(U+t)$, where
+$t=\log p-U$. The change in the normalized sum is $O(1/U)$.
+Here are details of uniformity. Take a smooth partition into translated
+intervals of length two, centered at integers $n$. For $|n|\le U/2$
+every required seminorm of the test difference on such an interval
+is $O((1+|n|)K_n/U)$, where $K_n$ bounds derivatives of $h$ through
+order $r$ on that interval. These $K_n$ decay doubly exponentially
+by Fricke symmetry and the convergent exponential series of $\theta$.
+For $|n|>U/2$ use absolute prime sums: on each interval their normalized
+log-weighted mass is $O(e^{(U+n)/2})$ by Chebyshev whenever it meets
+a prime, and on the prime support $U/\log p\le U/\log2$.
+The doubly exponential tail absorbs these factors. Consequently
+$U E_0(X)/(Z\sqrt X)=E_1(X)/(Z\sqrt X)+O(1/U)$, as claimed.
+
+Conversely, the bilateral Laplace transform in $U$ of $E_0(e^U)/(Z e^{U/2})$
+is $\Xi_A(s)V(s)/Z$ with $s=1/2+z$ and
+$V(s)=\sum_{p\ne23}a_p p^{-s}$, initially on $\Re s>1$.
+Cutting off a left tail changes the transform by an entire function
+since the arithmetic sum decays doubly exponentially there.
+On $\Re s>1/2$ one has $V(s)=\log A(s)+E(s)$ with $E$ holomorphic,
+by the absolutely convergent higher prime powers. This gives regular
+continuation along the real ray because $A(s)>0$ there. An eventual
+sign therefore gives holomorphy for $\Re z>0$ by Landau's theorem.
+At an off-line zero $\rho$ on the right of multiplicity $m$, the
+completion vanishes to order $m$, but the product still has a
+logarithmic branch. Continuation around $\rho$ adds
+$2\pi i m\,\Xi_A(s)/Z$ to this transform, nonzero on the punctured
+disk. This contradicts holomorphy and proves (P) by the functional
+equation. For $E_1$ the same completion cancels a pole of the logarithmic derivative.
+The arithmetic sign for $E_0$ remains open.
 \end{document}

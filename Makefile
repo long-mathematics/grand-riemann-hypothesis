@@ -300,3 +300,19 @@ endif
 prime-sign-check:
 	uv run scripts/check_level23_weighted_race.py
 	python3 scripts/check_level23_cubic_factorials.py
+
+COMPACT_PAIR_NOTES := level23_threefold_prime_window level23_compact_pair_sign level23_cumulative_prime_pairs level23_moving_prime_prefix
+.PHONY: compact-pair-pdfs compact-pair-check
+compact-pair-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(COMPACT_PAIR_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(COMPACT_PAIR_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(COMPACT_PAIR_NOTES))) output/
+
+compact-pair-check:
+	uv run scripts/check_level23_threefold_prime_window.py
+	uv run scripts/check_level23_compact_pair.py
+	uv run scripts/check_level23_semiprime_counts.py
