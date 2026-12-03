@@ -223,3 +223,20 @@ endif
 
 bessel-window-check:
 	uv run scripts/check_level23_bessel_window.py
+
+ROUGH_NOTES := level23_rough_prime_factors level23_two_class_windows level23_pell_ranks level23_partial_parity level23_dense_leaf
+.PHONY: rough-prime-pdfs rough-prime-check
+
+rough-prime-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(ROUGH_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(ROUGH_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(ROUGH_NOTES))) output/
+
+rough-prime-check:
+	python3 scripts/check_level23_rough_prime_factors.py
+	python3 scripts/check_level23_partial_parity.py
+	python3 scripts/check_level23_pell_ranks.py

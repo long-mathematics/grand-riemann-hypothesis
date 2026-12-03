@@ -36,9 +36,25 @@ The December notes study the odd cubic class character at discriminant −23 and
 | [Two cubic twists of an elliptic curve](output/level23_cubic_twist_jets.pdf) | A single pair of curves over the totally real field of discriminant 69 realizes the cubic representation. Its Taylor coefficients give a rational denominator with exact local exponents. | The one-sided upper bound for the primitive denominator. |
 | [Bessel averages of the combined short cofactors](output/level23_bessel_positive_kernel.pdf) | The signed averages of both compact cofactor sums decay exponentially at all sufficiently large logarithmic centers for explicit smoothing scales. | A one-sided estimate at scales tending to zero. |
 | [Bessel prime windows](output/level23_bessel_prime_windows.pdf) | A verified approximation by the first zero pair on a finite interval. At unbounded centers, a mean over a prescribed grid detects any off-line zero. | A subexponential arithmetic bound on one unbounded sequence of grids. |
+| [Large prime factors of the cofactor divisor](output/level23_rough_prime_factors.pdf) | Power-saving estimates isolate an even number of at least two large primes. An abelian comparison forces at least the square root of the logarithm in irreducible primes after reweighting. | Cancellation between the surviving divisors. |
+| [A window requiring both splitting types](output/level23_two_class_windows.pdf) | A one-sided test in a fixed ratio of scales requires many completely split and many irreducible primes in the same divisor. | A signed bound for this window at unbounded centers. |
+| [Pell orders in the two residue tori](output/level23_pell_ranks.pdf) | One norm-one unit tests every unramified cubic splitting case outside 2 and 3, and bounds parts of the jet index at square-root scale. | The contribution of large, nonsmooth orders. |
+| [Partial parity on primitive norm forms](output/level23_partial_parity.pdf) | A square-root bound holds uniformly for all prime masks through a logarithmic cutoff of exponent two. The worst positive exponent is determined above that cutoff. | The omitted prime factors in the complete parity sum. |
+| [A dense line in six elliptic curves](output/level23_dense_leaf.pdf) | The line has the exact jet denominator and attains equality in Tang’s density inequality. A fixed rational projection in the additive parameter retains all ordinary primes to square-root precision. | A finite-scale upper bound for the denominator in the geometric parameter. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## How many large primes must carry the cofactor sum?
+
+Take $Y=(\log(2x))^{5/2}$. Count primes that divide the large divisor $d$ to exponent one, exceed $Y$, have nonzero cubic trace, and have Pell order exceeding $p^{1/5}$. Write $T_j$ for the contribution to the original short-cofactor sum with exactly $j$ such primes. Hu’s seven-eighths estimate gives
+$$
+T_0=O_\varepsilon(x^{-1/40+\varepsilon}),\qquad
+T(x)=2\sum_{j\ge2,\ j\text{ even}} T_j+O_\varepsilon(x^{-1/40+\varepsilon}).
+$$
+The bound permits arbitrarily large prime squares. Using the verified Dirichlet zero theorem, a different reweighting forces at least $\lfloor\sqrt{\log(2x)}\rfloor$ distinct irreducible primes above $\log(2x)$. The positive and negative terms that survive each have total magnitude $x^{1/2+o(1)}$, even after the inner sum at each divisor is performed. A fixed-ratio variant requires both splitting types. [Prime-factor proof](papers/level23_rough_prime_factors.tex) · [Two-class window](papers/level23_two_class_windows.tex) · [Hu’s theorem](https://hexagonmath.org/2610.00216v2)
+
+The norm-one unit $(25+3\sqrt{69})/2$ gives the cubic splitting test in both the split and nonsplit rational tori. Orders through $n^{1/4}$ cost $O(\sqrt n)$ in the relevant log-weighted prime sum. The elliptic construction also gives a Zariski-dense line in six factors with the original common denominator and bad-prime density $5/12$. Tang’s inequality gives its leading density. The error in a dyadic index comparison remains open. [Pell-order analysis](papers/level23_pell_ranks.tex) · [Elliptic line](papers/level23_dense_leaf.tex)
 
 ## Signed smoothing of the original short-cofactor sum
 

@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in,top=.86in,bottom=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{Large prime factors of the cofactor divisor}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={Which large prime factors carry the short-cofactor sum?}}
+\newcommand{\eps}{\varepsilon}\newcommand{\Tr}{\mathrm{tr}}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Which large prime factors carry the short-cofactor sum?}\\[6pt]2 December 2026\end{center}
+Let $A=L_{\Q(\sqrt{-23})}(s,\chi)$ for a nontrivial cubic class character. Write $a_n$ and $c_n$ for the Dirichlet coefficients of $A$ and $1/A$. The prime trace $a_p$ at $p\ne23$ is the number of roots of $X^3-X-1$ modulo $p$ minus one. Put $b=5/2$ and $Y=(\log(2x))^b$. For each divisor $d$ with $c_d\ne0$ let $r(d)$ count the distinct primes $p$ satisfying
+\[
+ p\parallel d,\quad p>Y,\quad a_p\ne0,\quad r_p>p^{1/5}.
+\]
+Here $r_p$ is the order of the norm-one unit $(25+3\sqrt{69})/2$ in the split or nonsplit torus modulo $p$. We omit $p\mid138$ from this count. The theorem also holds with the last order condition deleted.
+
+Use the original compact weight $V(t)=t^{-1/2}g(\log t)$. For $k>2$, $g$ is the convolution of uniform densities on $[-h_i,h_i]$, where $h_i=B i^{-k/2}/\zeta(k/2)$ and $B=(\log2)/2$. Take $P=D(\log(2x))^k$ for fixed sufficiently large $D$. Write
+\[
+ T_j=x^{-1/2}\sum_{\substack{d>x/P\\r(d)=j}}\sum_{m\le\sqrt2P}c_d a_m\log m\, V(dm/x),\qquad T=\sum_{j\ge0}T_j .
+\]
+With the \href{https://hexagonmath.org/2610.00216v2}{seven-eighths zero-free theorem of Hu} as input, uniformly as $x\to\infty$,
+\[
+ T_0=O_\eps(x^{-1/40+\eps}),\qquad
+ T=2\sum_{\substack{j\ge2\\j\ \mathrm{even}}}T_j+O_\eps(x^{-1/40+\eps}).       \tag{1}
+\]
+The first estimate allows arbitrarily large square factors and arbitrarily large primes of small Pell order. For each fixed integer $K\ge2$, set
+\[
+ w_K(j)=\sum_{i=0}^K(-1)^i\binom Ki(1-i)^j,\qquad 0^0=1.
+\]
+Then $w_K(j)=0$ for $j<K$, and
+\[
+ T=\sum_{j\ge K}w_K(j)T_j+O_{K,\eps}(x^{-1/40+\eps}).                \tag{2}
+\]
+The same reduction holds with $K=\lfloor(\log(2x))^{1/32}\rfloor$ and error $O_\eps(x^{-1/100+\eps})$. In this growing version the surviving divisors have at least $K$ distinct large primes of nonzero cubic trace. A constant lower bound for the weighted sum on the right would give the desired bound for $T$ and hence RH. The weight changes the surviving coefficients. The formula does not remove the terms with fewer than $K$ factors from the original sum with unit weights.
+
+A separate reduction in the last section uses the established Dirichlet zero theorem. Up to $O_\eps(x^\eps)$ it retains only divisors with at least $\lfloor\sqrt{\log(2x)}\rfloor$ distinct primes $p>\log(2x)$ for which the cubic is irreducible and the Pell order exceeds $p^{1/5}$.
+
+\newpage
+\section{The signed Euler products}
+Let $L=\log(2x)$ and $\epsilon=\chi_{-23}$. Fix the mask of primes at this $x$ throughout each Dirichlet series. For an integer $l\ge0$, define
+\[
+ M_l(s)=\sum_{d\ge1}c_d(-l)^{r(d)}d^{-s},\qquad
+ H_l(x)=\sum_j(-l)^jT_j.
+\]
+These products converge absolutely on $\Re s>1$ for each fixed $x,l$. The unrestricted inverse factor is $F_p(z)=1-a_pz+\epsilon(p)z^2$, $z=p^{-s}$, and at $23$ it is $1-z$. At a prime that can be counted in $r$, the factor changes to $1+l a_pz+\epsilon(p)z^2$. In particular square terms have kept their original signs. For $l=0$ the high factors outside the Pell exceptions are $1+\epsilon(p)p^{-2s}$, whose full product is $L(2s,\epsilon)/\zeta^{(23)}(4s)$, with $\zeta^{(23)}(s)=(1-23^{-s})\zeta(s)$.
+
+For a proof uniform in $l$ put $J=l(l+1)/2$ and
+\[
+ Z_l(v)=\zeta(v)^{-J}L(v,\epsilon)^{l+1-J}A(v)^{-J}.
+\]
+A superscript $(Y)$ denotes removal of Euler factors at $p\le Y$. For large $x$ one has
+\[
+ M_l(s)=\left(\prod_{p\le Y}F_p(p^{-s})\right)^{l+1}
+          A(s)^l Z_l^{(Y)}(2s) H_l^*(s) E_l(s).                   \tag{3}
+\]
+Here $H_l^*$ is an absolutely convergent product over $p>Y$ on the contours below. It is defined by dividing each idealized high factor $1+l a_p z+\epsilon(p)z^2$ by the corresponding factors of $A(s)^l Z_l(2s)$. The identity follows first to the right of one, including the removed ramified factor in the finite product. Indeed $A^{(Y)}(s)=A(s)\prod_{p\le Y}F_p$. For the local calculation
+\[
+ \log\big[(1+l a_pz+\epsilon(p)z^2)F_p(z)^l\big]
+ =\big[(l+1)\epsilon(p)-J a_p^2\big]z^2+O((l+1)^3|z|^3).
+\]
+The character identity $a_p^2=1+\epsilon(p)+a_p$ gives exactly the linear term of $\log Z_{l,p}(2s)$. The expansions and their constants are uniform whenever $(l+1)|z|\le1/10$. Thus for $\sigma=\Re s>1/3$ in the ranges used below,
+\[
+ |\log H_l^*(s)|\ll_\sigma (l+1)^3\sum_{p>Y}p^{-3\sigma}.
+\]
+On the high Pell exceptions $E_l$ restores the original linear coefficient. Its local factor is $F_p(z)/(1+l a_p z+\epsilon(p)z^2)$ and $|\log E_l|\ll_\sigma(l+1)$ for $\sigma>2/5$. Indeed the product of the primes with $p\in(X,2X]$ and $r_p\le p^{1/5}$ divides the product of the norms of $E^m-1$, $m\le(2X)^{1/5}$, where $E=(25+3\sqrt{69})/2$. The latter has logarithm $O(X^{2/5})$, since $E$ is a fixed norm-one unit. In particular $\sum p^{-\sigma}$ on that set converges. This argument works in either residue torus. At the transpositions $a_p=0$ and the two quadratic polynomials coincide identically.
+
+\newpage
+\section{The short prime product on the moving contour}
+For $\theta=7/8$ and fixed $\nu>0$ sufficiently small, the zero-free input gives the following estimate for $v\ge2$ and all $t\in\mathbb R$:
+\[
+ \left|\sum_{p\le v}a_p(\log p)p^{-it}\right|
+ \ll_\nu v^{\theta+\nu}\log^3(2v+2|t|).
+                                                               \tag{4}
+\]
+Here and below $a_{23}$ can be included with its usual value. To see (4), apply truncated Perron to $-A'/A(s+it)$ with upper endpoint $\lfloor v\rfloor+1/2$ and height comparable to $(2v)^3$. On $\Re s\ge\theta+\nu$ the local partial-fraction formula and the fixed-degree zero count give $|A'/A(s+iu)|\ll_\nu\log(2+|u|)$ up to the bounded right edge. The horizontal integrals are $O(v\log^2(2v+2|t|)/v^3)$ on starting at $1+1/\log(2v)$. The ordinary truncation error is $O(v\log^3(2v)/v^3)$ using $|\Lambda_A(n)|\le2\Lambda(n)$ and the half-integer endpoint. The new vertical segment gives (4), and prime powers of exponent at least two cost $O(\sqrt v\log^2(2v))$. All estimates here can be enlarged by a constant for bounded $v$. Partial summation and the local Taylor series therefore give, on the fixed lines $0.47\le\sigma\le0.50$ and $|t|\le L^C$,
+\[
+ \log\left|\prod_{p\le Y}F_p(p^{-s})\right|
+ \ll_{C,\nu} (1+Y^{\theta+\nu-\sigma})(\log(2Y))^5
+                    +\sum_{p\le Y} p^{-2\sigma}.                 \tag{5}
+\]
+The leading term is the real part of $-\sum_{p\le Y} a_p p^{-s}$. The cubic prime signs enter here. Taking their absolute values would instead give a bound of order $Y^{1-\sigma}$ up to logarithms.
+
+For $\sigma>7/16$ the factors of $Z_l$ are regular on $\Re v=2\sigma$, taking lines strictly below $1$ here. Across $v=1$, the possible pole of $\zeta$ occurs to a nonpositive power. The zero-free margin and the local logarithmic derivatives give polynomial bounds in height for the reciprocals of the three factors away from any pole; for $1/\zeta$ the pole at one is a zero. One can obtain the bounds by integrating the logarithmic derivatives horizontally from real part two at $|\Im v|\ge2$ and using compactness below. Growth of $A,A'$ on the fixed strips is polynomial by the functional equation. Removing the small Euler factors in $Z_l(2s)$ costs at most
+\[
+ \exp\left(O_\sigma\left((l+1)^2\sum_{p\le Y}p^{-2\sigma}\right)\right).
+\]
+Thus on $|t|\le L^C$ the contribution to $\log^+|M_l(s)A'(s)|$ besides $(l+1)$ times the right side of (5) is
+\[
+ O_{C,\sigma}\!\left((l+1)^2\big(\log L+1+Y^{1-2\sigma}\log(2Y)\big)
+      +(l+1)^3Y^{1-3\sigma}+l+1\right).
+\]
+At fixed $l$, on $\sigma=19/40+\delta<1/2$ this is $o(L)$ even after adding (5), by choosing $0<\nu<\delta$. At $l\le L^{1/32}$ use $\sigma=49/100$ and choose $\nu>0$ so small that
+\[
+ \tfrac1{32}+\tfrac52(\tfrac78-\tfrac{49}{100}+\nu)<1 .
+\]
+The left side before adding $5\nu/2$ is $159/160$. The remaining terms are $o(L)$ uniformly for this range of $l$. These estimates use the published zero-free half-plane. They do not assume cubic RH.
+
+\newpage
+\section{Returning to the original cutoffs}
+Complete the two sums in $H_l$ to all $d,m$. The additional terms have $d\le x/P$, since on the compact window $dm\le\sqrt2 x$. For each such $d$, write $v=x/d$. Poisson summation on the two equal-area norm forms gives
+\[
+ \sum_m a_m\log m\, V(m/v)
+     \ll v(1+\log v)\exp(-c v^{1/k}).
+\]
+This is estimate (3) of the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_transfer.tex}{compact cofactor identity}; multiplying by a separate weight on $d$ preserves it. On the whole support $r(d)\le\log(\sqrt2x)/\log Y$. Thus $l^{r(d)}\ll x^{1/80}$ for $1\le l\le L^{1/32}$. For bounded $l$ this factor is $x^{o(1)}$. Taking $D$ sufficiently large once and summing $|c_d|\le\tau(d)$ gives a completion error $O(x^{-2})$ uniformly. Any larger $P\le x$ preserves the estimate for the inner short-cofactor sum.
+
+Put $\widetilde V(s)=\int_0^\infty V(u)u^{s-1}\,du$. At fixed real parts its modulus is $O(\exp(-c|t|^{2/k}))$. Indeed $g$ has derivative bounds $C^{h+1}(h!)^{k/2}$ by the box convolution, and optimizing the number of integrations by parts gives this decay, also after tilting by a bounded real exponent. The completed sum has Mellin integrand
+\[
+ x^{s-1/2}\widetilde V(s)(-A'(s))M_l(s).
+\]
+Move from real part two to the indicated $\sigma$. Formula (3) is regular throughout this strip for each $x,l$ sufficiently large in $x$, with $l$ in the displayed range. On $|t|\le L^C$ the new integral costs $x^{\sigma-1/2+o(1)}$ by (5). For the tails, use the elementary upper bound $O_\sigma(1+Y^{1-\sigma})$ for the small-prime logarithm, in place of (5). The other estimates cost at most $O((l+1)^2\log(2+|t|)+L^3)$ in the log of the integrand before the Mellin weight and $x^{s-1/2}$ are inserted. For a fixed sufficiently large $C$ (e.g. $4k$), the Gevrey decay beyond $L^C$ absorbs all these factors and saves $O(x^{-2})$. The same decay justifies the horizontal shifts. We obtain the claimed errors for $H_l$, at fixed $l$ and uniformly for $l\le L^{1/32}$.
+
+Finally, for $i\ge1$ the marks $(1-i)^j$ in $w_K(j)$ give $H_{i-1}$. Their total coefficients have absolute sum at most $2^K=x^{o(1)}$ in the growing range. The $i=0$ term gives $T$. The $K$th backward difference of a polynomial of degree less than $K$ is zero, proving (2). For $K=2$, $w_2(j)$ is two at every positive even $j$ and zero otherwise, proving (1). Each assertion also holds inside the original combined companion sum: at each outer $m\le eP(x)$ use the mask and $K$ for $x/m$, and sum against $a_mW(m/P(x))/\sqrt m$. The sum of the absolute outer weights is at most a fixed power of $\log(2x)$, which is absorbed by $x^\eps$.
+
+\paragraph{How many divisors remain?}
+For $K=\lfloor L^{1/32}\rfloor$ the unweighted number of admissible $d\le\sqrt2x$ with $r(d)\ge K$ is at most $O(x)\exp[-(1/32+o(1))K\log L]$. Indeed with $t=K/\log L$ the elementary Euler product for squarefree divisors gives $\sum_{d\le z}t^{\omega(d)}\le z\exp((t-1)\sum_{p\le z}1/p)$ for $t\ge1$, by expanding $t^{\omega(d)}=\sum_{b\mid d}\mu^2(b)(t-1)^{\omega(b)}$. Use $z=\sqrt2x$, $\sum_{p\le z}1/p=\log L+O(1)$ and divide by $t^K$. This sparsity does not bound the signed, reweighted contribution at the required precision.
+
+\newpage
+\section{Forcing many irreducible cubic primes}
+We now require that the surviving prime factors lie specifically in the three-cycle class. Put $L=\log(2x)$, $K=\lfloor\sqrt L\rfloor$ and
+\[
+ n_C(d)=\#\{p\parallel d:p>L,\ p\nmid138,\ a_p=-1,\ r_p>p^{1/5}\}.
+\]
+Define $T_j^C$ by the same two cutoffs as $T_j$, replacing $r(d)$ by $n_C(d)$. Using RH for $\zeta$ and $L(s,\epsilon)$ one has
+\[
+ T(x;P)=\sum_{j\ge K} v_K(j)T_j^C +O_\eps(x^\eps),\qquad
+ v_K(j)=\sum_{h=0}^K(-1)^h\binom Kh(1-3h)^j.                  \tag{6}
+\]
+In particular a one-sided subpower lower bound for this reweighted tail for all large $x$ would imply the constant lower bound for $T$. Indeed it gives the subpower lower bound for the completed compact prime-power sum. Its Mellin multiplier has no zeros in $\Re(s-1/2)>0$. The positive real eta integral gives no real zero of $A$, so Landau's theorem excludes every off-line pole of $-A'/A$ under this one-sided estimate. RH for $A$ then bounds the compact prime sum by its absolutely convergent critical-line zero sum. These implications also follow from the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_windows.tex}{compact cofactor criterion}. The inputs in (6) are included in the \href{https://math.mit.edu/~drew/grh/}{verified Dirichlet statement}.
+
+For $1\le h\le K$, multiply $c_d$ by $(1-3h)^{n_C(d)}$, and denote the resulting Dirichlet series by $N_h$. At any selected prime its factor is $1+(1-3h)z+z^2$. If the mark is used at \emph{every} three-cycle prime, the coefficient of $z$ at every good prime becomes
+\[
+ (h-1)a_p-h(1+\epsilon(p)).
+\]
+For $h=1$ the full inverse product is simply $1/(\zeta(s)L(s,\epsilon))$. The local identity at $23$ also holds. For general $h$ factor off the global function
+\[
+ B_h(s)=\frac{A(s)^{h-1}}{[\zeta(s)L(s,\epsilon)]^h}.
+\]
+On $\sigma=1/2+\delta$ with $0<\delta<1/2$, it is holomorphic throughout the half-plane to its right; the pole of $\zeta$ gives a zero. The fixed positive zero-free margin for the reciprocals gives $|B_h(s)|\le\exp(O_\delta(h\log(2+|t|)))$. Form the residual Euler product by dividing each actual local polynomial by the local factor of $B_h$. These divisors are nonzero in $\Re s>0$. The small primes cost $O_\delta(h(1+L^{1-\sigma}))$ in the upper bound for its log modulus, using $|\log(1-\alpha p^{-s})|\ll_\delta p^{-\sigma}$ for $|\alpha|\le1$. At $p>L$ we have $(1+3h)p^{-\sigma}=o(1)$ uniformly on this line. The linear terms agree except at the omitted Pell primes. Taylor expansion and their absolute convergence from Section 1 cost at most
+\[
+ O_\delta\left(h+h^2\sum_{p>L}p^{-2\sigma}\right)
+ = O_\delta(h+h^2 L^{1-2\sigma}).
+\]
+This also proves convergence and holomorphy of the residual product to the right of the contour. Both displayed costs are $o(L)$ uniformly at $h\le\sqrt L$. At heights through $L^{4k}$ the same is true for the log of the global factor, and the Gevrey decay controls higher ordinates. Inclusion of $-A'(s)$ costs a fixed polynomial in $2+|t|$. Completion to all $d,m$ uses $(3h)^{n_C(d)}\le x^{1/2+o(1)}$ on the support, so the same sufficiently large fixed $D$ works. The contour shift now bounds each marked sum by $x^{\delta+o(1)}$. Taking the $K$th backward difference with step three costs at most $2^K=x^{o(1)}$ and eliminates $j<K$. Letting $\delta$ be arbitrarily small proves (6). The cofactor weights on the remaining three-cycle primes can be large. Their signs and the original norm-form coefficients still have to be summed together.
+
+\newpage
+\section{The size of each sign after the reduction}
+In the reweighted expression (6), the total of the positive terms and the total of the absolute values of the negative terms are each $x^{1/2+o(1)}$. Here a term is indexed by the pair $(d,m)$ before summation. The lower bounds already occur at $m=2$, in two adjacent values of $n_C(d)$, at every sufficiently large $x$.
+
+Indeed $a_2=-1$ and $a_p=-1$ gives $c_p=1$ for each three-cycle prime. The backward differences at the first two surviving degrees are
+\[
+ v_K(K)=3^K K!,\qquad
+ v_K(K+1)=3^K(K+1)!\,(1-3K/2).
+\]
+For example the $K$th difference of $f$ with step three at $1$ is $3^K$ times the mean of $f^{(K)}(1-3\sum_{i=1}^K u_i)$ on the unit cube. Take $r=K$ or $K+1$ and $y=(x/2)^{1/r}$. Choose $d$ as a product of $r$ distinct three-cycle primes in $[y,y(1+c/r)]$, where $c>0$ is fixed and small enough that $V$ has a positive lower bound on $[1,e^c]$. The box convolution is positive in the interior of its support, including at zero in the log variable. Here $\log y\asymp r\asymp\sqrt L$. The fixed-field prime theorem with its classical error $O(ye^{-c_1\sqrt{\log y}})$ gives $\gg y/(r\log y)$ primes in this interval in the three-cycle class. This follows by differencing the two endpoint estimates with relative length $c/r$. Any fixed exceptional real zero is absorbed in that error. Omitting the small Pell orders costs $O(y^{2/5})$ primes, which is smaller. Each remaining prime exceeds $L$. Choose $c<0.05$ as well. At each such $d$, the support $1/\sqrt2\le dm/x\le\sqrt2$ contains only the short integer $m=2$. These products all have $c_d=1$, $r=n_C(d)$, $2d/x\in[1,e^c]$, and satisfy the short-cofactor cutoffs.
+
+Writing $M$ for the number of available primes, there are $\binom Mr\ge (M/r)^r$ distinct products. Thus their unnormalized count is at least $x\exp(-O(\sqrt L\log L))$. At $m=2$ the common signs of the reweighted summands are negative for $r=K$ and positive for $r=K+1$. Since both weights have modulus at least one, either class of terms has total absolute mass at least $x^{1/2}\exp(-O(\sqrt L\log L))$.
+
+For the opposite inequality $|v_K(r)|\le 2^K(3K)^r$. At $s_0=1+1/L$ the positive Euler majorant for $\sum |c_d|(3K)^{n_C(d)}d^{-s_0}$ is at most $\exp(O(K\log L))$ since $\sum_p p^{-s_0}\le\log\zeta(s_0)$. Also $\sum |a_m|\log(m)m^{-s_0}$ is bounded by a fixed power of $L$ by $|a_m|\le\tau(m)$. The compact support $dm\le\sqrt2x$ and the normalization $x^{-1/2}$ give the claimed exponent for both signs.
+
+A limitation on a further projection follows from the same character table. Give exponent-one identity primes the multiplier $u$ and three-cycle primes the multiplier $v$. The exponents in the first-order product $A(s)^\alpha[\zeta(s)L(s,\epsilon)]^\beta$ are $\alpha=-(2u+v)/3$ and $\beta=(v-u)/3$. In the integer constructions above the two conditions $\alpha\ge0$, $\beta\le0$ keep both the reciprocal cubic factor and the pole at one out of the contour. No such pair has $v=1$. Consequently a finite linear combination of these products and the original product, with nonzero original coefficient, cannot cancel all terms with zero identity primes while allowing every three-cycle count. On that subset the weights reduce to the distinct sequences $v^r$; their linear independence at the nonzero bases follows from the Vandermonde determinant (start at positive $r$ to discard the zero base). A projection requiring both classes must also account for one of the excluded analytic contributions, or use a different source of cancellation.
+
+The weighted reductions in (1), (2) and (6) are exact up to the indicated asymptotic errors. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_rough_prime_factors.py}{exact arithmetic verifier} checks the finite Euler-factor identities and the elimination of the low-count sectors.
+
+\end{document}

@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in,top=.88in,bottom=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal!65!black,citecolor=teal!65!black,urlcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{Partial parity on primitive norms}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={A sharp cutoff for partial parity on primitive norms}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries A sharp cutoff for partial parity on primitive norms}\\[5pt]
+2 December 2026\end{center}
+Let $Q_0(u,v)=u^2+uv+6v^2$ and let $P$ be a finite set of primes containing $2$. Count all valuations at the chosen primes by writing
+$\lambda_P(n)=(-1)^{\sum_{p\in P}v_p(n)}$. With each sum restricted to coprime integer pairs put
+\[
+ S_P(x)=\frac12\sum_{\substack{Q_0\le x\\ Q_0\ {\rm odd}}}'\lambda_P(Q_0)
+       +\frac14\sum_{\substack{Q_0\le 2x\\Q_0\equiv2\bmod4}}'\lambda_P(Q_0).
+ \tag{1}
+\]
+Write $S(x)$ for the same count with every prime included. The one-sided bound $S(x)\ll_\epsilon x^{1/2+\epsilon}$ is equivalent to RH for the cubic class character of discriminant $-23$ \cite{parity}.
+
+\paragraph{Theorem.}
+If $Y=(\log x)^{2+o(1)}$, every $P\subset[2,Y]$ containing $2$ satisfies
+\[
+ |S_P(x)|\ll_\epsilon x^{1/2+\epsilon}.
+ \tag{2}
+\]
+The implied constant is uniform in $P$, for all sufficiently large $x$ for the given $Y(x)$. The exponent $2$ of the logarithmic cutoff is sharp for this uniform assertion. For every fixed $a>2$ put $Y=(\log x)^a$. With $(r)_+=\max(r,0)$ one has
+\[
+ \limsup_{x\to\infty}\frac{\log\!\left(1+
+ \max_{2\in P\subset[2,Y]} (S_P(x))_+\right)}{\log x}
+ =1-\frac1a . \tag{3}
+\]
+For the lower bound one can restrict to sets consisting of $2$ and the three-cycle primes through an arbitrary threshold $Z\le Y$. Both (2) and (3) are unconditional. The set of all primes through $Y$ is a single member of this family. The lower bound in (3) uses a choice of the splitting classes.
+
+\section{The two primitive theta series}
+Let $A(s)=L_{\mathbb Q(\sqrt{-23})}(s,\chi)=\sum a_n n^{-s}$ for a nontrivial cubic ideal class character and set $\epsilon(p)=(\frac{-23}{p})$ at good primes. The two choices of $\chi$ have the same coefficients. The conductor-$23$ eta product has these coefficients, and
+\[
+  a_n=\tfrac12(r_{Q_0}(n)-r_{Q_1}(n)),\qquad Q_1(u,v)=2u^2+uv+3v^2 .
+\]
+Here $r_Q$ counts all representations. Indeed, conjugation interchanges the two nonprincipal classes, each ideal has two generators in the associated lattice count, and the two nontrivial cubic roots of unity add to $-1$.
+
+Write $b_n$ for the jumps of $S_{\{2\}}$. They vanish at even $n$. On odd $n$, before enforcing primitivity the difference of the two strata in (1) gives $a_n$. In detail, if $b_0(n)=r_{Q_0}(n)/2$, the prime $2$ splits into the two nonprincipal classes, giving $b_0(2n)=r_{Q_1}(n)$ and $b_0(n)-b_0(2n)/2=a_n$. Odd square-divisor inversion supplies the primitive restriction. Since $\lambda_P(j^2)=1$, the exact coefficient of $S_P$ is $\lambda_P(n)b_n$. In particular
+\[
+ B_0(s):=\sum b_n n^{-s}
+  =\frac{1+2^{-s}+2^{-2s}}{1-2^{-2s}}\,\frac{A(s)}{\zeta(2s)} .
+ \tag{4}
+\]
+The coefficients of $A(s)/\zeta(2s)$ count one half the difference of the \emph{primitive} representation numbers of $Q_0,Q_1$. Both ellipse areas are $2\pi/\sqrt{23}$, so their area terms cancel exactly.
+
+Put $V(x)=(\log x)^{3/5}(\log\log x)^{-1/5}$ for $x\ge e^e$. Zhai's primitive lattice count \cite[(1.4)]{zhai} now gives
+\[
+ S_{\{2\}}(x)\ll \sqrt{x}\exp(-cV(x)). \tag{5}
+\]
+The elementary factor at $2$ in (4) has bounded coefficients at powers of $2$. Summing its dilates preserves (5), with a smaller $c$: terms with $2^j\le\sqrt{x}$ have $V(x/2^j)\gg V(x)$, and the geometric tail costs $O(x^{1/4})$. Under rational RH the same argument and Zhai's Theorem~1 give $S_{\{2\}}(x)\ll_\eta x^{33349/84040+\eta}$. Zhai also states the rational-ellipse refinement $221/608+\eta$ in Theorem~3, referring to Wu's proof for the disk. The estimate from Theorem~1 already gives an exponent less than $2/5$, which suffices below.
+
+\section{Uniform bounds through the chosen primes}
+For $p\ne2,23$, write $z=p^{-s}$, let $a_p$ be the number of roots of $X^3-X-1$ modulo $p$ minus one, and put $e_p=\epsilon(p)$. Toggling the parity at $p$ replaces $z$ by $-z$ in its Euler factor. The primitive numerator $1-z^2$ cancels in the ratio. Consequently
+\[
+ D_P(s):=\sum_n\lambda_P(n)b_n n^{-s}
+ = B_0(s)\prod_{\substack{p\in P\\p>2}} R_p(p^{-s}),\quad
+ R_p(z)=\frac{1-a_pz+e_pz^2}{1+a_pz+e_pz^2},
+ \quad R_{23}(z)=\frac{1-z}{1+z}.
+ \tag{6}
+\]
+Indeed the ramified prime has primitive base factor $1+z$. At a good prime the reciprocal of the denominator in (6) has $k$th coefficient bounded by $k+1$, by its two unit-modulus eigenvalues. Since the numerator minus the denominator is $-2a_pz$, $|[z^k]R_p(z)|\le4k$ for $k\ge1$. This bound also holds at $23$.
+
+Call the coefficients of the finite product in (6) $g_P(m)$. Uniformly for $2/5\le\sigma\le 3/4$ we have
+\[
+ \sum_m |g_P(m)|m^{-\sigma}
+ \le\exp\!\left(C\sum_{3\le p\le Y}p^{-\sigma}\right)
+ \le\exp\!\left(C'\frac{Y^{1-\sigma}}{\log(2Y)}\right). \tag{7}
+\]
+The first estimate sums $4\sum_{k\ge1}k p^{-k\sigma}$ at each prime. Chebyshev's bound and partial summation give the second. For any fixed $3/4<\sigma<1$ the same estimate holds with constants depending on $\sigma$.
+
+By convolution $S_P(x)=\sum_{m\le x}g_P(m)S_{\{2\}}(x/m)$. In particular, for every fixed $\sigma\in[1/2,1)$,
+\[
+ |S_P(x)|\ll_\sigma x^\sigma
+            \exp\!\left(C_\sigma Y^{1-\sigma}/\log(2Y)\right). \tag{8}
+\]
+For (2) take $\sigma=1/2+\delta$ with $\delta>0$ arbitrarily small. The exponential factor is $x^{o(1)}$ for every $Y=(\log x)^{2+o(1)}$. For (3), take any $\sigma>1-1/a$ with $\sigma<1$, then let $\sigma\downarrow1-1/a$.
+
+\paragraph{When the normalized sums tend to zero.}
+An improvement retains the decay in (5). Uniformly in $P$ one has
+\[
+ S_P(x)=o(\sqrt x)\quad\hbox{if}\quad
+ Y=o\!\left((\log x)^{6/5}(\log\log x)^{8/5}\right). \tag{9}
+\]
+For $m\le\sqrt x$, (5) and (7) bound the absolute contribution by $\sqrt x\exp(-c'V(x)+C\sqrt Y/\log(2Y))$. In the complementary range use
+$m^{-1/2}\le x^{-\delta/2}m^{-1/2+\delta}$ with
+$\delta=\min(1/10,1/\log(2Y))$. By (7) the second range costs at most
+$\sqrt x\exp(-(\delta/2)\log x+C\sqrt Y/\log(2Y))$.
+Both bounds are $o(\sqrt x)$ under (9).
+
+Under rational RH the larger range $Y=o((\log x)^2)$ also gives (9)'s conclusion. For growing $Y$ apply (7) at $\sigma=1/2-1/\log(2Y)$. The bound $S_{\{2\}}(t)\ll t^{2/5}$ holds for $t\ge1$ by Zhai's Theorem~1, so (8) holds at these varying $\sigma\ge2/5$ with absolute constants. Dividing by $\sqrt x$ gives an upper bound $\ll\exp((-\log x+C\sqrt Y)/\log(2Y))$. Bounded $Y$ follows already from (9).
+
+\section{Sharpness for arbitrary choices of primes}
+Let $P_Z$ contain $2$ and all odd unramified three-cycle primes through $Z$. For them $a_p=-1$, $e_p=1$, and
+\[
+ R_p(z)=\frac{1+z+z^2}{1-z+z^2}.
+\]
+At each fixed real $1/2<\sigma<1$ the factor $B_0(\sigma)$ is strictly positive. Positivity of $A(\sigma)$ follows from the Mellin integral of the positive eta product and its Fricke transform \cite{parity}. Also $\zeta(2\sigma)>0$. Since $\log R_p(p^{-\sigma})\gg_\sigma p^{-\sigma}$ and the three-cycles have density $1/3$, Chebotarev in $[Z/2,Z]$ gives
+\[
+ D_{P_Z}(\sigma)\ge \exp(c_\sigma Z^{1-\sigma}/\log Z)
+ \qquad (Z\ \hbox{sufficiently large}). \tag{10}
+\]
+For every fixed $P_Z$, (8) at $1/2$ gives $O_{P_Z}(\sqrt x)$, so the Mellin integral $\sigma\int_1^\infty S_{P_Z}(x)x^{-\sigma-1}\,dx$ converges absolutely for $\Re\sigma>1/2$ (with the complex variable in place of $\sigma$ there). It represents (6) by continuation.
+
+If the limsup in (3) were less than $1-1/a$, choose $\theta$ above that limsup and choose $\max(\theta,1/2)<\sigma<1-1/a$. Then $S_{P_Z}(x)\le x^\theta$ uniformly for all sufficiently large $x$ with $Z\le(\log x)^a$. This reasoning applies even if the maximum is restricted to the thresholds defining $P_Z$. Put $X_Z=\exp(Z^{1/a})$. In the integral for (10), the part from $X_Z$ to infinity is bounded above by $\sigma X_Z^{\theta-\sigma}/(\sigma-\theta)$. The earlier part costs $\exp(O_\sigma(Z^{1/a}))$ in absolute value, since (1) gives $|S_P(x)|\ll x$ uniformly just by counting all vectors in the two ellipses. These upper bounds contradict (10) because $1-\sigma>1/a$. This proves the lower bound.
+
+\paragraph{The omitted primes in the complete parity sum.}
+For the canonical set $P=\{p:p\le Y\}$ write $\Omega_{>Y}(n)=\sum_{p>Y}v_p(n)$. Coefficientwise,
+\[
+ S(x)-S_P(x)=-2\sum_{\substack{n\le x\\\Omega_{>Y}(n)\ {\rm odd}}}
+                          \lambda_P(n)b_n . \tag{11}
+\]
+At $Y=\sqrt x>23$ at most one such prime divides $n$ and its valuation is one. Multiplicativity and $x/p\le Y$ give the exact companion sum
+\[
+ S(x)=S_{\{p:p\le\sqrt x\}}(x)-2\sum_{\sqrt x<p\le x} a_p S(x/p). \tag{12}
+\]
+A fixed compact smoothing in $\log x$ integrates (11) with the same weight; the omitted terms still occur. For each fixed $P$, (6) retains $A(s)$ in the numerator and is holomorphic in $\Re s>1/2$. Multiplying (6) by the entire Mellin transform of a compact log window preserves that holomorphy. The full parity sum instead has $1/A(s)$ in its transform. Thus the fixed-prime estimates supply no bound for the remaining signed contribution in (11). By the first two certified zero residues \cite{parity}, each sign of $S(x)/\sqrt x$ has upper limit at least $0.20703922975$. Under the conditions of (9) these same excursions occur in the omitted sum $[S(x)-S_P(x)]/\sqrt x$, unconditionally.
+
+\paragraph{Finite verification.}
+At $x=100000$ the $1024$ subsets of the odd primes up to $31$ give the following totals after adjoining $2$.
+\[
+\begin{array}{lrl}\toprule
+\text{Choice of odd primes}&S_P(100000)&\text{One choice}\\\midrule
+\text{None}&-10&\varnothing\\
+\text{All}&-152&3,5,7,11,13,17,19,23,29,31\\
+\text{Minimum}&-202&3,13,29,31\ \text{(three-cycles)}\\
+\text{Maximum}&-8&29\\\bottomrule
+\end{array}
+\]
+The verifier \cite{check} compares every base coefficient through $100000$ from the two lattice strata with the eta-product expansion and square-divisor inversion. It checks the Euler ratio for every odd prime through $31$ against the parity of its valuation, then evaluates all choices by the finite Walsh transform. Direct lattice enumeration at both extremizers confirms the totals. The limsup in (3) is an assertion over unbounded $x$.
+
+\begin{thebibliography}{9}
+\bibitem{zhai} W. Zhai, \href{https://www.impan.pl/shop/en/publication/transaction/download/product/82504}{On primitive lattice points in planar domains}, Acta Arith. \textbf{109} (2003), 1--26, especially (1.4) and Theorems 1 and 3.
+\bibitem{parity} Project note, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_primitive_parity.tex}{A one-sided parity test on primitive quadratic norms}, including the cubic theta identities, Fricke positivity, and the two signed excursions.
+\bibitem{check} Project \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_partial_parity.py}{exact partial-parity verifier}.
+\end{thebibliography}
+\end{document}
