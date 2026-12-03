@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.88in,vmargin=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\St}[2]{\left\{\begin{smallmatrix}#1\\#2\end{smallmatrix}\right\}}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries One long prime in the level-23 cofactor sum}\\[6pt]
+Long Mathematics
+\end{center}
+Let $A(s)=\zeta_{\mathbb Q(\alpha)}(s)/\zeta(s)$ with
+$\alpha^3-\alpha-1=0$. At a good prime $q$ write
+$a_{q,\nu}=\mathrm{tr}(\mathrm{Frob}_q^\nu)$ in the standard representation
+of $S_3$, and $a_q=a_{q,1}$. Use the original window: $k>2$,
+$D>0$, $L=\log(2X)$, $M=DL^k$, $X\le x\le X\log X$, and
+$\psi$ smooth, supported on $[1/2,1]$. The probability density $g$
+is the convolution of uniform densities on $[-h_i,h_i]$ with
+$h_i=B i^{-k/2}/\zeta(k/2)$, $B=(\log2)/2$.
+The statistic to be estimated is
+\[
+ B_M(x)=\sum_{p,q}\frac{a_pa_q\log q}{\sqrt{pq}}\,
+                  \psi(p/M)g(\log(pq/x)).
+\]
+At large $X$ all displayed $p,q$ in this sum exceed $23$.
+The earlier \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_moving_residual_layers.tex}{moving-layer identity}
+imposed a lower bound on the number of distinct factors of the residual
+conductor. Here one residual prime always has size $x^{1-o(1)}$, and a
+central-value correction removes its square with an error tending to zero.
+
+\section*{The identity on the original window}
+Write $A_*(s)$ for $A(s)$ with the primes $\le23$ removed, and set
+$u=A_*(1/2)$. Then $0<u<1$. In fact the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_signed_cofactors.tex}{central-value certificate}
+gives $0.17403<A(1/2)<0.17404$. The factors removed are
+$1+t+t^2$ at $2,3,13$, $1-t^2$ at $5,7,11,17,19$ and $1-t$
+at $23$, with $t=\ell^{-1/2}$ for each prime $\ell$. The companion
+script \texttt{check\_level23\_one\_long\_prime.py} certifies
+$0.43726205811769931<u<0.43726205811769932$ using the two norm forms
+and checks the local expansions and interpolation identities.
+
+Take any $1\le K\le\sqrt L/(\log L)^2$, and fix a sufficiently large
+constant $C$ depending only on the window. Put
+\[
+ Y=(2L)^{C(K+1)},\qquad
+ \lambda_K=\frac{(1-u)^{-K}-1}{u}>0 .
+\]
+For $j\ge0$ define $E_j$ by summing over the original $p$, an ordered
+list of $j$ prime powers $r_i^{\nu_i}$ with $r_i>23$, and one prime $q$:
+\[
+ E_j=\sum_{p}\frac{a_p\psi(p/M)}{\sqrt p}\frac1{j!}
+ \sum_{(r_i,\nu_i)}
+ \left(\prod_{i=1}^j\frac{a_{r_i,\nu_i}}{\nu_i}\right)
+ \sum_{q>x/(pY)}\frac{a_q\log q}{\sqrt{mq}}g(\log(pmq/x)),
+ \qquad m=\prod_{i=1}^j r_i^{\nu_i}.                             \tag{1}
+\]
+Repeated $r_i$ are allowed, and the empty list has $m=1$.
+There is a constant $c>0$ such that uniformly in the specified $K,x$,
+\[
+ B_M(x)=(-1)^K K!\sum_{j\ge K}
+     \left(\St{j}{K}+\lambda_K\St{j+1}{K+1}\right)E_j
+       +O(e^{-c\sqrt L}).                                           \tag{2}
+\]
+In particular all multipliers of the signed $E_j$ on the right have the
+same sign. Only $29^K\le m\le e^B Y=x^{o(1)}$ occurs there, and
+\[
+ \frac{x}{pY}<q\le\frac{e^B x}{p29^K}.
+\]
+Thus $q$ is the unique large prime, strictly larger than $p$ and than
+every companion for large $X$. The range of $j$ is finite. Either
+parity of $K$ is available. The error in (2) permits bounded one-sided
+estimates to be transferred in either direction at their original
+precision. An estimate of the common-sign combination remains necessary.
+
+\section*{Cutting off the small cofactors}
+Put $G(s)=\int g(v)e^{sv}\,dv$. For every real $\sigma,t$,
+\[
+ |G(\sigma+it)|+|G'(\sigma+it)|
+       \ll \exp(B|\sigma|-c_0|t|^{2/k}).
+\]
+Indeed each box transform has modulus at most
+$e^{h_i|\sigma|}\min(1,1/(h_i|t|))$. The first
+$\lfloor c_1|t|^{2/k}\rfloor$ factors each save at least $1/2$ for
+small fixed $c_1$; Cauchy's formula on a fixed circle handles the derivative.
+
+Let $a_b(m)=[m^{-s}]A_*(s)^b$ for $1\le b\le K+1$ and put
+$R=\lfloor L/((K+1)\log(2L))\rfloor$. On $s=-R+it$ the functional
+equation of $A$ and the finite local factors give
+\[
+ |A_*(s)^b|\le \exp(O(b(R+1)))(R+|t|+2)^{b(2R+1)} .
+\]
+For integer $R$ one has
+$|\Gamma(1-s)/\Gamma(s)|=|t|\prod_{h=1}^R(h^2+t^2)$, also at $t=0$
+by continuity. Absolute convergence bounds $A(1-s)$ and the removed
+Euler polynomials cost $\exp(O(R+1))$ before taking the $b$th power.
+It follows that on this line the integrals of $|A_*^bG(s-1/2)|$
+and $|A_*^bG'(s-1/2)|$ are at most $\exp(C_0L)$ uniformly in $b,K$.
+Indeed $b(2R+1)=O(L/\log L)$ and maximizing
+$h\log(R+|t|+2)-c_0|t|^{2/k}/2$ for this range of $h$ gives
+$O(L)$; the remaining exponential is integrable.
+
+Mellin inversion and a shift from $\Re s=2$ to $-R$ now give, for
+$Y\le y\le2x$ and sufficiently large $C$,
+\[
+ \sum_m\frac{a_b(m)}{\sqrt m}g(\log(m/y))=O(x^{-4}).              \tag{3}
+\]
+There are no poles. The factor $y^{-R-1/2}$ absorbs $\exp(C_0L)$
+since $R(K+1)\log(2L)\ge L/2$ for sufficiently large $X$.
+The same estimate, with the constant $C$ enlarged once, holds for
+the series of $-A_*^{b-1}A_*'$. Integrate by parts on the Mellin
+line, replacing $-(A_*^b)'/b$ by $A_*^b/b$ against
+$\log(y)G+G'$, which costs $O(\log(2x))$. On the rectangular contours,
+rapid decay in height dominates the fixed $X$ dependent polynomial
+bounds on each strip, justifying the shifts and integration by parts.
+
+The latter series equals $A_*^b(-A_*'/A_*)$, so its moment at
+$y=x/p$ can be expanded using a distinguished prime power $q^\nu$ with
+weight $a_{q,\nu}\log q$. Removing $q^\nu\le x/(pY)$ costs $o(x^{-1})$
+in total by (3) applied at $x/(pq^\nu)$, even after summing $p$:
+the absolute sum of the normalized prime-power weights is
+$O(\sqrt x\log^2(2x))$, and the outer prime weights cost $O(M)$.
+Thus the entire remaining prime-power moment is $O(x^{-1})$ for
+each $b$. Throughout that moment $m\le e^B Y$; its coefficients obey
+\[
+ \sum_{m\le e^B Y}|a_b(m)|\le (e^B Y)^2\zeta(2)^{2b}
+      =\exp(O((K+1)\log(2L))).
+                                                                    \tag{4}
+\]
+This follows from the two unit-modulus eigenvalues at each good prime.
+The terms with $\nu\ge3$ cost $O(x^{-1/6+o(1)})$. For fixed $p,m$,
+if $Z=x/(pm)$ their absolute inner sum is
+$O(Z^{-1/6}\log^2(2Z))$, by $q\ll Z^{1/3}$,
+$\nu\ll\log(2Z)$ and $q^{-\nu/2}\ll Z^{-1/2}$ on the support.
+
+\section*{The square and its cancellation}
+The squared Frobenius trace is $a_{q,2}=1-\epsilon(q)+a_q$.
+Its prime-number-theorem mean is one, with
+$\sum_{q\le t}a_{q,2}\log q=t+O(t\exp(-c_2\sqrt{\log t}))$
+by the classical fixed-field prime ideal theorem for the splitting field.
+Consequently, uniformly for $m\le e^BY$ and the relevant $p$,
+\[
+ \sum_{q^2>x/(pY)}\frac{a_{q,2}\log q}{q}
+          g(\log(pmq^2/x))
+     =\frac12\int_{\log(m/Y)}^\infty g(w)\,dw
+       +O(e^{-c_3\sqrt L}).
+\]
+For partial summation the weight is $g(\log(pmt^2/x))/t$, restricted
+at $\sqrt{x/(pY)}$; its support has bounded logarithmic length, its
+derivative is $O(t^{-2})$, and the possible jump has size $O(1/t)$.
+All relevant $t$ have $\log t=(1/2+o(1))L$. The total error retains
+this exponential saving after (4) and the sum over $p$.
+
+Write $H(z)=\int_{\log z}^\infty g(w)\,dw$ and
+$D_M=\sum_p a_p\psi(p/M)/\sqrt p$. The Mellin transform of $H$ is
+$G(s)/s$ for $\Re s>0$. Shifting as in (3) gives
+\[
+ \sum_m a_b(m)m^{-1/2}H(m/Y)=u^b+O(x^{-4});
+\]
+the only crossed pole has residue $A_*(1/2)^b$. We have proved that
+the distinguished \emph{prime} moment with cofactor series $A_*^b$
+equals $-D_M u^b/2+O(e^{-c_4\sqrt L})$ uniformly in $b$.
+No bound on the moving signed quantity $D_M$ is needed.
+
+Expand $A_*^b=\exp(b\log A_*)$ first on the absolutely convergent
+half-plane. Each coefficient at $m$ is a finite sum, giving
+$\sum_{j\ge0} b^j E_j$ for the prime moment in (1).
+Set $w(t)=1-(1-t)^K(1+\lambda_K t)$, so $w(0)=w(u)=0$ and $w(1)=1$.
+Combine the moments with weights $[t^b]w(t)$.
+Their total absolute multiplier is at most $1+2^K(1+\lambda_K)
+=\exp(O(K))$, preserving the exponential error.
+With $\mathcal D=t\,d/dt$, $\mathcal D^j w(1)=0$ for $1\le j<K$.
+For $j\ge K$ this derivative equals
+$(-1)^{K+1}K!(\St{j}{K}+\lambda_K\St{j+1}{K+1})$:
+differentiate $w(e^v)$ at $v=0$ and use the exponential series of
+$(e^v-1)^K$, or its product with $e^v$.
+The square term vanishes because $w(u)=0$. Since $E_0=B_M$ for all
+sufficiently large $X$, rearranging proves (2).
+
+\section*{A recurrence in the original statistic}
+For $m\ge2$ put
+\[
+ k_K(m)=-\frac{H(m/Y)}{\sqrt m}[m^{-s}]\,w(A_*(s)),
+ \qquad H(z)=\int_{\log z}^\infty g(v)\,dv .
+\]
+The finite recurrence
+\[
+ B_M(x)=\sum_{29^K\le m\le e^BY} k_K(m) B_M(x/m)
+                   +O(e^{-c'\sqrt L})                                \tag{5}
+\]
+uses exactly the original weights $\psi,g$ at each smaller center.
+The scale $M=D(\log(2X))^k$ stays fixed throughout (5).
+Every residual large prime now satisfies $q\ge e^{-2B}x/(pY)$ by
+support, still of size $x^{1-o(1)}$.
+
+To prove (5), truncate the cofactor of the entire prime-power moment
+by $H(m/Y)$ instead of cutting the distinguished prime power. For
+$y=x/(pq^\nu)$ the omitted kernel, in the variable $v=\log(m/y)$, is
+\[
+ g(v)\bigl(1-H((y/Y)e^v)\bigr).
+\]
+It vanishes unless $y\ge e^{-2B}Y$. Its bilateral transform satisfies
+the bound used in (3), uniformly in $y/Y$. Indeed Fourier inversion
+and the decay of $G(it)$ give $\|g^{(n)}\|_\infty\le
+C_1^{n+1}(n!)^{k/2}$ for $n\ge0$. The derivatives of order $n\ge1$
+of $v\mapsto H(e^v)$ are $-g^{(n-1)}(v)$, and the function itself
+is bounded by one. The product rule gives the same derivative bound
+with a larger constant for the omitted kernel and every translate.
+Repeated integration by parts in the bilateral transform therefore
+gives $O(e^{B|\sigma|-c_5|t|^{2/k}})$ on $\sigma+it$.
+The contour proof of (3) applies with the fixed loss $e^{2BR}$
+absorbed by increasing $C$. Summing this error over $q^\nu$ is valid
+since $y\ge e^{-2B}Y$ bounds $q^\nu$ as before. The retained
+cofactors have $m\le e^B Y$. The powers $\nu\ge3$ have the previous
+bound, and partial summation for each $q^2$ gives the unrestricted
+integral $\tfrac12\int g=1/2$ before multiplication by $H(m/Y)$.
+Thus the same bias $D_Mu^b/2$ is cancelled by the same polynomial.
+The constant coefficient of $w(A_*)$ is $w(1)=1$. The other
+coefficients vanish when $m<29^K$, by its expansion in
+$(\log A_*)^j$. This proves (5).
+
+There is no contraction from summing the signed coefficients on
+constants: $\sum_{m\ge2}k_K(m)=1+O(x^{-2})$. Indeed the shifted
+Mellin calculation for $H$ gives the total including $m=1$ before
+negation as $w(u)+O(x^{-4}\exp(O(K)))$, and $H(1/Y)=1$.
+More quantitatively, for each fixed $0\le\beta<1/2$ and both choices
+of sign,
+\[
+ \sum_{m\ge2}\bigl(\pm k_K(m)\bigr)_+m^{-\beta}
+     \gg \left(\frac{c_\beta L^{1/2-\beta}}{\log L}\right)^K .
+\]
+To see this choose $K-1$ distinct three-cycle primes in
+$[L,4L/3]$ and one last prime in $[3L/2,2L]$, of three-cycle or
+identity type as needed. The fixed-field prime theorem supplies
+$\gg L/\log L$ primes in each specified set, much more than $2K$.
+For their product $m$, $H(m/Y)=1$ and only the layer $j=K$ occurs
+in the nonconstant part of $w(A_*)$: fewer layers vanish by
+interpolation and a squarefree product of $K$ primes cannot appear
+in more layers. The resulting coefficient before division by
+$\sqrt m$ is $(-1)^K K!(1+\lambda_K)\prod_{r\mid m}a_r$.
+Multiplying the number of choices by $K!$ cancels the factorial from
+choosing the unordered first $K-1$ primes, proving the bound.
+Thus both sign sectors exceed the scale required for an absolute-value
+induction on (5).
+\paragraph{Response at a cubic zero.}
+For fixed complex $z$ the same contour argument determines the signed
+coefficient sum at its frequency:
+\[
+ \sum_{m\ge2} k_K(m)m^{1/2-z}=1-w(A_*(z))+O_z(x^{-2}).
+\]
+Indeed invert $H(m/Y)$ against $w(A_*(z+s))$ and move left as in
+(3). The residue at $s=0$ is $w(A_*(z))$. The shifted integral
+satisfies the same bound on any fixed compact set of $z$, after
+increasing the fixed lower threshold on $X$. Consequently a zero
+$\rho$ of $A$ has multiplier $1+O_\rho(x^{-2})$ on
+$x^{\rho-1/2}$. A possible displaced zero would therefore reproduce
+its own oscillation in the leading term of this recurrence.
+\end{document}
