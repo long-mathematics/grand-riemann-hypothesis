@@ -34,9 +34,17 @@ The December notes study the odd cubic class character at discriminant −23 and
 | [Square-root estimates for marked prime factors](output/level23_marked_transfer.pdf) | Square-root errors for squarefree products of completely split primes and for two positive prime-factor weights. | A one-sided error bound for the signed average over the fixed interval $[1,2]$. |
 | [Positive excursions of the sharp marked count](output/level23_positive_heat.pdf) | Exact exponential rate of either positive-part Gaussian average at every large center. A certified negative interval gives an upper bound below $4.78\times10^{-519}$ at ten million. | Subexponential growth at one unbounded sequence of centers. |
 | [Two cubic twists of an elliptic curve](output/level23_cubic_twist_jets.pdf) | A single pair of curves over the totally real field of discriminant 69 realizes the cubic representation. Its Taylor coefficients give a rational denominator with exact local exponents. | The one-sided upper bound for the primitive denominator. |
+| [Bessel averages of the combined short cofactors](output/level23_bessel_positive_kernel.pdf) | The signed averages of both compact cofactor sums decay exponentially at all sufficiently large logarithmic centers for explicit smoothing scales. | A one-sided estimate at scales tending to zero. |
+| [Bessel prime windows](output/level23_bessel_prime_windows.pdf) | A verified approximation by the first zero pair on a finite interval. At unbounded centers, a mean over a prescribed grid detects any off-line zero. | A subexponential arithmetic bound on one unbounded sequence of grids. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## Signed smoothing of the original short-cofactor sum
+
+Let $U=\log x$. For the compact short-cofactor sum and the combined companion sum, a nonnegative Bessel kernel of variance asymptotic to $2ar^2U$ gives signed averages of size $O(e^{-cU})$. The proof uses the height-4,096 certificate. With $r=1$, it applies to every fixed $a\ge[4(\cos(1/2)\cosh(4096)-1)]^{-1}$. A one-sided subexponential bound for an unbounded sequence of inverse scales would prove RH. [Cofactor theorem](papers/level23_bessel_positive_kernel.tex)
+
+A separate Bessel-weighted sum over prime powers and its first derivative both agree with the first zero pair’s sinusoid to within $1.752\times10^{-277}$ for $1500\le U\le e^{4095}$. The variable $U$ measures the position of the prime window. The established zero-verification height is 4,096. A mean over a prescribed finite grid detects every possible displacement at unbounded centers even when the supremum of the real parts is unattained. [Prime-window theorem](papers/level23_bessel_prime_windows.tex) · [Arb verification](scripts/check_level23_bessel_window.py)
 
 ## Positive excursions and the cubic twist
 

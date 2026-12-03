@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{The odd cubic class character}\rhead{Positive Bessel kernels at discriminant $-23$}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={Positive Bessel kernels and the cubic class character of discriminant -23}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Positive Bessel kernels and the cubic class character\\[3pt]of discriminant $-23$}\par\vspace{6pt}
+2 December 2026
+\end{center}
+The Bessel kernel below gives two different theorems about the sign of a prime-count discrepancy. The signed average at every sufficiently large center is subexponential once the smoothing exceeds an explicit threshold obtained from the height-$4096$ zero certificate. Its positive and negative parts, taken before smoothing, each have exponential growth rate $w+2a(1-\cos(rw))$, where $w$ is the supremum of the displacements of the zeros from the critical line. We also obtain exponential decay for the signed average of the project's original combined short-cofactor sum. These conclusions leave the one-sided bound for the unsmoothed sum open.
+
+\section{The marked discrepancy and the analytic inputs}
+Let $H$ be the splitting field of $X^3-X-1$, let $\rho$ denote its two-dimensional standard $S_3$ representation, and put $A(s)=L(s,\rho)$. Equivalently $A=L_{\mathbb Q(\sqrt{-23})}(s,\chi)$ for either nontrivial ideal-class character. Let $u(n)=6^{\omega(n)}$ on the squarefree integers with every prime divisor completely split in $H$, including $u(1)=1$, and $u(n)=0$ otherwise. With $b_0=1/100$ set
+\[
+ M_t(x)=\sum_{n\le x}u(n)\sum_{p\mid n}(1+b_0\cos(t\log p))\log p,
+ \qquad D_t(s)=\int_{1^-}^{\infty} x^{-s}\,dM_t(x).
+\]
+For $1\le t\le2$, $D_t$ has poles at $1,1+it,1-it$ with the explicit residues of the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_marked_transfer.tex}{marked prime-count theorem, Sections 3 and 7}. Use its centering convention
+\[
+ J(x)=\int_1^2\left(M_t(x)-\sum_{\nu\in\{1,1+it,1-it\}}
+        \mathop{\rm Res}_{s=\nu}\frac{D_t(s)x^s}{s}\right)dt.
+\]
+In particular its raw integrated weight at $p$ is $\log p+b_0(\sin(2\log p)-\sin(\log p))$.
+
+For clarity we record the inputs from the marked theorem used in the first part. Write $F(s)=\sum u(n)n^{-s}=\zeta(s)L(s,\chi_{-23})A(s)^2 V(s)$ where $V$ is holomorphic and nonzero for $\Re s>1/2$. We use RH for the two abelian factors $\zeta$ and $L(\cdot,\chi_{-23})$. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{finite zero certificate} gives $9,188$ positive simple zeros through $4096$, all on the critical line, and the theta integral excludes real zeros of the completion. No all-height zero hypothesis on $A$ is assumed. For $f(v)=e^{-v/2}J(e^v)$ on $v\ge0$, extended by zero on $v<0$, write $E(z)=\int_0^\infty f(v)e^{-zv}dv$ and $s=1/2+z$. The jump transform of the bounded addition is $F(s)b_0/(2i)$ times
+\[
+ \log F(s-2i)-\log F(s+2i)-\log F(s-i)+\log F(s+i)
+\]
+up to $F$ times a holomorphic correction. This follows from matching the linear terms at each prime; the terms of second and higher orders converge on $\Re s>1/2$. The Laplace transform divides the jump transform by $s$. The unmodulated jump is $-F'(s)$, and the integrated center removes the principal singularities at low height. Hence the possible remaining singularities in $\Re z>0$ come from the shifted zeros in these four logarithms, on branches obtained by continuation from the right. We also use $|f(v)|\ll(1+v)e^{v/2}$ and, for the upper bound on the positive part, the marked sharp-inversion estimate $|f(v)|\ll_\delta e^{(w+\delta)v}$ for $v\ge0$. The latter follows by the degree-two mean-value estimate and the positive distance from the zeros on $\Re s=1/2+w+\delta$ when this line lies to the left of $1$. The direct prime and cofactor results in the last section use their own logarithmic derivative and do not require the abelian RH input.
+
+\section{A positive Bessel kernel and its exact signed threshold}
+Let $w=\sup_\rho(\Re\rho-1/2)$. For $B>0$ and $r>0$ set
+\[
+ k_B(x)=\frac{K_{ix/2}(B)^2}{2\pi K_0(2B)},\qquad k_{B,r}(x)=r^{-1}k_B(x/r).
+\]
+Here $K_\nu$ is the modified Bessel function. For $0<r<\pi$, $a>0$, $B=1+aU$, and $U\ge1$, define
+\[
+ S_{a,r}(U)=(k_{B,r}*f)(U),\qquad P_{a,r,\pm}(U)=(k_{B,r}*(\pm f)_+)(U).
+\]
+The scale $r=1$ gives the original kernel. All asymptotic estimates below keep $a,r$ fixed before taking $U\to\infty$.
+
+\paragraph{Mass, variance, and inversion.}
+The integral representation $K_{ix/2}(B)=\frac12\int_{\mathbb R}e^{-B\cosh t}e^{ixt/2}\,dt$ is real. Squaring and substituting the half-sum and half-difference of the integration variables yields
+\[
+ K_{ix/2}(B)^2=\int_{\mathbb R} e^{ixt}K_0(2B\cosh t)\,dt.
+\]
+Shifting the original contour by $\pm i\theta$ for $0<\theta<\pi/2$ gives $|K_{ix/2}(B)|\le K_0(B\cos\theta)e^{-\theta|x|/2}$. Fourier inversion and analytic continuation therefore give the moment transform and variance
+\[
+ M_{B,r}(z)=\int_{\mathbb R} e^{zx}k_{B,r}(x)\,dx
+ =\frac{K_0(2B\cos(rz))}{K_0(2B)},\quad |\Re z|<\frac\pi{2r},\qquad
+ M_{B,r}''(0)=2Br^2\frac{K_1(2B)}{K_0(2B)}\sim2Br^2.
+\]
+In particular $k_{B,r}$ is an even nonnegative probability density. For $1/2<c<\pi/(2r)$, the bound $|f(v)|\ll(1+v)e^{v/2}$ permits weighted Fourier inversion, giving
+\[
+ S_{a,r}(U)=\frac{1}{2\pi i}\int_{(c)} E(z)e^{Uz}M_{1+aU,r}(z)\,dz.                 \tag{B1}
+\]
+Indeed $e^{-cv}f(v)$ is integrable and the transform of the exponentially tilted kernel is integrable on that line. Its convolution is continuous, so the identity holds at every center. The \href{https://dlmf.nist.gov/10.32}{integral representation} gives $|K_0(Z)|\le K_0(\Re Z)$ in the right half-plane. The positive-real large-argument estimate $K_0(X)\asymp X^{-1/2}e^{-X}$, extended by continuity on compact positive intervals, shows uniformly on $0\le\sigma\le c$, $B\ge1$,
+\[
+ |M_{B,r}(\sigma+it)|\ll_{c,r}(\cosh(rt))^{-1/2}
+              \exp\{2B(1-\cos(r\sigma)\cosh(rt))\}.
+                                                        \tag{B2}
+\]
+
+\paragraph{A signed estimate from the finite height.}
+Put $H=4094$. If $\cos(r/2)\cosh(rH)>1$, then
+\[
+ a\ \ge\ a_*(r)=\frac1{4(\cos(r/2)\cosh(rH)-1)}
+ \quad\Longrightarrow\quad |S_{a,r}(U)|\ll_{a,r,\varepsilon} e^{\varepsilon U}
+ \quad(\varepsilon>0).                                      \tag{B3}
+\]
+As in the marked theorem, centering removes all low principal singularities, and $E$ is holomorphic near each compact subrectangle of $\Re z>0$, $|\Im z|\le H$. The translated arguments have ordinates of absolute value at most $4096$. In (B1) move the middle segment to $\Re z=d>0$ and keep the tails on $\Re z=c$. Write
+\[
+ q(z)=z+2a(1-\cos(rz)),\qquad
+ \Re q(\sigma+it)=\sigma+2a(1-\cos(r\sigma)\cosh(rt)).
+\]
+This real part is strictly increasing in $\sigma\in[0,c]$ and decreases with $|t|$. By (B2) the middle segment costs $O(e^{Uq(d)})$, and the horizontal connectors and tails are $O(e^{U\Re q(c+iH)})$. The additional factor from the fixed $1$ in $B$ is bounded uniformly and decays at large $|t|$. Taking $d$ close to zero and $c$ close to $1/2$ from above gives (B3), including equality at $a_*$. At $r=1$, $\log_{10}a_*(1)\simeq-1778.246$. The dilation $r=\pi-1/4094$ gives $\log_{10}a_*(r)\simeq-5581.710$, and the logarithm to base ten of the asymptotic variance coefficient $2r^2a_*(r)$ is approximately $-5580.415$.
+
+\paragraph{Which displaced zeros remain visible?}
+For each vertical line carrying a displaced zero of $A$, denote its rightward displacement by $d>0$ and its least positive ordinate by $\gamma_d$. The logarithmic terms of $E$ were derived in the marked theorem. In particular at $z_d=d+i(\gamma_d-2)$ its local form is $c_d(z)\log(z-z_d)+h_d(z)$, with $c_d(z_d)\ne0$. On that vertical line every other possible shifted singularity has at least this absolute imaginary part, with equality only for the conjugate pair. This uses the positive height certificate, the abelian zero input, and the nonvanishing of $F(1/2+z_d)$ by the least-ordinate choice. Put
+\[
+ \lambda_d=\Re q(z_d)=d+2a\{1-\cos(rd)\cosh(r(\gamma_d-2))\}.
+\]
+If any $\lambda_d>0$, their positive maximum $\lambda$ is attained. In fact a fixed lower bound on $\Re q$ in $0<\Re z\le1/2$ bounds $|\Im z|$, since $\cos(r/2)>0$. When the lower bound is positive it also bounds $\Re z$ away from zero. Finitely many shifted zero ordinates occur in each such rectangle. We claim that in this case
+\[
+ S_{a,r}(U)=\frac{e^{\lambda U}}{U}\left(P(U)+O_{a,r}(U^{-1})\right),                      \tag{B4}
+\]
+where $P$ is a nonzero real trigonometric polynomial of mean zero. If every $\lambda_d\le0$, then the conclusion of (B3) holds without its lower bound on $a$.
+
+To prove these assertions, fix $c\in(1/2,\pi/(2r))$. On its left, $\Re q'(z)=1+2ar\sin(r\Re z)\cosh(r\Im z)\ge1$ for $0\le\Re z\le c$. In particular $q$ is injective on this strip, by integrating $q'$ along each straight segment. If $0<b<q(c)$, replace the initial line by the graph $\Re z=\sigma(t)$, choosing $\sigma(t)=c$ when $\Re q(c+it)\le b$, and otherwise using the unique $\sigma(t)\in(0,c)$ for which $\Re q(\sigma(t)+it)=b$. Indeed $\Re q(it)\le0$. The moved segment is compact and piecewise smooth, and its endpoints join the two original vertical tails. If there is no positive candidate, take $b>0$ arbitrarily small. No singularity is crossed, and (B2) gives $O(e^{bU})$.
+
+Otherwise choose $b<\lambda$ so close to $\lambda$ that only the finitely many edge branchpoints $z_j$ have $\Re q(z_j)>b$. The others are separated by the compactness just proved. Here $\lambda<q(c)$ since all displacements are at most $1/2<c$. Cut horizontally left from each $z_j$ to the graph. The cuts can be taken inside disjoint local expansion disks, since $\partial_\sigma\Re q\ge1$. The meromorphic factors and the four logarithms of the marked formula continue along the deformed region with these cuts. The low centering singularities are removable on the branch from the right. The integral away from the cuts is $O(e^{bU})$ by (B2). On the compact cuts, the \href{https://dlmf.nist.gov/10.40.E2}{large-argument expansion of $K_0$} gives uniformly
+\[
+ e^{-2aU(1-\cos(rz))}M_{1+aU,r}(z)
+     =D(z)+O_{a,r}(1/U),\qquad D(z)=\frac{e^{2(1-\cos(rz))}}{\sqrt{\cos(rz)}}.
+\]
+The branch is the positive root on the real interval. Indeed $\Re\cos(rz)>0$ throughout the compact set. At $z_j$, the logarithm's jump is $2\pi i c_j(z)$, where $c_j(z_j)\ne0$. A horizontal cut of length $l>0$ contributes
+\[
+ -e^{Uq(z_j)}\left(\frac{c_j(z_j)D(z_j)}{Uq'(z_j)}+O_{a,r}(U^{-2})\right)
+\]
+with the orientation in (B1). To see the remainder, the multiplier error of size $O(U^{-1})$ is integrated against $e^{-Ux}$ on $0\le x\le l$, since $\Re(q(z_j-x)-q(z_j))\le-x$. For the holomorphic leading amplitude integrate by parts once using $\frac{d}{dx}e^{Uq(z_j-x)}=-Uq'(z_j-x)e^{Uq(z_j-x)}$; its remaining integral is $O(e^{\lambda U}/U^2)$ and the far endpoint costs $O(e^{bU}/U)$. Circles about the logarithms vanish. The frequencies $\Im q(z_j)$ are distinct by injectivity and the common real part. They are nonzero since $\Im q(d+it)=t+2a\sin(rd)\sinh(rt)$ has the sign of $t$. The nonzero edge coefficients and conjugation prove (B4). On the closure of its phase orbit $P$ has mean zero and takes both signs; each sign recurs boundedly far from any sufficiently large center.
+
+Consequently a one-sided subexponential bound for the signed averages at this $a,r$ holds exactly when all $\lambda_d\le0$. For $r=1$ the critical $a$ is precisely the supremum of $d/[2(\cos d\cosh(\gamma_d-2)-1)]$ over displaced lines, set to zero if there are none. For every fixed $0<r<\pi$, one-sided subexponential bounds for any sequence $a_j\downarrow0$ are equivalent to RH. Indeed any fixed displaced zero gives a positive candidate for all sufficiently small $a$. Moreover $\lambda\to w$ as $a\downarrow0$ when $w>0$, by taking one fixed displaced line at a time and using $\lambda\le w+2a(1-\cos(rw))$.
+
+\paragraph{The positive part at every center.}
+For the same fixed $a,r$ and either sign one has the stronger exact rate
+\[
+ \lim_{U\to\infty}\frac{\log(1+P_{a,r,\pm}(U))}{U}
+                     = w+2a(1-\cos(rw)).                                  \tag{B5}
+\]
+The marked sharp-inversion bound is $|f(v)|\ll_\delta e^{(w+\delta)v}$ for $v\ge0$, as in the Gaussian argument. Integrating this against $k_{1+aU,r}$ and using its moment at $w+\delta<\pi/(2r)$ gives the upper bound as $\delta\downarrow0$. If $w=0$, nonnegativity gives the lower bound immediately.
+
+Suppose $w>0$. We first give the lower estimate for the kernel only on the spatial interval needed in the proof. Uniformly for $|\tau|/B\le R<1$, with $\phi=\arcsin(\tau/B)$, shifting the integral for $K_{i\tau}(B)$ through $i\phi$ gives
+\[
+ K_{i\tau}(B)=\frac{e^{-B\cos\phi-\tau\phi}}2
+ \int_{\mathbb R}e^{-B\cos\phi(\cosh y-1)}e^{i\tau(y-\sinh y)}dy.
+\]
+Without its phase the integral is $\asymp_R B^{-1/2}$ as $B\to\infty$. On $|y|\le1$, inserting the phase gives an additive error bounded by $O_R(B\int |y|^3e^{-c_R B y^2}dy)=O_R(B^{-1})$; outside this interval the error is exponentially small. The integral is real and strictly positive for sufficiently large $B$, uniformly on this range. Hence on any compact subinterval of $|\ell|<2ar$ one has
+\[
+ \log k_{1+aU,r}(\ell U)=-U I_{a,r}(\ell)+O_{a,r,R}(\log(2U)),
+\]
+where
+\[
+ I_{a,r}(\ell)=\frac{\ell}{r}\arcsin\!\frac{\ell}{2ar}
+        +2a\left(\sqrt{1-\frac{\ell^2}{4a^2r^2}}-1\right).
+\]
+This follows by setting $\tau=\ell U/(2r)$ and dividing the squared Bessel function by $2\pi rK_0(2B)$. Replacing $1+aU$ by $aU$ in the leading exponent costs $O(1)$ uniformly on the specified compact subinterval.
+
+Put $t_*=1+2ar\sin(rw)$ and fix a small $h>0$, so $[t_*-1-2h,t_*-1+2h]\subset(-2ar,2ar)$. For an auxiliary small $\eta>0$ use (B4) for $S_{\eta,r}$ at $V=t_*U+O_{\eta,r}(1)$ of the prescribed sign and magnitude $\gg_{\eta,r}e^{\lambda_\eta V}/V$, where $\lambda_\eta\to w$. We can localize this integral to $|v-V|\le hU$. Indeed fix $\theta>0$ with $w\pm\theta$ strictly inside the moment strip, then let $b=w+\delta$ with $\delta>0$ sufficiently small. The absolute contribution from the complementary range is bounded by
+\[
+ C_\delta e^{bV-\theta hU}
+        \{M_{1+\eta V,r}(b+\theta)+M_{1+\eta V,r}(b-\theta)\}
+       \ll_{r,\delta,\theta} e^{(b+C\eta)V-\theta hU}.
+\]
+Choose $\delta$ sufficiently small and then $\eta$ sufficiently small relative to $h$, using $V/U\to t_*$ and $\lambda_\eta\to w$. The last expression is exponentially smaller than $e^{\lambda_\eta V}/V$. The narrower density is bounded uniformly in $V$ by $K_0(1+\eta V)^2/(2\pi rK_0(2+2\eta V))$, from its Fourier integral. It follows that the unweighted mass of $(\pm f)_+$ on $|v-V|\le hU$ is $\gg_{\eta,r} e^{\lambda_\eta V}/V$. On this interval use the broader kernel's preceding lower estimate in the target convolution at $U$. The lower limiting exponential rate is at least
+\[
+ t_*\lambda_\eta-\max_{|\ell-(t_*-1)|\le2h}I_{a,r}(\ell).
+\]
+First let $\eta\downarrow0$, then $h\downarrow0$. Since $rw<\pi/2$, substitution gives $t_*w-I_{a,r}(t_*-1)=w+2a(1-\cos(rw))$, proving (B5). In particular a subexponential upper bound for either positive-part convolution on any sequence of centers tending to infinity would imply RH. The finite-height estimate (B3) controls the signed convolution, where the positive and negative masses can cancel.
+
+\section{The prime sum and the combined short cofactors}
+There is a direct result for the prime sums with the finite height as the sole zero input. Let $a_p=N_p-1$ at $p\ne23$, where $N_p$ counts the roots of $X^3-X-1$ modulo $p$, and take the inertia-invariant coefficients $\Lambda_A(n)$ of $-A'/A$. The following two choices give different constants. For the compact window let $b_h=(2h)^{-1}\mathbf1_{[-h,h]}$, $h=(\log2)/16$, $g=b_h^{*8}$, and put
+\[
+ Y_g(v)=\sum_{n\ge2}\frac{\Lambda_A(n)}{\sqrt n}g(\log n-v),\qquad
+ X_g(v)=\sum_{p\ne23}\frac{a_p\log p}{\sqrt p}g(\log p-v).
+\]
+For the binomial carry let $h_0(x)=\lfloor 2x\rfloor-2\lfloor x\rfloor$, $D_0(x)=h_0(2x)-h_0(x)$ and put
+\[
+ Y_D(v)=e^{-v/2}\sum_{n\ge2}\Lambda_A(n)D_0(e^v/n),\qquad
+ X_D(v)=e^{-v/2}\sum_{p\ne23}a_p\log p\,D_0(e^v/p).
+\]
+Thus $(k_{1+aU,r}*X_D)(U)$ uses the very same carry as the project's Gaussian prime sum, with the displayed Bessel density in place of the Gaussian. We use the sign of $a_p$; the lattice index uses the opposite sign.
+
+For $a\ge a_{\mathrm{prime}}(r)=[4(\cos(r/2)\cosh(4096r)-1)]^{-1}$, when the denominator is positive, there is $c_0=c_0(a,r)>0$ such that
+\begin{align*}
+ (k_{1+aU,r}*Y_g)(U),\ (k_{1+aU,r}*Y_D)(U)&=O(e^{-c_0U}),\\
+ (k_{1+aU,r}*X_g)(U)&\longrightarrow-1/2,\\
+ (k_{1+aU,r}*X_D)(U)&\longrightarrow-\tfrac12 M(1/2),\qquad
+ M(s)=\frac{(2^s-1)(2^s-2)\zeta(s)}s .                          \tag{B6}
+\end{align*}
+The height available here is $4096$ because the prime sums have no frequency shifts. To prove (B6), work with the bilateral Laplace transform in $v$. Both functions $Y$ vanish below a fixed $v$ and are $O((1+v)e^{v/2})$ as $v\to\infty$. By substitution at $\Re z>1/2$, their transforms equal respectively
+\[
+ -W(z)\frac{A'}A(1/2+z),\quad -M(1/2+z)\frac{A'}A(1/2+z),\qquad
+ W(z)=\left(\frac{\sinh(hz)}{hz}\right)^8.
+\]
+For the first formula use the evenness of $g$; for the second integrate the floors against $y^{-s-1}dy$. The apparent poles in $M$ at $0$ and $1$ are removable. The weighted Fourier inversion (B1) applies unchanged. Discreteness of the zero set and the verified zero-free top edge allow $H'>4096$ sufficiently close to $4096$ so that the strip $|\Im z|\le H'$ still has no displaced zeros. Choose $c>1/2$ close enough that $\Re q(c+iH')<0$, possible even at equality in (B6). On the middle segment move to $\Re z=-d$ for small $0<d<1/2$, with $q(-d)<0$. The middle integral costs $O(e^{Uq(-d)})$. The horizontal connectors have negative maximum real exponent since $\Re q(\sigma+iH')$ is convex in $\sigma$ on this short strip and is strictly negative at both endpoints. Bound (B2) also holds on $-d\le\sigma\le c$ because $\cos(r\sigma)$ remains positive. The outer tails have negative exponent as well. The only crossed poles can come from finitely many critical-line zeros $1/2+i\gamma$; each residue is $O(\exp\{2a(1-\cosh(r\gamma))U\})$ by (B2). The absence of real zeros ensures strict negativity for all these exponents. This gives exponential decay of the prime-power sums.
+
+For the first-power limits, the elementary prime-power calculation in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_prime_bound.tex}{compact prime-bound note} and the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_signed_cofactors.tex}{signed-cofactor note} gives $Y_g-X_g\to1/2$ and $Y_D-X_D\to M(1/2)/2$. Here the mean Frobenius trace on squares is $1$. For the compact window the square main term is $\tfrac12\int g=1/2$ by fixed-field Chebotarev and partial summation; cubes and higher powers tend to zero by absolute summability. For the carry, cubes and higher powers cost $O(e^{-v/6}(1+v)^2)$ after normalization. In the square term rational primes $p<\varepsilon e^{v/2}$ cost $O(\varepsilon)$ by Chebyshev's bound, and on the remaining finitely many carry intervals for each fixed $\varepsilon$ the weighted Frobenius prime theorem applies. The limiting integral after $p=e^{v/2}y$ is $\int_0^2D_0(1/y^2)dy=M(1/2)/2$. The ramified first power vanishes eventually for $g$ and is $O(e^{-v/2})$ for the carry. The differences are bounded on the line. A random variable of density $k_{1+aU,r}(v-U)$ tends to $+\infty$ in probability, by its mean $U$ and variance $O_{a,r}(U)$. This transfers both limits to (B6).
+
+The direct proof also applies to the compact, smooth infinite convolution in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_windows.tex}{companion windows note}. Its Laplace transform is entire by compact support, and its integral is one. In the notation of that note $T(x;P(x))=Y_g(\log x)+O(x^{-N})$ and $U(x)=-Y_g(\log x)+O(x^{-N})$ for sufficiently large cutoff constant at fixed $N>0$. Use these functions on $v=\log x\ge0$, extending by zero to $v<0$. An error $O(e^{-Nv})$ on $v\ge0$ costs at most a constant times $e^{-dU}M_{1+aU,r}(d)=O(\exp\{[-d+2a(1-\cos(rd))]U\})$ for any $0<d<N$ inside the moment strip. Choose $d$ small enough for the exponent to be negative. Thus the signed Bessel averages of these original short-cofactor and combined companion sums also decay exponentially at the scales of (B6). This conclusion does not bound the individual unsmoothed sums.
+
+
+\paragraph{The converse for the original windows.}
+For the compact prime-power window the exact signed criterion is that every $d+2a(1-\cos(rd)\cosh(r\gamma_d))$ be nonpositive. Use the preceding level-graph shift in (B1) with the meromorphic transform $-W A'/A$. Since $W(z)$ has no zeros for $\Re z>0$, an edge pole of order-one logarithmic derivative is never removed. For a positive maximal exponent $\lambda$, shifting past the finitely many edge poles produces $e^{\lambda U}(P(U)+O(1/U))$ with a nonzero, mean-zero real trigonometric polynomial $P$. In fact an edge zero of multiplicity $m_j$ contributes $-m_j W(z_j)D(z_j)e^{Uq(z_j)}$ to the leading sum, where $D$ is the amplitude in (B4); injectivity of $q$ separates frequencies. If every exponent is nonpositive, the shift to any positive level crosses no pole. The bounded prime-power correction transfers the equivalence to the prime sum $X_g$. For the smooth compact window of the companion theorem the Fourier--Laplace transform is $\prod_j \sinh(h_jz)/(h_jz)$ with $\sum_j h_j^2<\infty$. Its factors are nonzero in $\Re z>0$ and the product converges there to a nonzero value by locally uniform convergence of the logarithmic tail. Thus the same signed criterion applies to its short-cofactor and combined companion sums. For the carry one obtains the same criterion assuming rational RH, which ensures that $M(1/2+z)$ does not vanish at a displaced zero. In particular bounds of either prescribed sign for any sequence $a_j\downarrow0$ force cubic RH in each of these cases, with no abelian zero assumption for the two compact windows.
+
+\end{document}

@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in,top=.88in,bottom=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal!65!black,citecolor=teal!65!black,urlcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{Bessel prime windows}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={Bessel prime windows at discriminant -23}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Bessel prime windows at discriminant $-23$}\\[5pt]
+2 December 2026\end{center}
+Let $A(s)=L_{\mathbb Q(\sqrt{-23})}(s,\chi)$ for either nontrivial ideal
+class character $\chi$. At an unramified prime $p$, $\Lambda_A(p)/\log p$
+is the number of roots of $X^3-X-1$ modulo $p$ minus one, where
+$-A'/A(s)=\sum_{n\ge2}\Lambda_A(n)n^{-s}$ for $\Re s>1$. We study the signed average
+\[
+ B(v)=\frac e\pi\sum_{n\ge2}\frac{\Lambda_A(n)}{\sqrt n}
+                         K_{i(\log n-v)}(1).
+\]
+The first pair of zeros determines $B$ and its derivative to absolute
+error $1.752\cdot10^{-277}$ for $1500\le v\le e^{4095}$. At arbitrary
+heights, a mean of $|B|$ on a prescribed finite grid recovers the
+supremum of the real displacements of the zeros from the critical line.
+A subexponential bound along any unbounded sequence of these grids would
+prove RH for $A$. The finite certificate leaves that bound open.
+
+\section{A finite interval for the first zero pair}
+Write $z_\rho=\rho-1/2$, $W(z)=e^{1-\cos z}$ and $k(y)=eK_{iy}(1)/\pi$.
+For the exact first positive ordinate $\gamma_1$ put
+$D=2e^{1-\cosh\gamma_1}$ and $P_1=2\pi/\gamma_1$. For every
+$1500\le v\le e^{4095}$ we have
+\[
+ |B(v)+D\cos(\gamma_1v)|<1.752\cdot10^{-277},\qquad
+ |B'(v)-D\gamma_1\sin(\gamma_1v)|<1.752\cdot10^{-277}.       \tag{B1}
+\]
+Assuming RH for this $A$, the same bounds hold for every $v\ge1500$.
+
+
+Indeed the integral representation of $K_{iy}$ \cite{bessel} gives $k(y)=(2\pi)^{-1}\int_{\mathbb R} W(it)e^{-ity}\,dt$.
+The inverse bilateral Laplace contour can move to $\Re z=1$, since on
+$|\Re z|\le1$ the modulus of $W(z)$ is at most
+$\exp(1-\cos(1)\cosh(\Im z))$. Absolute convergence of the Dirichlet
+series there gives the contour integrand
+$(-A'/A)(1/2+z)W(z)e^{vz}$. Moving to $\Re z=-1$ yields
+\[
+ B(v)=-\sum_\rho W(z_\rho)e^{vz_\rho}-W(-1/2)e^{-v/2}+R(v).
+\]
+The sum includes multiplicities. The extra residue comes from the simple
+trivial zero at $s=0$. As in the Gaussian index formula \cite{gaussian}, horizontal
+edges can be chosen $\gg1/\log T$ from all ordinates at heights near
+$T$. The logarithmic derivative has polynomial growth on these edges.
+The decay of $W$ also permits one differentiation in $v$ on compact
+intervals. On the new line use $|A'/A(-1/2+it)|\le20+4|t|$ from that
+formula. Since $\cos(1)>1/2$ and $\cosh t\ge1+t^2/2$, the common bound
+for $|R(v)|$ and $|R'(v)|$ is $60e^{-v}$, as
+\[
+ \frac{e^{1/2}}{\pi}\int_0^\infty (20+4t)(1+t)e^{-t^2/4}\,dt
+  =\frac{e^{1/2}}{\pi}(28\sqrt\pi+48)<60 .
+\]
+
+For the $9188$ simple positive zeros through $H=4096$ use the certified brackets \cite{zeros}. The first three left endpoints are $327/64$, $458/64$ and
+$568/64$. Each remaining pair and its derivative contribute in modulus
+at most $F(y)=2(1+y)e^{1-\cosh y}$ at its left endpoint $y$, since
+$F$ decreases for $y\ge7$. Their combined bound is
+$F(458/64)+9186 F(568/64)$. For higher zeros set $c=\cos(1/2)$.
+The centered product bound $\sum_\rho(4+(\Im\rho)^2)^{-1}<10$ from the
+Gaussian index formula gives the common upper bound
+\[
+ 10(4+H^2)(1+H)\exp(1-c\cosh H+v/2)<e^{-900}.
+\]
+Indeed $|z_\rho|\le1+|\Im\rho|$, and for $y\ge H$ we have
+$2y/(4+y^2)+1/(1+y)<3/y<c\sinh y$. Under RH one can omit $v/2$
+and replace $c$ by $1$. Adding the trivial-zero term
+$e^{1-\cos(1/2)-750}$ and the contour bound $60e^{-1500}$ proves (B1).
+The Arb verifier \cite{check} checks all constants, including opposite
+signs of the completed eta integral in a bracket of radius $10^{-50}$
+for $\gamma_1$. The phase in (B1) uses its exact value throughout.
+
+For each interval $[v,v+P_1]$ contained in the certified range, the mean
+of $\max(B,0)$ differs from $D/\pi$ by less than $1.752\cdot10^{-277}$,
+since taking the positive part is $1$-Lipschitz. In particular the mean
+lies between $1.1401757095689\cdot10^{-36}$ and
+$1.1401757095691\cdot10^{-36}$, and $P_1=1.22822014251513\ldots$.
+Set $r=10^{-235}$ and $c_j=(j+1/2)\pi/\gamma_1$ for $j\in\mathbb Z$.
+Outside the open intervals $(c_j-r,c_j+r)$ the reference sinusoid has
+modulus at least $D\sin(\gamma_1 r)>10^{-270}$.
+On each interval its derivative has constant sign and modulus at least
+$D\gamma_1\cos(\gamma_1 r)>10^{-270}$.
+Thus each whole interval in the certificate contains precisely one
+simple zero of $B$. Any partially covered interval contains at most one.
+In particular the zero count on any contained interval of length $L$
+is $\gamma_1L/\pi+O(1)$ with absolute error at most three.
+\section{The growth rate on short intervals}
+For each distinct nontrivial zero $\rho$ let $m_\rho$ be its multiplicity
+and put $w=\sup_\rho\Re z_\rho$. The functional equation gives
+$0\le w\le1/2$, and RH for $A$ is equivalent to $w=0$. The explicit
+formula of Section~1 gives $|B(v)|\ll e^{wv}$ for $v\ge1$, since the
+sum of $m_\rho|W(z_\rho)|$ is finite. The following results use no
+hypothesis about zeros of abelian $L$-functions.
+
+Let $I_U=[U,U+1]$, and fix $p>0$. Uniformly over measurable
+$E_U\subset I_U$ with $|E_U|\ge\exp(-U/\log U)$ one has
+\[
+ \lim_{U\to\infty}\frac1U\log\!\left(1+
+    \left(\frac1{|E_U|}\int_{E_U}|B(v)|^p\,dv\right)^{1/p}
+                         \right)=w .                              \tag{L}
+\]
+The same limit holds when the integral average is replaced by the
+ordinary average of $|B|^p$ on the $M=\lceil(\log U)^2\rceil$ equally spaced
+points in $I_U$ including its endpoints. Consequently, subexponential
+sample averages along any unbounded sequence already imply cubic RH.
+Here $M$ is of order $(\log\log x)^2$ for $x=e^U$.
+
+\paragraph{A large value on every interval of a fixed length.}
+Suppose $w>0$. Choose an actual displacement $b>0$, let
+$z_0=b+i\gamma_0$ have least positive ordinate on that line, and
+fix $0<d<b$. The Mellin integral of the positive eta product for the completion of $A$ excludes real zeros \cite{gaussian}.
+By Rezvyakova's density estimate \cite[Lemma~2]{density},
+the number with $\Re z_\rho>d$ and $T\le|\Im z_\rho|\le2T$ is
+$O(T^{1-\kappa d}\log T)$ for an absolute $\kappa>0$,
+which we may decrease to be at most $1$. Thus their positive
+ordinates have summable reciprocals. For every distinct
+$z'=b'+i\gamma'$ in this range with $\gamma'>0$, except $z_0$,
+convolve probability masses at $0,\pi/\gamma'$ in ratio
+$1:e^{-b'\pi/\gamma'}$. The sum of the displacements $H_\mu=\sum_{z'}\pi/\gamma'$ is finite. The infinite convolution exists as the law of the sum of the independent two-point variables, and its support lies in $[0,H_\mu]$.
+Its transform $\int e^{zt}\,d\mu(t)$ vanishes at every unwanted
+conjugate pair. No factor vanishes at $z_0$. This follows from
+unequal moduli if $b'\ne b$, and otherwise from
+$0<\gamma_0/\gamma'<1$. The product there is nonzero since the
+deviations of its normalized factors from $1$ are summable.
+
+The zero sum converges absolutely and locally uniformly even for
+complex $v$, since $|W(y+i\gamma)|=\exp(1-\cos y\cosh\gamma)$,
+$|y|\le1/2$. Integrating $B(V+t)$ against $\mu$ therefore gives
+a nonzero real sinusoid times $e^{bV}$ with error $O(e^{dV})$.
+As $V$ varies from $U$ to $U+2\pi/\gamma_0$, this proves
+$\sup_{[U,U+L]}|B|\gg_b e^{bU}$ with fixed
+$L=1+H_\mu+2\pi/\gamma_0$ (the constant and $L$ may also depend on $d$).
+\paragraph{A sublevel estimate.}
+Fix $0<d<a<b$ and put $T=2\log(U+2)$. Let $P_U(v)$ be the negative
+sum of $m_\rho W(z_\rho)e^{z_\rho v}$ over
+$\Re z_\rho>d$, $|\Im z_\rho|\le T$. The omitted small displacements
+cost $O_{L}(e^{dU})$ on $[U,U+L]$. The tail above $T$ is
+$O_L(e^{wU-c e^T})$, using the ordinary $O(T\log T)$ zero count
+and the bound for $W$. Thus $\|B-P_U\|_\infty=O_L(e^{dU})$ there.
+Dyadic summation of the density estimate bounds the number of
+distinct terms by
+\[
+ N\ll_d D_U,\qquad D_U=(\log U)^{1-\kappa d}\log\log U .
+\]
+For large $U$ we have $N\ge2$ and
+$\sup_{[U,U+L]}|P_U|\gg e^{bU}$. For
+$S_U=\{v\in I_U:|P_U(v)|\le2e^{aU}\}$,
+Nazarov's measurable-set inequality \cite{nazarov} on the longer interval gives, if $|S_U|>0$,
+\[
+ e^{bU}\ll e^{L/2}(CL/|S_U|)^{N-1}2e^{aU},
+ \qquad |S_U|\ll_{a,b,d}\exp(-c_{a,b,d}U/D_U).                  \tag{M}
+\]
+Every $v\in I_U$ with $|B(v)|\le e^{aU}$ belongs to $S_U$.
+The right side of (M) is $o(\exp(-U/\log U))$.
+In each admissible $E_U$ the fraction on which $|B|>e^{aU}$
+therefore tends to one, giving a lower bound for the integral
+itself. Let $a\uparrow w$, choosing $d<a$ and an actual $b>a$
+each time. This proves (L) together with the upper bound on $B$.
+For $w=0$ the logarithm with $1+$ makes (L) immediate. For $w>0$
+one may drop $1+$, and may even use the unnormalized integral in
+the $p$th root since $|\log|E_U||=o(U)$. For any fixed
+$0\le\xi<\kappa w$, (L) still holds for all sets of measure at least
+$\exp(-U/(\log U)^{1-\xi})$, by choosing $d$ with $\kappa d>\xi$
+when taking $a\uparrow w$.
+
+\section{Finitely many samples and exceptional offsets}
+There is a set of $o(\log U)$ prescribed samples with the same
+mean exponent, even when all its points approach $U$. For large $U$
+put
+\[
+ M_0=\left\lceil (\log U)e^{-\sqrt{\log\log U}}\right\rceil,
+ \qquad h_0=e^{-U/\log U},\qquad v_k=U+k h_0\quad(0\le k<M_0).
+\]
+Then (L) holds with the $L^p$ average over this grid. Resolving these nodes numerically requires an absolute step of $e^{-U/\log U}$ in the logarithmic coordinate.
+
+Here is a polynomial interpolation bound independent of the separation
+of the distinct exponents $\lambda_j$ of $P=P_U$. For
+$0<h\le1/(16T)$ let $x_j=e^{h\lambda_j}$, $R=4hT$.
+For sufficiently large $U$ the $x_j$ are distinct and
+$|x_j-1|<R/2$, as $|\lambda_j|\le T+1$.
+For any complex $z$ in a fixed bounded disk, interpolate
+$q_z(X)=\exp((z/h)\log X)$ at all $x_j$, using the principal
+branch in $|X-1|\le R$. On its circle
+$|q_z(X)|\le\exp(8|z|T)$. The $j$th Newton divided difference has
+modulus at most $2\exp(8|z|T)(2/R)^j$ by its Cauchy integral
+with $j+1$ denominator factors. Every Newton basis polynomial
+$\prod_{l\le j}(X-x_l)$ has coefficient $\ell^1$ norm at most $3^j$.
+Thus the interpolant $Q_z$ of degree $<N$ satisfies
+\[
+ \sum_{k=0}^{N-1}|[X^k]Q_z|\le
+       \exp\{C(1+|z|)T+CN\log(C/(hT))\}.
+\]
+Evaluating at the $x_j$ gives $q_z(x_j)=e^{z\lambda_j}$ and hence
+\[ P(U+z)=\sum_{k<N}[X^k]Q_z\,P(U+kh). \]
+The same bound holds for negative steps on replacing $h$ by $|h|$
+in the estimate. Translation of the base point $U$ is allowed by absorbing the translation into the coefficients. At $h=h_0$, $N=O(D_U)=o(\log U)$ makes the logarithm
+of the bound $o(U)$ for bounded $z$. Also $M_0\ge N$ eventually
+for each fixed $d>0$. Use the supremum $\gg e^{bU}$ on $[U,U+L]$.
+Some sampled $P$ has size $\ge e^{bU-o(U)}$ and the $O(e^{dU})$
+error for $B$ preserves that exponent. Dividing its $p$th power
+by $M_0=e^{o(U)}$ yields the asserted average as $b\uparrow w$.
+The case $w=0$ again follows directly in the $1+$ convention.
+
+\paragraph{Equally spaced points spanning $I_U$.}
+For either real exponential polynomial $P\pm2e^{aU}$ choose its maximum
+in modulus on $I_U$ at $x_0$. Use the step $h=\pm1/(16T)$ in the
+direction for which the needed $N+1$ nodes starting from $x_0$
+stay in $I_U$, possible since $N=o(T)$. Include the constant
+exponent in the interpolation. The maximum on $|z-x_0|\le4$ is
+therefore at most $\exp(C(T+N))$ times the value in modulus at
+$x_0$. Jensen's formula bounds the number of zeros in
+$|z-x_0|\le2$ by $O(T+N)$. The boundary of $S_U$ in the interior of $I_U$ lies among the real zeros of these two polynomials. Thus $S_U$ has $O(T+N)$ interval or point components. On an equally spaced grid of $M$ points spanning $I_U$ each component of length $l$ contains at most $1+(M-1)l$ samples. By (M), the fraction with $|B|\le e^{aU}$ is
+\[
+  O\!\left(\frac{T+N}{M}+\exp(-c_{a,b,d}U/D_U)\right).
+\]
+It tends to zero on every such grid with $M/\log U\to\infty$, proving the discrete assertion in Section~2.
+
+\paragraph{A single fixed offset.} Outside a
+set of Hausdorff dimension zero in $[0,1]$, every $\theta$ satisfies
+$n^{-1}\log(1+|B(n+\theta)|)\to w$ along all positive integers.
+Indeed for each rational $0<a<w$ the bad offsets at $n$ are covered
+by $O(\log n)$ intervals from $S_n-n$, each of length at most
+$C\exp(-c n/D_n)$ by (M). Isolated points can be given intervals
+of that same length. For every $s>0$ their total $s$-dimensional
+cost summed over $n$ converges. The limsup therefore has Hausdorff
+dimension zero, as does its union over $a$. Under RH the assertion
+holds for every offset by the upper bound. This metric conclusion
+leaves the location of specific prescribed offsets undecided.
+\section{When a zero attains the supremum}
+There is a stronger conclusion when at least one zero has
+$\Re z_\rho=w$, including the case of RH. For each such fixed $A$,
+there are constants $C,\nu>0$ such that for every sufficiently
+large $U$ and $0<y<1$,
+\[
+ |\{v\in I_U:|B(v)|\le y e^{wU}\}|\le C y^\nu .                 \tag{N}
+\]
+In this case (L) holds without $1+$ on every sequence of sets
+$|E_U|=e^{-o(U)}$.
+
+On every fixed complex disk in $z$ the
+contour shift giving the explicit formula at $U+z$ has residual
+$O_z(e^{-U})$ uniformly on that disk. In the residual line integral
+the extra factor $e^{s z}$ costs at most $C_R e^{R|\Im s|}$ on
+$|z|\le R$, dominated by the double exponential decay of $W$ there.
+For any sequence $U_j\to\infty$ diagonal extraction makes
+$e^{i\gamma U_j}$ converge for every boundary ordinate $\gamma$.
+By dominated convergence the analytic functions
+$F_j(z)=e^{-wU_j}B(U_j+z)$ converge uniformly on compact sets to
+\[
+ -e^{wz}\sum_{\Re z_\rho=w}
+       m_\rho W(z_\rho)\xi_\gamma e^{i\gamma z},
+ \qquad |\xi_\gamma|=1 .
+\]
+This entire limit is nonzero. On the real axis the absolutely
+convergent trigonometric series after removal of $e^{wz}$ has
+a nonzero Fourier mean at any one of its distinct frequencies.
+It follows there is $c>0$ such that every large $U$ admits
+$x_0\in[0,1]$ with $|e^{-wU}B(U+x_0)|\ge c$, since otherwise
+some limit would vanish throughout $[0,1]$.
+
+Write $F(z)=e^{-wU}B(U+z)$. It has a uniform bound $M$ on
+$|z-x_0|\le8$. Jensen's formula at $x_0$ bounds the number of
+zeros in the concentric disk of radius $4$ by a fixed integer $n$.
+Choose $R\in[3,4]$ without zeros on its circle and divide $F$ by
+the disk Blaschke factors of its zeros inside. The resulting
+zero-free function $G$ has $|G|\le M$, $|G(x_0)|\ge c$. Harnack's
+inequality for $\log(M/|G|)$ gives $|G|\ge c'>0$ on $[0,1]$,
+uniformly in $U$. Each Blaschke factor there has modulus at least
+$|x-z_j|/5$ for its zero $z_j$. When $n\ge1$, $|F(x)|\le y<c'$
+therefore requires $x$ to be within $5(y/c')^{1/n}$ of at least one
+of these at most $n$ zeros. If $n=0$ there are no such points.
+Increasing the constant covers $c'\le y<1$ as well. This proves (N). Taking $y=e^{-\epsilon U}$ makes the exceptional
+measure negligible relative to every $e^{-o(U)}$ set. Letting
+$\epsilon\downarrow0$ gives the claimed ordinary exponent.
+
+\begin{thebibliography}{9}
+\bibitem{density} I.~S. Rezvyakova, \emph{The Epstein zeta-function contains a positive proportion of non-trivial zeros on the critical line}, \href{https://arxiv.org/pdf/2411.18492\#page=9}{arXiv:2411.18492, Lemma~2} (2024).
+\bibitem{nazarov} F.~L. Nazarov, \href{https://www.mathnet.ru/eng/aa397}{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, St. Petersburg Math. J. \textbf{5} (1994), 663--717.
+\bibitem{bessel} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.32.E9}{Eq.~10.32.9}.
+\bibitem{gaussian} Project note, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_gaussian_index.tex}{The binomial index and high zeros at discriminant $-23$}, Section~1.
+\bibitem{zeros} Project \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{height-$4096$ zero certificate} and \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_zero_height.py}{verification code}.
+\bibitem{check} Project \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_bessel_window.py}{Arb verifier for the Bessel bounds}.
+\end{thebibliography}
+\end{document}
