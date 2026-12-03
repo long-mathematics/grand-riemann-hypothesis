@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,top=.84in,bottom=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{A variance of three CM eigenforms}\rhead{Cubic ideal class characters}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\Nm}{\mathrm N}
+\hypersetup{pdftitle={Cubic Frobenius traces from three weight-three CM eigenforms}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Cubic Frobenius traces from three\\ weight-three CM eigenforms}\\[6pt]2 December 2026\end{center}
+Let $K$ be imaginary quadratic of fundamental discriminant $-D$. Let $\chi$ be an ideal class character of exact order three, $A(s)=L_K(s,\chi)$, and $\epsilon=(\frac{-D}{\cdot})$. The induction of $\chi$ to $\Q$ is the two-dimensional standard representation of the associated $S_3$-extension. For good primes $p$ let $I_{p,k}=1$ if the $k$th Frobenius power is a three-cycle, and $0$ otherwise. At a ramified prime set $I_{p,k}=0$.
+
+\paragraph{Theorem.} There exist three normalized weight-three CM newforms $F_j=\sum_{n\ge1}c_j(n)q^n$ of level $D$ and character $\epsilon$, indexed by $j=0,1,2$, such that at every prime and every $k\ge1$,
+\[
+ u_{j,k}(p)=c_j(p^k)-\epsilon(p)p^2 c_j(p^{k-2}),\qquad
+ I_{p,k}=\frac1{18p^{2k}}\sum_{i<j}\big(u_{i,k}(p)-u_{j,k}(p)\big)^2.              \tag{1}
+\]
+Here $c_j(p^{-1})=0$ and $c_j(1)=1$. The trace in the logarithmic Euler coefficient of $A$ at $p^k$ is $1+\epsilon(p)^k-3I_{p,k}$, including at ramified primes. For the associated unitarily normalized representations $\pi_j$, we have the complete finite Euler-product identity
+\[
+ \frac{\prod_{j=0}^2L(s,\pi_j\times\pi_j)}
+      {\prod_{0\le i<j\le2}L(s,\pi_i\times\pi_j)}
+        =\left(\frac{\zeta_K(s)}{A(s)}\right)^3.                      \tag{2}
+\]
+The proof of (1) depends only on the three values of a character of order three and the common absolute value of the Hecke parameters. In particular it does not require equidistribution of the angles of split prime ideals.
+
+\section*{The three eigenforms}
+An ideal class of order three rules out $K=\Q(i),\Q(\sqrt{-3})$, so the units are $\pm1$. The rule $(\alpha)\mapsto\alpha^2$ is a well-defined character of the group of principal fractional ideals. Extend it to a character $\Psi$ on all fractional ideals: take lifts of generators of the cyclic factors of the finite class group and choose a suitable root of the prescribed value on each corresponding principal power. Then $|\Psi(\mathfrak a)|=\Nm\mathfrak a$ and $\Psi(\bar{\mathfrak a})=\overline{\Psi(\mathfrak a)}$, since $\mathfrak a\bar{\mathfrak a}=(\Nm\mathfrak a)$. The algebraic Hecke characters $\Psi_j=\Psi\chi^j$ have conductor one and infinity type two. The \href{https://arxiv.org/pdf/math/0511228#page=3}{Hecke--Shimura theta theorem, Sch\"utt, Theorem 1.4}, gives the normalized cusp eigenforms
+\[
+                      F_j(z)=\sum_{\mathfrak a\subseteq\mathcal O_K,\ \mathfrak a\ne0}
+                                   \Psi_j(\mathfrak a)q^{\Nm\mathfrak a}.
+\]
+Conjugating ideals shows that the Fourier coefficients are real. The three inducing characters are distinct. No two are conjugate under the involution of $K$, since that exchanges their infinity type with its conjugate. Thus the corresponding inductions are distinct as well.
+
+\newpage
+\section*{Exact local variance}
+For $p\nmid D$, the local denominator is $1-c_j(p)X+\epsilon(p)p^2 X^2$. If $r,s$ are its reciprocal roots, multiplying the generating series by $1-rsX^2$ shows that $u_{j,k}=r^k+s^k$ for every $k\ge1$. At an inert prime all three local factors are the same: the only prime ideal above $p$ is the principal ideal $(p)$ of norm $p^2$, and $\Psi_j((p))=p^2$. At a split prime choose $\mathfrak p\mid p$, put $z=\Psi(\mathfrak p)$ and $t=\chi(\mathfrak p)$, and note that $|z|=p$. The three quantities are
+\[
+                    u_{j,k}=z^k t^{jk}+\bar z^{\,k} t^{-jk}.
+\]
+For $t^k=1$ they coincide. Otherwise $t^k$ is a primitive cube root, so their sum is zero and the sum of their squares is $6p^{2k}$. The identity $\sum_{i<j}(u_i-u_j)^2=3\sum u_j^2-(\sum u_j)^2$ gives (1). For an unramified Frobenius the standard $S_3$ trace is $2,0,-1$ at the identity, transpositions and three-cycles respectively. Substitution gives the asserted trace formula.
+
+At $p\mid D$ the unique prime ideal $\mathfrak q$ above $p$ has class of order dividing two, hence $\chi(\mathfrak q)=1$. The three CM local factors are identical of degree one, with $c_j(p^k)=\Psi(\mathfrak q)^k$ and $\Psi(\mathfrak q)^2=p^2$. The local factors of $\zeta_K$ and $A$ are both $(1-p^{-s})^{-1}$. Thus the variance vanishes, and the cubic logarithmic trace is one as specified.
+
+\paragraph{Separation modulo the rational prime.}
+Suppose $t^k\ne1$ and write $z_k=z^k$. The three distinct formal rotations $t^{jk}$ give roots of
+\[
+ Y^3-3p^{2k}Y-(z_k^3+\bar z_k^3).
+\]
+Its discriminant is $-27(z_k^3-\bar z_k^3)^2$. Let $e$ be the order of $[\mathfrak p]$ and write $\mathfrak p^e=(\alpha)$. Then $z^e=\alpha^2$ and $\bar z^e=\bar\alpha^2$. At every place over $p$ in a number field containing these values, exactly one of $z,\bar z$ is a unit, since the ideals generated by $\alpha$ and $\bar\alpha$ have disjoint support. In particular the discriminant is nonzero, and it is a unit at every such place if $p\ne3$. At a good prime $p\ne3$, the differences in (1) therefore either all vanish or all are units at every place above $p$. This holds for an arbitrary class group admitting the cubic character.
+
+When $[\mathfrak p]$ has order three, in particular whenever the class number is three and $t\ne1$, one has
+\[
+ \prod_{i<j}(u_{i,k}-u_{j,k})^2=27D B_k^2,\qquad
+ B_k=\frac{\alpha^{2k}-\bar\alpha^{2k}}{\sqrt{-D}}\in\Z
+ \quad(3\nmid k).
+\]
+Indeed the difference of an algebraic integer in $K$ and its conjugate is an integral multiple of $\sqrt{-D}$. For $D=23$, the result is $621 B_k^2$. At $p=2$, take $\mathfrak p=(2,(1+\sqrt{-23})/2)$, so $\mathfrak p^3=((3-\sqrt{-23})/2)$. The $c_j(2)$ are the roots of $Y^3-12Y+7$ with discriminant $5589=621\cdot3^2$.
+
+\newpage
+\section*{Cancellation in the Rankin--Selberg quotient}
+Write $\nu=\Psi/\Nm$ so $\nu^c=\nu^{-1}$ for the nontrivial automorphism $c$ of $K/\Q$. The unitary representation $\pi_j$ is induced from $\nu_j=\nu\chi^j$. The tensor induction formula gives
+\[
+ L(s,\pi_i\times\pi_j)
+    =L_K(s,\nu^2\chi^{i+j})\,L_K(s,\chi^{i-j}).
+\]
+Indeed the tensor product of the two index-two induced parameters is the direct sum of the inductions of $\nu_i\nu_j$ and $\nu_i\nu_j^c$. This follows by separating the diagonal and off-diagonal pairs of cosets in the induced bases. This description applies to Weil parameters at ramified and archimedean places as well, using local induction, direct sums, and the local $L$-factor on inertia invariants. For the corresponding automorphic tensor product see \href{https://arxiv.org/pdf/math/0007203}{Ramakrishnan, \emph{Modularity of the Rankin--Selberg $L$-series}, Theorem M and Section 3.1}.
+
+The residues $2j\bmod3$ and $i+j\bmod3$ for $i<j$ both exhaust $0,1,2$. Thus the three factors containing $\nu^2$ cancel identically, and the two nontrivial values of $i-j$ both give $A$ by conjugation of ideals. This proves (2) first in $\Re s>1$ and then meromorphically. At $p\mid D$ the two $K$-factors in each pair are unramified on $K$, with identical values across all $i,j$. In particular the local quotient is exactly one. The same quotient identity holds for completed functions: the infinity components agree across the packet and on the right the two completed Hecke functions have matching gamma and conductor factors.
+
+At a split prime with $t\ne1$, the local quotient on the right of (2) is $(1-X^3)^3/(1-X)^9$ with $X=p^{-s}$. At every other prime it equals one. The coefficient of $(\log p)p^{-ks}$ in the negative logarithmic derivative of the quotient is therefore exactly $9I_{p,k}$. The positive sum of squares in (1) and this logarithmic derivative select the very same prime powers.
+
+\section*{A fixed positive operator on cusp forms}
+Take $\Gamma=\Gamma_1(D)$, where infinity has width one, and use the Petersson inner product linear in its first argument with measure $y^3\,dx\,dy/y^2$. For $P_n=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}(e^{2\pi inz}|_3\gamma)$ put $V_n=(4\pi)^2nP_n$. Absolute convergence follows from weight three. Unfolding the integral gives $\langle F,V_n\rangle=c_F(n)/n$, since $\int_0^\infty y e^{-4\pi ny}dy=(4\pi n)^{-2}$. With $V_{p^{-1}}=0$ put $W_{p,k}=V_{p^k}-\epsilon(p)V_{p^{k-2}}$. Then
+\[
+ I_{p,k}=\frac1{18}\sum_{i<j}|\langle F_i-F_j,W_{p,k}\rangle|^2.
+\]
+The right-hand side is the quadratic form of one positive operator of rank at most two, evaluated at $W_{p,k}$. The operator and its normalization are independent of $p$, $k$ and any height cutoff. A bound for the fluctuation of these values over primes at the square-root scale remains open.
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_dihedral_cm_eigenpacket.py}{exact checker} tests every prime through $127$ and each exponent from $1$ to $12$ at $D=23,31,59$. It enumerates binary norms, works in the cubic quotient ring to obtain the three power traces, and checks their discriminant. For $D=23$ it also compares the selected primes with direct factorization type of $X^3-X-1$ via root counting.
+\end{document}

@@ -1,0 +1,163 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{A prime race for the cubic of discriminant $-23$}\rhead{A sparse sign criterion}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\A}{A}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries A finite prime race equivalent to the\\[3pt] cubic Riemann hypothesis at discriminant $-23$}\\[6pt]2 December 2026\end{center}
+Let $a_p$ be the number of roots of $z^3-z-1$ modulo $p$, less one. Omit $p=23$ from all prime sums and products. Thus an irreducible prime has $a_p=-1$, a completely split prime has $a_p=2$, and a prime of the remaining type has $a_p=0$. For $r>1$ define a sum with no centering constant,
+\[
+ J_r(X)=-(r-1)\sum_{p\le X}a_p\log p
+              -\sum_{X<p\le rX}a_p\log p\,(rX/p-1).
+\]
+Write $A(s)=L_{\mathbb Q(\sqrt{-23})}(s,\chi)$ for either nontrivial cubic ideal class character. For $r=5/3$ the following are equivalent for each fixed real $d>1$:
+\begin{enumerate}
+\item All nontrivial zeros of $A$ lie on the critical line.
+\item $J_r(X)>0$ for all sufficiently large real $X$.
+\item $J_r(n^d)\ge0$ for every sufficiently large integer $n$.
+\end{enumerate}
+The same statements hold for $r=2$. In particular $d$ can be a large fixed integer. The implied starting point can depend on $d$. For $r=5/3$ we also certify $J_r(X)>0$ on the entire real interval $6/5<X\le10^8$. The eventual sign is open.
+
+\paragraph{An integer inequality.}
+For $X=n^d\ge2$ an integer take $L=\prod_{X<p\le5X/3}p$ and put
+\[
+ e_p=\begin{cases}
+       2L,&p\le X,\\
+       (5X-3p)L/p,&X<p\le5X/3 .
+      \end{cases}
+\]
+The equivalent test is that the product of $p^{e_p}$ over irreducible primes through $5X/3$ exceeds the product of $p^{2e_p}$ over completely split primes in that range. Indeed the logarithm of the ratio is $3LJ_{5/3}(X)$. The two products are relatively prime and the first is divisible by $2$, so equality is impossible. No zero ordinates, $L$-values or class number calculations occur in this integer comparison. It retains the two different prime types with the exact weights coming from the interval pairing.
+
+\newpage
+\section*{Derivation and the sign under RH}
+Use the critically scaled two-interval identity proved in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_weil_intervals.tex}{companion paper}. With $\lambda=(A'/A)(1)+d_A$, where $d_A$ is the sum of $\Lambda_A(m)/m$ at $m=23$ and all higher prime powers, it gives
+\begin{align*}
+ G(X)&=\sum_{p\le X} a_p\log p\,(X/p-1)+\lambda X,\\
+ G(X)/\sqrt X&=2+K(\log X)+O_\varepsilon(X^{-1/16+\varepsilon}),&
+ K(U)&=\sum_\rho \frac{e^{(\rho-1/2)U}}{\rho(1-\rho)}.
+\end{align*}
+The sum runs over all nontrivial zeros with multiplicities. The error uses Hu's seven-eighths strip and the prime-square contribution. The completion has no real zeros. Its log derivative gives $S_0=\sum_\rho(\rho(1-\rho))^{-1}<0.339439$. The identity
+\[
+                      J_r(X)=rG(X)-G(rX)
+\]
+cancels $\lambda$ exactly. Under RH it follows that
+\[
+ \liminf_{X\to\infty}\frac{J_r(X)}{\sqrt X}\ge
+  2(r-\sqrt r)-\sum_{\rho=1/2+i\gamma}
+       \frac{|r-\sqrt r\,e^{i\gamma\log r}|}{1/4+\gamma^2}.
+\]
+At $r=2$ the sum is at most $(2+\sqrt2)S_0<2(2-\sqrt2)$. This already gives the dyadic sign without any individual zero ordinates. At $r=5/3$ the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{certified zero intervals} give a sharper comparison: the sum is less than $0.749361$ and the lower bound for the limit inferior exceeds $0.00198$.
+
+Here is how to reproduce the upper bound at $5/3$. Each of the $9{,}188$ positive ordinates below $4096$ lies in a certified interval $[l,u]$. At its midpoint $y$ evaluate $|r-\sqrt r e^{iy\log r}|$, then add $\sqrt r\,(\log r)(u-l)/2$ by the Lipschitz bound. Multiply by $2/(1/4+l^2)$ for the conjugate pair. The remaining mass is at most $S_0-\sum 2/(1/4+u^2)$ under RH; multiply it by $r+\sqrt r$. All computations are outward rounded. This use of the finite low-zero data proves the sign under RH with an explicit asymptotic margin; the converse below requires no individual ordinate.
+
+\paragraph{Recovering a bound from the difference.}
+Hu's strip gives $G(X)=o(X)$ by the displayed zero formula and absolute convergence. For every fixed $\alpha<1$, a bound $J_r(X)\ge-CX^\alpha$ on a tail gives $G(X)\ge-C'X^\alpha$ there. Divide $rG(X)-G(rX)=J_r(X)$ by $rX$, sum at $X,rX,r^2X,\ldots$, and use $G(r^jX)/(r^jX)\to0$. The geometric series converges. In particular eventual positivity on the entire half-line implies RH by the one-sided Laplace-transform criterion for $K$ in the companion paper.
+
+\newpage
+\section*{One tested prime per occupied interval}
+Write $w=\sup_\rho(\Re\rho-1/2)$ and $d_\rho=\rho(1-\rho)$, with zeros counted with multiplicity. We use
+\[
+ K(U)=\sum_\rho\frac{e^{(\rho-1/2)U}}{d_\rho},\qquad
+ G(X)/\sqrt X=2+K(\log X)+o(1).
+\]
+The second formula is the square-prime bias in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_weil_intervals.tex}{two-interval calculation}. In particular RH implies eventual positivity of $G$ everywhere, since then $|K|\le\sum_\rho 1/d_\rho=S_0<0.34$. We recall the converse estimate. If $K(U)\ge-O(e^{aU})$ eventually, $a\ge0$, then $w\le a$. Indeed its Laplace transform continues meromorphically as $\sum_\rho d_\rho^{-1}(s-\rho+1/2)^{-1}$, with a nonzero residue at each indicated pole. There are no real poles, by positivity of the completed eta integral on the real axis. Adding a multiple of $e^{aU}$ on a tail makes the integrand nonnegative. Landau's theorem on the real singularity at a finite abscissa then excludes poles to the right of $a$.
+
+\paragraph{Fixed powers.} Fix any real $d>1$. In each interval $[n^d,(n+1)^d)$ containing a completely split prime, retain the first such prime. Then RH is equivalent to eventual nonnegativity of $G$ at the retained primes. Testing $G(n^d)$ directly for all sufficiently large $n$ also suffices. Either implication to RH still holds if nonnegativity is relaxed to $G(t)\ge-C\sqrt t$ with some constant $C$.
+
+The local zero count $O(\log(2+|T|))$ in a unit interval gives, for $U\ge1$ and $0<|h|\le1$,
+\[
+ |K(U+h)-K(U)|\ll e^{wU}|h|\log^2(2/|h|).
+\]
+Indeed $|e^{(\rho-1/2)h}-1|\ll\min(1,(1+|\Im\rho|)|h|)$. Split the absolutely convergent series at $|\Im\rho|=1/|h|$ and use $|d_\rho|^{-1}\ll(1+|\Im\rho|)^{-2}$.
+
+Set $\eta=1/d$. Every completely split prime $p$ is within $O(p^{-\eta})$ in log distance of the tested prime in its own interval. With the direct $n^d$ tests the same is true of the left endpoint. Hence, with $a=\max(0,w-\eta/2)$, the assumed lower bound gives $G(p)\ge-C' p^{1/2+a}$ at every sufficiently large completely split prime, absorbing the logarithm in the modulus estimate. The slope of $G$ increases only at these primes. Since $1/2+a\le1$, $G(X)+C' X^{1/2+a}$ is concave between consecutive such primes. Its nonnegative endpoint values give the lower bound throughout, regardless of the gap. The converse Laplace estimate now forces $w\le\max(0,w-\eta/2)$, so $w=0$. This reasoning also covers any partition whose blocks have log diameter $O(X^{-\eta})$ near $X$ for some fixed $\eta>0$.
+
+
+\paragraph{The uncentered prime race at fixed powers.}
+Let $r=5/3$ or $2$ and suppose $J_r(n^d)\ge -C\sqrt{n^d}$ eventually. The zero formula above gives
+\[
+ J_r(e^U)e^{-U/2}=2(r-\sqrt r)+rK(U)-\sqrt r K(U+\log r)+o(1).
+\]
+For each $X$, the preceding $n^d$ lies at log distance $O(X^{-1/d})$. Apply the modulus estimate to both translates of $K$. With $a=\max(0,w-1/(2d))$ this gives $J_r(X)\ge -C'X^{1/2+a}$ throughout the tail. Hu's strip ensures $1/2+a<1$, so telescoping transfers this bound to $G$ and the one-sided Laplace estimate forces $w\le a$. Hence $w=0$. This proves the converse for the integer comparison on page one.
+\section*{Sampling at a geometric progression}
+Let $P(t)$ be the first completely split prime at or above $t$. If RH fails, then for a comeager set of real ratios $r>1$,
+\[
+ \limsup_{n\to\infty}
+ \frac{\log\big(1+[-G(P(r^n))/\sqrt{P(r^n)}]_+\big)}
+      {\log P(r^n)}=w .
+\]
+Here comeager means that the complement is a countable union of nowhere dense sets. In particular, RH is equivalent to eventual nonnegativity of $G(P(r^n))$ for a nonmeager set of ratios. This criterion specifies neither a particular ratio nor a Lebesgue-measure conclusion.
+
+For $0<b<w$, there are arbitrarily large completely split primes $p$ with $G(p)<-p^{1/2+b}$. Otherwise concavity between consecutive split primes and the preceding Laplace estimate give $w\le b$. For every such prime let $J_p=(\log p',\log p)$, with $p'$ the preceding completely split prime. Every $U\in J_p$ satisfies $P(e^U)=p$. For each $N$ the set
+\[
+  \bigcup_{n\ge N}\ \bigcup_{p:\,G(p)<-p^{1/2+b}} n^{-1}J_p
+\]
+is open and dense in $(0,\infty)$. Indeed, given $(a,c)\subset(0,\infty)$, a point $U$ of a sufficiently late $J_p$ admits an integer $n\ge N$ in $(U/c,U/a)$. Thus $U/n\in(a,c)$. Intersect over $N$ and rational $0<b<w$ and exponentiate. The reverse exponent bound follows from $K(U)\ll e^{wU}$. The same proof permits restricting $n$ to any prescribed increasing sequence $n_j\to\infty$ with $n_{j+1}/n_j\to1$, since every $(U/c,U/a)$ eventually contains one of its members.
+
+\section*{Computing the full centering and testing every split prime}
+Let $a_p$ denote the cubic trace at a good prime and write $t_{p,k}=\operatorname{tr}\rho(\mathrm{Frob}_p^k)$. At $23$ put $t_{23,k}=1$. Define
+\[
+ d_A=\frac{\log 23}{22}+\sum_{p\ne23}\sum_{k\ge2}
+                 \frac{t_{p,k}\log p}{p^k},\qquad
+ \lambda=(A'/A)(1)+d_A.
+\]
+The first term includes \emph{all} powers of $23$, starting with the prime itself. For a function $L$ with an Euler product write $D_L(s)=-(L'/L)(s)$, and use a superscript $(23)$ to omit its factor at $23$. Set
+\begin{align*}
+ E_2 &=D_{\zeta^{(23)}}(2)-D_{L(\cdot,\epsilon)}(2)+D_{A^{(23)}}(2),\\
+ E_3 &=D_{\zeta^{(23)}}(3)+D_{L(\cdot,\epsilon)}(3),\qquad
+ E_6=2D_{\zeta^{(23)}}(6).
+\end{align*}
+Here $\epsilon=(\frac{-23}{\cdot})$. Evaluating the standard cubic character on the three conjugacy classes gives $\operatorname{tr}\rho(g^2)=1-\epsilon(g)+\operatorname{tr}\rho(g)$, $\operatorname{tr}\rho(g^3)=1+\epsilon(g)$ and $\operatorname{tr}\rho(g^6)=2$. Apply these relations to \emph{each} power of Frobenius in the logarithmic derivatives. Inclusion and exclusion show that $E_2+E_3-E_6$ sums precisely the exponents divisible by two or three away from $23$. The remaining exponents begin with $5,7$ and repeat modulo six, with trace $a_p$ throughout. Therefore the exact residual expression is
+\[
+ d_A=\frac{\log23}{22}+E_2+E_3-E_6+
+ \sum_{p\ne23}a_p\log p\,\frac{p^{-5}+p^{-7}}{1-p^{-6}}.              \tag{*}
+\]
+For $Y\ge2$, the part of this last sum with $p>Y$ has modulus at most
+\[
+ 3\int_Y^\infty\frac{\log t}{t^5}\,dt
+     =\frac3{Y^4}\left(\frac{\log Y}4+\frac1{16}\right).
+\]
+Indeed $|a_p|\le2$, $2(1+t^{-2})/(1-t^{-6})<3$ there, and $t^{-5}\log t$ decreases. At $Y=10^6$ this elementary tail is less than $1.06\times10^{-23}$.
+
+\paragraph{Evaluation of the logarithmic derivatives.}
+For $Z=\zeta,A$ one has $D_{Z^{(23)}}(s)=D_Z(s)-\log23/(23^s-1)$. The quadratic factor is evaluated from
+$L(s,\epsilon)=23^{-s}\sum_{j=1}^{22}\epsilon(j)\zeta(s,j/23)$
+using Arb Taylor series through degree one. For the two values of $A'/A$, let $c=2\pi/\sqrt{23}$, $\theta(y)=\sum_{n\ge1} a_ne^{-cny}$ and
+\[
+ M(s)=\int_1^\infty\theta(y)(y^{s-1}+y^{-s})\,dy
+     =c^{-s}\Gamma(s)A(s).
+\]
+This is the Fricke-split Mellin integral for $\eta(z)\eta(23z)$. It gives $(A'/A)(s)=M'(s)/M(s)+\log c-\Gamma'(s)/\Gamma(s)$ for $s=1,2$. At $s=1$ we reuse the previously certified value $2M'(1)/M(1)$ from the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_weil_intervals.tex}{two-interval paper}. For $s=2$ the two integrand weights are $y+y^{-2}$ and $(y-y^{-2})\log y$. Both have modulus at most $2y^2$ on $y\ge1$. Restricting to $n\le N=125$ and $1\le y\le H=80$, with $r=e^{-c}$ and $|a_n|\le n$, the total truncation error for either integral is at most
+\[
+  2(c^{-1}+2c^{-2}+2c^{-3})\frac{r^{N+1}}{1-r}
+ +2(H^2/c+2H/c^2+2/c^3)\frac{r^H}{(1-r)^2}.
+\]
+This follows by integrating $2ny^2e^{-cny}$ for the first tail and using $\sum_{n\ge1} n e^{-cny}\le e^{-cy}/(1-r)^2$ for the second. At the default settings the resulting enclosures imply
+\[
+ 1.3532184675813002054119 < \lambda < 1.3532184675813002054121 .
+\]
+
+\paragraph{Race certificate.}
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_centered_primes.py}{Arb verifier} marks all primes represented by $x^2+xy+6y^2$ and uses the quadratic character to distinguish the other two splitting types. It accumulates the slope and intercept of
+\[
+ G(X)=\lambda X+\sum_{p\le X,\,p\ne23}a_p\log p\,(X/p-1)
+\]
+in interval arithmetic and compares distinct enclosures before claiming an extremizer. There are $959887$ completely split primes $\ell\le10^8$. Among them $G(\ell)/\sqrt\ell$ has its unique minimum at $58100557$ and unique maximum at $59$. The four displayed bounds are rounded outwards:
+\[
+\begin{array}{c|c}
+ X & G(X)/\sqrt X \\\hline
+ 58100557 &(1.947372155579624729,\ 1.947372155579624731)\\
+ 59       &(2.773459994132785630390,\ 2.773459994132785630392)\\
+ 10^7     &(2.0982606579779836216,\ 2.0982606579779836218)\\
+ 10^8     &(2.226271061647762140,\ 2.226271061647762142)
+\end{array}
+\]
+In particular $G(X)>0$ for every real $1\le X\le10^8$. Its slope jumps upwards only at the completely split primes, so $G$ is concave between any two consecutive test points, including the two endpoints $1,10^8$. Positivity there and $G(1)=\lambda>0$ extend the sign to the intervening real intervals. The two extremizers above refer specifically to the split-prime tests.
+
+\paragraph{Continuous verification of the uncentered race.}
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_sparse_prime_race.py}{race verifier} uses the integer variable $u=5X$ to order all rational knots. For $r=5/3$ a prime enters the second sum at $u=3p$ and passes into the first at $u=5p$. The slope with respect to $u$ changes by $-a_p\log p/(3p)$ and $+a_p\log p/(3p)$ respectively. The changes are grouped at a shared knot. The race vanishes through $u=6$ and then increases strictly on a right neighborhood of $6$ due to $a_2=-1$. Between successive upward slope jumps it is concave. The verifier certifies strict positivity at all $4{,}069{,}111$ subsequent upward jumps through $X=10^8$ and at the right endpoint, proving the claimed strict sign for every real $X$ in the range. At the endpoint $J_{5/3}(10^8)/10^4$ lies between $1.17891774973727463554$ and $1.17891774973727463555$.
+
+\end{document}

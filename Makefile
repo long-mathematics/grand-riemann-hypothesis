@@ -262,3 +262,25 @@ theta-determinant-check:
 	python3 scripts/check_level23_quaternion_prime_powers.py
 	python3 scripts/check_level23_prime_three_orientations.py
 	uv run scripts/check_level23_weil_intervals.py --limit 100000000
+
+PACKET_NOTES := dihedral_cm_eigenpacket level23_two_cm_angles level23_balanced_prime_rectangles level23_sparse_prime_race
+.PHONY: dihedral-packet-pdfs dihedral-packet-check
+
+dihedral-packet-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(PACKET_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(PACKET_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(PACKET_NOTES))) output/
+
+dihedral-packet-check:
+	python3 scripts/check_dihedral_cm_eigenpacket.py
+	python3 scripts/check_level23_two_cm_angles.py
+	python3 scripts/check_level23_balanced_prime_rectangles.py
+
+.PHONY: level23-prime-race-check
+level23-prime-race-check:
+	uv run scripts/check_level23_centered_primes.py --limit 100000000
+	uv run scripts/check_level23_sparse_prime_race.py --limit 100000000
