@@ -445,3 +445,20 @@ square-cofactor-check:
 	python3 scripts/check_level23_norm_square_cutoff.py
 	uv run scripts/check_level23_ideal_cutoff_profile.py
 	uv run scripts/check_level23_prime_square_cofactors.py
+
+COFACTOR_MOMENT_NOTES := level23_torsion_cofactor_moments level23_moving_residual_layers level23_hard_square_tail level23_quadratic_observers
+.PHONY: cofactor-moment-pdfs cofactor-moment-check
+cofactor-moment-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(COFACTOR_MOMENT_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(COFACTOR_MOMENT_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(COFACTOR_MOMENT_NOTES))) output/
+
+cofactor-moment-check:
+	uv run scripts/check_level23_torsion_cofactor_moments.py
+	python3 scripts/check_level23_residual_layers.py
+	python3 scripts/check_level23_hard_square_tail.py
+	uv run scripts/check_level23_prime_product.py

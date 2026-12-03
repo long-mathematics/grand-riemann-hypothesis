@@ -2,6 +2,10 @@
 
 Latest update, 3 December 2026.
 
+## Class-group weighted cofactors and the moving two-prime sum
+
+Run `make cofactor-moment-check` for four independent finite calculations and `make cofactor-moment-pdfs` to build the notes. The moment verifier checks all 243 local configurations on five primes and encloses the limiting mean and root mean square at three positive scales using Arb. The residual-layer checker verifies 192,864 identities, including the signs of the Stirling weights. The square-tail checker compares 100,000 coefficients at each of three cutoffs and uses rational bounds for its nonvanishing estimates. The Dedekind prime-product verifier certifies the sign at all 443,275 occupied prime-ideal norm levels in $[5,10^7]$. Its maximum occurs on the final plateau starting at 9,999,991. [Moment check](scripts/check_level23_torsion_cofactor_moments.py) · [Residual layers](scripts/check_level23_residual_layers.py) · [Square tail](scripts/check_level23_hard_square_tail.py) · [Prime product](scripts/check_level23_prime_product.py)
+
 ## Norm-square sieve and prime square cofactors
 
 Run `make square-cofactor-check` and `make square-cofactor-pdfs`. The integer checker verifies 95,640 divisor identities and the norm-form count at 2,917 conductors. Passing `--pari` to the lattice checker independently verifies eight cubic-field enumerations. The Arb verifiers enclose the coefficients of a sharp ideal cutoff and a fixed interval of ideal norms, and prove a unique zero of the completely split prime sum between 48,227,426 and 48,227,427 using interval values and a bound on its second derivative. [Lattice checker](scripts/check_level23_norm_square_cutoff.py) · [Cutoff integrals](scripts/check_level23_ideal_cutoff_profile.py) · [Prime sum](scripts/check_level23_prime_square_cofactors.py)

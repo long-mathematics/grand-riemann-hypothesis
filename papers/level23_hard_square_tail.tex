@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.88in,vmargin=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The square-root tail of the norm-square sieve}\\[6pt]
+Long Mathematics
+\end{center}
+
+Let $F=\mathbb Q(\alpha)$, $\alpha^3-\alpha-1=0$, $Z=\zeta_F$,
+$A=Z/\zeta$ and $S=\{2,3,23\}$. Omit the primes in $S$ from every
+arithmetic variable and use a superscript $S$ for the corresponding
+Euler products. Set $a(n)=[n^{-s}]A^S(s)$, $r(p)=1+a(p)$, and
+$g(v)=\mu(v)\prod_{p\mid v}r(p)$. For $c\ge1$, let
+\[
+ W_c(X)=\sum_{d>c\sqrt X}\mu(d)\sum_{d^2\mid m}a(m)e^{-m/X}.
+\]
+This is the large-divisor part of the signed class discrepancy in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_norm_square_cutoff.tex}{squarefree norm criterion}.
+We prove that at $c=1$ the divisors $d$ whose irreducible prime factors
+have product greater than $\tfrac14\log X+2\log\log X$ contribute only
+$O(X^{1/4})$ in absolute aggregate. On the remaining range we identify
+a genuine pole from every right-displaced zero of $Z$. Already the
+terms with a nontrivial cubic power, taken on their own, have two-sided
+oscillations of order at least $X^{1/4}$.
+
+\section*{Removing large irreducible prime factors}
+Write $d=ve$, where $v,e$ are squarefree and $(v,e)=1$. At a split
+prime of $\mathbb Q(\sqrt{-23})$, the condition $p^2\mid\mathrm NI$
+is the union of divisibility by $\mathfrak p^2,(p),\bar{\mathfrak p}^2$,
+with the two intersections $p\mathfrak p,p\bar{\mathfrak p}$ subtracted.
+At an inert prime it is divisibility by $(p)$. The cubic ideal class
+character sums on the norm-$p^2$ and norm-$p^3$ terms are $r(p)$ and
+$-a(p)$ respectively, before multiplication by $\mu(p)$. Thus
+\[
+ W_c(X)=\sum_{e,n} \mu^2(e)a(e)a(n)
+   \sum_{\substack{v>c\sqrt X/e\\(v,e)=1}}g(v)e^{-n v^2e^3/X}.       \tag{1}
+\]
+Call the subsums with $e=1$ and $e>1$ respectively $W_{c,1}$ and
+$W_{c,>1}$. Multiplicativity gives $|a(n)|\le d_2(n)$ and
+$|g(v)|\le d_3(v)$.
+
+For $y>0$, $k\ge1$, $c\ge1$, one has
+\[
+ \sum_{v>cy}d_3(v)e^{-k(v/y)^2}
+ \ll y(c+1)\log^2(2+cy)e^{-kc^2}.                                \tag{2}
+\]
+Separate the ranges $kc^2+j<k(v/y)^2\le kc^2+j+1$, $j\ge0$, and
+use $\sum_{v\le u}d_3(v)\ll u\log^2(2+u)$ at their upper endpoints.
+The weighted sum over $j$ converges uniformly. With $y=\sqrt X/e$,
+$k=ne$ this proves that the portion of (1) with $e>L$, at $c=1$, costs
+\[
+ \ll\sqrt X\log^2(2+X)\sum_{e>L,n\ge1}\frac{|a(e)a(n)|}{e}e^{-ne}
+ \ll\sqrt X\log^2(2+X)e^{-L}\quad (L\ge1).
+\]
+At a prime $p$ where $x^3-x-1$ is irreducible one has $r(p)=0$;
+any such prime dividing $d$ must divide $e$ for the term in (1) to
+survive. Taking $L=\tfrac14\log X+2\log\log X$ proves the claimed
+absolute deletion for large $X$. The same argument applies to any
+subset of the indicated original $d$'s.
+
+There is also a range in which a single Gaussian remains. The first
+nonzero allowed index of $a$ after $1$ is $13$, with $a(13)=-1$.
+Indeed $5,7,11$ each have one root modulo $p$, and $13$ has none.
+For $c\ge1$, (2) bounds all terms with $ne>1$ by
+\[
+ \ll (1+c)\sqrt X\log^2(2+c\sqrt X)e^{-13c^2},
+\]
+since $\sum_{ne=k}|a(n)a(e)|/e\le k^2$. Consequently, if
+$c^2=(\log X)/52+(3/13)\log\log X$, then
+\[
+ W_c(X)=\sum_{v>c\sqrt X}g(v)e^{-v^2/X}+O(X^{1/4}).              \tag{3}
+\]
+This estimate uses absolute values for every discarded term.
+
+\section*{The Mellin multiplier at the exact cutoff}
+In the rest of the paper set $c=1$. For any of
+$T=W_1,W_{1,1},W_{1,>1}$ let $\mathcal M T(s)=
+\int_0^\infty T(X)X^{-s-1}\,dX$. Initially $\Re s>1/2$ suffices
+for absolute convergence, by (1), (2) and exponential decay as
+$X\downarrow0$. In the integral for each $v,e,n$ put
+$X=(ve)^2e^{-t}$, so $0<t<\infty$. For the appropriate set of $e$,
+\begin{align}
+ \mathcal M T(s)&=\frac{I(2s)}{Z^S(2s)}H(s),\nonumber\\
+ H(s)&=\sum_{e,n}\frac{\mu^2(e)a(e)a(n)}{e^{2s}}
+   \prod_{p\mid e}(1-r(p)p^{-2s})^{-1}J_{en}(s),&
+ J_k(s)&=\int_0^\infty\exp(-ke^t+st)\,dt.                       \tag{4}
+\end{align}
+Here $I(w)=\prod_{p\notin S}Z_p(w)(1-r(p)p^{-w})$. The local factors
+are $1+O(p^{-2\Re w})$, and none vanishes for $\Re w\ge1/2$ since
+$r=3$ first occurs at $59$ and $r\le1$ otherwise. The series for $H$
+is holomorphic on an open neighborhood of $1/4\le\Re s\le1/2$:
+the finite inverse factors are uniformly bounded by $2^{\omega(e)}$
+there after shrinking the neighborhood if necessary, and the exponential
+decay in $ne$ is locally uniform.
+
+\paragraph{Quantitative nonvanishing.}
+For $\sigma=\Re s\in[1/4,1/2]$, integrate the derivative of
+$\exp(-ke^t+st)$ and put $u=e^t-1$. This gives
+\[
+ |(k-s)J_k(s)-e^{-k}|
+ \le ke^{-k}\int_0^\infty u e^{-ku}(1+u)^{\sigma-1}\,du
+ \le e^{-k}/k.
+\]
+For $k=1$ use $(1+u)^{\sigma-1}\le 1/\sqrt2$ when $u\ge1$ to get
+$|(1-s)J_1(s)|\ge e^{-1}b$, where
+$b=2(1-1/\sqrt2)/\exp(1)>0.21$.
+At fixed $k=ne$ the absolute sum of the arithmetic prefactors in (4)
+is at most $k^{5/2}$: use $|a(n)|\le n$, $|a(e)|\le e$,
+$e^{-2\sigma}\le e^{-1/2}$ (with $e$ the integer index),
+$2^{\omega(e)}\le e$ and sum over at most $k$ divisors.
+Since $|k-s|\ge|1-s|$, for the full sum and the $e=1$ sum,
+\[
+ |(1-s)(H-J_1)|\le 2e^{-1}\sum_{k\ge13}k^3\exp(-(k-1))
+ <0.051 e^{-1}.                                                    \tag{5}
+\]
+For $e>1$ the first term is $-13^{-2s}J_{13}(s)$; its finite
+Euler correction is one. The next possible $ne$ is at least $29$:
+$17$ and $19$ have one root each and $23$ is excluded. Thus
+\[
+ |(13-s)(H+13^{-2s}J_{13})|
+ \le 2e^{-13}\sum_{k\ge29}k^{5/2}\exp(-(k-13))
+ <0.002e^{-13}.
+\]
+The leading term has $|(13-s)13^{-2s}J_{13}|\ge(12/169)e^{-13}$.
+For both numerical inequalities bound the sum of
+$k^3\exp(-k)$ from $k=m$ by its first term divided by
+$1-(1+1/m)^3/\exp(1)$; in the last sum use $k^{5/2}\le k^3/\sqrt{29}$.
+Each of the three multipliers consequently satisfies
+$|H(s)|\gg(1+|\Im s|)^{-1}$ uniformly on the strip.
+
+\section*{Every displaced zero survives}
+To include zeros on the boundary, put $\epsilon=(-23/\cdot)$.
+The coefficient of $p^{-2w}$ in $\log I_p(w)$ is
+$(r(\mathrm{Frob}_p^2)-r(p)^2)/2$, where $r(g)$ counts fixed roots.
+On the identity, transposition and three-cycle it equals $-3,1,0$,
+respectively, or $-\epsilon(p)-a(p)$. Hence
+\[
+ I(w)=\frac{I_3(w)}{L^S(2w,\epsilon)A^S(2w)},\qquad
+ I_{3,p}(w)=1+O(p^{-3\Re w}).
+\]
+The product for $I_3$ is absolutely convergent for $\Re w>1/3$ and
+nonzero on $\Re w\ge1/2$ by the local nonvanishing above. Both
+denominators are nonzero and finite on $\Re(2w)=1$: the classical
+zero-free lines of the relevant Dedekind zetas apply, and at $1$ use
+positive residues. Thus (4) extends meromorphically to a neighborhood
+of every point of the line $\Re s=1/4$ as well.
+
+For each zero $\rho$ of $Z$ with $1/2\le\Re\rho<1$, all three
+transforms have a pole at $s=\rho/2$ of exactly the multiplicity of
+$\rho$. In particular none of the transforms is regularized by deleting
+the $e=1$ terms. They are regular at every real $s\ge1/4$.
+Indeed $A(s)>0$ for real $s>0$ by the weight-one eta-product Mellin
+integral, and $\zeta(s)<0$ for $0<s<1$; the real pole of $Z(2s)$
+at $s=1/2$ gives a zero of the reciprocal. See the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_ring_class_counts.tex}{norm-count paper} for the eta identification.
+
+For each such $\rho$, every one of the three arithmetic sums obeys
+\[
+         T(X)=\Omega_+(X^{\Re\rho/2}),\qquad
+         T(X)=\Omega_-(X^{\Re\rho/2}).
+\]
+Here are details for a pole with real part $\lambda$ and imaginary part
+$\gamma\ne0$. Suppose a fixed sign has eventual bound
+$\tau T(X)\le B X^\lambda$ for $B>0$. By Landau's theorem, the Mellin
+transform of the nonnegative difference on a tail converges on
+$\Re s>\lambda$, since its continuation is regular on the real interval
+$(\lambda,\infty)$. At $\lambda+h+i\gamma$ its absolute value is at
+most the value on the real axis, $B/h+O(1)$ as $h\downarrow0$.
+The subtracted bounded-$X$ portions give entire functions by exponential
+decay at zero for $T$. A pole of order greater than one is impossible
+under this bound; for a simple pole with residue $b_\rho$ it implies
+$B\ge|b_\rho|$. Choosing a smaller $B$ proves the assertion for each
+sign. Unconditionally $Z=\zeta A$ has critical-line zeros by Hardy's
+theorem for $\zeta$ (\emph{Sur les zéros de la fonction $\zeta(s)$ de Riemann},
+Comptes rendus de l'Académie des sciences, 158 (1914), 1012--1014),
+so the quarter-power oscillations already occur.
+These lower bounds allow an upper estimate with an arbitrarily small
+extra power at $1/4$; controlling the remaining signed terms to this
+precision at $c=1$ is still open. The companion script
+\texttt{check\_level23\_hard\_square\_tail.py} verifies both endpoint
+bounds in rational arithmetic and compares the two sides of (1)
+coefficient by coefficient through $100{,}000$ at three cutoffs.
+\end{document}
