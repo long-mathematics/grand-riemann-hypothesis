@@ -2,6 +2,10 @@
 
 Latest update, 2 December 2026.
 
+## Bessel prime windows and signed cofactor smoothing
+
+Run `make bessel-window-check` for the 352-bit Arb calculation. It uses the published height-4,096 zero count, re-encloses the first positive ordinate with the eta integral, and bounds the contributions of every other zero and the contour remainder. On each full period of the first pair inside the certified interval, the average of the positive part lies between $1.1401757095689\times10^{-36}$ and $1.1401757095691\times10^{-36}$. The finite grid criterion and the signed cofactor decay statement have analytic proofs. Build both papers with `make bessel-window-pdfs`. [Prime-window proof](papers/level23_bessel_prime_windows.tex) · [Cofactor proof](papers/level23_bessel_positive_kernel.tex)
+
 ## Positive heat and the elliptic cubic twist
 
 Run `make positive-heat-check` for the 88-bit FLINT interval calculation of the centered mark. The verifier checks the spectral interpolation over the entire frequency interval, counts squarefree marked norms, bounds the count in 10,000 adjoining size intervals, and encloses the infinite positive-part Gaussian tails. The finite certificate uses the earlier verified enclosure of the residue. The ordinary growth-rate theorem uses the Dirichlet zero input and the earlier marked-count analysis. [Numerical proof and all-center theorem](papers/level23_positive_heat.tex)

@@ -208,3 +208,18 @@ positive-heat-check:
 cubic-twist-check:
 	python3 scripts/check_level23_cubic_twist.py
 	uv run scripts/check_level23_twist_center.py
+
+BESSEL_NOTES := level23_bessel_positive_kernel level23_bessel_prime_windows
+.PHONY: bessel-window-pdfs bessel-window-check
+
+bessel-window-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(BESSEL_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(BESSEL_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(BESSEL_NOTES))) output/
+
+bessel-window-check:
+	uv run scripts/check_level23_bessel_window.py
