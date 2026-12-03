@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.94in,top=.84in,bottom=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cumulative two-prime sums}\rhead{Discriminant $-23$}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\hypersetup{pdftitle={Cumulative cofactor primes at the critical exponent}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Cumulative cofactor primes at the critical exponent}\\[6pt]2 December 2026\end{center}
+
+Let $A(s)$ be the degree-two Artin factor for $z^3-z-1$, and let $a_p$ be the number of roots modulo $p$, minus one. All prime sums below exclude $23$. Fix a nonnegative compactly supported smooth probability density $g$ on $\mathbb R$ and write $G(z)=\int g(u)e^{zu}\dd u$. Choose $\psi\ge0$ smooth with support in $[1/2,1]$ and $\int\psi(t)\dd t/t=1$. Put
+\[
+ W_M(p)=\int_1^M\psi(p/t)\frac{\dd t}{t},\qquad
+ C_M(x)=\sum_{p,q}\frac{a_pa_q\log q}{\sqrt{pq}}W_M(p)\,g(\log(pq/x)).
+\]
+Thus every cofactor prime $p\le M/2$ has weight one, and $p\ge M$ has weight zero. Write $C_M^\sharp$ for the same sum with the exact cutoff $p\le M$. The ordered primes may coincide. The compact product window and the critical exponent $1/2$ are common to the earlier \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_two_prime.tex}{dyadic two-prime calculation}.
+
+\paragraph{Theorem.} Assume RH for $A$. Let $\Gamma$ be the distinct signed ordinates of its nontrivial zeros, with multiplicities $m_\gamma$. Adjoin $0$ with $m_0=1/2$. Positivity of the completed eta integral excludes a central zero. For every fixed $K>0$,
+\[
+ \frac{C_M(x)}{\log\log M}=F_g(\log x)+o(1),\qquad
+ F_g(u)=\tfrac14+\sum_{\gamma\ne0}m_\gamma^2 G(\ii\gamma)e^{\ii\gamma u},       \tag{1}
+\]
+uniformly as $M\to\infty$ for $M\le(\log x)^K$. The series is absolutely and uniformly convergent. Formula (1) holds for $C_M^\sharp$ as well, outside a set of $M$ of finite logarithmic measure, uniformly for the same $x$. On each $V\le\log M\le V+1$ the exceptional set can be taken to have logarithmic measure $O_{g,\psi}(V^{-2})$.
+
+For the original product support $[-B,B]$, $B=(\log2)/2$, every such probability density gives
+\[
+            \inf F_g<-.244,\qquad \sup F_g>.744 .                      \tag{2}
+\]
+For the particular infinite convolution used in the dyadic calculation the bounds improve to $-.30$ and $.80$. For a different, sufficiently wide fixed compact product window one can instead arrange $\inf F_g>1/8$. Consequently the cumulative pair sum is then uniformly positive for all sufficiently large $x,M$ in (1), with the stated exception for hard cutoffs. For the explicit wide density specified below, eventual positivity of $C_{M(X)}(x)$ for every real $X\le x\le X\log X$, with $M(X)=D(\log(2X))^k$ held fixed, is equivalent to cubic RH for every $D,k>0$. This includes the original $k>2$.
+
+\section*{Adding the cofactor scales}
+Write $\Psi(z)=\int\psi(v)v^z\dd v/v$. For the dyadic cofactor weight $\psi(p/t)$ let the prime sum be $B_t(x)$. Under RH the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_two_prime.tex}{double explicit formula (A)} gives
+\[
+ (\log t) B_t(x)=
+ \sum_{\gamma,\lambda\in\Gamma}m_\gamma m_\lambda G(\ii\gamma)
+       \Psi(\ii(\lambda-\gamma))x^{\ii\gamma}t^{\ii(\lambda-\gamma)}
+ +O\big((\log t)^{-1}+e^{-c\sqrt{\log(x/t)}}\big).
+\]
+Here and below $\Gamma$ includes the augmented origin. This identity holds for every fixed smooth compact $g$: its proof shifts the prime logarithmic-derivative contour against $g$, removes prime powers and applies the same calculation in the cofactor variable. Normalization of the quadratic Frobenius trace contributes the added mass $1/2$ in each variable. The proof uses only rapid decay of both smooth transforms. The number of zeros in an interval of length one at height $t$, including multiplicity, is $O(\log(2+|t|))$. This gives absolute summability of the displayed coefficients also for pairs with very close ordinates.
+
+By finite summation, $C_M(x)=\int_1^M B_t(x)\dd t/t$. The integral from $1$ to any sufficiently large fixed $t_0$ is $O(1)$, by the one-prime smooth explicit formula on RH at the finitely many cofactor primes. Beyond $t_0$ the integrated error is $O(1)+O((\log\log M)e^{-c\sqrt{\log(x/M)}})$. The frequency difference $b=\lambda-\gamma$ has multiplier
+\[
+ \frac1{\log\log M}\int_{\log t_0}^{\log M}\frac{e^{\ii b v}}{v}\dd v .
+\]
+It tends to one at $b=0$, and to zero for each $b\ne0$ by integration by parts. Its absolute value is uniformly bounded in $b,M$. Dominated convergence in the double series proves (1), uniformly in $\log x$ because every exterior phase has modulus one. No spacing estimate between distinct high zeros is needed. Two factors of $m_\gamma$ survive at each resonant frequency. The squared central weight gives $1/4$.
+
+\section*{The width of the product window}
+The real function $F_g$ is uniformly almost periodic with mean $1/4$. Its coefficient at the first positive ordinate is $G(\ii\gamma_1)$ since the first zero is simple. For the original convolution, the half-widths $h_j$ are positive and sum to $B$, and $G(\ii\gamma_1)=\prod_j\operatorname{sinc}(\gamma_1h_j)$. Concavity of $\log\operatorname{sinc} t$ on $[0,\pi)$ gives a lower bound $\operatorname{sinc}(\gamma_1 B)>.55$ using $\gamma_1\le328/64$. For any real almost-periodic $F$, a nonconstant coefficient has modulus at most both $\sup F-\operatorname{mean}F$ and $\operatorname{mean}F-\inf F$. This proves the stronger bounds for the original test.
+
+For general nonnegative $g$ supported on $[-B,B]$ use the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_compact_pair_sign.tex}{three-frequency Gram test} at $0,\gamma_1,\gamma_2$. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{certified brackets} are $[327,328]/64$ and $[458,459]/64$. Both zeros are simple and $0<\gamma_2-\gamma_1<\gamma_1$, so their difference is absent. For real $v$ with $|v|\le B$,
+\[
+ \cos(\gamma_1v)-\tfrac23\cos(\gamma_2v)>.322 .
+\]
+Indeed on $(0,B)$ the quotient $\sin(\gamma_2v)/\sin(\gamma_1v)$ decreases since $t\cot t$ decreases on $(0,\pi)$. Thus the cosine difference has its minimum at an endpoint. Its value at zero is $1/3$, and its value at $B$ is at least $\cos(328B/64)-(2/3)\cos(458B/64)>.3221$ (the alternating cosine series through degree $14$ has error below $3\cdot10^{-7}$ at both arguments). Integrating against $g$ and applying Cauchy--Schwarz gives
+\[
+ r=\sqrt{|G(\ii\gamma_1)|^2+|G(\ii\gamma_2)|^2}>.322/\sqrt{1+4/9}>.267 .
+\]
+Taking the mean of $(F_g-\inf F_g)|\sum_{j=0}^2 c_j e^{\ii\gamma_j u}|^2$, $\gamma_0=0$, gives a positive semidefinite matrix with diagonal $1/4-\inf F_g$. Its two nonzero off-diagonal pairs join the origin to the two frequencies, so the off-diagonal matrix has eigenvalues $0,\pm r$. The same argument with $\sup F_g-F_g$ gives $\inf F_g<-.017$ and $\sup F_g>.517$. It allows asymmetric product windows.
+
+For (2) take the nine frequencies $0,\pm\gamma_1,\ldots,\pm\gamma_4$ in the same matrix. The four zeros are simple, and every nonzero difference between two of the eight noncentral frequencies is absent from the spectral support, by the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_compact_pair_sign.tex}{nine-frequency Gram certificate}. Thus the off-diagonal eigenvalues at the two extremes are $\pm(2\sum_{j=1}^4 |G(\ii\gamma_j)|^2)^{1/2}$. The cited certificate bounds this norm below by $.494$ for $B\le.347$, and by $.252$ for $B\le.48$. Subtracting and adding to $1/4$ proves (2) and gives the respective bounds $-.002,.502$ at the larger width. A translate of the product window changes only the phases of $G(\ii\gamma_j)$, so these obstructions also hold on translated intervals.
+
+For a wide window start from a smooth probability density $g_0$ with compact support and set $g_b(u)=g_0(u/b)/b$. As $b\to\infty$, $\sum_{\gamma\ne0}m_\gamma^2|G_0(\ii b\gamma)|\to0$ by rapid decay and the local zero count. Choose a fixed $b$ making this sum less than $1/8$. Moreover, for fixed $D,k>0$, hold $M=D(\log(2X))^k$ throughout $X\le x\le X\log X$. The logarithms of these $x$ occupy an interval of length $\log\log X\to\infty$. Every sufficiently long interval meets each nonempty open range near either extremum of a uniformly almost-periodic function. Thus the normalized maximum and minimum of the smooth sum on \emph{every} such interval tend to $\sup F_g$ and $\inf F_g$ respectively. For hard cutoffs the same holds when this $M$ avoids the exceptional set.
+
+\section*{Removing the smoothing from the cofactor cutoff}
+We give the endpoint estimate because a pointwise partial Euler product on the critical line requires additional care. See \href{https://kconrad.math.uconn.edu/articles/eulerprod.pdf}{Conrad, \emph{Partial Euler Products on the Critical Line}}, and \href{https://doi.org/10.1093/imrn/rnaf214}{Sheth's elliptic-curve theorem} for related exceptional-set results.
+
+Put $v=\log M$ and $\kappa(u)=\mathbf1_{u\le0}-\int_{e^u}^\infty\psi(t)\dd t/t$. This bounded-variation function is supported on $[-\log2,0]$, is smooth off its jump at zero, and satisfies $\kappa(\log p-v)=\mathbf1_{p\le M}-W_M(p)$ for primes $p\ge2$. For every real $\tau$ define
+\[
+ D_\tau(v)=\sum_p a_p p^{-1/2-\ii\tau}\kappa(\log p-v).
+\]
+For $V\ge2$ we claim
+\[
+ \|D_\tau\|_{L^2[V,V+1]}\ll_\psi \frac{\log(2+|\tau|)}V .            \tag{3}
+\]
+First replace the prime measure in $w=\log p$ by
+$\sum_n\Lambda_A(n)n^{-1/2-\ii\tau}\delta_{\log n}$, tested against $\kappa(w-v)/w$. Removing the ramified prime and prime powers costs $O(1/V)$ on this fixed-length log interval. For squares use $\sum_{p\asymp e^{v/2}}\log p\ll e^{v/2}$; higher powers contribute $O((1+v)^2 e^{-v/6})$ before division by $w$.
+
+On $w\ge1$ the distributional explicit formula for this full measure is
+$-\sum_{\gamma\ne0}m_\gamma e^{\ii(\gamma-\tau)w}\dd w$ plus a locally bounded density of size $O(1)$. The latter is the twisted contribution of the trivial zeros and decays exponentially as $w\to\infty$. This formula follows by testing $-A'/A$ against smooth compact functions and shifting past all zeros; equivalently the gamma-factor contribution away from $w=0$ is an exponentially convergent series. The artificial mass at zero is absent here. The modes $|\gamma-\tau|\le1$ contribute $O(\log(2+|\tau|)/V)$. A distributional primitive of the other modes is given, up to its overall sign, by
+\[
+ H_\tau(w)=\sum_{|\gamma-\tau|>1}
+       \frac{m_\gamma e^{\ii(\gamma-\tau)w}}{\ii(\gamma-\tau)} .
+\]
+Its $L^2$ norm on every interval of length two is $O(\log(2+|\tau|))$, uniformly in the location. To justify convergence and the bound, group the frequencies in intervals $[j,j+1)$. The sums of absolute coefficients in these groups have squared sum
+$\ll\sum_{j\in\mathbb Z}\log^2(3+|\tau|+|j|)/(1+|j|)^2\ll\log^2(2+|\tau|)$. Majorize the interval indicator by a translate of a fixed nonnegative smooth compact function. Its rapidly decreasing Fourier transform bounds the integrated cross terms between groups $j,k$ by $O((1+|j-k|)^{-2})$ times their two coefficient sums. The $\ell^2$ convolution inequality gives the claimed bound, also for tails of the series.
+
+Testing the derivative of $H_\tau$ against $\kappa(w-v)/w$ now gives a jump term of modulus $|H_\tau(v)|/v$ and an integral bounded by $O_\psi(V^{-1})\int_{v-\log2}^v|H_\tau(w)|\dd w$. The identity holds for almost every $v$: convolution with a smooth approximate identity gives the distributional integration by parts, then local $L^2$ convergence gives its ordinary representative. These two terms have the asserted local $L^2$ bounds, proving (3).
+
+Finally apply the smooth one-prime explicit formula in the $q$ variable. It expresses $C^\sharp_M-C_M$ as $-\sum_{\tau\in\Gamma}m_\tau G(\ii\tau)x^{\ii\tau}D_\tau(v)$ plus $O_g(\sqrt M e^{-c\sqrt{\log(x/M)}})$. In the prescribed range the error tends to zero uniformly. The nonnegative majorant $\sum_\tau m_\tau|G(\ii\tau)D_\tau(v)|$ has $L^2[V,V+1]$ norm $O_{g,\psi}(1/V)$ by (3). Its superlevel set above one has measure $O_{g,\psi}(V^{-2})$ in $v$ on that interval. The union over integer $V$ has finite measure; one may add the null set of exceptional representatives. Outside it the two sums differ by $O(1)$, independently of the product center, proving the hard-cutoff assertion. A bound at every hard cofactor endpoint remains open.
+\section*{What a displaced zero forces at a held-fixed cutoff}
+For this section assume $G(z)\ne0$ whenever $\Re z>0$. Let
+$w=\sup_\rho\Re\rho-1/2$, and for either $C^*=C$ or $C^\sharp$, fix $D,k>0$ and $M(X)=D(\log(2X))^k$. Each sign separately satisfies
+\[
+ \limsup_{X\to\infty}
+ \frac{\log\!\left(1+\sup_{X\le x\le X\log X}(\pm C^*_{M(X)}(x))_+\right)}
+      {\log X}=w .                                                     \tag{4}
+\]
+An off-line zero at displacement $b>0$ forces both signed excursions of order $X^b/\log M(X)$, at two centers in the same interval, along a common sequence of $X$ for each choice of cofactor cutoff. The cutoff is constant during the search over centers. The assertion does not require the rightmost real part to be attained.
+
+\paragraph{Cofactor coefficients.} Choose the least positive ordinate $\gamma$ on the displaced line $\Re s=1/2+b$ and put $\rho=1/2+b+\ii\gamma$. Write $W(t)=\int_t^\infty\psi(r)\dd r/r$, so $W_M(p)=W(p/M)$. Denote the cumulative multipliers by
+\[
+ V_M=\sum_p a_pp^{-\rho} W(p/M),\qquad V_M^\sharp=\sum_{p\le M}a_pp^{-\rho}.
+\]
+Then $V_{2M}-V_M$ has smooth nonnegative annular weight $W(t/2)-W(t)$, supported in $[1/2,2]$ with positive integral. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_two_prime.tex}{annular lower bound (5)} applies to this fixed annulus: its proof uses the convolution of the log weight with itself, its positive mass and its bounded support. The length of that support changes only the fixed range constant. Thus for some $R>1$ and all large $M_0$,
+\[
+ \int_{M_0}^{R M_0}|V_{2M}-V_M|\,\frac{\dd M}{M}\gg_\rho\frac1{\log M_0}.
+\]
+The triangle inequality yields the same lower bound for the integral of $|V_M|$ on $[M_0,2R M_0]$. Moreover $V_M=\int_{1/2}^1\psi(t)V_{tM}^\sharp\dd t/t$, a positive average of unit mass. Fubini gives the same bound for $|V_M^\sharp|$ after increasing the fixed range constant (start the preceding estimate at $2M_0$). For either multiplier $V^*$ some $M\in[M_0,C M_0]$ thus satisfies $|V_M^*|\gg_\rho1/\log M_0$ for all sufficiently large $M_0$.
+
+\paragraph{Isolation at the product center.} Use the same definitions at a general zero $\rho'$. The compact explicit formula in the $q$ variable writes $C_M^*(e^v)$ as
+\[
+ -\sum_{\rho'}m_{\rho'}G(\rho'-1/2)V_M^*(\rho')e^{(\rho'-1/2)v}+O_g(M),
+\]
+uniformly for $e^v\ge2M$ sufficiently large relative to $M$. The prime-square term and other omitted terms cost $O_g(1)$ per inner prime window, and $|V_M^*(\rho')|\ll M$ on the critical strip. The zero sum is absolutely convergent. In particular for $v\in[\log X,\log(X\log X)]$ this gives $O_g(M(X)(X\log X)^w)$, proving the upper half of (4).
+
+Fix $d=b/2$. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_windows.tex}{positive compactly supported probability measure} used in the annular lower bound has transform zero at all displacements with real part greater than $d$ except $b\pm\ii\gamma$, and nonzero at that pair. Its construction uses the summability of $1/|\Im\rho'|$ away from the critical line in \href{https://arxiv.org/abs/2411.18492}{Rezvyakova, Lemma 2}: convolve two positive atoms separated by $\pi/|\Im\rho'|$ with relative weights $1$ and $e^{-(\Re\rho'-1/2)\pi/|\Im\rho'|}$ for each unwanted pair. The least ordinate on the selected line ensures the surviving transform is nonzero. Average $C_M^*(e^{v+u})$ against this measure in $u$. The result is a real sinusoid times $e^{bv}$, with amplitude $c_\rho |V_M^*|$ before multiplication by $e^{bv}$, plus $O_g(M e^{dv})$. Here $c_\rho>0$ because $G(b+\ii\gamma)\ne0$. Choose $M$ by the previous paragraph, then solve $M=M(X)$ for $X$. In one period starting at $\log X$ the sinusoid reaches both extrema. Positivity of the average transfers them to individual centers. Adding the fixed support width to one period still fits inside $[\log X,\log(X\log X)]$ for large $X$. The error is $o(X^b/\log M)$ for every fixed $k>0$. This proves the claimed two excursions. Letting $b$ approach $w$ proves (4) when $w>0$; at $w=0$ nonnegativity of its numerator suffices.
+
+\paragraph{The leading term on the rightmost line.}
+For the smooth sum there is a stronger unconditional refinement of (4). Adjoin $1/2$ with weight $1/2$ to the nontrivial zeros as above and put $\Theta=1/2+w$. Then uniformly in the range of (1),
+\[
+ \frac{C_M(x)}{x^w\log\log M}
+ =\sum_{\Re\rho=\Theta}m_\rho^2G(w+\ii\Im\rho)e^{\ii(\Im\rho)\log x}+o(1).
+\]
+Indeed in the unconditional dyadic formula (A) the absolute real weight of each pair after dividing by $x^w$ is $(x/t)^{\Re\rho-\Theta}t^{\Re\eta-\Theta}\le1$ for $t_0\le t\le M$. If $\Re\rho<\Theta$, the first factor tends to zero uniformly by $x/M\to\infty$. If $\Re\eta<\Theta$, the second has vanishing normalized average against $\dd t/(t\log t)$. When both lie on the boundary, the average isolates equal ordinates exactly as in (1). Domination uses the rapid decay of $G(\rho-1/2)$ and $\Psi(\eta-\rho)$, uniformly in the real strip. Formula (A)'s integrated remainder is $o(x^w\log\log M)$; the bounded initial $t$ range costs $O(x^w)$. This proves the assertion even when the edge is unattained, in which case the series is empty. If $w>0$ is attained, the series has mean zero and a nonzero coefficient since $G$ has no zeros in $\Re z>0$. Thus both signs occur at the full normalized scale in every sufficiently far held-fixed center interval, by almost periodicity.
+
+The cofactor argument giving (4) also has a quantitative average, including when $\Theta$ is unattained. For each selected displacement $b>0$ there are constants $A_0,K_0>1$ such that for either sign and every large $X$,
+\[
+ \int_X^{X^{A_0}}\frac{\dd Y}{Y\log(2Y)}Y^{-b}
+ \int_Y^{K_0Y}(\pm C_{M(Y)}^*(x))_+\frac{\dd x}{x}
+ \gg_\rho\frac1{\log\log X}.
+\]
+For this calculation take the positive isolating measure with bounded density: convolve with a narrow smooth probability preserving the surviving transform. Since $(\int f\dd\mu)_+\le\int f_+\dd\mu$, each extremal average bounds a constant times the positive-part integral over all translates within $[Y,K_0Y]$. After dividing by $Y^b$ this gives a lower bound $c|V^*_{M(Y)}|-O(M(Y)Y^{d-b})$ for the inner integral with the displayed normalization. Integrate over $M(X)\le M(Y)\le CM(X)$, using $\dd M/M=k\dd Y/(Y\log(2Y))$ and $A_0>C^{1/k}$. The resulting estimate follows from the preceding cofactor $L^1$ bounds.
+
+\paragraph{An explicit positivity criterion.}
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_threefold_prime_window.tex}{threefold product-window certificate} uses the convolution of symmetric uniforms with half-widths $.614,.354,.106,.023$ and a positive geometric tail summing to $\log3-1.097$. The smooth density is supported on $[-\log3,\log3]$. Its transform has no zeros in $\Re z>0$: each factor $\sinh(hz)/(hz)$ has only imaginary zeros, and the product converges locally normally with nonvanishing tails since $\sum h^2<\infty$. The certificate gives $\sum_{\gamma\ne0}m_\gamma^2|G(\ii\gamma)|<.2096$ under cubic RH. Formula (1) then gives $\inf F_g>.0404$, hence eventual positivity of the smooth sum at every allowed real center. Conversely (4) contradicts eventual positivity if a displaced zero exists. This equivalence uses the held-fixed cutoff $M(X)$; an assertion only about the single center $x=X$ would have a different quantifier. For hard cutoffs (4) gives the same converse, whereas the forward sign from (1) allows exceptional $M$.
+
+\end{document}

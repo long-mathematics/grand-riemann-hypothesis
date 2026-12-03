@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{The cubic class character of discriminant $-23$}
+\rhead{A moving prime prefix}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\hypersetup{pdftitle={Sign reversals for two primes with a moving cofactor cutoff}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Sign reversals for two primes\\[2pt]with a moving cofactor cutoff}
+\\[6pt]2 December 2026\end{center}
+Let $A(s)$ be the Hecke $L$-function of a nontrivial cubic ideal class
+character of $K=\mathbb Q(\sqrt{-23})$. For $p\ne23$ its prime
+trace $a_p$ is the number of roots of $z^3-z-1$ modulo $p$, minus
+one. All prime sums below omit $23$. Fix $c>0$ and $0<\alpha\le1$.
+The variable cofactor cutoff is $M(x)=c(\log x)^\alpha$.
+For a real exponent $s$ and a real smooth compactly supported $g$, write
+\[
+ B_s(x)=\sum_{\substack{p\le M(x)\\ q\ {\rm prime}}}
+      \frac{a_p a_q\log q}{(pq)^s}\,g(\log(pq/x)),\qquad
+ F_s(x)=x^{s-1/2} B_s(x),\qquad G(z)=\int_\R g(u)e^{zu}\,du .
+\]
+A prime $p$ at the upper endpoint is included. The factors are ordered.
+Take $g$ to be the density of a sum of independent uniforms on
+$[-h_j,h_j]$, with $h_j>0$ and $\sum_j h_j=B=(\log2)/2$, with
+infinitely many terms. The products satisfy $x/\sqrt2\le pq\le\sqrt2x$.
+The transform $G(z)=\prod_j\sinh(h_jz)/(h_jz)$ converges locally
+uniformly; away from its individual zeros its value is nonzero since
+$\sum_jh_j^2<\infty$. The characteristic function is rapidly decreasing
+by using arbitrarily many factors, so $g$ is smooth.
+
+\paragraph{The result.}
+For $s=1/2$ and for $s=9/10$, the compact statistic $B_s(x)$ takes
+both signs at arbitrarily large cutoffs, unconditionally. Its positive
+and negative excursions on the critical normalization have exponents
+\[
+ \limsup_{x\to\infty}
+ \frac{\log(1+[\pm F_s(x)]_+)}{\log x}=w,\qquad
+ w=\sup_{A(\rho)=0,\,0<\Re\rho<1}(\Re\rho-1/2).                \tag{1}
+\]
+Under RH the two excursions still grow. Put
+$H_0=G(1/2-s)>0$, $H_1=G(1/2-s+i\gamma_1)$, where
+$\gamma_1$ is the first positive zero ordinate, and let $m_1$ be
+its multiplicity. Then
+\[
+ \limsup_{x\to\infty}\frac{F_s(x)}{\log\log M(x)}
+     \ge \frac{H_0}{4}+m_1^2|H_1|,\qquad
+ \liminf_{x\to\infty}\frac{F_s(x)}{\log\log M(x)}
+     \le \frac{H_0}{4}-m_1^2|H_1|<0 .                              \tag{2}
+\]
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_weighted_prime_sign.tex}{weighted prefix inequality}
+proves a positive sign when the product weight is $\log(x/(pq))$ on
+$4\le pq\le x$ at $s=9/10$. Narrowing the product support to this
+fixed neighborhood of $x$ forces reversals. The cutoff range in (1)
+ends at order $\log x$. The original cofactor criterion uses a larger
+power of $\log x$ and different outer weights.
+
+\newpage
+\section*{Isolating a zero while the prefix stays fixed}
+Write $v=\log x$, $z_\rho=\rho-1/2$ and $f(u)=e^{(1/2-s)u}g(u)$ so
+$\widehat f(z)=G(z+1/2-s)$. Let $F_{s,m}$ denote $F_s$ with the
+cutoff replaced by $m$. Set $D_m(z)=\sum_{p\le m}a_p p^{-z}$.
+With distinct nontrivial zeros and multiplicities $n_\rho$, the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_two_prime.tex}{one-prime compact explicit formula}
+gives, for $e^v/m\to\infty$,
+\begin{align*}
+ F_{s,m}(e^v)={}&-\tfrac12\widehat f(0)D_m(1/2)
+ -\sum_\rho n_\rho\widehat f(z_\rho)D_m(\rho)e^{z_\rho v}\\
+ &+O_f\!\left(\sqrt m\,e^{-c_1\sqrt{v-\log m}}\right),\quad c_1>0 .   \tag{3}
+\end{align*}
+Indeed each outer factor is $a_p/\sqrt p$ multiplying the single
+prime window at $e^v/p$; its prime-square main term is
+$-\widehat f(0)/2$. The absolute outer weights sum to $O(\sqrt m)$.
+The compact transform is rapidly decreasing in the ordinate on the
+critical strip and $|D_m(\rho)|\le 2m$. In particular
+$|F_s(x)|\ll(1+M(x))x^w$, which proves the upper bound in (1).
+
+Suppose $w>0$. Fix a positive displacement $b$ of a zero, and among
+the zeros with $\Re z_\rho=b$ choose $\rho_0=1/2+b+i\gamma$ of least
+positive ordinate. There is no real zero, by the positive real Mellin
+integral of the eta product. Fix $0<d<b$. There is a probability measure
+$\mu$ on a fixed $[0,H]$ whose transform annihilates all distinct
+$z_\rho$ with $\Re z_\rho>d$, apart from $z_{\rho_0}$ and its conjugate.
+Its transform is nonzero at $z_{\rho_0}$. Indeed the density estimate
+of \href{https://arxiv.org/abs/2411.18492}{Rezvyakova, Lemma 2} gives
+$\sum_{\Re z_\rho>d,\,\Im\rho>0}1/\Im\rho<\infty$. For each unwanted
+$z'=b'+i\gamma'$ with $\gamma'>0$, use a two-point probability at
+$0,h'=\pi/\gamma'$ with mass ratio $e^{-b'h'}$ at $h'$ relative to zero.
+Its transform vanishes at $z'$ and its conjugate. It survives at
+$z_{\rho_0}$ since either $b'\ne b$ or $\gamma'>\gamma$.
+Their convolution is supported in $[0,\sum h']$. The transforms differ
+from one by $O_{\rho_0}(h')$ at the selected zero, proving nonvanishing
+of their product there. See also the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_windows.tex}{fixed interval proof}.
+
+For $s=1/2$ we have $G(\rho_0-s)\ne0$, since $\Re\rho_0>1/2$.
+For $s=9/10$ the same holds since
+\href{https://hexagonmath.org/2610.00216v2}{Hu's strip} gives
+$\Re\rho_0\le7/8$. These applications use that all zeros of $G$ lie
+on the imaginary axis. More generally this part of the proof works at
+any real $s$ for which $G(\rho_0-s)\ne0$ at the selected least
+ordinate for displacements approaching $w$.
+
+Averaging $F_{s,m}(e^{v+t})$ against $d\mu(t)$ now leaves
+$2\Re(CD_m(\rho_0)e^{z_{\rho_0}v})+O_{f,\mu}(me^{dv})$,
+where $C\ne0$ includes multiplicity and transform factors. All
+constants and the support width are independent of $m$. Inside an
+interval of $v$ of length $H+2\pi/\gamma+1$ with fixed prime prefix,
+both extrema of this main sinusoid can be sampled before its translates
+reach the endpoint. If $|D_m(\rho_0)|\ge m^{-\Re\rho_0}/4$ and
+$\log m=o(v)$, the main term dominates the error at these extrema.
+Positivity of the measure then provides original values of both signs,
+each of magnitude $\gg e^{bv}m^{-\Re\rho_0}$, with implied constants
+depending on the fixed zero and the window.
+
+\newpage
+\section*{Adjacent prefixes and the logarithmic boundary}
+Let $p$ be an unramified prime at which the cubic is irreducible.
+Then
+\[
+ D_p(\rho_0)-D_{p-1}(\rho_0)=-p^{-\rho_0}.
+\]
+At least one adjacent prefix has modulus at least
+$p^{-\Re\rho_0}/2$. For $0<\alpha<1$, the $v$-length between successive
+integer thresholds $(m/c)^{1/\alpha}$ and $((m+1)/c)^{1/\alpha}$
+tends to infinity. There are arbitrarily large such $p$ by Chebotarev.
+Choose the side with the larger modulus and apply the preceding argument.
+
+For $\alpha=1$, fix an integer $J>c(H+2\pi/\gamma+2)$. For each
+$0<|j|\le J$ choose a distinct prime $\ell_j>2J+23$. Prescribe
+$p\equiv-j\pmod{\ell_j}$ for all these shifts. The resulting residue
+class is invertible modulo $N=\prod_j\ell_j$. The $S_3$ splitting
+field of $z^3-z-1$ has unique nontrivial abelian subfield $K$, of
+conductor $23$. Its intersection with $\mathbb Q(\zeta_N)$ is
+$\mathbb Q$, since $23\nmid N$. Chebotarev in the compositum gives
+arbitrarily large three-cycle primes $p$ in the chosen progression.
+All $p+j$ for the indicated shifts are then composite. Each adjacent
+prefix persists for at least $J/c$ in $v$, and again one side has
+the required modulus. In both cases $\log p=o(v)$ on the chosen
+intervals. Letting $b$ approach $w$ proves (1) and the two signs
+when RH fails. When $w=0$, the upper bound and the $1+$ normalization
+already give (1); determining signs at that exponent uses more arithmetic.
+
+\section*{Averaging the prime coefficient on the critical line}
+Assume RH for $A$. The one-prime window is uniformly bounded at
+large scales by its compact explicit formula. Fix $0<\kappa<
+\min(1/\alpha,1/\alpha-1/2)$, put $v_m=(m/c)^{1/\alpha}$,
+and write $\langle\cdot\rangle_m$ for a smooth probability average
+in $v$ with a fixed nonnegative bump dilated to width $m^\kappa$
+about $v_m$. Here $m$ is real. On this support the moving cutoff
+differs from $m$ by $O(1+m^{1-1/\alpha+\kappa})$. Each changed
+prime contributes $O_f(m^{-1/2})$ to $F_s$ by the one-prime bound.
+Thus freezing the prefix in either of the following averages costs
+$o(1)$. With $H_0=\widehat f(0)$ and $H_1=\widehat f(i\gamma_1)$
+we have
+\[
+ \langle F_s(e^v)\rangle_m=-\tfrac12 H_0D_m(1/2)+o(1),\qquad
+ \langle F_s(e^v)e^{-i\gamma_1v}\rangle_m
+          =-m_1H_1D_m(1/2+i\gamma_1)+o(1).                           \tag{4}
+\]
+To see this in (3), every nonresonant frequency has positive distance
+from the selected frequency by discreteness of the ordinates. For
+each $N$ the bump transform is then $O_N(m^{-N\kappa})$ uniformly
+on these frequencies. Absolute summability of the compact coefficients
+and $|D_m(\rho)|\le 2m$ give the stated $o(1)$ bounds.
+
+\newpage
+Let $P_0(z)=\sum_p a_p p^{-z}$. Under RH this series converges for
+$\Re z>1/2$, by partial summation from the usual fixed-degree explicit
+formula $\sum_{p\le y}a_p\log p=O(\sqrt y\log^2(2y))$.
+For $z=1/2$ or $1/2+i\gamma_1$ and $t>0$ one has
+\[
+ t\int_1^\infty D_m(z)m^{-t-1}\,dm=P_0(z+t).
+\]
+Indeed partial summation gives $D_m(z)=O_z(\log^3(2m))$ on this
+line, which suffices to take the boundary limit in the finite identity.
+As $t\downarrow0$,
+\[
+ P_0(1/2+t)=\tfrac12\log t+O(1),\qquad
+ P_0(1/2+i\gamma_1+t)=m_1\log t+O(1).                                  \tag{5}
+\]
+For details, the prime-square trace is $1-\epsilon(p)+a_p$, where
+$\epsilon$ is the quadratic character of $K$. Subtraction of prime
+powers in $\log A$ consequently gives, up to a term bounded near the
+two boundary points,
+\[
+ P_0(z)=\log A(z)-
+    \tfrac12\big\{\log\zeta(2z)-\log L(2z,\epsilon)+\log A(2z)\big\}.
+\]
+The omitted cubic and higher powers converge absolutely there, as do
+the additional powers in the three doubled logarithms. Branches are
+chosen by continuation from the Euler half-plane. The factors at
+$2z$ are nonvanishing on $\Re(2z)=1$, with the sole pole of $\zeta$
+at $2z=1$. The eta integral gives $A(1/2)>0$, whereas near the
+other point $\log A$ has logarithmic coefficient $m_1$. This proves (5).
+
+Average (4) once more in $m$ against $t m^{-1-t}\,dm$ on $[m_0,\infty)$,
+with any sufficiently large fixed $m_0$. Dividing by $\log(1/t)$ and
+using (5) gives limits $H_0/4$ and $m_1^2H_1$ respectively. Positivity
+can be retained in this calculation: choose $\vartheta$ so that
+$e^{i\vartheta}H_1$ is positive real, and use the two weights
+$1\pm\Re(e^{i\vartheta}e^{-i\gamma_1 v})$ in the bump. Their means
+are $1+O_N(m^{-N\kappa})$. On the bump
+$\log\log M(e^v)=\log\log m+o(1)$ and
+\[
+ t\int_{m_0}^\infty (\log\log m)m^{-1-t}\,dm=\log(1/t)+O(1)
+\]
+by substituting $y=t\log m$. Consequently any eventual upper or lower
+bound on $F_s(x)/\log\log M(x)$ bounds the corresponding normalized
+positive average. The two limits above give the two inequalities in (2).
+
+Finally $\gamma_1\le328/64$ in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{ordinate certificate}.
+If $U$ has density $g$ then $\E U^2=\sum_j h_j^2/3\le B^2/3$.
+For $a=1/2-s$, symmetry gives $G(a)=\E\cosh(aU)\ge1$ and the second
+moment under exponential tilting by $e^{aU}$ is at most
+$\cosh(aB)B^2/3$. The elementary cosine bound now gives
+\[
+ \frac{|H_1|}{H_0}\ge 1-\frac{\gamma_1^2\cosh(aB)B^2}{6}>0.46
+           \qquad(s=1/2,\ 9/10).
+\]
+This proves the strict final sign in (2). The critical-line averaging
+argument also applies to $1<\alpha<2$ under RH. For those faster
+cutoffs the adjacent-prefix argument above gives no unconditional
+sign theorem.
+\end{document}

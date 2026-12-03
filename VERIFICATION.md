@@ -2,6 +2,11 @@
 
 Latest update, 2 December 2026.
 
+## Compact semiprime windows
+
+The interval verifier bounds the total oscillating coefficient for the factor-nine window by 0.209590 on cubic RH. On the dyadic window a separate interval calculation proves that the first four positive zero ordinates and their negatives force both signs regardless of RH. Both scripts use the existing argument-principle certificate through height 4096. The semiprime checker independently verifies the arithmetic inequality at every real center $2<x\le1000$ and at $10^4,10^5$. Run all three with `make compact-pair-check`. [Wide spectrum](scripts/check_level23_threefold_prime_window.py) · [Dyadic spectrum](scripts/check_level23_compact_pair.py) · [Direct counts](scripts/check_level23_semiprime_counts.py)
+
+
 ## Sharp weighted prime prefixes and cubic factorials
 
 Run `make prime-sign-check`. The first verifier checks every nonzero prime step through $10^8$ at $s=1/2,9/10,1$ and then bounds the analytic tail at $s=9/10$ for every real cutoff. It reads the height-4096 zero certificate and recomputes the Fricke ratio and the centering constant. The bounds for the endpoint envelope and the integrated term are respectively below 1.318 and 0.019. The factorial checker verifies the local identities through degree 10,000 and the dyadic binomial comparison through degree 5,000. Of these 5,000 ratios, 2,062 exceed one and 2,938 are smaller. Rebuild the three new notes with `make prime-sign-pdfs`. [All-cutoff proof](papers/level23_weighted_prime_sign.tex) · [Factorial proof](papers/level23_cubic_factorials.tex) · [Cofactor proof](papers/level23_eta_prime_race.tex)

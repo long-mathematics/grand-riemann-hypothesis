@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{First-power primes of the level-23 cubic}
+\rhead{Oscillations on product intervals}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newcommand{\R}{\mathbb R}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Both signs in a dyadic product interval\\[3pt]
+for the cubic of discriminant $-23$}\\[6pt]2 December 2026\end{center}
+
+Let $a_p$ be the number of roots of $T^3-T-1$ modulo $p$, less one.
+Let $g$ be a nonnegative continuous function of integral one supported on
+$[-B,B]$. All sums below run over ordered rational primes, omitting $23$.
+For $j=0,1,2$ define
+\[
+ F_j(U)=\sum_{p,q}\frac{a_pa_q}{\sqrt{pq}}\,
+                     b_j(p,q)\,g(\log(pq)-U),\qquad
+ (b_0,b_1,b_2)=(1,\log q,(\log p)(\log q)).
+\]
+In particular the products $pq$ lie in $[e^{U-B},e^{U+B}]$.
+For $U>1$ use the respective scales
+\[
+ w_0(U)=2\log U/U,\qquad w_1(U)=\log U,\qquad w_2(U)=U.
+\]
+If $B=(\log 2)/2$, then for every such $g$ and each $j$,
+\[
+ \liminf_{U\to\infty} F_j(U)/w_j(U)<-0.244,\qquad
+ \limsup_{U\to\infty} F_j(U)/w_j(U)>0.744.                         \tag{1}
+\]
+At the larger half-width $B=0.48$ the respective bounds are $-0.002$
+and $0.502$. For either width the conclusions for $j=0,1$ are unchanged
+if $p=q$ is omitted. For $j=2$ omitting that diagonal subtracts $1/4$
+from each stated bound. The same inequalities hold under any fixed
+translation of the window. No Riemann hypothesis or independence
+assumption on zero ordinates is used.
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_weighted_prime_sign.tex}{weighted prefix inequality}
+gives a positive two-prime sum when all products below the cutoff acquire
+a logarithmic weight. In (1) both primes have unrestricted individual
+ranges and only their product is localized. The
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_two_prime.tex}{short-cofactor problem}
+also restricts $p$ to $[M/2,M]$. For this original block put
+$M=D(\log(2X))^k$ with $D>0$, $k>2$, and define
+\[
+ B_M(X)=\sum_{p,q}\frac{a_pa_q\log q}{\sqrt{pq}}\psi(p/M)g(\log(pq/X)),
+ \qquad \Psi(0)=\int_{1/2}^1\psi(t)\,dt/t>0
+\]
+for a smooth nonnegative cofactor weight $\psi$ supported on $[1/2,1]$.
+Assuming RH for $A$, (1) holds with $F_j/w_j$ replaced by
+$(\log M)B_M(X)/\Psi(0)$ for every smooth $g$ as above; the wider
+bounds also hold. Indeed the double explicit formula and the phase
+equidistribution in the cited paper give a continuous function on a
+compact group with mean $1/4$ after division by $\Psi(0)$. Its
+coefficients at $(\gamma_k,\gamma_k)$ are $G(i\gamma_k)$; the nonzero
+differences tested below are absent. Applying the matrix argument (4)
+with Haar measure gives the bounds. The supremum and infimum on this
+group are the limit extrema along $X\to\infty$.
+
+\section*{The boundary coefficients}
+Let $A$ be the $L$-function of the nontrivial cubic ideal class character
+of $\mathbb Q(\sqrt{-23})$, $\epsilon=(\frac{-23}{\cdot})$, and
+$L=L(\cdot,\epsilon)$. Initially on $\Re s>1$ put
+\[
+ P(s)=\sum_{p\ne23}a_p\log p\,p^{-s},\qquad
+ V(s)=\sum_{p\ne23}a_p p^{-s},\qquad V'=-P.
+\]
+With $D_F=-F'/F$ and $(23)$ indicating omission of that Euler factor,
+\[
+ P(s)=D_{A^{(23)}}(s)-D_{(\zeta A/L)^{(23)}}(2s)+R(s),
+ \qquad R\text{ holomorphic for }\Re s>1/3.                       \tag{2}
+\]
+\newpage
+Indeed the squared Frobenius trace is $1-\epsilon(p)+a_p$; applying
+this to every power cancels all even exponents of $p^{-s}$. The remaining
+odd exponents from three onwards converge absolutely there.
+The completed eta-product integral of $A$ is positive on the real axis.
+In particular $P$, and the branch of $V$ along the real axis, are regular
+at every real $s>1/2$.
+
+Write $s=1/2+z$. Near $z=i\tau$ put $m_0=1/2$; if $\tau\ne0$ put
+$m_\tau$ equal to the multiplicity of $1/2+i\tau$ as a zero of $A$.
+Then
+\[
+ P(1/2+z)=-m_\tau/(z-i\tau)+O(1),\qquad
+ V(1/2+z)=m_\tau\log(z-i\tau)+O(1).                              \tag{3}
+\]
+The nonvanishing at $1+2i\tau$ for $\tau\ne0$ in (2) follows from the
+prime ideal theorem: $A$ is the quotient of the cubic-field zeta function
+by $\zeta$, and $L$ is the quotient for the quadratic field.
+At $\tau=0$ the zeta pole at $2s=1$ gives residue $-1/2$.
+The branch in (3) can be obtained along a path from $\Re s>1$ avoiding
+the other poles in (2). Its possible additive constant does not affect
+the leading coefficient.
+
+Put $G(z)=\int g(v)e^{zv}\,dv$. The bilateral Laplace transforms of
+$F_0,F_1,F_2$ on $\Re z>1/2$ are respectively $G(z)V(s)^2$,
+$G(z)V(s)P(s)$ and $G(z)P(s)^2$. Restricting the integrals to $U\ge2$
+changes each by an entire function, since the sums vanish for $U$
+sufficiently negative. Define
+\[
+ d_0(\sigma)=\log^2(1/\sigma),\qquad
+ d_1(\sigma)=\log(1/\sigma)/\sigma,\qquad
+ d_2(\sigma)=\sigma^{-2}.
+\]
+For every fixed tested $\tau$, (3) gives the limit of the continued
+transform divided by $d_j(\sigma)$, approached at $z=\sigma+i\tau$,
+as $\sigma\downarrow0$. It is $m_\tau^2G(i\tau)$ for all three $j$.
+For comparison, the transform of $w_j$ on $U\ge2$ gives the limit
+$1$ at $\tau=0$ and $0$ at each $\tau\ne0$. For $w_0$ its real-axis
+integral up to $1/\sigma$ is $\log^2(1/\sigma)+O(1)$ before tilting;
+replacing the sharp cutoff by $e^{-\sigma U}$ costs
+$O(1+\log(1/\sigma))$, by splitting at $1/\sigma$ and substituting
+$t=\sigma U$. For $w_1,w_2$ use the same substitution in their Laplace
+integrals. At nonzero frequency, Dirichlet's test suffices for $w_0$,
+integration by parts gives the claim for $w_1$, and the integral for
+$w_2$ is elementary.
+
+For distinct prime pairs the omitted transform is
+$G(z)\sum_{p\ne23}a_p^2(\log p)^j p^{-1-2z}$.
+The class identity $a_p^2=1+\epsilon(p)+a_p$ and the prime ideal theorem
+give singular part $-\log(2z)$, $1/(2z)$ or $1/(4z^2)$, respectively,
+at zero. Indeed the unweighted prime series equals
+$\log(\zeta L A)^{(23)}(1+2z)$ up to a function analytic there, by
+absolute convergence of the prime powers from the square onwards; log
+weights follow by differentiation in $1+2z$. The three transforms are
+regular at each tested nonzero frequency. Thus on these scales only
+the $j=2$ constant changes, from $1/4$ to zero.
+
+\section*{Positivity on a tail forces a matrix inequality}
+Let $\gamma_1,\ldots,\gamma_4$ be the first positive zero ordinates of $A$,
+and let $E=\{\pm\gamma_1,\ldots,\pm\gamma_4\}$. We verify below that
+these zeros are simple and that the difference of two distinct elements
+of $E$ is never a zero ordinate. Set $a=1/4$, or $a=0$ in the case of
+distinct pairs with $j=2$. We claim
+\[
+ \liminf F_j/w_j\le a-D_g,\qquad
+ \limsup F_j/w_j\ge a+D_g,\qquad
+ D_g=\bigg(2\sum_{k=1}^{4}|G(i\gamma_k)|^2\bigg)^{1/2}.           \tag{4}
+\]
+
+\newpage
+For the lower bound on oscillation suppose $F_j(U)+c w_j(U)\ge0$
+eventually. This tail has an absolutely convergent Laplace integral on some right
+half-plane, since the prime sums grow at most exponentially in $U$.
+Its Laplace transform, initially given on $\Re z>1/2$ by the formula
+above up to the cutoff and the added term, continues regularly along the
+positive real ray by (2). \href{https://geodesic.mathdoc.fr/item/MAN_1905__61_158244/}{Landau's real singularity theorem} for Laplace
+transforms of nonnegative functions therefore gives convergence throughout
+$\Re z>0$. In this half-plane the integral is analytic. Continuation from
+the initial domain along a path avoiding the poles of $P$ can thus be used
+to evaluate its limiting values at the tested ordinates by (3), including
+the cases involving $V$.
+
+For $\sigma>0$ integrate the Gram matrix
+$(e^{-i(t-t')U})_{t,t'\in\{0\}\cup E}$ against the nonnegative tail
+times $e^{-\sigma U}$. Divide by $d_j(\sigma)$ and let $\sigma\downarrow0$.
+The limiting matrix is positive semidefinite, with diagonal $a+c$.
+Its only possibly nonzero off-diagonal entries connect $0$ with $E$;
+their vector has Euclidean length $D_g$ by (3). The extreme eigenvalues
+are $a+c\pm D_g$, so $c\ge D_g-a$. Applying the same reasoning to an
+eventual upper bound $c w_j-F_j\ge0$ gives $c\ge a+D_g$. Taking limits
+proves (4), including the possibility of infinite excursions.
+
+\section*{The four certified frequencies}
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_zero_height.py}{argument-principle verifier} and its \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{complete count and sign brackets through height $4096$}
+place the first four simple positive zeros in the following intervals
+with common denominator $64$:
+\[
+ [327,328],\quad[458,459],\quad[568,569],\quad[658,659].
+\]
+Every positive difference between two elements of $E$ has its enclosing
+interval disjoint from every zero bracket at that height. For example
+the pair $\gamma_1,-\gamma_1$ gives the numerator interval $[654,656]$,
+below the fourth bracket. All $28$ comparisons follow by adding and
+subtracting integer endpoints and checking against the full bracket list.
+
+For integer coefficients $c_k$ and any $|v|\le B$ let
+$P_c(v)=\sum_{k=1}^4 c_k\cos(\gamma_kv)$.
+Nonnegativity and unit mass of $g$, followed by Cauchy--Schwarz, give
+\[
+ D_g\ \ge\ \frac{\sqrt2}{\|c\|_2}\sum_k c_k\Re G(i\gamma_k)
+       \ \ge\ \frac{\sqrt2}{\|c\|_2}\min_{0\le v\le B}P_c(v).
+\]
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_compact_pair.py}{interval verifier}
+uses $4096$ equal panels and the complete certified ordinate brackets
+in each cosine. Its outward-rounded lower bounds are
+\[
+\begin{array}{ccl}
+ B\text{ at most}&(c_1,c_2,c_3,c_4)&D_g\text{ greater than}\\ \hline
+ 0.347 &(92,-4,-35,-18)&0.494\\
+ 0.48  &(70,-54,-30,35)&0.252 .
+\end{array}
+\]
+Since $(\log 2)/2<0.347$, (4) yields (1) and the wider-interval result.
+Translating $g$ multiplies each $G(i\gamma_k)$ by a complex number of
+modulus one. The lower bounds for $D_g$ persist. For example, (1) thus
+applies to the product interval $[X,2X]$.
+\end{document}

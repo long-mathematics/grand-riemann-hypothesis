@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,top=.87in,bottom=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Prime products for the cubic of discriminant $-23$}
+\rhead{The interval $[x/3,3x]$}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries A semiprime sign equivalent to the cubic RH\\[2pt]
+in the interval $[x/3,3x]$}\\[6pt]2 December 2026\end{center}
+
+Let $A(s)$ be the degree-two Artin factor of $T^3-T-1$ and, for
+$p\ne23$, let $a_p$ be the number of roots modulo $p$, less one.
+Thus $a_p=2,0,-1$ at completely split, transposition and irreducible
+primes. Define a smooth probability density $g$ on $[-\log3,\log3]$
+as the convolution of centered uniform densities with half-widths
+\[
+ .614,\quad .354,\quad .106,\quad .023,\qquad
+       2^{-j}(\log3-1.097)\quad(j=1,2,\ldots).
+\]
+Set $w(v)=e^{-v/2}g(v)$. Count each semiprime $pq$ with $p<q$,
+$p,q\ne23$ once, with weight $w(\log(pq/x))$. Denote by $N_{SS}(x)$,
+$N_{II}(x)$, and $N_{SI}(x)$ the resulting counts for two split primes,
+two irreducible primes, and one of each in either order, respectively.
+Only $x/3\le pq\le3x$ contributes.
+
+\paragraph{Theorem.} RH for $A$ is equivalent to
+\[
+       4N_{SS}(x)+N_{II}(x)>2N_{SI}(x)
+                        \qquad\text{for all sufficiently large real }x.       \tag{1}
+\]
+On RH, the difference on the two sides, divided by
+$\sqrt x\,\log\log x/\log x$, has lower limit at least $0.0404$.
+The implication to RH also holds with a non-strict inequality.
+An unconditional proof of (1) remains open. On a smaller interval,
+the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_compact_pair_sign.tex}{dyadic sign theorem}
+forces both signs for every nonnegative continuous weight on $[x,2x]$
+with positive integral. This excludes an immediate reduction of the width.
+
+\paragraph{The zero coefficients.}
+Write $G(z)=\int g(v)e^{zv}dv$.
+It is the product of the factors $\sinh(hz)/(hz)$ over these widths $h$.
+The infinite tail converges locally uniformly to a nonzero value off its
+individual zeros since $\sum h^2<\infty$. In particular $G(z)\ne0$
+for $\Re z>0$. The convolution exists by summability of the widths,
+and keeping arbitrarily many factors gives rapid Fourier decay and a
+smooth density. Split the factors into two groups, each with infinitely
+many geometric widths. Their even smooth compact probability densities
+$g_1,g_2$ have transforms $G_1,G_2$, with $g=g_1*g_2$.
+
+For the forward implication assume RH for $A$.
+Write $\gamma$ for distinct signed zero ordinates with multiplicity
+$m_\gamma$, and adjoin $\gamma=0$ with $m_0=1/2$.
+There is no actual central zero, by the strictly positive real Mellin
+integral of $\eta(z)\eta(23z)$ on the imaginary axis.
+For each $i$, the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_two_prime.tex}{single-prime explicit formula (1)}
+gives, as $v\to\infty$,
+\[
+ \sum_{p\ne23}\frac{a_p\log p}{\sqrt p} g_i(\log p-v)
+  =L_i(v)+O(e^{-c\sqrt v}),\qquad
+ L_i(v)=-\sum_\gamma m_\gamma G_i(\ii\gamma)e^{i\gamma v}.
+\]
+The added constant $-1/2$ comes from
+removing prime squares. The series converge absolutely by Fourier decay
+and the $O(\log(2+|t|))$ zero count in a height interval of length one.
+
+\newpage
+\section*{The three prime weights}
+For $l\in\{0,1\}$ put
+$f_{i,l}(v)=\sum_{p\ne23}a_p(\log p)^{1-l}p^{-1/2}g_i(\log p-v)$.
+The preceding formula and its uniformity in a fixed smooth seminorm imply
+\[
+ f_{i,l}(v)=\mathbf1_{v\ge1}v^{-l}L_i(v)+r_{i,l}(v),\qquad
+ r_{i,0}(v)\ll e^{-c\sqrt v},\quad r_{i,1}(v)\ll v^{-2}\quad (v\ge2).
+\]
+Indeed, for $l=1$ apply the formula to $v g_i(t)/(v+t)$. Its difference
+from $g_i(t)$ is $O(1/v)$ in each fixed seminorm. All the remainders
+are bounded on compact intervals and vanish sufficiently far to the left.
+
+Let $U=\log x$. The convolution $f_{1,l}*f_{2,k}(U)$ is the ordered
+pair sum with prime weights $(\log p)^{1-l}(\log q)^{1-k}/\sqrt{pq}$
+and product window $g(\log(pq/x))$, by direct integration and evenness.
+Divide it by $H_{lk}(U)=\int_1^{U-1}v^{-l}(U-v)^{-k}dv$. Then
+\[
+ \frac{(f_{1,l}*f_{2,k})(U)}{H_{lk}(U)}
+    =\frac14+\sum_{\gamma\ne0}m_\gamma^2G(i\gamma)e^{i\gamma U}+o(1).
+                                                                    \tag{2}
+\]
+Here $H_{00}=U-2$, $H_{01}=H_{10}=\log(U-1)$ and
+$H_{11}=2\log(U-1)/U$. To see that remainders contribute $o(H_{lk})$,
+split the convolution at $U/2$. Each remainder is integrable.
+For two unlogged primes the contribution is $O(1/U)$, using
+$r_{i,1}(v)\ll v^{-2}$ on the half where its argument is large.
+With at least one logged prime it is $O(1)$ by boundedness of the other
+factor. In the product of the two zero series a frequency gap $d$
+has normalized multiplier
+\[
+ H_{lk}(U)^{-1}\int_1^{U-1}v^{-l}(U-v)^{-k}e^{idv}dv .
+\]
+It equals one at $d=0$. For fixed $d\ne0$ it tends to zero, by
+integration by parts for a constant or a monotone reciprocal, and for
+$l=k=1$ by $[v(U-v)]^{-1}=U^{-1}(1/v+1/(U-v))$.
+All multipliers have modulus at most one, so dominated convergence gives
+(2) with no spacing or independence assumption.
+
+For $l=k=1$ the omitted diagonal costs $O(1/U)$ by Chebyshev's bound
+on the number of primes of size $\asymp\sqrt x$ and $|a_p|\le2$.
+Multiply by $\sqrt x/2$ to pass to unordered distinct primes with the
+stated weight $w$; thus (2) has exactly the normalization in (1).
+For the one-log sum as well, omitting equal primes costs only $O(1)$.
+For two logarithms the diagonal has the same order as $H_{00}$.
+
+\paragraph{The spectral margin.} The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{certified zero count}
+gives $9188$ simple positive ordinates through $4096$ with rational
+brackets. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_threefold_prime_window.py}{interval computation}
+bounds $2\sum_{0<\gamma\le4096}|G(i\gamma)|$ by $0.205705$,
+using the first four sinc factors on each entire bracket. The remaining
+factors have modulus at most one. Above that height the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_weighted_race.py}{centered Hadamard and Fricke calculation}
+gives $\sum_{|\gamma|>4096}m_\gamma/\gamma^2<0.002029$ on RH.
+If $d$ is the product of the first four widths, $|G(i\gamma)|\le1/(d\gamma^4)$.
+Pairing signed ordinates and bounding a sum of squares by the square of
+the sum gives
+\[
+ \sum_{|\gamma|>4096}m_\gamma^2|G(i\gamma)|
+ \le \frac{(0.002029)^2}{2d}<0.003885 .
+\]
+The full interval calculation gives a total below $0.209590$, proving
+the claimed margin.
+
+\newpage
+\section*{Finite arithmetic for the distinct pairs}
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_semiprime_counts.py}{semiprime verifier}
+proves (1) unconditionally for every real $2<x\le1000$. The difference
+$4N_{SS}+N_{II}-2N_{SI}$ lies in the following intervals:
+\[
+\begin{array}{c|cc}
+ x & \text{lower endpoint} & \text{upper endpoint} \\ \hline
+ 100 & 5.12548929 & 5.12548933\\
+ 1000 & 8.00068557 & 8.00068571\\
+ 10000 & 14.5355547 & 14.5355556\\
+ 100000 & 24.2453578 & 24.2453669
+\end{array}
+\]
+The prime classes are checked by quadratic norms and by arithmetic of the
+cubic modulo $p$. For a certified weight evaluation put $a=\log3-1.097$.
+The sum $Z_0$ of the geometric uniform variables is symmetric, satisfies
+$|Z_0|\le a$, and has variance $a^2/9$. The density of the four remaining
+uniforms is a sum of sixteen signed cubes $(u-t)_+^3$, divided by
+$6\prod_{j=1}^4(2h_j)$, by integrating the difference of the endpoints
+of each box. Each knot $t$ is a signed sum of the four half-widths.
+For $y=u-t$ outside $[-a,a]$ the exact averaged cube equals
+$y_+^3+3y_+\mathbb E Z_0^2$. Inside, the same expression has absolute
+error at most $\mathbb E|Z_0|^3\le a^3/9$, by the Lipschitz second
+derivative of the positive cube. Interval arithmetic encloses each count.
+
+For $2<x\le30$ no mixed pair contributes, and the positive terms
+$pq=6,26$ cover this interval, since $g$ is positive in the interior
+of its support. For each integer $30\le n\le1000$ the verifier uses
+the value at $n$ and the total absolute trace weight on
+$(n-1/2)/3\le pq\le3(n+1/2)$. Differentiating the first box gives
+$\|g'\|_\infty\le1/(4h_1 h_2)$, since the remaining convolution takes
+values between zero and $1/(2h_2)$. Also $\|g\|_\infty\le1/(2h_1)$,
+so $\|w'\|_\infty<2.70$. After subtracting the resulting bound on the
+variation within each half-unit panel, the smallest certified lower
+bound exceeds $1.74$. The four individual evaluations above and the
+continuous interval use no hypothesis on the zeros.
+
+\newpage
+\section*{From an eventual sign back to RH}
+Define $V(s)=\sum_{p\ne23}a_p p^{-s}$ on $\Re s>1$ and
+$D(s)=\sum_{p\ne23}a_p^2 p^{-2s}$ on $\Re s>1/2$. The Euler product
+gives $V(s)=\log A(s)+E(s)$, where $E(s)$ is holomorphic on
+$\Re s>1/2$. Indeed the omitted prime powers from the square onwards
+converge absolutely there, and the ramified Euler factor is regular
+and nonzero there. Branches of the logarithm may be continued along
+any path avoiding the zeros. The eta integral gives $A(s)>0$ for
+real $s>1/2$, so continuation along this real ray is regular.
+
+Let $Y(U)$ denote the ordered, distinct-prime sum in (2) for $l=k=1$.
+Its bilateral Laplace transform in $U$ is
+\[
+ G(z)\{V(1/2+z)^2-D(1/2+z)\}\qquad(\Re z>1/2).
+\]
+Restricting to a sufficiently late tail changes this by an entire function
+because $Y(U)$ vanishes sufficiently far to the left. Suppose (1) holds
+with $\ge$. Multiplication by $2/\sqrt x$ gives $Y(U)\ge0$ on that tail.
+Landau's real singularity theorem for the Laplace transform of a
+nonnegative function, together with regularity on the real ray, implies
+absolute convergence and holomorphy on $\Re z>0$.
+For example the theorem follows by expanding at a real point to the
+right of the abscissa of convergence. The Taylor coefficients for a step
+to the left are the nonnegative tilted moments divided by factorials, so
+monotone convergence forces convergence farther left whenever the disk
+of regularity crosses the abscissa. A finite initial interval has no
+effect on this argument.
+
+An off-line zero with $\Re\rho>1/2$ would give $V(s)=m_\rho\log(s-\rho)+O(1)$
+on a slit disk reached along such a continuation path.
+The square diverges towards its center. The diagonal series $D$ is
+regular there and $G(\rho-1/2)\ne0$. This contradicts holomorphy of
+the tail transform. The functional equation now gives RH for $A$.
+The same Landau argument would apply to an eventual sign of the
+opposite orientation; the forward asymptotic fixes the orientation in (1).
+
+In fact the converse for distinct primes with no logarithms holds for
+any nonzero continuous compactly supported test. If its transform
+vanishes at the off-line zero, continuation around the zero changes the
+square by $4\pi i m_\rho V(s)+(2\pi i m_\rho)^2$.
+Multiplying this nonzero germ by a holomorphic function with a finite
+order zero cannot remove the monodromy. With one prime logarithm the
+transform contains $V(s)(-V'(s))$, and the continuation similarly adds
+$2\pi i m_\rho(-V'(s))$ before multiplication by the transform of the
+test. Removing equal primes changes only a holomorphic function on the
+right of the critical line in both cases.
+
+\paragraph{Short cofactor primes.}
+For a smooth cumulative cutoff equal to one on $p\le M/2$ and zero for
+$p\ge M$, with one logarithm on $q$, the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_cumulative_prime_pairs.tex}{cumulative two-prime theorem}
+gives the same right side of (2) after division by $\log\log M$, on cubic RH.
+The same $0.0404$ margin therefore applies for every sufficiently large
+smooth cofactor cutoff and product center in its logarithmic range.
+\end{document}
