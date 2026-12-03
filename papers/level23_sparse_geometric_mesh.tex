@@ -1,0 +1,246 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.84in,vmargin=.70in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\mathop{\rm Re}}\newcommand{\im}{\mathop{\rm Im}}
+\begin{document}
+\begin{center}{\LARGE\bfseries A sparse second-difference test for the original\\[2pt]
+short cofactors at discriminant $-23$}\\[4pt]Long Mathematics\end{center}
+Let $A$ be the cubic class-character $L$-function of discriminant $-23$.
+We use the compact weight $g$ and the original moving cutoff
+$P(x)=D(\log(2x))^{2q}$, $q>1$. More precisely, $g$ is the probability
+density obtained by convolving the uniform densities on $[-h_j,h_j]$,
+where $h_j=h_1j^{-q}$ and $\sum h_j=(\log2)/2$.
+For the short-cofactor sum $T(x;P(x))$ and its signed companion
+$U(x;P(x))$ use \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_packets.tex}{the original definitions}.
+We write $T(x),U(x)$ for these sums, with the fixed constant $D$ chosen
+large enough for the error $O(x^{-1})$ in
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_signed_cofactors.tex}{the compact cofactor identity (C)}.
+For $V=T$ or $U$ define
+\[
+ u_n=(\log n)^2,\qquad x_n=e^{u_n},\qquad
+ D_n(V)=V(x_n)-\tfrac12\{V(x_{n-1})+V(x_{n+1})\},\qquad n\ge2 .
+\]
+\begin{theorem}
+Each of the four assertions $\tau D_n(V)\le1$ for every sufficiently
+large $n$, with a single fixed choice of $V\in\{T,U\}$ and $\tau\in\{-1,1\}$,
+is equivalent to RH for $A$. On RH, $D_n(V)=O_g((\log n)^2/n^2)$.
+If $w=\sup_\rho(\re\rho-1/2)>0$, there exists $K>1$ such that for every
+$0\le b<w$ each sufficiently large $[X,KX]$ contains a sample with
+$D_n(T)>x_n^b$ and another with $D_n(T)<-x_n^b$.
+The same samples may be chosen to give the opposite strict inequalities for $U$.
+\end{theorem}
+All assertions except the stated rate on RH hold as well for
+$u_n=n^\alpha$, $0<\alpha\le1/(1+q)$; the rate is then $O_g(n^{2\alpha-2})$.
+In either mesh the real cutoffs can be replaced by $\lfloor x_n\rfloor$.
+Testing the displayed inequalities still requires all sufficiently large
+indices. The proof uses positivity of the quadrature weights and never
+requires a sample to approximate an individual extremum pointwise.
+
+\section*{The prime sum and a compact averaging density}
+Set
+\[
+ f(v)=\sum_{m\ge2}\frac{\Lambda_A(m)}{\sqrt m}\,g(\log m-v),
+ \qquad -A'/A(s)=\sum_m\Lambda_A(m)m^{-s}.
+\]
+Identity (C) and its prime replacement give
+$T(e^v)=f(v)+O(e^{-v})$, $U(e^v)=-f(v)+O(e^{-v})$.
+In particular the same mesh can be used for both original sums.
+There is $C_g\ge1$ such that, for real $v\ge0$ and $j\ge0$,
+\begin{equation}
+ |f^{(j)}(v)|\le e^{v/2} C_g^{j+1}(j!)^q .                 \tag{1}
+\end{equation}
+Indeed, each of the first $j$ differentiated uniform densities has total
+variation $h_i^{-1}$ as a signed measure. Convolution with the next density
+gives $\|g^{(j)}\|_\infty\le(2h_{j+1})^{-1}\prod_{i\le j}h_i^{-1}$.
+The remaining convolution gives continuity at every order.
+On the support of $g(\log m-v)$ we have $m\asymp e^v$, and
+$|\Lambda_A(m)|\le2\Lambda(m)$ and Chebyshev's estimate prove (1).
+Also $f(v)=0$ for $v<0$.
+
+Let $G(z)=\int g(y)e^{zy}\dd y=\prod_i\sinh(h_i z)/(h_i z)$.
+It has no zeros off the imaginary axis, since the nonzero factors
+converge locally with summable deviations from one.
+For $v\ge1$ the compact explicit formula gives
+\begin{equation}
+ f(v)=-\sum_\rho m_\rho G(z_\rho)e^{z_\rho v}+O_g(e^{-v/2}),
+       \qquad z_\rho=\rho-1/2.                                \tag{2}
+\end{equation}
+The sum is over distinct nontrivial zeros. For completeness, Mellin
+inversion on $\re s=2$ integrates $(-A'/A)(s)G(s-1/2)e^{(s-1/2)v}$.
+Shift to $\re s=-1/2$. The trivial zero at zero costs $O(e^{-v/2})$.
+Repeated integration by parts in the compact transform gives arbitrary
+polynomial decay on this fixed strip. The logarithmic derivative is
+$O(\log(2+|t|))$ on the new line and $O(\log^2(2+|t|))$ on horizontal
+segments avoiding zero ordinates. The unit-interval zero count is
+$O(\log(2+|t|))$. These facts prove absolute convergence and the same
+formula differentiated any fixed number of times.
+
+In fact (1) can be strengthened to
+\begin{equation}
+           |f^{(j)}(v)|\le e^{wv}C_1^{j+1}(j!)^q\qquad(v\ge1).     \tag{3}
+\end{equation}
+In (2) and its contour proof use
+$|z|^{j+4}|G(z)|\le e^{O_g(1)}\|g^{(j+4)}\|_1$ by integration by
+parts, uniformly on the closed strip in question. For $|z|\le1$ use
+the bounded transform directly. The fourth extra power makes the
+zero sum and the remaining contour integrable, and
+$((j+4)!)^q\le C_2^{j+1}(j!)^q$. The differentiated trivial term
+also satisfies (3).
+
+Suppose $w>0$ and put $d=w/2$, $B=(\log2)/2$. For each displacement
+$\beta>d$ actually attained by an $A$-zero, let $z_0=\beta+\ii\gamma_0$
+have the least positive ordinate on that vertical line.
+\href{https://arxiv.org/abs/2411.18492}{Rezvyakova's density estimate,
+Lemma 2}, gives $O(T^{1-cd}\log T)$ such zeros with displacement greater
+than $d$ in $[T,2T]$. Consequently the sum $L(d)$ of $\pi/\gamma$ over
+their distinct positive-ordinate locations converges, with
+$L(d)\ll_A d^{-2}$. Use the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_windows.tex}{compact
+positive averaging measure} which cancels all these zeros except $z_0$:
+for each other $z'=\delta'+\ii\gamma'$ use masses at $0$ and
+$h'=\pi/\gamma'$ in the ratio $1:e^{-\delta' h'}$. The convolution
+is a probability $\mu$ supported in $[0,L(d)]$. Its transform has
+zeros at $z',\overline{z'}$. No factor vanishes at $z_0$: for equal real
+parts the other ordinate is greater than $\gamma_0$. The product at
+$z_0$ converges to a nonzero value since its factors are $1+O_{z_0}(h')$.
+
+Convolve $\mu$ with $g$ translated by $B$ to obtain a nonnegative
+probability density $h$ supported in $[0,L_*]$, $L_*=L(d)+2B$.
+Its transform at $z_0$ is nonzero and
+$\|h^{(j)}\|_\infty\le C_g^{j+1}(j!)^q$ uniformly in the selected
+$\beta,\gamma_0$. Absolute convergence in (2) now gives
+\begin{equation}
+ \int f(W+v)h(v)\dd v
+   =c_0e^{\beta W}\cos(\gamma_0W+\phi)+O(e^{dW}),\qquad c_0>0 .
+                                                                    \tag{4}
+\end{equation}
+The amplitude and the starting size may depend on the selected zero.
+Its positive or negative extrema occur within $2\pi/\gamma_0<1$ of
+any prescribed sufficiently large center in the forward direction, since the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{finite
+height certificate} puts each displaced ordinate above 4096 in absolute value.
+
+\section*{A quadrature with positive weights}
+For $\Phi(s)=(\log s)^2$, or $\Phi(s)=s^\alpha$ in the stated range,
+write $b_n(W)=\Phi'(n)h(\Phi(n)-W)\ge0$.
+For some $c_1>0$ independent of the selected zero,
+\begin{equation}
+ \sum_{n\ge2} b_n(W)f(u_n)=\int f(W+v)h(v)\dd v+
+ O(e^{(w-c_1)W}), \qquad \sum_{n\ge2} b_n(W)=1+O(e^{-c_1W}).       \tag{5}
+\end{equation}
+In the logarithmic-square mesh and at every strict power
+$\alpha<1/(1+q)$, the errors are $O(e^{-A_0W})$ for every fixed $A_0>0$.
+To prove (5), let $J_W(v)=f(v)h(v-W)$ and put
+$F(s)=\Phi'(s)J_W(\Phi(s))$ for $s\ge1$, zero to the left.
+For large $W$ its support lies in $[s_-,s_+]=\Phi^{-1}([W,W+L_*])$.
+On the support, (3) and Leibniz give
+$|J_W^{(m)}|\le e^{wW+wL_*}C^{m+1}(m!)^q$,
+with $C$ independent of the selected zero.
+For $B_W=1+W+L_*$, the explicit logarithm or power and Cauchy's
+inequality on a disk of radius $s/2$ give
+\[
+ |\Phi^{(j)}(s)|/j!\le B_W(C/s)^j\ (j\ge1),\qquad
+ |(\Phi')^{(j)}(s)|/j!\le(CB_W/s)(C/s)^j\ (j\ge0).
+\]
+In the chain rule for the $k$th derivative of $J_W\circ\Phi$, the term
+with $m$ outer differentiations is bounded by
+\[
+ e^{wW+wL_*} k! (C/s)^k (CB_W)^m(m!)^{q-1}\binom{k-1}{m-1}.
+\]
+The binomial coefficient counts compositions into $m$ positive orders
+after division of the outer Taylor coefficient by $m!$. Summing and
+using Leibniz for $\Phi'$ gives
+\[
+ \int |F^{(k)}|\le e^{wW+wL_*}\,s_+
+       (CB_W/s_-)^{k+1}(k!)^q.                                   \tag{6}
+\]
+Poisson summation and $k$ integrations by parts bound the quadrature
+error by $2\zeta(k)(2\pi)^{-k}\int|F^{(k)}|$ for $k\ge2$.
+For the logarithmic-square mesh $\log s_-=\sqrt W$ and
+$\log s_+=O(\sqrt W)$. Choosing $k=\lceil W\rceil$ gains
+$-W^{3/2}+O(W\log W)$ in the logarithm of (6).
+In the strict power mesh the gain is
+$(1+q-1/\alpha)W\log W+O(W)$ instead.
+At $\alpha=1/(1+q)$ one has $s_-=W^{1+q}$, $s_+=O(W^{1+q})$ and
+$CB_W/s_-\le C'W^{-q}$ for large $W$. Set $k=\lfloor cW\rfloor$
+with $c>0$ so small that $C'c^q<e^{-2}$. Then
+$(C'W^{-q})^k(k!)^q\le e^{-2k}$, giving (5), for example with
+$c_1=c/2$. All constants can be fixed before choosing $\beta$.
+The identical argument with $f=1$ uses zero in place of $w$
+and proves the second estimate.
+
+Choose a displacement $\beta>\max(b,d,w-c_1/2)$ attained by a zero.
+At either sign of cosine extremum in (4), (5) and positivity give
+a node with the corresponding signed value $|f(u_n)|\gg e^{\beta W}$
+in $[W,W+L_*]$. The arithmetic replacement gives the same lower bound
+for $T$ and the opposite sign for $U$.
+
+\section*{Passing to the signed second difference}
+On RH equation (2) and its first two differentiated versions bound
+$f,f',f''$ uniformly for $v\ge1$. The second derivative of
+$f(\Phi(s))$ is $f''(\Phi(s))\Phi'(s)^2+f'(\Phi(s))\Phi''(s)$.
+Integrating it over $[n-1,n+1]$ against the unit tent gives the exact
+central second difference. The derivatives of the two explicit meshes
+give the two displayed rates. Replacing $f$ by $T$ or $-U$ costs
+$O(e^{-u_{n-1}})$ here.
+
+For the reverse implication, place six successive disjoint log intervals
+of length $L_*+2$ above $\log X+1$. In each interval take a cosine
+extremum among its first unit of length with prescribed signs
+$-,+,-,+,-,+$. Its support $[W,W+L_*]$ is strictly inside the interval
+apart from a possible common left endpoint. The resulting six ordered
+indices give the prescribed values of $T$ with absolute size
+$\gg X^\beta$. They lie inside $[X,KX]$ with
+$K=\exp(2+6(L_*+2))$, independently of $b$.
+
+For three ordered indices $i<j<k$, let $z=(j-i)/(k-i)$ and
+write $V_n=T(x_n)$. If $D_l(T)\le M$ for $i<l<k$, then $V_l+Ml^2$
+is discretely convex, so
+\[
+  V_j\le(1-z)V_i+zV_k+M(j-i)(k-j).
+\]
+The first triple therefore forces some $D_l(T)\gg X^\beta/k^2$.
+Apply the same argument to $-T$ on the last triple. In both meshes
+$\log k=o(\log X)$ for all these nodes. The bounds eventually exceed
+$2(KX)^b$ and give the claimed strict inequalities.
+Identity (C) gives $D_l(U)+D_l(T)=O(e^{-u_{l-1}})$, so the same indices
+give opposite signs for the companion sum. If each $x_n$ is replaced by
+$\lfloor x_n\rfloor$, its logarithm changes by $O(e^{-u_n})$.
+By (1) with $j=1$ and the original arithmetic replacement this changes
+a sampled value by $O_g(e^{-u_n/2})$, which preserves the proof. The
+intervals for the chosen indices lie strictly inside the target by a
+fixed positive logarithmic margin.
+\paragraph{A prime-only version.}
+The same theorem, including its RH rates, holds with $V(x)$ replaced by
+$B_g(x)=\sum_p a_p(\log p)p^{-1/2} g(\log(p/x))$, with the same signs as $T$.
+In fact $f(v)-B_g(e^v)=1/2+o(1)$. The squared Frobenius traces at
+the identity, transpositions and three-cycles are $2,2,-1$ with class mean
+one. The fixed-field prime number theorem and partial summation therefore
+replace their square sum by $\int g(2\log y-v)\dd y/y=1/2$, with $o(1)$
+error. The contribution of powers of degree at least three is
+$O_g((1+v)e^{-v/6})$ by Chebyshev, and the ramified prime does not affect
+the limit. Hence the second-difference discrepancy is $o(1)$.
+The first two log derivatives of the square and higher-power contributions
+are bounded by the same Chebyshev argument applied to $g'$ and $g''$,
+so the RH decay and rounding statements also follow.
+
+\paragraph{The rounded mesh at small indices.}
+For $q=2$ and $D\ge\max(10^6,D_0)$, where $D_0$ suffices for identity (C),
+the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_sparse_curvature.py}{Arb verifier}
+checks all $2\le n\le29$ on $\lfloor\exp((\log n)^2)\rfloor$.
+The last center is $84{,}009$. The cutoff includes the full convolution in
+each evaluation; the norm forms and cubic Frobenius calculations give
+the same prime-power coefficients. The exact index sets above and below
+the unit thresholds are
+\[
+\begin{aligned}
+ D_n(T)>1&:\quad 4,6,10,11,13,17,18,20,22,24,27,\\
+ D_n(T)<-1&:\quad 3,5,7,9,12,14,15,19,23,26,29 .
+\end{aligned}
+\]
+Both signs occur in this finite prefix. The theorem requires an eventual bound.
+\end{document}

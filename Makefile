@@ -379,3 +379,20 @@ cubic-witness-check:
 	uv run scripts/check_class_three_zero_height.py --workers $(CUBIC_WORKERS) --json build/class_three_zeros.json
 	cmp build/class_three_zeros.json output/class_three_zeros.json
 	uv run scripts/check_class_three_prime_signs.py --workers $(CUBIC_WORKERS)
+
+CUBIC_LOCAL_NOTES := level23_derivative_caps level23_hermite_biehler level23_positive_average level23_sparse_curvature level23_sparse_geometric_mesh
+.PHONY: cubic-local-pdfs cubic-local-check
+cubic-local-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(CUBIC_LOCAL_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(CUBIC_LOCAL_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(CUBIC_LOCAL_NOTES))) output/
+
+cubic-local-check:
+	uv run scripts/check_level23_derivative_caps.py
+	uv run scripts/check_level23_hermite_biehler.py
+	uv run scripts/check_level23_positive_average.py
+	uv run scripts/check_level23_sparse_curvature.py

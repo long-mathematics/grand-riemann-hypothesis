@@ -2,6 +2,16 @@
 
 Latest update, 3 December 2026.
 
+## Fixed averaging and sparse cofactor estimates
+
+Run `make cubic-local-check` and `make cubic-local-pdfs`. The positive-average verifier uses all 9,188 certified positive ordinates through 4,096 and bounds the reciprocal-square contribution of the unknown high zeros without a critical-line assumption. It gives an upper limit below −0.01763244 for the averaged sum. Under cubic RH the positive curvature has upper limit below 0.009705. [Proof](papers/level23_positive_average.tex) · [Interval verifier](scripts/check_level23_positive_average.py)
+
+The cofactor verifier checks exact coefficients from the two norm forms against the Frobenius traces and bounds the compact weight by an interval Fourier series. On the rounded logarithmic-square grid the second difference is greater than 1 at eleven indices and less than −1 at eleven among $2\le n\le29$. It also checks twelve cubic and eight fourth-power centers. The fixed-ratio theorem on the sparser grid follows from a positive quadrature and the class-character zero-density estimate. [Sparse integer cutoffs](papers/level23_sparse_geometric_mesh.tex) · [Power grids](papers/level23_sparse_curvature.tex) · [Cofactor verifier](scripts/check_level23_sparse_curvature.py)
+
+## Derivative zeros and Hankel matrices
+
+The derivative verifier covers the low closed rectangle with 1,024 boxes and gives a lower bound above 0.08874 for the modulus of the rescaled derivative. The proof extends the exclusion to height 4,095.5 using the existing zero certificate. The Pick verifier tests the interpolation estimates in all sixteen fields and checks the finite translate counterexample. At shifts of at least 200,000 the resulting Hankel rank bound is 8,284 for −23 and 3,690 uniformly. [Derivative proof](papers/level23_derivative_caps.tex) · [Derivative verifier](scripts/check_level23_derivative_caps.py) · [Hankel proof](papers/level23_hermite_biehler.tex) · [Matrix verifier](scripts/check_level23_hermite_biehler.py)
+
 ## Cubic orders, finite witnesses and heat repulsion
 
 Run `make cubic-witness-check CUBIC_WORKERS=8` and `make cubic-witness-pdfs`. The order sweep checks all orders through 40,000 by exact gcds. It excludes irreducible primes of order at most 2.5 times the cube root of the prime through 4,096,000,000,000. The heat verifier uses interval arithmetic for the uniform exterior probe and the initial contraction bound. The finite-witness endpoint is proved analytically from the cutoff transform, a zero-count estimate, and a contour around a cluster. [Order proof](papers/level23_cubic_unit_orders.tex) · [Heat verifier](scripts/check_level23_heat_repulsion.py) · [Finite-witness proof](papers/level23_finite_prime_witness.tex)

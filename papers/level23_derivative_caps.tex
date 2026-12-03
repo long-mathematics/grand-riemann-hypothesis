@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\mathop{\rm Re}}\newcommand{\im}{\mathop{\rm Im}}
+\newcommand{\capD}{\mathcal D}
+\begin{document}
+\begin{center}{\LARGE\bfseries Where a displaced cubic zero forces a derivative zero}\\[5pt]Long Mathematics\end{center}
+Let $A$ be the cubic class-character $L$-function of discriminant $-23$,
+$C=\sqrt{23}/(2\pi)$, and $\Xi(s)=C^s\Gamma(s)A(s)=\Xi(1-s)$.
+For each distinct left zero $\rho=1/2-\delta+\ii\gamma$ of $\Xi$,
+with $\delta>0$, define $I_\rho=(\gamma-\delta,\gamma+\delta)$ and
+\[
+ \capD_\rho=\{1/2-\eta+\ii t:\eta>0,\ \eta^2+(t-\gamma)^2<\delta^2\}.
+\]
+Here a left zero means a zero with $0<\re s<1/2$. Derivatives below are those of $A$ itself. The finite cubic certificate
+places every displaced zero at $|\gamma|>4096$.
+\begin{theorem}\label{local}
+Every zero $s$ of $A'$ with $0<\re s<1/2$ and $|\im s|\ge2$
+either is a multiple zero of $A$ or belongs to some $\capD_\rho$.
+In each bounded component $J$ of $\bigcup I_\rho$ above height 2,
+the number of left zeros of $A'$ is exactly the number of left zeros
+of $A$, counted with multiplicities. Conjugation gives the lower-half
+statement. Moreover $A'$ has no zeros in the closed rectangle
+$0\le\re s\le1/2$, $|\im s|\le4095.5$.
+\end{theorem}
+\begin{theorem}\label{finite}
+Each left zero $\rho=1/2-\delta+\ii T$ of $A$ in the critical strip forces a
+left zero $\rho'$ of $A'$ in that strip satisfying
+\[
+ |\im\rho'-T|\le1+20000\bigl[\log(500+|T|)+\log(2/\delta)\bigr].
+\]
+This includes zeros in arbitrary clusters, even when the component of
+$\bigcup I_\rho$ is unbounded. Consequently RH for $A$ is equivalent to
+the absence of zeros of $A'$ in $0<\re s<1/2$.
+\end{theorem}
+If $J=I_\rho$ contains only one distinct left zero, of multiplicity $m$,
+there is exactly one additional derivative zero besides the $m-1$ at $\rho$.
+It belongs to $\capD_\rho$ and to the closed disk with diameter
+$[\rho,\rho+m/k]$, where
+\[
+ v=|\gamma|-\delta,\qquad k=\log(Cv)-1/(2v)-1/(4v^2)>0 .
+\]
+Its distance $\eta$ to the critical line satisfies
+$\eta\ge(\sqrt{m^2+k^2\delta^2}-m)/k$. When $k\delta/m$ tends to zero
+this lower bound is asymptotic to $k\delta^2/(2m)$.
+
+These comparisons specialize the Speiser and Levinson--Montgomery
+framework. \href{https://arxiv.org/abs/1904.03123}{Garunk\v stis, Theorem 2.1},
+obtains equal counts for extended Selberg functions in selected small
+half-disks near the line. For ordinary zeta,
+\href{https://rstation.ai/problems/riemann_hypothesis/papers/182/v1}{a recent
+quantitative treatment, Section 4}, uses the paired-kernel sign and equal
+counts between horizontal cuts. The constants, finite derivative certificate,
+and isolated-pair inequalities here concern the cubic factor.
+
+\section*{The paired kernel and its argument principle}
+For $s=1/2-\eta+\ii t$ and $t\ge2$ write $\kappa(s)=\log C+\re\psi(s)$.
+Throughout $-1/2\le\re s\le1/2$,
+\[
+ \kappa(s)\ge\log(Ct)-1/(2t)-1/(4t^2)>0 .
+\]
+For $\re s>0$ this follows from the Euler--Maclaurin bound
+$|\psi(s)-\log s+1/(2s)|\le1/(4|s|^2)$, whose remainder after the
+Bernoulli term is bounded by $\frac16\int_0^\infty|s+u|^{-3}\dd u$.
+For $\re s\le0$ apply the same bound at $1+s$ and use
+$\re(-1/s)\ge0$. Positivity already holds at $t=2$.
+
+The even centered Hadamard product gives $\re\Xi'/\Xi(s)$ as the sum
+of $\re(1/(s-\rho))$ over all zeros, including multiplicities. This
+real-part sum converges absolutely off its poles since the zeros lie
+in a bounded strip and $\Xi$ has order one. A critical zero contributes
+$-\eta/|s-\rho|^2$. Each reflected pair $1/2\pm\delta+\ii\gamma$
+contributes, per copy,
+\[
+ K_\rho(s)=\frac{2\eta(\delta^2-\eta^2-(t-\gamma)^2)}
+                {|(-\eta+\ii(t-\gamma))^2-\delta^2|^2}.
+\]
+Subtracting $\kappa(s)$ gives $\re A'/A$. In the open left half-strip
+each pair is nonpositive outside its half-disk. Therefore a derivative
+zero not shared by $A$ lies in at least one half-disk.
+On $-1/2\le\re s\le0$, $t\ge2$, the same calculation gives
+$\re A'/A<0$ and $A'\ne0$. Here $A\ne0$ by its functional equation
+and nonvanishing of the Hecke function on $\re s=1$.
+
+If $a<b$, $a\ge2$ and both avoid the open union of the $I_\rho$,
+then $\re A'/A<0$ on both horizontal sides of the rectangle from
+$\re s=0$ to $1/2$. The same holds on the left side and, off its poles,
+on the critical side. At a critical-line pole $\rho_0$, the regular
+part $A'/A-m/(s-\rho_0)$ has real part $-\kappa(\rho_0)<0$ at $\rho_0$
+by reflection. Indent into the rectangle there, using a left semicircle
+(or a quarter-circle at an endpoint). The removed pole term has
+nonpositive real part on the indented arc. For small indentations the
+boundary image lies in the open left half-plane, so its winding about zero
+vanishes. The argument principle counts the multiplicities of $A'$ minus
+those of $A$, including common zeros. Taking $(a,b)=J$ proves the count.
+
+Let $M$ be the total multiplicity of left zeros with ordinates in $J$.
+Besides their forced common zeros, $A'$ has one copy per distinct left zero
+in total. At each additional derivative zero, the sum of positive terms
+from these pairs is at least $\kappa(s)$. Thus some individual pair obeys
+\[
+ K_\rho(s)\ge\kappa(s)/M .
+\]
+It follows that $s\in\capD_\rho$. Its reflected partner has negative real
+reciprocal, giving $\re(1/(s-\rho))\ge\kappa(s)/M$. This gives the disk
+with diameter $[\rho,\rho+M/\kappa(s)]$. Also $K_\rho(s)\le
+2\eta/(\delta^2-\eta^2)$ inside the cap, by increasing $(t-\gamma)^2$
+from zero in the formula. Solving the quadratic gives the isolated-pair
+bound. In a general component replace $m$ by $M$ and $k$ by a lower
+bound for $\kappa$ on the component.
+
+\section*{A finite derivative witness even when intervals overlap}
+We give explicit constants so the local converse does not need an unknown
+starting height. For $v\ge2$ there is a height $v\le t_v\le v+1$ such that
+\begin{equation}
+ |A/A'(\sigma+\ii t_v)|\le(v+300)^{5000},\qquad -1/2\le\sigma\le1/2 .
+ \tag{1}
+\end{equation}
+To prove this, center a disk at $s_0=20+\ii v$. On $|s-s_0|\le64$,
+$|A|,|A'|\le M_v=(v+300)^{120}$. Indeed, on $\sigma=-46$ the functional
+equation bounds $|A|$ by $2(46+|t|)^{93}$: the modulus of the gamma ratio
+is the product of $|j+\ii t|$ for $-46\le j\le46$. On $\sigma=2$, $|A|<3$.
+Apply three lines to $A(s)/(s+100)^{93}$. The left boundary gives at most
+$2^{94}$. The kernel integral for the bounded completion and reciprocal
+gamma growth justify the strip principle. Absolute convergence suffices
+to the right. Applying these estimates on the disk of radius 65 and
+Cauchy's inequality gives the asserted bound. At $s_0$ the $n=2$ term of
+$A'$ has modulus $(\log2)2^{-20}$ since $a_2=-1$. Its tail is bounded by
+$\sum_{n\ge3}n^{-18}\le3^{-18}(1+3/17)$, so $|A'(s_0)|>2^{-21}$.
+
+Jensen's formula bounds the number $N$ of zeros of $A'$ in radius 53 by
+$(\log M_v+21\log2)/\log(64/53)\le700\log(v+300)$. Take a radius
+$52<R<53$ with zero-free boundary, and form the finite disk Blaschke
+product $B$ over the derivative zeros inside. Then $A'/B$ is zero-free
+and bounded by $M_v$ there. At the center its modulus is at least $2^{-21}$.
+Harnack's inequality for $\log(M_v/|A'/B|)$ gives
+$|A'/B|\ge 2^{-63}M_v^{-2}$ up to radius 21.
+For each zero ordinate $\gamma'$ the integral of
+$\log^+(1/|t-\gamma'|)$ over a unit interval is at most two, by comparison
+with the whole real line. Choose $t_v$ where their sum is at most $2N$
+and off all zeros. Each Blaschke factor satisfies
+$|b(s)|\ge|s-\rho'|/(R+|s-s_0|)$. Thus
+$|B(\sigma+\ii t_v)|\ge e^{-(2+\log74)N}$ throughout the segment in (1).
+These estimates give (1), since $3(120)+(2+\log74)700+
+63\log2/\log302<5000$.
+
+By conjugation suppose $T>4096$. A multiple initial zero is already
+a derivative zero. For a simple one put $S=\log(500+T)+\log(2/\delta)$
+and $H=20000S$. Suppose there are no left derivative zeros with ordinate
+within $H+1$ of $T$. Choose a top side $t_+$ by (1) starting at $T+H$.
+If $T-H-1\ge2$, choose $t_-$ starting at $T-H-1$; otherwise take $t_-=2$.
+In this rectangle, $-1/2\le\sigma\le1/2$, the quotient $F=A/A'$ is
+holomorphic up to removable common zeros on the critical side.
+There it has $\re F\le0$ by reflection and $\kappa>0$. The left side
+satisfies the same bound. The side $t=2$ also does by the absence
+of any displaced zero below 4096 and the cap formula.
+
+Set $M=(T+H+301)^{5000}$. A harmonic upper bound for $\re F$ is
+\[
+ \frac{M\cos\sigma}{\cos(1/2)}(e^{t-t_+}+e^{t_--t}).
+\]
+When $t_-=2$ is used in place of a lower slice, omit the second term.
+The boundary estimates and maximum principle prove this bound. On the
+disk $|s-\rho|\le\delta/2$ it is at most $4Me^{-H}<\delta/4$.
+Indeed $S>9$ and $\log(T+H+301)\le3S$, since
+$1+20000S\le e^{2S}$. But $F(\rho)=0$ and $F'(\rho)=1$.
+The disk Carathéodory estimate
+$|F'(\rho)|\le2\sup\re F/(\delta/2)$ is a contradiction.
+This proves Theorem~\ref{finite}. On RH the cap formula excludes
+all derivative zeros on the open left for $|t|\ge2$; the following
+low rectangle completes the equivalence.
+
+\section*{The finite certificate and the role of abelian factors}
+By the cap formula and the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{certified
+9,188 positive simple critical zeros through 4096}, no displaced
+cap reaches $2\le|t|\le4095.5$. The critical boundary has no derivative
+zeros there by simplicity and $\kappa>0$ away from zeros.
+At lower heights the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_derivative_caps.py}{Arb verifier}
+certifies $|\Gamma(1+s)C^s A'(s)|>0.08$ on all 1,024 boxes of side $1/32$
+covering $[0,1/2]\times[0,2]$. Conjugation covers the other half.
+
+The computed factor is
+$\Xi(s)(1+s(-\log C-\psi(1+s)))+s\Xi'(s)$ by the gamma recurrence.
+The Fricke kernel gives
+$\Xi(1/2+z)=2\int_0^\infty e^{u/2}\theta(e^u/C)\cosh(zu)\dd u$,
+where $\theta(y)=\eta(\ii y/(2\pi))\eta(23\ii y/(2\pi))$.
+For the even Taylor coefficients through degree 24 partition $[0,4]$
+into panels of length $1/256$, using the first 32 eta coefficients.
+For $q=\exp(-e^u/C)$ the omitted theta terms have absolute sum at most
+$q^{33}(33-32q)/(1-q)^2$. Each moment tail beyond $u=4$ is bounded
+by $2(e^4+1)e^{-e^4}$, since $u^j/j!\le e^u$ and $0<\theta(y)\le e^{-y}$.
+On $|z|=4$ positivity gives $|\Xi(1/2+z)|\le\Xi(9/2)<20$ by the
+Euler product. Cauchy's coefficient bounds give both Taylor tails
+on $|z|\le2.1$. Finally $|\psi'(1+s)|\le\zeta(2)$ bounds the variation
+from each box center.
+
+Let $E=\mathbb Q(\alpha)$, $\alpha^3-\alpha-1=0$. Although
+$\zeta_E=\zeta A$, its derivative is $\zeta'A+\zeta A'$.
+A critical point of $A$ where $A\zeta\zeta_E\ne0$ gives an equality of
+logarithmic derivatives $\zeta_E'/\zeta_E=\zeta'/\zeta$.
+A zero-free result for the derivative of an abelian factor alone does
+not exclude that equality. More concretely, if $B$ is holomorphic
+and $BB'\ne0$ near an $A$-zero $\rho$ of multiplicity $m$, the
+derivatives of $B^k A$ have a new critical point
+$\rho-m B(\rho)/(kB'(\rho))+O_\rho(k^{-2})$ as $k\to\infty$.
+This follows by clearing the pole in $kB'/B+A'/A$ and applying the
+implicit function theorem in $1/k$.
+\end{document}
