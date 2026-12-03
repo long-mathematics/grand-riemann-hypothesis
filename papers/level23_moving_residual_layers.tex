@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Stir}[2]{\left\{\begin{smallmatrix}#1\\#2\end{smallmatrix}\right\}}
+\title{A moving rough-conductor identity for the two-prime sum at discriminant $-23$}
+\author{}\date{3 December 2026}
+\begin{document}
+\maketitle\vspace{-2em}
+Let $A=L_{\mathbb Q(\sqrt{-23})}(s,\chi)$ for a nontrivial cubic
+ideal class character. For $p\ne23$ the trace $a_p$ is the number
+of roots of $u^3-u-1$ modulo $p$, minus one. For squarefree $n$ define
+$a(n)=\prod_{r\mid n}a_r$. Put $\epsilon=(\frac{-23}{\cdot})$,
+$S=\{2,3,23\}$. For squarefree $m>1$ prime to $S$, let $N(m)$ count
+totally real cubic fields of discriminant $69m^2$ up to isomorphism.
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/5816ac9/papers/level23_ring_class_counts.tex}{primitive field-count identity} gives
+\[
+ a(m)=3N(m)-\tfrac12\prod_{r\mid m}(1+\epsilon(r)).
+ \tag{1}
+\]
+
+Fix $k>2$, $D>0$, $L=\log(2X)$, $M=D L^k$, $X\le x\le X\log X$.
+Use the original nonnegative smooth short prime weight $\psi$, not
+identically zero, supported on $[1/2,1]$. The other weight $g$ is the
+convolution of the uniform probability densities on $[-h_i,h_i]$,
+where $h_i=(\log2)i^{-k/2}/(2\zeta(k/2))$. Thus $g$ is smooth,
+nonnegative and supported on $[-(\log2)/2,(\log2)/2]$.
+The two-prime statistic is
+\[
+ B_M(x)=\sum_{p,q\ne23}\frac{a_pa_q\log q}{\sqrt{pq}}\,
+        \psi(p/M)g(\log(pq/x)),\qquad p,q\text{ prime}.
+\]
+For a threshold $z$ and $j\ge1$ define
+\[
+ C_j(x;M,z)=\sum_{p\notin S}\ \sum_{\substack{n\ {\rm squarefree},\ (n,p)=1\\
+              \omega(n)=j,\ r\mid n\Rightarrow r>z}}
+ \frac{a(pn)\log n}{\sqrt{pn}}\,\psi(p/M)g(\log(pn/x)).
+ \tag{2}
+\]
+Here and below $r$ in a divisibility condition is prime. We take
+$z\ge23$. For the polylogarithmic cutoffs below, the sole factor
+of $n$ when $j=1$ is necessarily much larger than $M$ and $z$.
+Consequently $C_1=B_M$ for every sufficiently large $X$.
+
+\paragraph{Unconditional identity.}
+Put $z=L$ and take any integer
+$1\le K\le \sqrt L/(\log L)^2$. Uniformly over the original moving
+window,
+\[
+ B_M(x)=(-1)^K K!\sum_{j>K}\Stir{j-1}{K}C_j(x;M,z)
+                  +O\big(\exp(-c L/\log L)\big).
+ \tag{3}
+\]
+Here $c>0$ can depend on the fixed weights, and the braces
+denote Stirling numbers of the second kind. In particular the
+coefficient multiplying each centered count (1) on the right has a
+common sign. One can choose even or odd $K$ tending to infinity;
+the sign in (3) specifies the side of the bound required of the
+remaining counts. The argument uses the classical fixed-field
+zero-free region along $\Re s=1$.
+
+\paragraph{A larger threshold.}
+Suppose $\zeta$, $L(s,\epsilon)$ and $A$ are zero-free in
+$\Re s>\theta$, $1/2\le\theta<1$. Put $z=M$, take $1/3<\sigma<1/2$,
+and choose $\lambda\ge0$ with
+\begin{align}
+ 2\sigma&>\theta, & \lambda+k(\theta-\sigma)&<1,
+ & 2\lambda+k(1-2\sigma)&<1,\nonumber\\[-2pt]
+ 3\lambda+k(1-3\sigma)&<1, &\lambda&<k\sigma,
+ &2\lambda&<1.                                                   \tag{4}
+\end{align}
+For $1\le K\le L^\lambda$ the error in (3) is then
+$O_\eps(x^{\sigma-1/2+\eps})$, with every prime dividing $n$
+larger than $M$. As an illustration, with $k=21/10$,
+$\lambda=1/32$, $\sigma=9/20$, the error is
+$O_\eps(x^{-1/20+\eps})$ using
+\href{https://hexagonmath.org/2611.00741v1}{Liu's stated zero-free theorem}
+with $\theta=0.873332637445906$. For $K=1$, this input permits
+$\sigma$ arbitrarily close to $\theta/2$ from above at the same $k$,
+giving $O_\eps(x^{-(1-\theta)/2+\eps})$.
+The unconditional estimate (3) uses none of these fixed-strip
+assumptions.
+
+The marked factors used below are related to the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/5816ac9/papers/level23_rough_prime_factors.tex}{large-prime interpolation for inverse Hecke coefficients}.
+Here the smaller prime $p$ remains in its original window, and the
+interpolation extracts the large prime $q$ from primitive field
+counts at $pn$. No upper estimate on an individual $C_j$ follows
+from (3).
+
+\section*{Small marked moments}
+For a positive integer $b$ write
+\[
+ W_{b,z}(s)=\prod_{r>z}(1+b a_r r^{-s}),\qquad
+ W_{b,z,p}(s)=\prod_{\substack{r>z\\r\ne p}}(1+b a_r r^{-s}).
+\]
+These products initially converge in $\Re s>1$. The moment
+$H_b=\sum_{j\ge1}b^j C_j$ is the integral on $\Re s=2$ of
+\[
+ \frac{x^{s-1/2}G(s-1/2)}{2\pi i}
+   \sum_p a_p\psi(p/M)p^{-s}\big(-W_{b,z,p}'(s)\big)\,ds,
+ \qquad G(u)=\int g(v)e^{uv}\,dv.                                \tag{5}
+\]
+The derivative weights $n$ by $\log n$. The product over $r>z$
+never removes the prime $p\le z$ a second time. When $p>z$ the
+additional local inverse is uniformly bounded on the contours below:
+$2b p^{-\Re s}=o(1)$ uniformly for every contributing $p$ in that
+case. Its derivative costs at most $O(1+\log M)$.
+
+Let $F_r(s)=1-a_r r^{-s}+\epsilon(r)r^{-2s}$ at good primes,
+and use the standard local inverse of $A$ at $23$.
+Put $u=b(b+1)/2$, $v=b(b-1)/2$. Superscript $(z)$ deletes all
+primes $r\le z$. Then
+\[
+ W_{b,z}(s)=\big[A(s)\prod_{r\le z}F_r(s)\big]^b
+  \big[\zeta^{(z)}(2s)^{-u} L^{(z)}(2s,\epsilon)^{-v}
+                         A^{(z)}(2s)^{-u}\big]J_{b,z}(s).          \tag{6}
+\]
+In fact $a_r^2=1+\epsilon(r)+a_r$ and
+$\operatorname{tr}(\mathrm{Frob}_r^2)=1-\epsilon(r)+a_r$.
+The quadratic coefficient in
+$\log(1+b a_r y)+b\log(1-a_r y+\epsilon(r)y^2)$ is
+$-\{b^2a_r^2+b\operatorname{tr}(\mathrm{Frob}_r^2)\}/2
+=-u-v\epsilon(r)-u a_r$. Expanding the remaining local factors
+after this cancellation gives, for $s$ with $\Re s\ge d>1/3$ and
+$2b z^{-d}\le1/2$,
+\[
+ \log |J_{b,z}(s)|\ll_d (b+1)^3 z^{1-3d}.
+ \tag{7}
+\]
+Indeed the series for the logarithms of each local factor converge
+there, with the terms of order three or higher
+$O((b+1)^3 r^{-3d})$. The implied constant is uniform for $d$ in a
+fixed compact subinterval of $(1/3,1)$.
+
+On any fixed real strip $G(s-1/2)\ll\exp(-c_0|\Im s|^{2/k})$.
+For a direct proof take the first $J=\lfloor c_1 |\Im s|^{2/k}\rfloor$
+box transforms, with $c_1$ small. Each has modulus at most
+$\exp(h_i|\Re(s-1/2)|)/(h_i|\Im s|)$, and $h_J|\Im s|\ge2$.
+The remaining factors are bounded by the exponentials of their
+real-part widths. The product is $O(2^{-J})$.
+
+\section*{The classical contour}
+Take $T=L^C$ for a fixed $C>k$, enlarged below as necessary. For
+$|t|\le 2T+2$ the classical fixed-field zero-free theorem gives
+a strip $\Re w\ge1-4c_2/\log T$ free of zeros of $\zeta$, $L(w,\epsilon)$
+and $A(w)$, for a suitable $c_2>0$ and all sufficiently large $T$.
+One may apply the classical Dedekind zeta zero-free region to the
+degree-six splitting field, whose zeta function factors as
+$\zeta L(\cdot,\epsilon)A^2$. A possible fixed exceptional real zero
+is eventually outside this strip. The three reciprocals have log-positive size
+$O((\log T)^2)$ on the strip with half its width; for the reciprocal
+of $\zeta$ use its zero at $1$. For example the local partial
+fractions sum over $O(\log T)$ neighboring zeros at distance
+$\gg1/\log T$, giving $O((\log T)^2)$ for the log derivative
+off the pole term. Integrate from real part two at $|t|\ge2$,
+and use compactness at bounded height. A classical reference for
+the region is
+\href{https://websites.umich.edu/lagarias/zeta.html}{Lagarias and Odlyzko's
+“Effective versions of the Chebotarev density theorem,” Section 8}
+(1977, pp.~409--464).
+
+Move (5) up to height $T$ to the line
+$d_0=(1-c_2/\log T)/2$. Allow a further left margin
+$\asymp1/\log T$ with a sufficiently small constant when estimating
+a derivative by Cauchy's inequality. Write $d$ for this enlarged
+lower boundary; thus $d=1/2-O(1/\log T)$. The polynomial growth of
+$A(s)$ costs $O(b\log T)$ in the logarithm of (6). The low factors
+$F_r$ cost $O(b z^{1-d})$, and the deletions in the three factors
+at $2s$ cost $O(b^2\sum_{r\le z}r^{-2d})=O(b^2\log L)$ because
+$z=L$. The untruncated reciprocal powers at $2s$ cost
+$O(b^2(\log T)^2)$. By (7) the remaining logarithm is
+$O((b+1)^3 L^{-1/2})$, since $L^{O(1/\log T)}=O(1)$.
+For $b\le \sqrt L/(\log L)^2$ each bound is $O(L/(\log L)^2)$ uniformly.
+This also ensures $2b z^{-d}\le1/2$ eventually. The local deletion
+at $p$, Cauchy's derivative loss $O(\log T)$, and the outer prime
+sum of polynomial size in $L$ preserve
+$\exp(o(L/\log L))$ as a bound on the factor after $G$ in (5).
+
+On the original line $\Re s=2$, the Euler product and its derivative
+are bounded by $\exp(O(b+1))$ times a polynomial in $L$ (or use the
+product and Cauchy's inequality at real part $3/2$). The tails above
+$T$ and the two horizontal sides of the truncated rectangle
+contribute $O(x^{-2})$, by $T^{2/k}\gg L^2$ after increasing $C$.
+The shifted vertical line contributes $O(\exp(-c_3 L/\log L))$
+since $|x^{d_0-1/2}|=\exp(-c_2\log x/(2\log T))$.
+This proves the required small bound on every $H_b$.
+
+\section*{The fixed-strip contour}
+Under (4), put $T=L^C$ again and take the shifted line at
+$\sigma$. All strict inequalities in (4) persist on moving
+$\sigma$ left a small fixed distance; denote this new lower
+boundary by $d$. Fixed-strip polynomial bounds for the three
+reciprocals at $2s$ follow by the same local partial-fraction
+argument using a fixed zero-free margin. The deleted factors cost
+$O(b^2(1+z^{1-2d})\log z)$ in their logarithm, and $J_{b,z}$ costs
+$O((b+1)^3 z^{1-3d})$. For the factors at $s$ retain their cubic
+signs. Uniformly for $y\ge2$, every $\xi>0$, and $t\in\mathbb R$,
+\[
+ \sum_{r\le y,\ r\notin S} a_r(\log r) r^{-it}
+     \ll_\xi y^{\theta+\xi}\log^{C_0}(2+y+|t|).
+\]
+This follows by truncated Perron for $-A'/A(s+it)$ at a half-integer
+with height $y^2$, shifting to $\Re s=\theta+\xi$ (or use the
+elementary bound when $\theta+\xi\ge1$). The fixed zero-free margin
+bounds the logarithmic derivative on the new sides by
+$O_\xi(\log^2(2+y+|t|))$. The half-integer removes the endpoint
+ambiguity with error $O(\log^2(2y))$; higher powers cost
+$O(\sqrt y\log^2(2y))$. Partial summation in the real weight gives
+for $\Re s\ge d$, $|\Im s|\le T+1$ in the bounded real strip,
+\[
+ \log\left|\prod_{r\le z}F_r(s)\right|\ll_{d,\xi,C}
+     (1+z^{\theta+\xi-d}+z^{1-2d})(\log L)^{C_0+2}.
+\]
+The linear term here has the sign of $-a_r$; the higher terms in
+each logarithm cost $O(r^{-2d})$. Take $\xi$ small. By (4), each
+bound from (6), after its multiplicity $b$, $u$ or $v$ is included,
+is $o(L)$ in the logarithm. On the truncated rectangle this bounds
+$W_{b,z,p}$ and its derivative by $\exp(o(L))$.
+The same contour proof now gives
+$H_b\ll_\eps x^{\sigma-1/2+\eps}$ uniformly. For this proof we
+only require estimates up to $T+1$ on the shifted strip.
+
+\section*{Extracting the prime and measuring what remains}
+For $j\ge1$ use the finite difference
+\[
+ \sum_{b=1}^K(-1)^{b+1}\binom Kb b^{j-1}
+ =\begin{cases}
+ 1&j=1,\\
+ 0&2\le j\le K,\\
+ (-1)^{K+1}K!\Stir{j-1}{K}&j>K .
+ \end{cases}
+\]
+This is the inclusion-exclusion formula for surjections, with the
+$j=1$ endpoint computed separately. Multiply $H_b$ by
+$(-1)^{b+1}\binom Kb/b$ and sum. Its total coefficient cost is at
+most $2^K$ and is absorbed in both error bounds. The resulting
+identity is (3), including its one-sided signs.
+
+There is a quantitative obstruction to bounding its right side by
+the scarcity of rough conductors. In either construction, even
+restricting to $j=K+1$, the positive and negative parts of the
+individual summands (2) each have size $x^{1/2+o(1)}$, uniformly
+for $X\le x\le X\log X$ and the stated $K$. This remains true after
+multiplication by $K!$. For the lower bound choose a completely
+split $p$ on an interval where $\psi(p/M)$ is bounded below. Choose
+$K$ distinct completely split primes in $(2z,3z]$, excluding $p$,
+and let $R$ be their product. The fixed-field prime number theorem
+gives enough primes in each interval since $K=o(z/\log z)$.
+Then $pR=x^{o(1)}$. In a fixed interval of scales
+$q\asymp x/(pR)$ where $g(\log(pRq/x))$ is bounded below, the same
+prime number theorem gives $\gg x/(pR\log x)$ primes $q$ of
+each of the completely split and three-cycle classes. The resulting
+$n=Rq$ are squarefree, $\omega(n)=K+1$, and yield opposite signs.
+Each summand has magnitude $\gg (\log x)/\sqrt x$. This proves
+both lower estimates for all sufficiently large $X$.
+
+For the upper bound, $K!\Stir{j-1}{K}\le K^{j-1}$ and
+$|a(n)|\le2^{\omega(n)}$. At $b_0=1+1/\log(2x)$,
+\[
+ \sum_{n\le2x}\mu^2(n)(2K)^{\omega(n)}
+ \le(2x)^{b_0}\prod_r(1+2K r^{-b_0})
+ \le (2x)^{b_0}\zeta(b_0)^{2K}=x^{1+o(1)}.
+\]
+The support gives $(pn)^{-1/2}\ll x^{-1/2}$, and the sum over $p$
+and the logarithmic weights cost at most a power of $L$. This upper
+bound even covers all layers on the right of (3) in absolute value.
+The short prime can thus be kept throughout an unconditional
+reduction to conductors with many prime factors. Their centered
+field counts still require signed cancellation on the original
+product window.
+
+\end{document}

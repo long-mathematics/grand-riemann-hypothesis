@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.86in,vmargin=.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\N}{\mathrm N}
+\newcommand{\wt}{\widehat}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}{\LARGE\bfseries How many quadratic characters can predict cubic splitting?}\par\smallskip
+Long Mathematics \quad $\cdot$ \quad 3 December 2026\end{center}
+Let $H$ be the splitting field of $x^3-x-1$, $K=\Q(\sqrt{-23})$, and $\varepsilon$ its quadratic character. For $q\ne23$ prime let $a_q$ be the number of roots of the cubic modulo $q$ minus one. Its values $2,-1,0$ occur on the identity, three-cycles and transpositions of $S_3$, with densities $1/6,1/3,1/2$. Quadratic characters distinguish the split half $I_q=(1+\varepsilon(q))/2$. We quantify the loss in trying to distinguish its two cubic splitting types, even when both the characters and the prediction rule depend on the prime scale.
+
+\paragraph{Theorem.}
+Fix a nonnegative $W\in C_c^\infty(0,\infty)$ with $\int W=1$, and set
+\[
+ \E_X h=X^{-1}\sum_{q\ne23} h(q)\log q\,W(q/X).
+\]
+Use $r$ primitive real Dirichlet characters, including $\varepsilon$ if desired. Let $D\ge3$ bound the product of their conductors (a convenient common bound), and call $q$ good if it divides none of them and $q\ne23$. On good primes put $v(q)=(\chi_1(q),\ldots,\chi_r(q))$. There are absolute $c,c_0>0$ such that, if $\log(3D)\le c_0\log X$, then any $F:\{\pm1\}^r\to[-1,1]$ satisfies
+\[
+ \left|\E_X\{\ind_{\rm good}a_q F(v(q))\}\right|
+ \ll_W \|\wt F\|_1
+ \left(e^{-c\sqrt{\log X}}+e^{-c\log X/\log(3D)}
+        +\frac{\log(3D)}{X}\right). \tag{1}
+\]
+Suppose alternatively that all primitive finite-order Hecke twists of the nontrivial cubic class character of $K$ by rational quadratic norm characters have their nontrivial zeros in $\Re s\le\theta$ for a fixed $1/2\le\theta<1$. Then the left side of (1) is
+\[
+ \ll_W\|\wt F\|_1\,
+ X^{\theta-1}\log(3DX). \tag{2}
+\]
+The Walsh norm $\|\wt F\|_1=\sum_S|\wt F(S)|$ is at most $2^{r/2}$ by Parseval. Hence for the first $r$ prime quadratic discriminants, and $\varepsilon$, (1) tends to zero uniformly in the rule for $r\le c_1\sqrt{\log X/\log\log X}$ with $c_1$ sufficiently small: $\log D\ll r\log(2r)$. With $\log D=X^{o(1)}$, (2) tends to zero for
+\[
+ r\le \bigl(2(1-\theta)-\delta\bigr)\log_2 X\qquad(\delta>0),\tag{3}
+\]
+where $\log_2$ means logarithm to base two. The \href{https://hexagonmath.org/pdf/2610.00216v2}{seven-eighths theorem of Hu, Thm.~1.2}, gives coefficient $1/4$ in (3). The boundary stated in \href{https://hexagonmath.org/pdf/2611.00741v1}{Liu, Thm.~7.33}, yields any coefficient strictly below $2(1-\theta_G)$, where $0.25333472510818<2(1-\theta_G)<0.25333472510820$. These specializations use the respective preprints' zero locations. Estimate (1) uses the published classical Chebotarev theorem alone.
+
+\paragraph{Proof of the twist estimates.}
+Write $\xi$ for a nontrivial class character of $K$, of order three. Each Walsh monomial on good primes is a primitive quadratic character $\chi_d$ of conductor $d\le D$, allowing the trivial character. The field $H$ is the Hilbert class field of $K$. Over $K$, the extension $J=H K(\sqrt{d^*})$, with $d^*$ the signed fundamental discriminant of $\chi_d$ (or $1$), is abelian of degree at most six. All its characters are products of an unramified character of order dividing three and the quadratic norm pullback. Their conductors divide $d\mathcal O_K$: norms of units congruent to $1\bmod d\mathcal O_K$ are $1\bmod d$. In particular the maximum conductor norm is at most $d^2$. The Hecke character $\nu=\xi(\chi_d\circ\N)$ is nonreal since $\nu^2=\xi^2$.
+
+Apply \href{https://msp.org/ant/2019/13-5/ant-v13-n5-p02-s.pdf}{Thorner--Zaman, Thm.~1.4, p.~1042}, with both base and abelian fixed field equal to $K$. For each $h\in\mathrm{Gal}(J/K)$ its prime-ideal count through $y\asymp X$ is
+\[
+ \frac{\mathrm{Li}(y)-\chi_*(h)\mathrm{Li}(y^{\beta_*})}{[J:K]}
+   +O\!\left(\frac{X}{[J:K]\log X}
+       (e^{-c\sqrt{\log X}}+e^{-c\log X/\log(3D)})\right).
+\]
+The exceptional term is absent or belongs to a single real character $\chi_*$. This absolute error follows from the relative form since either signed main term has magnitude at most $2\mathrm{Li}(y)/[J:K]$. The lower size condition follows by choosing $c_0$ sufficiently small. Multiplying by $\nu(h)$ and summing kills both displayed main terms by character orthogonality. Partial summation gives the log-weighted estimate. A split $q$ has two ideals with weights $\log q$, whose character values sum to $a_q\chi_d(q)$. An inert $q$ gives only one ideal of norm $q^2$, while $a_q=0$. Its total contribution on this scale is $O_W(\sqrt X\log X)$. Removing the primes in the full observer's ramification set costs $O_W(\log(23D))$ per monomial. Summation against $\wt F$ proves (1).
+
+For (2) use the primitive $L_K(s,\nu)$, which is entire of degree two and has arithmetic conductor at most $23d^2$. For $\mathcal W(s)=\int W(t)t^{s-1}dt$, the smoothed explicit formula gives its prime-power sum as
+\[
+ -\sum_\rho X^\rho\mathcal W(\rho)+O_W(1+X^{-1/2}\log(3d)).
+\]
+Indeed shift the Mellin integral of $-L'/L$ to $\Re s=-1/2$. The complex gamma factor contributes one trivial zero at $0$, while on the new line the functional equation and the Euler product at $3/2$ bound the integral by $O_W(X^{-1/2}\log(3d))$. Uniformly, the number of zeros in each unit-height interval is $O(\log(3d(2+|t|)))$: take the real part of the completed logarithmic derivative at $2+it$ in the Hadamard formula; each nearby zero has positive contribution bounded below, and the conductor term, gamma factor and Euler product give the upper bound. The same local formula permits the shift along ordinates at inverse-logarithmic distance from the zeros; the transform decays faster than every inverse power in a fixed vertical strip. Thus the zero sum is $O_W(X^\theta\log(3d))$. The ideal powers of exponent at least two and the degree-two prime ideals contribute $O_W(\sqrt X)$: group them by rational prime powers $q^j$ with $j\ge2$, bound their coefficients by $2\log q$, and use Chebyshev's bound. Removing the ramified primes as before proves (2).
+
+\paragraph{Arbitrary congruence information.}
+The same estimates hold for $F$ on any finite quotient $G$ of $(\mathbb Z/m\mathbb Z)^\times$, with $D=\max(3,m)$ and Fourier norm $\|\wt F\|_1\le\sqrt{|G|}\,\|F\|_\infty$. For a possibly complex Dirichlet character $\psi$ in this expansion, $\nu=\xi(\psi\circ\N)$ is still nonreal. If $\nu^2=1$, conjugating over $\Q$ and dividing gives $\xi^4=1$ because $\psi\circ\N$ is invariant and $\bar\xi=\xi^{-1}$. Use the abelian extension $H K(\zeta_m)/K$ in (1); all conductor norms are at most $m^2$, and the $1/[J:K]$ in each error cancels the sum over classes. In (2) assume the same zero-free input for these complex twists, as Hu and Liu both state. Thus (3) also applies with $r=\log_2|G|$.
+
+\paragraph{Prediction errors.}
+Suppose either right side tends to zero uniformly for bounded rules, the removed ramified primes have log-weight $o(X)$ on the window, and $I_q$ is available (adding one bit suffices). Write expectations below on good primes. Fixed-field Chebotarev gives $\E_X I\to1/2$, $\E_X\ind_{a=2}\to1/6$, $\E_X a^2\to1$ and $\E_X a\to0$. A rule $B(v)\in\{0,1\}$ that predicts which split primes have trace $2$ makes errors of mass
+\[
+ \E_X\ind_{a=2}+\tfrac13\E_X(IB)-\tfrac23\E_X(aB)
+ \ \ge\ \tfrac16-o(1),
+\]
+since $\ind_{a=2}=(I+a)/3$. A real trace predictor has squared error at least $1-o(1)$ by expanding the square; clipping to $[-1,2]$ can only decrease it. Constant predictions on the split half attain both lower bounds (predict the three-cycle in the first test, and zero in the second).
+
+A pointwise minorant $F$ may be clipped to $[-1,2]$ on split primes and set to zero on inert primes, improving it. On the observed primes $a_q I_q(F+1)=2I_q(F+1)$ since $F=-1$ whenever $a_q=-1$. Estimate (1) or (2) implies $\E_X I(F+1)=o(1)$. The mean minorant loss is at least $1/2-o(1)$. For a majorant use $a_q I_q(2-F)=-I_q(2-F)$ to get mean loss at least $1-o(1)$. The two constant bounds $-I$ and $2I$ attain these losses. All conclusions permit the rule to be chosen after seeing the traces on the whole window, provided it is a single function of the listed bits there. They persist with the sharp normalized weight $\ind_{[1,2]}$, by fixed smooth approximation above and below and the ordinary prime number theorem to bound the endpoint contributions for bounded integrands.
+
+\paragraph{The conductor of an exact finite prediction.}
+Suppose a discriminant $d$ coprime to the primes of $(X,2X]$ allows exact prediction of all split primes there using the two signs $\chi_d(q),\varepsilon(q)$. Choose $W$ supported inside $(1,2)$. For the rule $B$ marking the identity class on the split half and zero elsewhere, $\E_X(aB)\to 1/3$ and $\|\wt B\|_1\le2$. Equation (2) gives $\log(3|d|X)\gg_W X^{1-\theta}$. Conversely such discriminants exist. For each split prime in the interval prescribe a nonzero square or nonsquare residue according to its trace. By the Chinese remainder theorem a positive integer $b\equiv1\bmod4$ realizes the prescriptions below four times the product of these primes. Its squarefree part is a fundamental discriminant and has the prescribed symbols. A common modulus including the inert primes, with residues $1$ at those primes, ensures coprimality throughout and gives $\log d=O(X)$.
+
+With \href{https://arxiv.org/html/2612.00545v1}{the rational Dirichlet RH input} one can sharpen the construction. Let $m_X$ count the split primes in $(X,2X]$, $P$ be their product and $s_q$ the prescribed signs. At a prime $\ell>2X$ test $\prod_{q\mid P}(1+s_q(\ell/q))/2$. Its Fourier expansion has norm one and constant term $2^{-m_X}$ since the distinct prime characters are independent. A nonnegative smooth prime count on $Y<\ell<2Y$ weighted by this test gives
+\[
+ 2^{-m_X}Y+O_W(\sqrt Y\log(3PY))
+\]
+using $\int W=1$ and the explicit formula for Dirichlet characters under RH (the principal pole supplies $Y$; a real place contributes only bounded trivial-zero terms). Here take $W$ supported inside $(1,2)$. Choosing $Y=4^{m_X}X^4$ makes the count positive for large $X$, since $\log P=O(X)$ and $m_X\ll X/\log X$. Any prime so obtained gives the positive field discriminant $d$ of $\Q(\sqrt\ell)$, with $(d/q)=(\ell/q)$ throughout the odd window. As $m_X\sim X/(2\log X)$ this proves
+\[
+ \log d\le (\log 2+o(1))\,X/\log X.
+\]
+The lower and upper bounds concern exact agreement at the primes. Their proof requires no agreement of Euler factors at prime powers.
+
+\paragraph{Cost in the original two-prime window.}
+With fixed nonnegative smooth $g,\psi$ as in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_two_prime.tex}{two-prime formula}, consider
+\[
+ B_M(x)=\sum_{p,q\ne23}\frac{a_p a_q\log q}{\sqrt{pq}}\,\psi(p/M)g(\log(pq/x)),
+ \quad M=D_1(\log x)^k,\quad k>2.
+\]
+The sum is over primes and $\psi$ is supported on $[1/2,1]$. For each $p$ let the observer for $q$ vary, subject to the preceding vanishing error and negligible ramification uniformly at scales $X_p=x/p$. Outside the good set permit the exact trace. Consider all coefficientwise majorants of $a_pa_q$ built using the actual $a_p$ and those observations of $q$, and similarly all minorants. On either side the least total loss from $B_M(x)$ is
+\[
+ \left(\frac12 G(1/2)\Psi(0)+o(1)\right)\frac{\sqrt x}{\log M},
+ \qquad G(z)=\int g(v)e^{zv}\,dv,\quad \Psi(0)=\int\psi(t)\,dt/t .\tag{4}
+\]
+Indeed use $W(t)=t^{-1/2}g(\log t)/G(1/2)$, of integral one. For an upper comparison the inner costs, before the common $\sqrt{X_p}G(1/2)$ factor, are $2,1/2,0$ at cofactor traces $2,-1,0$; for a lower comparison they are $1,1,0$. Averaging with the three densities gives $1/2$ in both cases. The outer factor $\sqrt{x}\sum_p\psi(p/M)/p$ is asymptotic to $\sqrt{x}\Psi(0)/\log M$ by partial summation, also in each trace class with its density. Constant trace majorants and minorants attain (4). This extends the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_kummer_information.tex}{fixed-information comparison} to growing quadratic observations. A direct estimate of a signed sum across the cofactor primes could still use cancellation that disappears in every coefficientwise comparison.
+
+\newpage\paragraph{December results and a Dedekind prime-product test.}
+The cubic field $E=\Q(\alpha)$, $\alpha^3-\alpha-1=0$, has signature $(1,1)$ and $\zeta_E=\zeta A$, where $A=L_K(s,\xi)$. Complex conjugation is a transposition in $S_3$ and acts on $\xi$ by inversion. The totally real or CM splitting-field condition in \href{https://arxiv.org/html/2612.00545v1}{Liu, Sections 25--26}, thus excludes this factor. \href{https://manvirjaswal.github.io/papers/rh-dedekind-cubic/}{Jaswal's discriminant $+148$ cubic} has a totally real splitting field. The 2 December revision of \href{https://hexagonmath.org/pdf/2612.00155v2}{Alderliefste, Thm.~1.4 and Cors.~1.7--1.8}, identifies the cutoff trace with harmonic measures of all zeros, even with sharp cutoffs on the quadratic Hecke base. Equality with Weil's zero evaluations for every test is equivalent to RH for the sector.
+
+A direct arithmetic consequence of \href{https://arxiv.org/html/2612.01091v1}{Alkan, Cor.~1.4 and Thm.~1.5 (1 December)}, is available for $E$. For large $x$ define
+\[
+ f_E(x)=e^{\gamma}\mathop{\rm Res}_{s=1}\zeta_E(s)\,
+  \log\!\left(\sum_{\N\mathfrak p\le x}\log\N\mathfrak p\right)
+  \prod_{\N\mathfrak p\le x}(1-(\N\mathfrak p)^{-1}).
+\]
+Under RH for $\zeta_E$, its two-sided zero mass
+$S_E=\sum_{\zeta_E(1/2+i\gamma_j)=0}(1/4+\gamma_j^2)^{-1}$ (with multiplicity)
+is the sum of the rational mass $2+\gamma-\log(4\pi)<0.046192$ and the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_sparse_prime_race.tex}{Fricke mass} $S_A<0.339439$. Alkan's formula therefore gives
+\[
+ \sqrt x\log x\log f_E(x)
+   =-2-\sum_j \frac{x^{i\gamma_j}}{1/4+\gamma_j^2}+O(1/\log x)
+   \ \le\ -1.614+o(1).
+\]
+Conversely, eventual $f_E(x)<1$ implies every positive free-energy tail $\tau^E_\beta(x)$ in Alkan's criterion exceeds $\log f_E(x)$. His Corollary 1.4 applies using the reported seven-eighths strip and the absence of real zeros in $(1/2,1)$: the real Fricke integral for $A$ is positive there and the alternating eta series gives $\zeta(s)<0$. Thus eventual $f_E(x)<1$ is equivalent to RH for $\zeta_E$, and to RH for $A$ upon using the rational zeta theorem. Establishing that eventual sign by prime-ideal arithmetic remains open here.
+
+The \href{https://www.lmfdb.org/NumberField/3.1.23.1}{field data for $3.1.23.1$} give class number one, torsion $\{\pm1\}$ and fundamental unit $a^2-a=\alpha$ in the database coordinates $a=-1/\alpha$. Thus $\mathop{\rm Res}_{s=1}\zeta_E(s)=2\pi\log\alpha/\sqrt{23}$. Since the polynomial discriminant $-23$ is squarefree, $\mathbb Z[\alpha]$ is maximal. At $23$ the polynomial factors as $(t-10)^2(t-3)$, giving two distinct prime ideals of norm $23$. At $2$ and $3$ it is irreducible, and at $5$ it has a degree-one factor, so the first cutoff at which $f_E$ is defined is $x=5$. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_prime_product.py}{interval verifier} finds $\log f_E(x)<0$ on $5\le x\le10^7$ by testing all $443{,}275$ occupied norm levels. The unique maximizing plateau in this range is $[9{,}999{,}991,10^7]$, with
+\[
+ -0.00003992665203956406<\max_{5\le x\le10^7}\log f_E(x)<-0.00003992665203956404.
+\]
+\end{document}

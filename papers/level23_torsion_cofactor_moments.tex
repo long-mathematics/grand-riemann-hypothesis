@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\title{A class-group weighted cofactor estimate at discriminant $-23$}
+\author{}\date{3 December 2026}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A class-group weighted cofactor estimate at discriminant $-23$}\par
+\smallskip 3 December 2026
+\end{center}
+Let $K=\mathbb Q(\sqrt{-23})$, $F=\mathbb Q(\alpha)$ with
+$\alpha^3-\alpha-1=0$, $S=\{2,3,23\}$, and $A=\zeta_F/\zeta$.
+Write $a_p$ for the number of roots of this cubic modulo $p$ minus one.
+Every cofactor sum below is over squarefree positive integers coprime
+to $138$, including $1$. On this support put $a(n)=\prod_{p\mid n}a_p$ and
+$c(n)=a(n)^2$. Write
+\[
+ V(Y)=\sum_n a(n)e^{-n/Y},\qquad
+ W_d(X)=\sum_n\prod_{p\mid n}\big(c(p)+a_p\chi_d(p)\big)V(X/n^2),
+ \qquad \chi_d(p)=\left(\frac d p\right).
+\]
+Thus the cubic field in $V$ is fixed throughout. The auxiliary negative
+fundamental discriminants $d$ are odd and coprime to $138$.
+Write $\mathcal D(D)$ for these $d$ with $D<|d|\le 2D$, and
+$h_j(d)=|\mathrm{Cl}(\mathbb Q(\sqrt d))[j]|$.
+
+\paragraph{The estimates.}
+For $\delta>0$ put $M_d=\sup_{X\ge1}X^{-1/4-\delta}|W_d(X)|$. Then
+\begin{align}
+ \sum_{d\in\mathcal D(D)}M_d^2&\ll_\delta D,\label{max}\\
+ \sum_{d\in\mathcal D(D)} h_3(d)^u h_5(d)^v M_d&\ll_\delta D
+ \qquad (u,v\ge0,\ u+2v\le1).\label{pagano}
+\end{align}
+The second assertion uses the two new torsion estimates of Carlo Pagano.
+In particular the estimate is valid with the full 3-torsion multiplicity,
+or with the square root of the 5-torsion multiplicity. Both allow a
+different choice of $X$ for every auxiliary field. Moreover there is
+a finite $C_0>0$ such that
+\begin{equation}
+ \lim_{D\to\infty}\frac{1}{|\mathcal D(D)|}
+       \sum_{d\in\mathcal D(D)} |W_d(X)|^2
+       \ \sim\ C_0\sqrt X\qquad (X\to\infty).\label{asym}
+\end{equation}
+The same asymptotic holds jointly for $D\ge X^{2+\eta}$ with any fixed
+$\eta>0$. In this family the quarter power is therefore attained in
+root mean square. The weights on cofactors are nonnegative at every prime.
+\[
+\begin{array}{c|rrr}
+&\chi_d(p)=-1&\chi_d(p)=0&\chi_d(p)=1\\\hline
+\text{completely split }(a_p=2)&2&4&6\\
+\text{one root }(a_p=0)&0&0&0\\
+\text{irreducible }(a_p=-1)&2&1&0
+\end{array}
+\]
+Averaging in $d$ leaves all completely split prime cofactors present.
+The individual one-sided estimate for the term $n=1$, namely $V(X)$,
+remains open.
+
+\section*{One varying Hecke factor}
+Write $\epsilon=(\frac{-23}{\cdot})$ and $A_d=L(s,A\otimes\chi_d)$ for the
+twisted degree-two Hecke function. Superscript $S$ omits the fixed bad
+factors. For the squarefree Dirichlet series
+$\mathcal V(s)=\sum_n a(n)n^{-s}$ the tame Euler identity in
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/4a0cf41/papers/level23_ring_class_counts.tex}{the conductor count}
+is
+\[
+ \mathcal V(s)=\frac{N(s)}{\zeta_F^S(2s)},\qquad
+ N(s)=A^S(s)A^S(3s)H_4(s).
+\]
+Here $H_4$ is bounded on closed half-planes to the right of $1/4$,
+with absolutely convergent Euler product there. Since $c(p)=1+\epsilon(p)+a_p$,
+the squarefree cofactor Euler product for $W_d$ at $w=2s$ has the same
+linear terms as $\zeta_F^S(w)L^S(w,\epsilon)A_d^S(w)$. This statement
+includes $p\mid d$, where the twist is ramified and has local factor one.
+After division the correction $J_d(w)$ is holomorphic and bounded
+uniformly in $d$ for $\Re w\ge1/2+\delta$. To see this, multiply each
+linear numerator by the three local inverse polynomials. Their degrees
+and coefficients are uniformly bounded and the linear term vanishes.
+Mellin inversion and a contour shift therefore give, for
+$\sigma=1/4+\delta$,
+\[
+ W_d(X)=\frac{1}{2\pi i}\int_{(\sigma)}\Gamma(s)X^s N(s)
+            L^S(2s,\epsilon) A_d^S(2s) J_d(2s)\,ds .
+\]
+Only entire nontrivial Hecke functions and bounded Euler factors occur
+on the new line. For each $d$ the fixed-strip growth is polynomial
+and the gamma factor is exponentially decreasing.
+
+\paragraph{A uniform twist mean square.}
+For fixed $0<h<1/4$, $T\in\mathbb R$, one has
+\begin{equation}
+ \sum_{d\in\mathcal D(D)}
+   |A_d^S(1/2+h+iT)|^2\ll_h D(2+|T|)^{C_h}.\label{twist}
+\end{equation}
+We give the details for removing a conductor epsilon from this bound.
+On the critical line the preliminary estimate with
+$D^{1+\eps}$ follows by the quadratic large sieve of
+\href{https://doi.org/10.4064/aa-72-3-235-275}{Heath-Brown, Theorem 1}
+and the approximate functional equation, as in
+\href{https://arxiv.org/pdf/0907.4747#page=4}{Soundararajan--Young, Section 2.3}.
+For this fixed weight-one form the conductor of the full twist is
+$23d^2$, since the twisting conductor is coprime to $23$. Both
+Dirichlet polynomials have coefficients of modulus at most $\tau(n)$
+before the factor $n^{-1/2}$. Their lengths can be truncated at
+$N_0=(D(2+|T|))^{1+\eps}$ at negligible cost by rapid decay.
+On a dyadic block $n\asymp N$ write $n=b^2j$ with $j$ squarefree.
+The factor $\chi_d(b)^2$ only deletes some $d$ for each fixed $b$.
+Minkowski and the sieve bound the block's $\ell^2(d)$ norm by
+\[
+ (DN)^\eps\sum_{b\le\sqrt{2N}}\frac{(D+N/b^2)^{1/2}}b
+ \ll (DN)^{2\eps}(\sqrt D+\sqrt N).
+\]
+Here $\sum_{j\asymp N/b^2}j^{-1}|a_A(b^2j)|^2\ll_\eps N^\eps$,
+where $a_A$ are the full Hecke coefficients; the even part of squarefree
+$j$ costs two cases. The dyadic smooth weights depending on $|d|$
+are separated by Mellin inversion on a fixed smooth block in $n/N$.
+Their transforms decrease rapidly with bounds polynomial in $2+|T|$
+and uniform in $|d|\asymp D$ (the approximate functional equation
+weights and their scaled derivatives are bounded there by the gamma
+ratio). Root numbers have modulus one. Summation in $N$ and deletion
+of the fixed Euler factors give the preliminary estimate.
+
+Now set $Y=D^{1/10}$ and smooth the Dirichlet series on the line of
+\eqref{twist} by $e^{-n/Y}$. Moving the smoothing integral to $\Re z=-h$
+costs $O_h(Y^{-h} D^{(1+\eps)/2}(2+|T|)^C)$ in $\ell^2(d)$,
+by the preliminary bound. Take $\eps<h/5$. Truncate the smoothed sum at
+$D^{1/8}$ at exponentially small cost for large $D$. In bounding its
+square norm enlarge the $d$-sum to all integers of the same sign in
+the dyadic interval, extending $\chi_d(n)$ by the Jacobi symbol
+$(d/n)$ on the odd supported $n$. For nonsquare $nm$ the complete
+character sum over $d$ vanishes with period $nm$, so the off-diagonal
+cost is $O(D^{1/2+o(1)})$ even using $nm$ per pair and crude absolute
+coefficient bounds. For $nm$ a square the cost is at most
+\[
+ 2D\sum_{nm=\square}\frac{\tau(n)\tau(m)}{(nm)^{1/2+h}}\ll_h D.
+\]
+The Euler product on the right starts at degree two. This proves
+\eqref{twist}. Minkowski in Mellin inversion, now bounding the
+supremum by the integral of absolute values before taking $\ell^2(d)$,
+gives \eqref{max} for small $\delta$ and hence for every $\delta>0$.
+
+Pagano's
+\href{https://github.com/google-deepmind/superhuman/blob/cec5818b73529a492d37c2cdc09e45d21dd368a0/cohen_lenstra/second_moment_3_torsion.pdf}{second moment for 3-torsion}
+gives $\sum_{d\in\mathcal D(D)}h_3(d)^2\ll D$, and his
+\href{https://github.com/google-deepmind/superhuman/blob/cec5818b73529a492d37c2cdc09e45d21dd368a0/cohen_lenstra/average_5_torsion.pdf}{first moment for 5-torsion}
+gives $\sum_{d\in\mathcal D(D)}h_5(d)\ll D$ by positivity.
+H\"older with \eqref{max} gives \eqref{pagano}. In particular the
+number of cubic fields of fundamental discriminant $d<0$ is
+$(h_3(d)-1)/2$, from the unramified cyclic cubic extensions of its
+quadratic resolvent. Thus the endpoint $u=1$ also bounds the
+sum over these cubic fields, counted with their actual multiplicities.
+
+\section*{Orthogonality over fundamental discriminants}
+Let $\E$ denote the product probability distribution on the good primes
+with independent, symmetric variables $\xi_p\in\{0,1,-1\}$ and
+$\Pr(\xi_p=0)=1/(p+1)$. These are precisely the finite-dimensional
+limits of $\chi_d(p)$ under uniform sampling from $\mathcal D(D)$.
+Indeed squarefree counting by $\mu^2(n)=\sum_{b^2\mid n}\mu(b)$ gives
+equal density in each admissible class modulo a fixed product of prime
+squares and the fixed bad modulus. At $p$ there are $p-1$ nonzero
+multiples of $p$ and $p(p-1)$ units modulo $p^2$, the latter evenly
+split by the Legendre symbol. This argument also gives
+$|\mathcal D(D)|\asymp D$. Replace $\chi_d$ by $\xi$ in $W_d$ to define
+$W(X)$. Put
+\[
+ C^{(r)}(Y)=\sum_{(m,r)=1} c(m)V(Y/m^2),\qquad
+ T_r(X)=a(r) C^{(r)}(X/r^2),\qquad
+ h(r)=c(r)\prod_{p\mid r}\frac{p}{p+1}.
+\]
+Expanding the local weights gives
+$W(X)=\sum_r T_r(X)\prod_{p\mid r}\xi_p$. Absolute convergence is
+uniform in all choices of the prime signs at fixed $X$ because of
+the Gaussian decay in the square cofactor. Consequently
+\[
+ \E W(X)=C^{(1)}(X),\qquad
+ \lim_{D\to\infty}\frac{\sum_{d\in\mathcal D(D)}|W_d(X)|^2}{|\mathcal D(D)|}
+ =\E |W(X)|^2=\sum_r h(r)|C^{(r)}(X/r^2)|^2 .
+\]
+\subsection*{The leading constant of the second moment}
+Write $h(p)=a_p^2p/(p+1)$, $c(p)=a_p^2$ and extend both
+multiplicatively on squarefree integers, with zero coefficients
+otherwise. All indices are prime to $138$. The exact limiting second
+moment in the discriminant variable has a second asymptotic as $X\to\infty$:
+\[
+ \sum_r h(r)\big|C^{(r)}(X/r^2)\big|^2\ \sim\ C_0\sqrt X,
+ \qquad 0<C_0<\infty.                                                \tag{*}
+\]
+In particular the root mean square is asymptotic to $\sqrt{C_0} X^{1/4}$.
+The constant can be written as a single integral. Define
+\[
+ D(s)=\mathcal V(s)\prod_p(1+c(p)p^{-2s}),\quad
+ \kappa=\mathop{\rm Res}_{w=1}\sum_r h(r)r^{-w},\quad
+ \nu_p=\frac{h(p)}{p+h(p)} .
+\]
+The formula for $D$ initially holds on $\Re s>1$; use the continuation
+below in the integral. With $s=1/4+iu$ one has
+\[
+ C_0=\frac{\kappa}{4\pi}\int_{\mathbb R}|\Gamma(s)D(s)|^2
+       \prod_p\left(1-\nu_p+\frac{\nu_p}{|1+c(p)p^{-2s}|^2}\right)\,du .
+                                                                    \tag{**}
+\]
+
+\paragraph{Uniform control of the cofactor sum.}
+Let $Z=\zeta_F$, $A=Z/\zeta$ and $\epsilon=(-23/\cdot)$.
+At the identity, transposition and three-cycle of $S_3$, $c$ has values
+$4,0,1$; its character is $1+\epsilon+a$. Divide the Euler product
+$\mathcal C(w)=\prod_p(1+c(p)p^{-w})$ by
+$Z^S(w)L^S(w,\epsilon)$. The coefficient of $p^{-2w}$ in the local
+logarithm of the quotient is $-(c(g)^2+c(g^2))/2$ for Frobenius $g$.
+Its three values $-10,-2,-1$ are those of $-3-\epsilon-3a$. Consequently
+\[
+ \mathcal C(w)=
+ \frac{Z^S(w)L^S(w,\epsilon)H_3(w)}
+      {\zeta^S(2w)^3 L^S(2w,\epsilon)A^S(2w)^3},
+ \qquad H_{3,p}(w)=1+O(p^{-3\Re w}).
+\]
+In $D(s)=\mathcal V(s)\mathcal C(2s)$ the factor $Z^S(2s)$ cancels the
+denominator of $\mathcal V$. Explicitly, the norm-count factorization gives
+$Z^S(2s)\mathcal V(s)=A^S(s)A^S(3s)H_4(s)$, where
+$H_4(s)=H_5(s)/(L^S(4s,\epsilon)A^S(4s))$ and $H_5$ is absolutely
+convergent on $\Re s>1/5$. Thus every remaining reciprocal
+$L$-function in $D$ has argument $4s$, and these reciprocals are regular
+at $4s=1$ (the reciprocal of zeta vanishes there).
+
+Put $P(r)=\prod_{p\mid r}(1-c(p)p^{-2/5})^{-1}$. The factors are
+positive: $c(p)=4$ first occurs at $p=59$, and $c(p)=1$ first occurs
+at $13$. The Mellin integral for $C^{(r)}(Y)$ has integrand
+$\Gamma(s)D(s)Y^s\prod_{p\mid r}(1+c(p)p^{-2s})^{-1}$.
+Uniformly for $Y\ge 3$ and some $b>0$, it gives
+\[
+ |C^{(r)}(Y)|\ll P(r)Y^{1/4}
+       \exp\bigl(-b\log Y/\log\log(3Y)\bigr).                      \tag{U}
+\]
+For sufficiently large $Y$ truncate the line $\Re s=2$ at
+$T=4\log Y$ and shift to $1/4-b_0/\log(3+T)$ for a sufficiently small
+fixed $b_0$. The fixed-field zero-free regions and polynomial reciprocal
+bounds for $\zeta$, $L(\cdot,\epsilon)$ and $A$ apply at $4s$; the latter
+two follow also by the corresponding Dedekind zeta quotients.
+The absolutely convergent factors are bounded there. The finite
+product costs at most $P(r)$ on the rectangle since $2\Re s\ge2/5$;
+Stirling's bound suppresses the horizontal and discarded integrals.
+The defining series gives $|C^{(r)}(Y)|\ll\exp(-b/Y)$ uniformly for
+$Y\le1$, since $c(m)\le d_4(m)$ and
+$|V(Y/m^2)|\ll\exp(-m^2/Y)$ there. Adjusting constants covers compact
+$Y$-intervals.
+
+\paragraph{Taking the average over $r$.}
+For any fixed integer $q$,
+\[
+ \sum_{r\le R,(r,q)=1}h(r)\sim
+ \kappa R\prod_{p\mid q}(1+h(p)/p)^{-1},
+ \qquad \sum_{r\le R}h(r)P(r)^2\ll R\quad(R\ge1).
+                                                                    \tag{D}
+\]
+Indeed both unrestricted Dirichlet series factor as
+$Z^S(w)L^S(w,\epsilon)$ times an Euler product absolutely convergent
+in a neighborhood of $\Re w=1$: their local coefficients at $p$ equal
+$c(p)+O(p^{-2/5})$. The real Euler corrections at one are positive.
+All the coefficients are nonnegative, so Wiener--Ikehara applies.
+Deleting the factors over $q$ gives the displayed local correction.
+
+Put $t=r/\sqrt X$. Uniformly after division by $\sqrt X$ the terms
+with $t$ outside $[\delta,M]$ have a contribution tending to zero as
+$\delta\downarrow0$, $M\to\infty$. Indeed on $2^{-j-1}<t\le2^{-j}$
+the second bound in (D) and (U) bound the normalized sum by
+$O(\exp(-b'j/\log(3+j)))$ for large $j$. On $2^j\le t<2^{j+1}$
+the bound is $O(2^j\exp(-b'4^j))$.
+
+Let $\mathcal R$ be a random prime set, each $p$ included independently
+with probability $\nu_p$. Define
+$C_{\mathcal R}(Y)=\sum_{m:\,p\mid m\Rightarrow p\notin\mathcal R}
+ c(m)V(Y/m^2)$. On a fixed compact $t$-interval the tail in $m$ is
+uniformly exponentially small in $m^2$. After truncating, expanding the
+square involves just $1_{(r,mn)=1}$ and continuous functions of $t$.
+Partial summation in (D) gives the limit of the normalized sum there as
+\[
+ \kappa\int_\delta^M\mathbb E\,|C_{\mathcal R}(t^{-2})|^2\,dt ,
+\]
+since the probability that $\mathcal R$ avoids the primes of $mn$ is
+$\prod_{p\mid mn}(1-\nu_p)$. The two tail bounds give (*) with this
+integral extended to $(0,\infty)$.
+
+\paragraph{Mellin evaluation.}
+Almost surely $P(\mathcal R)=\prod_{p\in\mathcal R}
+ (1-c(p)p^{-2/5})^{-1}$ is finite and has finite second moment:
+$\sum_p\nu_pc(p)p^{-2/5}<\infty$. The uniform bounds (U) and their
+small-$Y$ analogues pass from finite subsets to $\mathcal R$ by
+dominated convergence of the defining series. The Mellin transform at
+$s=1/4+iu$ is consequently absolutely convergent and equals
+\[
+ \Gamma(s)D(s)\prod_{p\in\mathcal R}(1+c(p)p^{-2s})^{-1}.
+\]
+The identity first holds on $\Re s>1$, then throughout $\Re s>1/4$
+by analytic continuation, and at the boundary by dominated convergence.
+The random product converges there by the same almost-sure summability.
+With $Y=t^{-2}$, Mellin Plancherel gives $1/(4\pi)$ times the integral
+of its squared modulus. Tonelli and independence yield (**); passage
+from finite products is dominated by $P(\mathcal R)^2$. Every real
+local expectation in (**) is positive, and their product converges
+to a positive value (the deviations from one are $O(p^{-3/2})$).
+The meromorphic continuation of $D$ is regular at the integration line
+and is not identically zero by its initial Euler product. Its zeros
+there are isolated, so $C_0>0$.
+
+\section*{A joint limit and excursions of both signs}
+For squarefree good $r,u$, averaging $\chi_d(ru)$ over $\mathcal D(D)$
+differs from the product-distribution expectation by
+$O((ru/D)^{1/2})$. To see this write $|d|=b^2l$ in the squarefree sieve.
+The fixed congruences modulo $4\cdot 3\cdot23$ yield a bounded number of
+progressions for $l$ when $b$ is coprime to this modulus.
+For a nonsquare $ru$ the Jacobi character has zero mean on each
+complete period of $ru$ in such a progression. The error is therefore
+$O(\sum_{b\le\sqrt{2D}}\min(D/b^2,ru))=O(\sqrt{Dru})$; terms
+with $(b,ru)>1$ vanish. For square $ru$ the same periodic error holds
+after subtraction of the mean in each progression. Extending the
+absolutely convergent main sum in $b$ to infinity costs $O(\sqrt D)$
+and gives the local densities above. This also gives the same
+relative normalization error using $ru=1$.
+
+Set $R=\sqrt X$. The bounds for $C^{(r)}$ and (D) in the preceding
+section give $\sum_r |T_r(X)|\sqrt r\ll R^{3/2}$.
+For clarity, the positive weights $|a(r)|P(r)$ have summatory function
+$O(R)$: they are bounded by $c(r)P(r)$, whose Dirichlet series has the
+same simple pole and convergent correction as the series in (D).
+On $r\le R$ the pointwise factor $\sqrt r(X/r^2)^{1/4}$ is $\sqrt R$;
+on $r>R$ sum the exponentially decreasing dyadic tails.
+The total family-to-limit error in the second moment is thus
+$O(X^{3/2}/\sqrt D)$. This proves the joint assertion in \eqref{asym}.
+
+Finally both signs occur for many auxiliary discriminants at each
+large $X$. For some absolute $b>0$ and each $\tau=\pm1$,
+\[
+ \liminf_{D\to\infty}
+ \frac{\#\{d\in\mathcal D(D):\ \tau W_d(X)>
+       bX^{1/4}/\sqrt{\log X}\}}{|\mathcal D(D)|}
+       \gg\frac1{\log X}.
+\]
+In the limiting model condition on every variable outside
+$\mathcal I=\{p:R\le p\le 2R\}$. Cofactors containing at least two
+distinct interval primes contribute $O(e^{-b_1 X})$ uniformly, by
+$n\ge R^2$, the Gaussian in $n^2/X$, and $\prod_{p\mid n}(c(p)+|a_p|)
+\le d_6(n)$. The rest is a real constant plus the symmetric linear form
+$\sum_{p\in\mathcal I}a_p B_p\xi_p$ with
+\[
+ B_p=\sum_{(m,\prod_{q\in\mathcal I}q)=1}\prod_{q\mid m}(c(q)+a_q\xi_q)
+                  V(X/(pm)^2)\gg 1.
+\]
+Indeed for $0<Y\le1$, $V(Y)\ge e^{-1/Y}/2$: all nonconstant terms
+have index at least five, and $\sum_{n\ge5}n e^{-(n-1)}<1/2$.
+All $m$-weights are nonnegative and $1/4\le X/p^2\le1$.
+The conditional variance of the linear form is
+$\gg R/\log R$ by the completely split primes in this interval.
+Its fourth moment is at most a constant times the square of its variance,
+by direct expansion using independence and $\E\xi_p^2=p/(p+1)\ge1/2$.
+H\"older bounds its mean absolute value below by a constant times its
+standard deviation; symmetry preserves this lower bound after adding
+any real constant. Hence $\E|W(X)|\gg X^{1/4}/\sqrt{\log X}$.
+Its mean $C^{(1)}(X)$ is smaller by (U) of the preceding section.
+Each signed positive part has the same lower bound in order of
+magnitude. Splitting at a sufficiently small multiple of that scale
+and applying Cauchy--Schwarz with \eqref{asym} gives the probability
+bound. The discriminant averages converge weakly to the product model
+by uniform truncation at fixed $X$. The strict inequality defining
+the event gives the stated lower limit.
+\paragraph{Both signs with a polynomial discriminant cutoff.}
+Uniformly for $D\ge X^4$ and large $X$, a proportion
+$\gg1/(\log X)^2$ of $\mathcal D(D)$ satisfies
+$\tau W_d(X)>b'X^{1/4}/\log X$, separately for each sign.
+Write $L_d=\sum_{p\in\mathcal I}a_p\chi_d(p)$ and $J=R/\log R$.
+With $\E_D$ denoting the finite average,
+\[
+ \E_D(W_d L_d)\gg J,\qquad \E_D L_d^4\ll J^2 .
+\]
+In the product model the first quantity is
+$\sum_{p\in\mathcal I} a_p^2 C^{(p)}(X/p^2)p/(p+1)\gg J$, by the
+same positivity at small arguments. The fourth moment bound follows by
+independence. The periodic-error argument above applies to any product
+of good primes $v$, costing $O(\sqrt{v/D})$ per monomial, with
+repetitions allowed. It gives a total error
+$O(R^{3/2}\sum_{p\in\mathcal I}\sqrt p/\sqrt D)$ in the first
+quantity and $O((\sum_{p\in\mathcal I}\sqrt p)^4/\sqrt D)$ in the
+second. These suffice since $|\mathcal I|\ll J$, $\sqrt D\ge R^4$.
+Furthermore $\E_D W_d^2\ll R$ and
+$\E_D W_d=C^{(1)}(X)+O(R^{3/2}/\sqrt D)=o(\sqrt R/\log R)$.
+On $|L_d|>H\sqrt R$ the covariance contribution in absolute value
+is at most $(\E_D W_d^2\,\E_D L_d^4/(H^2R))^{1/2}\ll J/H$.
+Take $H$ a sufficiently large constant. On the complement the first
+display then gives $\E_D |W_d|\gg J/\sqrt R$. The small mean and
+Cauchy--Schwarz now prove the claimed finite-discriminant proportions.
+
+\paragraph{Interval calculations.}
+The verifier uses the eta series to evaluate $V$ and checks the moment
+decomposition independently by exhausting the $3^5$ sign and ramification
+choices at five primes in a finite model. At $X=100,1000,10000$ the
+root mean squares of $W(X)$, rounded to eight decimal places, are
+$2.27379413$, $1.09626785$, and $3.04697210$ respectively.
+For each sign configuration a term of total index $j=k n^2$
+has a unique squarefree $k$ and weight of absolute value at most $j$.
+The discarded tail in the mean and root mean square after $64X$
+is thus at most $\sum_{j>64X}j e^{-j/X}$.
+\end{document}
