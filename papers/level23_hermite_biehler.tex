@@ -1,0 +1,334 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Finite Pick matrices and the level-23 theta kernel}\\[5pt]Long Mathematics
+\end{center}
+For a negative fundamental discriminant $-d$ of class number three,
+let $A_d$ denote the Hecke function of either nonprincipal ideal class character.
+Write $C=\sqrt d/(2\pi)$ and
+\[
+ H(z)=C^{1/2+iz}\Gamma(1/2+iz)A_d(1/2+iz),\qquad
+ m(z)=-H'(z)/H(z),\qquad E(z)=H(z)+iH'(z).
+\]
+The functional equation makes $H$ even and real entire of order one. The
+class-theta comparison gives $H(0)>0$ \cite{parity}. The classical
+critical strip puts all zeros $a+ib$ of $H$ in $|b|<1/2$.
+Write $T=4096$ at $d=23$, or take $T=2048$ throughout the sixteen fields.
+All zeros with $|a|\le T$ are real and simple by the interval certificates
+\cite{brackets}. Put $E^\#(z)=\overline{E(\bar z)}$ and
+$\HH=\{z:\Im z>0\}$.
+
+\begin{theorem}\label{th:pick}
+For any $n\le128$ distinct points $z_j\in\HH$ with $|z_j|\le1$ at
+$d=23$, the Hermitian matrix with entries
+\[
+ K_m(z_j,z_k)=\frac{m(z_j)-\overline{m(z_k)}}{z_j-\bar z_k}
+\]
+is positive definite. This holds for $n\le112$ in every field in the family.
+The same conclusions hold for the de Branges kernel of $E$, obtained by
+multiplying each entry by $H(z_j)\overline{H(z_k)}/\pi$.
+\end{theorem}
+
+\begin{theorem}\label{th:vertical}
+Put $D(x)=(T-|x|)_+$ and $B_x(u)=|H(x+i\sqrt u)|^2$ for real $u\ge0$.
+At every $x\in\R$ and $u\ge0$ such that $u+D(x)^2\ge1/4$, one has
+$B_x^{(k)}(u)\ge0$ for every integer $k\ge0$. In particular all the
+generalized Laguerre inequalities hold at every $|x|\le T-1/2$.
+For $y>0$ and $u=y^2$ in the same region,
+$|E(x+iy)|>|E^\#(x+iy)|$. For any $h>0$ one has in addition
+\[
+ |H(x+i(y+h))|>|H(x+i(y-h))|
+ \qquad\text{if }y^2+h^2+D(x)^2\ge1/4.
+\]
+\end{theorem}
+Write $m(z)=\sum_{k\ge0}t_kz^k$ near the origin. The real Hankel matrices
+\[
+       (t_{i+j+2l+1})_{0\le i,j<n},\qquad l=0,1,2,\ldots,
+\]
+are also positive definite through the ranks in Theorem~\ref{th:pick}, uniformly
+in $l$. For $l\ge200{,}000$ the ranks extend to $8284$ at $d=23$ and
+$3690$ in every field. RH for $A_d$ is equivalent to positive semidefiniteness
+of the unshifted Hankel matrices ($l=0$) at every rank. The limiting
+number of their negative eigenvalues counts the distinct left-of-line zeros.
+
+The finite Pick theorem controls a quadratic form at arbitrary sets of
+points simultaneously. Positivity at every matrix size on even one
+interior accumulation sequence would imply RH, as shown below.
+The generalized Laguerre inequalities differ from the real-rooted
+Jensen polynomials of degree at most $16{,}777{,}216$ at all derivative
+shifts established in \cite{marked}.
+
+\paragraph{The Hermite--Biehler inequality in a region.}
+The function $B_x$ is entire in $u$, by the even analytic product
+$H(x+iv)H(x-iv)$ with $u=v^2$. Apply the genus-one product of $H$,
+grouping nonreal zeros in conjugate pairs. The factors of degree at most
+one in the exponential cancel in the product at $x+iv,x-iv$ upon
+normalization at $x$; they contribute only real positive constants.
+A real zero $a$ contributes a factor proportional to $(x-a)^2+u$.
+A pair $a\pm ib$, $b>0$, contributes the positive multiple of
+\[
+ p(u)=[(x-a)^2+b^2]^2+2[(x-a)^2-b^2]u+u^2.
+\]
+Here $p(u)$ is the squared modulus of the pair factor, so $p(u)\ge0$
+for real $u\ge0$. If $u+D(x)^2\ge1/4$ then $u+(x-a)^2>b^2$ for
+every nonreal pair. Thus $p(u)>0$, $p'(u)>0$ and $p''(u)>0$ there.
+When $x$ is a real zero of multiplicity $j$, extract the factor $u^j$
+before normalizing the other factors. Every finite product has
+nonnegative derivatives in the stated region. Normal convergence on
+compact subsets gives the same inequalities at every order for $B_x$.
+At $u=0$ these are the inequalities for the generalized Laguerre forms
+\cite{csordas}
+\[
+ [u^k]B_x(u)=\frac{1}{(2k)!}\sum_{l=0}^{2k}(-1)^{k+l}\binom{2k}{l}
+       H^{(l)}(x)H^{(2k-l)}(x).
+\]
+
+For $u>0$ in the region, logarithmic differentiation also gives
+\[
+ \frac{B_x'(u)}{B_x(u)}\ \ge\sum_{|a|\le T}\frac1{(x-a)^2+u}>0.
+ \tag{1}
+\]
+The sum is over the certified real zeros with both signs. For
+$|x|\le T$ it exceeds $1/((41/8)^2+u)$, and for $6\le|x|\le T$ it
+exceeds $1/((7/5)^2+u)$. The first positive zero lies below $41/8$
+in every field, and half the distance between adjacent positive zeros,
+as well as the distance from the last zero to $T$, is below $7/5$.
+The verifier \cite{check} computes these bounds from rational bracket
+endpoints. Since $\Im m(x+iy)=y B_x'(y^2)/B_x(y^2)$, (1) gives the
+strict inequality for $E$. For the finite shift, the difference of
+pair factors is
+\[
+ p((y+h)^2)-p((y-h)^2)=8yh\big(y^2+h^2+(x-a)^2-b^2\big).
+\]
+Every real-zero factor grows strictly as well. Passage to the product
+retains strictness by keeping one real root separate; if the factor at
+the smaller argument vanishes, the larger argument is zero-free by the
+region condition. This proves Theorem~\ref{th:vertical}.
+
+\paragraph{The multipoint quadratic form.}
+Fix $n$ distinct upper half-plane nodes in the unit disk and complex
+coefficients $c_j$, and set $R(\lambda)=\sum_j c_j/(\lambda-z_j)$.
+The genus-one product gives the quadratic form of $K_m$ as
+\[
+ \sum_{\rho} R(\rho)\overline{R(\bar\rho)},                     \tag{2}
+\]
+up to the immaterial convention of conjugating all coefficient entries.
+Indeed the difference quotient for each simple partial fraction of
+$m$ contributes $1/[(\rho-z)(\rho-\bar w)]$ after conjugates are
+paired. The constant in the symmetric logarithmic derivative is real.
+The sum converges absolutely after taking the difference quotient,
+since $\sum_\rho |\rho|^{-2}<\infty$. Each real zero contributes
+$|R(\rho)|^2$ with multiplicity. A nonreal conjugate pair contributes
+at least $-|R(a+ib)-R(a-ib)|^2$, by the squared norm identity.
+
+Choose $n$ distinct certified real zeros in a symmetric set $S$.
+Put $L=\max_{r\in S}|r|<T$. The rational interpolation formula is
+\[
+ R(\lambda)=\sum_{r\in S}R(r)\,
+  \frac{\prod_j(r-z_j)}{\prod_{s\in S\setminus\{r\}}(r-s)}\,
+  A_r(\lambda),\qquad
+ A_r(\lambda)=\frac{\prod_{s\in S\setminus\{r\}}(\lambda-s)}
+                   {\prod_j(\lambda-z_j)}.
+\]
+This follows by interpolating the polynomial $R(\lambda)\prod_j(\lambda-z_j)$
+of degree at most $n-1$. Define
+\begin{align*}
+ C_r&=(1+|r|)^n\big/\prod_{s\in S\setminus\{r\}}|r-s|,\\
+ G&=\frac{\prod_{0<s\in S}(1+s^2/T^2)}{(1-L/T)(1-1/T)^n},\qquad
+ J=1+\sum_{0<s\in S}\frac{2s^2}{T^2-s^2}+\frac L{T-L}+\frac n{T-1}.
+\end{align*}
+For $|\lambda|\ge T$ pair both signs in the numerator after inserting
+$\lambda-r$. This gives $|A_r(\lambda)|\le G/|\lambda|$.
+In $\lambda A_r'/A_r$, pairing the shifts $s,-s$ gives the remainders
+$2s^2/(\lambda^2-s^2)$. The removed shift costs $|r|/(T-|r|)$,
+the $n$ denominator shifts cost at most $n/(T-1)$, and the constant
+after subtraction is $-1$. Thus $|A_r'(\lambda)|\le GJ/|\lambda|^2$.
+Integrate on the segment $[a-ib,a+ib]$ with $|a|>T$, $2b<1$.
+Cauchy--Schwarz gives the total possible loss in (2) bounded by
+\[
+ \left(\sum_{r\in S}|R(r)|^2\right)(GJ)^2\sum_{r\in S}C_r^2
+            \sum_{a\pm ib,\ b>0}\frac1{a^4}.                  \tag{3}
+\]
+
+For the last sum use the real Hadamard identity for
+$\Xi_d(s)=C^s\Gamma(s)A_d(s)$ at $s=T+1/2$.
+The term from $\rho=\beta+i\gamma$ is
+$(s-\beta)/((s-\beta)^2+\gamma^2)$. For $|\gamma|>T$ this is at least
+$(T-1/2)/[(1+(1+1/(2T))^2)\gamma^2]$. Consequently
+\[
+ \sum_{|\gamma|>T}\frac1{\gamma^2}\le
+ M_T:=\frac{1+(1+1/(2T))^2}{T-1/2}\big[\log(C(T+1/2))+1\big].
+\]
+Indeed $\psi(s)\le\log s$ by Jensen's inequality for the gamma density,
+and $|A_d'/A_d(s)|\le2\sum_{k\ge2}(\log k)k^{-s}<1$ for $s\ge5$.
+Each pair in (3) uses two such ordinates of the completed Hecke
+function, so the last sum is at most $M_T/(2T^2)$.
+
+For $n=128$ at $d=23$ choose both signs of the positive brackets with
+zero-based indices $0$ through $40$, followed by
+\[
+ 43,45,47,49,52,54,55,59,66,69,86,101,107,117,162,187,345,368,484,582,784,1169,1619.
+\]
+For $n=112$ at common height $2048$ use indices $0$ through $34$, followed by
+\[
+ 36,38,40,42,44,47,51,53,60,61,82,103,107,138,221,235,331,403,559,896,1619.
+\]
+Arb enclosures using the rational brackets give
+$(GJ)^2\sum C_r^2 M_T/(2T^2)<0.062$ and $<0.45$, respectively
+\cite{check}. Hence (2) strictly exceeds zero whenever the vector is
+nonzero: if every $R(r)$ vanished, its numerator would vanish at $n$
+distinct points and hence identically. Distinct poles would then force
+all $c_j=0$. Smaller matrices are principal submatrices, and
+$H(z)\ne0$ on the test disk. Expanding the de Branges kernel
+$(E(z)\overline{E(w)}-E^\#(z)\overline{E^\#(w)})/(2\pi i(\bar w-z))$
+gives the asserted congruence and proves Theorem~\ref{th:pick}.
+
+\paragraph{Central derivatives at every shift.}
+For a nonnegative integer $l$ take $R_0(\lambda)=\sum_{j=0}^{n-1}c_j\lambda^{-j-1}$.
+In (2) use $\lambda^{-l}R_0(\lambda)$, which gives exactly the quadratic
+form of the stated Hankel matrix, by the reciprocal power sums for $t_k$
+with $k\ge1$. The interpolation of $R_0$ uses the $n$ coinciding
+shifts $z_j=0$, valid because $\lambda^nR_0(\lambda)$ is still a polynomial
+of degree at most $n-1$. Extract $r^l$ from each interpolation datum
+so the norm on the selected real zeros is now $\sum_{r\in S}|r^{-l}R_0(r)|^2$.
+Differentiating $\lambda^{-l}A_r(\lambda)$ shows that the factor $GJ$
+in (3) is replaced by $G(J+l)(L/T)^l$. In the two selected sets $L<T/2$
+and $J\ge1$, so this replacement never increases the loss.
+
+For the larger ranks, take a symmetric set of $n$ certified real roots
+in $[-T/2,T/2]$ whose brackets have mutual distance at least $1/128$.
+Such sets exist for $n=8284$ at level 23 and $n=3690$ at common height
+2048: retain successive positive brackets with a gap of at least one
+grid unit from the last retained bracket and then include their negatives
+\cite{check}. Now $C_r\le[128(1+2048)]^n<2^{19n}$,
+$G\le2(5/4)^{n/2}(1-1/T)^{-n}<2^{n+1}$, $J\le n+2$,
+and $M_T/(2T^2)<1$. The square root of the loss factor in (3) is at most
+\[
+         2^{20n+1-l}(n+2+l)\sqrt n.
+\]
+At $l=200{,}000$ this is less than one for both ranks and it decreases
+thereafter. This proves strict positive definiteness at the stated shifts.
+
+\paragraph{The missing ranks.}
+RH for $A_d$ gives positivity of every matrix in (2) by summing real
+squares. Conversely, choose the distinct points $z_j=i/2+1/(j+2)$,
+$j\ge1$. If all their finite Pick matrices are positive semidefinite,
+the Pick interpolation theorem \cite{pick} gives a holomorphic
+upper-half-plane self-map matching the first $n$ values of $m$, for
+each $n$. After a Cayley transform, a normal-family subsequence converges
+to a disk-valued map; its value at $z_1$ is interior by (1). Transform
+back and use the identity theorem at the interior limit point $i/2$.
+The resulting holomorphic function agrees with meromorphic $m$ on
+$\HH$, so $H$ has no zeros there. Conjugation proves RH. A second
+equivalent condition is $B'_x(u)\ge0$ for all real $x$ and $u>0$:
+a nonreal zero gives $B_a(b^2)=0$, which would force $B_a$ to vanish on
+$[0,b^2]$ and hence identically. The signed geometric Weil inequality at arbitrary supports requires the same global zero assertion.
+
+\begin{theorem}[Negative index at one real center]\label{th:index}
+Write $\nu_-(M)$ for the number of strictly negative eigenvalues of a
+Hermitian matrix $M$, counted with multiplicity. For every fixed integer
+$l\ge0$,
+\[
+ \lim_{n\to\infty}\nu_-\big((t_{i+j+2l+1})_{0\le i,j<n}\big)
+       =\#\{p:H(p)=0,\ \Im p>0\},                              \tag{4}
+\]
+where the right side counts distinct zeros and may be infinite. In the
+$s$-plane it counts distinct left-of-line zeros of $A_d$ at both signs
+of the ordinate. The negative indices are nondecreasing in $n$. If the count is
+finite, some finite rank already attains it.
+\end{theorem}
+
+\begin{proof}
+For every $k\ge1$, the differentiated genus-one product at the origin
+gives $t_k=\sum_\rho\rho^{-k-1}$ with multiplicities. Fix $l$. Central
+Hankel directions are exactly the rational functions
+$R(\lambda)=\lambda^{-l-1}P(1/\lambda)$, $\deg P<n$, allowing complex
+coefficients. They have no poles on the zero set since $H(0)>0$ and
+satisfy $R(\lambda)=O(1/|\lambda|)$ at infinity. Their sesquilinear
+form is (2), absolutely convergent by $\sum_\rho |\rho|^{-2}<\infty$.
+Real zeros contribute nonnegative squares. Each distinct pair
+$p,\bar p$ with $\Im p>0$ and multiplicity $m_p$ contributes
+\[
+ \frac{m_p}{2}\left(|R(p)+R(\bar p)|^2-|R(p)-R(\bar p)|^2\right).
+\]
+With finitely many pairs, the map $R\mapsto (R(p)-R(\bar p))_p$ is
+injective on any strictly negative subspace, proving the upper bound.
+The matrices at successive ranks are nested principal blocks.
+
+For the lower bound fix any $k$ distinct upper zeros $p_1,\ldots,p_k$.
+Choose a radius $b>a:=\max_j|p_j|$ whose circle contains no zero.
+Let $Z$ be the finite set of distinct zeros in $|\lambda|<b$. For
+$j\le k$ and $L\ge l$, interpolate a polynomial $P_{j,L}(w)$ of degree
+less than $|Z|$ at the distinct nodes $w=1/\rho$ for $\rho\in Z$.
+Prescribe zero except at $p_j$ and $\bar p_j$, where the values are
+$i p_j^{L+1}$ and $-i\bar p_j^{L+1}$, respectively. Conjugation makes
+the coefficients real. Put $R_{j,L}(\lambda)=\lambda^{-L-1}P_{j,L}(1/\lambda)$.
+These functions belong to the indicated shift-$l$ space as soon as
+$n\ge L-l+|Z|$. Their evaluations at the selected pair are $i,-i$,
+and at all other low zeros they vanish. Hence their low Gram matrix is
+$\operatorname{diag}(-2m_{p_1},\ldots,-2m_{p_k})$.
+
+The Lagrange polynomials of the fixed nodes are bounded on
+$|w|\le1/b$. Thus $|P_{j,L}(w)|\le C_Z a^{L+1}$ on this disk and
+\[
+ |R_{j,L}(\lambda)|\le C_Z a(a/b)^L/|\lambda|
+ \qquad(|\lambda|\ge b).
+\]
+Every entry of the remaining Gram matrix has absolute value at most
+$C_Z^2a^2(a/b)^{2L}\sum_{|\rho|\ge b}|\rho|^{-2}$. Its operator norm
+tends to zero since $k$ is fixed. For all sufficiently large $L$ the
+full Gram matrix is strictly negative definite. The coefficient vectors
+are linearly independent by their prescribed evaluations; if desired,
+they can be perturbed to rational coefficient vectors while preserving
+strict negativity by continuity in this fixed finite dimension.
+This gives $k$ negative eigenvalues or more for some rank. Taking every
+finite selection proves (4). In particular rank positivity at the
+single unshifted center is equivalent to RH.
+\end{proof}
+
+\paragraph{An obstruction for the actual theta kernel.}
+At $d=23$ the Fourier kernel of $H$ is
+\[
+ h(v)=e^{v/2}\eta(ie^v/\sqrt{23})\eta(i\sqrt{23}e^v),\qquad h(-v)=h(v).
+\]
+Its strict log-concavity \cite{eta} implies nonnegativity of all
+order-two minors of the translation kernel $h(x-y)$. At order five
+put $D_{jk}=h((j-k)/8)$ for $0\le j,k\le4$. Interval evaluation gives
+\[
+ -8.152\cdot10^{-18}<\det D<-8.151\cdot10^{-18}.
+\]
+The leading minors of orders one to four of this matrix are strictly
+positive. In particular the translation kernel fails total positivity
+of order five. The vector $v=(7,-27,40,-27,7)$ gives a separate
+negative quadratic form
+\[
+ -1.3864\cdot10^{-6}<v^t Dv=3156h(0)-5076h(1/8)+2578h(1/4)
+                    -756h(3/8)+98h(1/2)<-1.3863\cdot10^{-6}.
+\]
+For verification take $t=j/8$, $q=\exp(-2\pi e^t/\sqrt{23})$ and
+truncate $h(t)=e^{t/2}q\prod_{l\ge1}(1-q^l)(1-q^{23l})$ at $l=32$.
+The discarded absolute error is at most
+$e^{t/2}q[q^{33}/(1-q)+q^{759}/(1-q^{23})]$ by the product inequality
+$1-\prod(1-a_k)\le\sum a_k$. This verifies the result directly on the
+given theta kernel. It precludes taking its raw translates as the Gram
+kernel in a positive representation of the Weil form. The multipoint
+kernel in Theorem~\ref{th:pick} instead uses the logarithmic derivative
+of its Fourier transform.
+
+\begin{thebibliography}{9}\small
+\bibitem{brackets} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{level-23 brackets} and \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/class_three_zeros.json}{class-number-three brackets}.
+\bibitem{parity} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_primitive_parity.tex}{A one-sided parity test on primitive quadratic norms}, formula (8).
+\bibitem{marked} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_marked_transfer.tex}{Marked transfer}, final section.
+\bibitem{csordas} G. Csordas, \href{https://arxiv.org/abs/1309.0055}{Fourier transforms of positive definite kernels and the Riemann $\xi$-function}, Theorem 2.4.
+\bibitem{pick} G. Pick, \href{https://doi.org/10.1007/BF01456817}{\emph{\"Uber die Beschr\"ankungen analytischer Funktionen, welche durch vorgegebene Funktionswerte bewirkt werden}}, Math. Ann. 77 (1916), 7--23.
+\bibitem{eta} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/sections/eta_convolution.tex}{Symmetric eta products}, lemma on real-axis nonvanishing and strict log-concavity.
+\bibitem{check} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_hermite_biehler.py}{Interval checker for the theta determinant, Pick matrices and zero gaps}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.9in,vmargin=.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\begin{center}{\LARGE\bfseries A fixed positive average for six short cofactors}\\[5pt]
+Long Mathematics\end{center}
+Let $a_n=[q^n]\eta(z)\eta(23z)$, $q=e^{2\pi iz}$, and
+$A(s)=\sum a_n n^{-s}$. Its completion
+$\Xi(s)=(\sqrt{23}/(2\pi))^s\Gamma(s)A(s)$ is even about $1/2$ and
+positive on the real axis by its eta Mellin integral.
+Write $C=27/2$, $I=\{1,2,3,6,8,13\}$, and put
+\[
+ L(y)=\tfrac12{\bf1}_{[1,C]}(y)\sum_{m\in I}a_m(1-m/y)_+^2,\qquad
+ f(u)=e^{-u/2}\sum_p a_p\log p\,L(e^u/p).
+\]
+The six weights $a_m$ are $1,-1,-1,1,1,-1$, in that order.
+The end values of $L$ are zero. The one-sided estimate
+$f(u)\le O(1)$ on a tail is equivalent to RH for $A$ \cite{intervals}.
+
+Let $H=4096$, and run the product below over the $9188$ positive
+zero ordinates through $H$, which have been certified simple and on the line.
+The apparent poles are removable. Define, for $v=0.000706$,
+\begin{equation}
+ M(z)=e^{vz^2/2}\frac{\Xi(1/2+z)}{\Xi(1/2)}
+             \prod_{0<\gamma\le H}(1+z^2/\gamma^2)^{-1}.
+ \label{eq:kernel}
+\end{equation}
+\begin{theorem}
+$M(z)=\int_{\R}e^{zh}\,d\mu(h)$ for a symmetric probability measure
+$\mu$, with $M(r)\le e^{0.002116\,r^2/2}$ for all real $r$.
+For the same $\mu$ at every real center,
+\[
+ \limsup_{u\to\infty}\int f(u+h)\,d\mu(h)<-0.0176 .
+\]
+In particular, for each sufficiently large $X$, some
+$x\in[Xe^{-0.05\sqrt{\log X}},Xe^{0.05\sqrt{\log X}}]$ satisfies
+$f(\log x)<-0.0176$.
+\end{theorem}
+\begin{theorem}
+Write $r_+=\max(r,0)$. RH for $A$ is equivalent to the one-sided bound
+\[
+ \limsup_{u\to\infty}J(u)\le0.01,\qquad
+ J(u)=\int\left(f(u)-\tfrac12 f(u+h)-\tfrac12 f(u-h)\right)_+\,d\mu(h).
+\]
+Equivalently it suffices that $J(u)$ be bounded on a tail, with any
+constant. Under RH the limiting supremum is less than $0.00971$.
+The definition of $\mu$ uses the completion and the certified finite list.
+The estimate for $J$ without a zero hypothesis remains open.
+\end{theorem}
+
+\paragraph{A reciprocal-square bound without RH.}
+Write an arbitrary nontrivial zero as $1/2+\delta+i\gamma$, with multiplicities,
+$|\delta|\le1/2$. The paired Hadamard product has no remaining
+linear exponential, by evenness. For $b=32$, its logarithmic derivative gives
+\[
+ \frac{\Xi'(1/2+b)}{b\Xi(1/2+b)}
+ =\sum_{\rho}\frac{1-\delta/b}{(b-\delta)^2+\gamma^2}.
+\]
+After removing the known low zeros, denote the remaining value by $D$.
+Within a pair at the same ordinate and opposite displacements the numerators
+average to one, and both denominators are at most $(b+1/2)^2+\gamma^2$.
+A critical-line zero satisfies the corresponding bound on its own. Thus
+\[
+ Q:=\sum_{\gamma>H}\frac1{\gamma^2-\delta^2}
+ \ \le\ \frac D2
+  \left(1+\frac{(b+1/2)^2+1/4}{H^2-1/4}\right)<0.000704872<v .
+\]
+The factor $1/2$ converts signed to positive ordinates. To bound $D$ above,
+use $\log(\sqrt{23}/(2\pi))+\psi(1/2+b)$ for the archimedean part,
+$2\sum_{n\ge2}(\log n)n^{-1/2-b}$ for the absolute Euler part,
+and subtract $2\sum_{0<\gamma\le H}(b^2+\gamma_{\rm upper}^2)^{-1}$
+after division of the first two terms by $b$. The verifier \cite{check}
+uses outward interval endpoints.
+
+\paragraph{Building the positive measure.}
+Above $H$ each positive ordinate with displacement $\delta$ contributes
+a factor $1+z^2/(\gamma-i\delta)^2$ to the quotient in \eqref{eq:kernel}.
+For one central pair use $a=\gamma$. Put $F_a(z)=\exp(z^2/(2a^2))$ and
+$E_a(z)=(1+z^2/a^2)F_a(z)$. The first is the transform of a centered
+Gaussian of variance $a^{-2}$. Multiplying its density by $a^2h^2$
+gives a probability density with transform $E_a$. This handles a central
+pair at Gaussian cost $a^{-2}$.
+
+For an off-line quartet let $a^2=\gamma^2-\delta^2$ and
+$\beta=(\gamma^2+\delta^2)^{-2}$. The two positive-ordinate factors combine
+to $1+2a^2\beta z^2+\beta z^4$. The identity
+\[
+  (1+2a^2\beta z^2+\beta z^4)F_a(z)^2
+       =(1-a^4\beta)F_a(z)^2+a^4\beta E_a(z)^2
+\]
+exhibits a convex combination of probability transforms. Its cost is
+$2a^{-2}$. With multiplicities the total Gaussian cost is $Q$.
+Add an independent centered Gaussian of variance $v-Q$.
+
+For real $r$, the modulus of each undressed factor is at most
+$\exp(r^2/(\gamma^2+\delta^2))$. Consequently every finite
+convolution, including the residual Gaussian, satisfies the common moment
+bound $\exp((v+2Q)r^2/2)$. The variances sum to at most $v+2Q$ by
+differentiating the factors at zero. Independent centered sums therefore
+converge in $L^2$, and the uniform exponential moments give convergence
+of their Laplace transforms on compact sets. The paired product identifies
+the limiting transform with \eqref{eq:kernel}. The computed upper bound
+for $v+2Q$ is $0.002115743$. In particular $\mu$ has standard deviation
+less than $0.046$ in the log coordinate. For $|t|\le H$ we also have
+\begin{equation}
+ 0\le M(it)\le e^{-vt^2/2}.
+ \label{eq:low}
+\end{equation}
+Indeed the central factors are nonnegative and each high factor
+has modulus at most one when $t^2\le2(\gamma^2-\delta^2)$.
+Quartets contribute products of conjugates.
+
+\paragraph{Averaging the arithmetic explicit formula.}
+The Mellin transform $W(s)=\int L(y)y^{-s-1}\,dy$ is entire and equals
+\[
+ \frac{1}{(s+1)(s+2)}
+   \left(\frac{\sum_{m\in I}a_m m^{-s}}s-\frac29 C^{-s}\right).
+\]
+For $u\to\infty$, without RH,
+\begin{equation}
+ f(u)=-\tfrac12 W(1/2)
+       -\sum_{\rho} W(\rho)e^{(\rho-1/2)u}+o(1).
+ \label{eq:prime}
+\end{equation}
+To obtain this, first insert all prime powers with coefficients
+$\Lambda_A(p^j)$ from $-A'/A$, and shift the Mellin contour from $2$ to
+$-1/2$. The decay $W(s)=O((1+|\Im s|)^{-2})$ on the strip, the
+usual good horizontal heights for $A'/A$ and the functional equation
+justify the shift as in \cite{intervals}. The trivial zero and the new line
+are $o(1)$ after normalization. Removing the squares subtracts
+$W(1/2)/2+o(1)$ by partial summation, since the fixed-field prime number
+theorem for $\Lambda_A(p^2)/\log p$ has mean one. Powers of degree at
+least three contribute $O((1+u)^2e^{-u/6})$. The zero coefficients are
+absolutely summable by the local zero count $O(\log(2+|t|))$.
+
+For $u<0$ the arithmetic sum vanishes and the residual in
+\eqref{eq:prime} is $O(e^{|u|/2})$. It is bounded on the positive axis.
+The exponential moments just proved show that averaging this residual
+over $u+h$ gives $o(1)$, by first restricting to $h\ge-u/2$ and then
+bounding the complementary tail. Absolute summability and exponential
+moments also justify integrating the zero sum termwise. The multiplier
+at every high zero is exactly zero. The remaining finite sum gives
+\[
+ \int f(u+h)\,d\mu(h)=-\tfrac12 W(1/2)
+   -2\Re\sum_{0<\gamma\le H}W(1/2+i\gamma)M(i\gamma)e^{i\gamma u}+o(1).
+\]
+The drift is greater than $0.04526771$ and the doubled sum of absolute
+amplitudes is less than $0.027636$ by \eqref{eq:low} and \cite{check}.
+Also $|f(u)|\ll e^{u/2}$ by Chebyshev's bound. For $V=0.002116$ and
+$B=0.05\sqrt u$, exponential tilting bounds the contribution of
+$|h|>B$ in this average by
+$O(\exp(u/2+V/8-(B-V/2)^2/(2V)))=o(1)$.
+The mass of the retained interval tends to one, giving the asserted
+point at each large scale.
+
+\paragraph{A logarithmic interval with explicit width.}
+A second positive measure gives a stronger location for a negative value.
+The full completion has probability density
+\[
+ \nu(t)=\frac{e^{t/2}}{\Xi(1/2)}
+       \eta(ie^t/\sqrt{23})\eta(i\sqrt{23}e^t).
+\]
+Termwise Mellin integration in the region of absolute convergence,
+followed by analytic continuation, gives $\int e^{zt}\nu(t)\,dt=\Xi(1/2+z)/\Xi(1/2)$.
+The functional equation for eta makes $\nu$ even. The infinite
+product for eta bounds it by
+$O(\exp(|t|/2-(2\pi/\sqrt{23})e^{|t|}))$.
+This time all zero terms in \eqref{eq:prime} disappear. For $B>0$, the
+part of the signed integral with $|t|>B$ is
+$O(\exp(u/2-(2\pi/\sqrt{23})e^B))$, using $|f(u+t)|\ll e^{(u+t)/2}$
+and integrating with $y=e^{|t|}$. Taking $e^B=0.4u$ therefore gives,
+for every sufficiently large $X$, some
+\[
+ \frac{X}{0.4\log X}\le x\le 0.4X\log X,\qquad f(\log x)<-0.04526 .
+\]
+
+\paragraph{A fixed ratio for finding a negative value.}
+There is also a $K>1$ such that every sufficiently late $[X,KX]$ contains
+an $x$ with $f(\log x)<-0.05774$. This conclusion supplies no explicit $K$.
+Under RH the Fourier series in \eqref{eq:prime} is the negative of the
+almost-periodic function whose supremum exceeds $0.0577440$ in
+\cite{intervals}. Its almost periods give the assertion.
+If RH fails, put $w=\sup_\rho(\Re\rho-1/2)>0$. For every $0<b<w$
+both $f(\log x)>x^b$ and $f(\log x)<-x^b$ occur in each
+$[X,K_bX]$ for some fixed $K_b>1$ and every sufficiently large $X$.
+Indeed choose an attained displacement $\beta>b$ and the smallest
+positive ordinate $\gamma_0$ on that vertical line. Fix $0<d<\beta$.
+The \href{https://arxiv.org/html/2411.18492v1}{density bound of Rezvyakova,
+Lemma~2}, gives $\sum_{\delta>d,\gamma>0}\gamma^{-1}<\infty$ by dyadic summation.
+For each unwanted distinct zero $1/2+\delta+i\gamma$ with
+$\delta>d$, $\gamma>0$, take a two-point probability on
+$\{0,\pi/\gamma\}$ with mass ratio $e^{-\delta\pi/\gamma}$ at the
+second point relative to the first. Their convolution has fixed compact
+support and kills every unwanted pair. Its transform at
+$\beta+i\gamma_0$ is nonzero: every factor is nonzero by either modulus
+or the minimal ordinate on the chosen line, and the deviations from one
+are summable. As $W$ is nonzero at every displaced right zero by the
+bound below, integrating \eqref{eq:prime} against this convolution leaves
+a sinusoid of amplitude $c e^{\beta u}$, $c>0$, with error $O(e^{du})$.
+Taking its two extrema in a period and using positivity yields the two
+points within a fixed multiplicative interval. This argument also covers
+an unattained supremum $w$.
+
+\paragraph{The positive curvature and the original companions.}
+Symmetry gives $f(u)\le J(u)+\int f(u+h)\,d\mu(h)$. The proposed bound
+implies eventual strict negativity, hence RH by the one-sided Mellin
+criterion of \cite{intervals}. In detail, $W(s)$ cannot vanish at a
+displaced right zero, since $6/4096<2/(9C)$ bounds the possible
+cancellation inside the parentheses. The prime-only Mellin transform has
+a pole there and is regular on the real ray $s>1/2$; the latter uses
+$\Xi(s)>0$ there. With eventual nonpositivity, Landau's theorem forces convergence of the
+signed Laplace integral on the whole right half-plane $\Re z>0$ in the
+centered variable. A displaced pole there contradicts this conclusion.
+
+Conversely under RH, \eqref{eq:prime} is a bounded, absolutely convergent
+Fourier series plus $o(1)$. Its centered second difference gives, on
+taking a positive part, integrating and using $1-\cos(\gamma h)\ge0$,
+\[
+ \limsup J(u)\le \sum_\rho |W(\rho)|(1-M(i\gamma)).
+\]
+The remainder costs $o(1)$ using the same tail argument. At the low zeros
+use $1-M(it)\le\min(1,Vt^2/2)$ by \eqref{eq:low} and the variance bound.
+At every remaining zero $M(i\gamma)=0$ under RH. There
+$|W(1/2+i\gamma)|\le
+(\sum_{m\in I}m^{-1/2}/H+2/(9\sqrt C))/\gamma^2$.
+The interval calculation gives the claimed bound. More precisely, for
+$w=\sup_\rho(\Re\rho-1/2)$ one has
+\[
+ \limsup_{u\to\infty}\frac{\log(1+J(u))}{u}=w.
+\]
+The upper bound follows from $|f(u)|\ll e^{wu}$ for $u\ge0$ by
+\eqref{eq:prime} and the exponential moments of $\mu$. For $0<b<w$
+the positive excursions on every interval of fixed ratio found above
+give $J(u)\ge f(u)-\int f(u+h)\,d\mu(h)>e^{bu}-O(1)$ there.
+Letting $b$ tend to $w$ proves equality. Thus even an unspecified uniform
+bound on the integral of the positive second difference would imply RH.
+
+The same fixed measure controls the original compact-window sums.
+Use $g,P,T,U$ of \cite{comp}, with $T(x;P(x))=S(x)+O(x^{-1})$ and
+$U(x;P(x))=-S(x)+O(x^{-1})$ for
+$S(x)=\sum_n\Lambda_A(n)n^{-1/2}g(\log(n/x))$. Extend both sums
+boundedly to $x<2$. If $G(z)=\int g(t)e^{zt}\,dt$, then
+\[
+ \int T(e^{u+h};P(e^{u+h}))\,d\mu(h)
+  =-2\Re\sum_{0<\gamma\le H}G(i\gamma)M(i\gamma)e^{i\gamma u}+o(1);
+\]
+the average of $U$ has the opposite sign up to $o(1)$. This follows
+by the same all-power contour shift, now using the rapid vertical decay
+of $G$. Both averages are bounded uniformly for all sufficiently large
+$u$. Recovering the values at the individual centers still requires
+control of the change under these shifts. In fact boundedness of the
+analogous positive curvature for $T$ alone, or for $U$ alone, is
+equivalent to RH. It implies a one-sided pointwise bound by the same
+symmetry inequality. The transform of the compact box-convolution
+window is nonzero at every displaced zero, so the one-sided criterion
+of \cite{comp} applies. Under RH both original sums are bounded
+by the absolutely convergent all-power explicit formula.
+
+\begin{thebibliography}{9}\small
+\bibitem{intervals} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_fixed_smooth_intervals.tex}{Positive runs of smooth norm counts in every power interval};
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{certified zero brackets}.
+\bibitem{comp} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_signed_cofactors.tex}{Signed cofactor identities} and
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_finite_prime_witness.tex}{Finite witnesses for cubic zeros}.
+\bibitem{check}
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_positive_average.py}{Interval verification of the reciprocal mass, averaged prime sum and curvature}.
+\end{thebibliography}
+\end{document}

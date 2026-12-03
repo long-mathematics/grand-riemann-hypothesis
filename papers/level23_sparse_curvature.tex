@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.85in,top=.72in,bottom=.71in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Rea}{\mathop{\rm Re}}
+\newcommand{\Ima}{\mathop{\rm Im}}
+\newcommand{\sinc}{\mathop{\rm sinc}}
+\newcommand{\WH}{\widehat g}
+\newcommand{\RR}{\mathbb R}
+\linespread{.96}\begin{document}
+\begin{center}{\LARGE\bfseries Curvature of the signed cofactor sum on power grids}\\[5pt]
+Long Mathematics\end{center}
+
+Let $A(s)=\sum_m a_m m^{-s}$ be the Hecke $L$-function of either nontrivial ideal class character of $\mathbb Q(\sqrt{-23})$. Write $1/A(s)=\sum_l c_l l^{-s}$ and $-A'/A(s)=\sum_j\Lambda_A(j)j^{-s}$.
+For any fixed integer $d\ge3$, a one-sided bound on a second difference at three consecutive $d$th powers detects every displaced zero of $A$.
+
+\paragraph{The cofactor sum.}
+Fix $q>1$, $B=(\log 2)/2$ and $h_j=Bj^{-q}/\zeta(q)$. Let $g$ be the convolution of the uniform probability densities on $[-h_j,h_j]$, $j\ge1$. Set $V(t)=t^{-1/2}g(\log t)$, $P(x)=D(\log(2x))^{2q}$ and
+\[
+ T(x)=\frac1{\sqrt x}\sum_{l>x/P(x)} c_l
+              \sum_{m\le\sqrt2P(x)}a_m\log m\,V(lm/x).
+\]
+Choose $D$ sufficiently large, depending only on $q$, for the proved cutoff estimate \cite[Proposition 3 and proof]{prime}
+\[
+ T(x)=F(\log x)+O(x^{-1}),\qquad
+ F(v)=\sum_{j\ge2}\frac{\Lambda_A(j)}{\sqrt j}g(\log j-v).
+ \tag{1}
+\]
+The estimate is pointwise even when an integer crosses the moving cutoff. Put $z_\rho=\rho-1/2$ for each nontrivial zero. Define $w=\sup_\rho\Rea z_\rho$. The functional equation gives $0\le w\le1/2$.
+Write $u_+=\max(u,0)$ and $\log0=-\infty$.
+
+\paragraph{Theorem.}
+For either choice of sign, and $x=n^d$, put
+\[
+ D_d(n)=T(n^d)-\tfrac12\bigl(T((n-1)^d)+T((n+1)^d)\bigr).
+\]
+There is a constant $K>1$ such that, for either sign,
+\[
+ \lim_{X\to\infty}\frac{\log\max_{X\le n^d\le KX}(\pm D_d(n))_+}{\log X}
+ =\limsup_{n\to\infty}\frac{\log(\pm D_d(n))_+}{\log(n^d)}
+ =w-\frac2d.\tag{2}
+\]
+If $w>0$ is unattained, every $K>1$ works. Replacing the last numerator by $\log(1+(\pm D_d(n))_+)$ gives the exponent $\max(0,w-2/d)$. In particular, boundedness above or boundedness below of $n^2D_d(n)$, for a single fixed $d\ge3$, is equivalent to RH for $A$.
+
+\paragraph{The differential operator.}
+The transform $\WH(z)=\int g(t)e^{zt}dt=\prod_j\sinh(h_jz)/(h_jz)$ has no zeros off the imaginary axis, since $\sum_j h_j^2<\infty$ gives local convergence of its tail to a nonzero function. It decays faster than any power on fixed vertical strips by smoothness and compact support. The explicit formula \cite[Section 1]{windows} and its differentiated versions give, for $j\ge0$ fixed and $v\ge1$,
+\[
+ F^{(j)}(v)=-\sum_\rho z_\rho^j\WH(z_\rho)e^{z_\rho v}+O_{g,j}(e^{-v/2})
+ =O_{g,j}(e^{wv}).\tag{3}
+\]
+Indeed shifting the all-power Mellin integral to $\Rea s=-1/4$ crosses the trivial zero at zero. The logarithmic derivative on the new line grows at most logarithmically, and the rapidly decreasing multiplier absorbs the derivative powers. The unit-height zero count justifies absolute convergence and the usual horizontal contours away from the zeros.
+Define $H_d=-(d^2F''-dF')/2$. Taylor's theorem through order three for $F(d\log t)$ about $t=n$ shows that, uniformly for $x=n^d$,
+\[
+ n^2 D_d(n)=H_d(\log x)+O_{d,g,D}(x^{w-2/d}+x^{2/d-1}).\tag{4}
+\]
+The fourth derivative is $O(n^{-4}x^w)$ throughout $[n-1,n+1]$ by (3).
+Only the three values of (1) enter the cutoff error. The multiplier of the zero term in $H_d$ is $z(d^2z-d)\WH(z)/2$, which is nonzero at every displaced zero: these zeros are nonreal since the completed function on the real axis is the Mellin integral of the positive eta product. Rounding $e^{v/d}$ to the nearest integer changes $H_d(v)$ by $O(e^{(w-1/d)v})$, by (3). Equations (3) and (4) give the upper bounds in (2).
+
+\paragraph{Both signs in each interval.}
+Suppose $w>0$. Fix $0<b_0<w$. The zero-density estimate of Rezvyakova \cite[Lemma 2]{rez} gives
+$L(b_0)=\sum_{\Rea z_\rho>b_0,\,\Ima\rho>0}\pi/\Ima\rho<\infty$, counting multiplicity. Choose any attained displacement $b>b_0$, and on this line choose the zero $z=b+i\gamma$ of least positive ordinate. For every other distinct displaced zero $z'=b'+i\gamma'$ in this sum, take a probability measure supported at $0$ and $h'=\pi/\gamma'$, with ratio of masses $e^{-b'h'}$ (mass at $h'$ divided by mass at $0$). Its transform
+\[
+ \frac{1+e^{(s-b')h'}}{1+e^{-b'h'}}
+\]
+vanishes at $z'$ and its conjugate. It is nonzero at $z$ since either $b'\ne b$ or $\gamma'>\gamma$. The infinite convolution $\mu$ is a probability measure on $[0,L(b_0)]$. Its transform at $z$ is nonzero by summability of $h'$ and the bound $1+O_z(h')$ on each factor. Applying (3) now gives
+\[
+ \int H_d(v+u)\,d\mu(u)
+ =2e^{bv}\Rea(C_z e^{i\gamma v})+O_{g,d,b_0}(e^{b_0v}),\qquad C_z\ne0.
+\]
+Multiplicity multiplies $C_z$ by a positive integer. The unselected zeros contribute absolutely, with $|\widehat\mu(z_\rho)|\le e^{L(b_0)/2}$. Within any interval of length $2\pi/\gamma$ there is a center for each of the two extreme phases. Positivity of the average gives points with each signed $H_d\gg e^{bv}$ in the interval extended on the right by $L(b_0)$.
+
+Take $b_0=w/2$. For all choices of $b$ the lengths $2\pi/\gamma$ are uniformly bounded, since $A$ has no real zeros and its zeros are discrete. Choose $\log K$ larger than this common bound plus $L(b_0)$, leaving a positive margin for rounding at both ends. For any $r<w$ choose $b>\max(r,b_0,w-1/d)$. The interpolation error and both errors in (4) are $o(e^{bv})$. Each sign therefore attains $\gg X^{b-2/d}$ on $X\le n^d\le KX$. Let $r\uparrow w$. If $w$ is unattained, $L(b_0)\to0$ and the least positive ordinate above $b_0$ tends to infinity as $b_0\uparrow w$. This proves the assertion for every $K>1$ in that case.
+
+\paragraph{A direct test for growing curvature.}
+Alternatively, suppose $0\le b<w-2/d$ and $D_d(n)\le C_0n^{db}$.
+Summing $T((n+1)^d)-2T(n^d)+T((n-1)^d)\ge-O(n^{db})$ twice gives
+$T(n^d)\ge-O(n^{db+2})$. By (1) and (3) this implies
+$F(\log x)\ge-O(x^{b+2/d}+x^{w-1/d})$ between the grid points.
+Pick $c$ between $\max(b+2/d,w-1/d)$ and $w$. The Laplace transform of
+$F(v)+Ce^{cv}$ on $[0,\infty)$ is
+$-\WH(s)A'(1/2+s)/A(1/2+s)+C/(s-c)$, since $F(v)=0$ for $v\le0$.
+Taking $C$ large makes its integrand nonnegative. A visible pole to the
+right of $c$ would then force a real singularity there by Landau's theorem,
+contradicting real positivity of the completed $A$. Reversing both signs
+gives the other implication. This proves the positive-exponent lower bound
+without the zero-density estimate.
+
+\paragraph{When $w=0$.}
+All nontrivial zeros are on the line. Equation (3) expresses $H_d$ as a uniformly almost periodic series of mean zero plus a term tending to zero. The certified ordinate $5.11<\gamma_1<5.12$ \cite{first} gives a nonzero coefficient. In fact concavity of $\log\sinc(t)$ on $[0,\pi)$ and $\sum_j h_j=B$ imply
+$\WH(i\gamma_1)\ge\sinc(B\gamma_1)>.55$, where $\sinc(t)=\sin(t)/t$.
+The magnitude of this Fourier coefficient, with its multiplicity, is at least $.55d\gamma_1\sqrt{1+d^2\gamma_1^2}/2>7d^2$. For a real mean-zero almost periodic function $J$, adding $-\inf J$ makes $J$ nonnegative and bounds every nonconstant Fourier coefficient by $-\inf J$. Applying the same argument to $-J$ bounds it by $\sup J$. Almost periodicity supplies points of both signed values $>7d^2$ in every sufficiently long interval of $v$. Equations (3) and (4) transfer them to the grid, with a strict margin. Thus on RH
+\[
+ \limsup_{n\to\infty}\big(\pm n^2D_d(n)\big)>7d^2\qquad\text{for each sign}.
+\]
+This completes the proof of (2), including the raw negative exponent.
+
+\paragraph{Other tests and an unconditional upper bound.}
+For another real smooth compact test satisfying (1), use the larger of zero and the supremum of the \emph{visible} displacements, those for which $\WH(z_\rho)\ne0$. The argument for positive $w$ uses only visible zeros, including the choice of least ordinate. At $w=0$ the raw lower conclusion requires at least one visible nonzero critical-line frequency. The compact tests above always have one. The equivalence to full RH also requires visibility of every displaced zero, as holds for the box product. For the first-power sum $B_g(x)=\sum_{p\ne23}a_p(\log p)g(\log(p/x))/\sqrt p$, put $Q(v)=F(v)-B_g(e^v)$. For $k=1,2$, fixed-field effective Chebotarev on the squares gives $Q^{(k)}(v)=O(e^{-c\sqrt v})$: the square traces have mean one, and their main integral is $(-1)^k\int g^{(k)}/2=0$. Powers of exponent at least three cost $O(e^{-v/6}(1+v)^2)$ by their count on $p^j\asymp e^v$; the excluded ramified prime eventually leaves the window. The second derivative estimate for $Q(d\log t)$ now gives
+\[
+ n^2(D_d(n)-D_d^{B_g}(n))=O(e^{-c\sqrt{\log x}}+x^{2/d-1}).
+\]
+Hence (2) and the one-sided criterion hold also for the prime sum. They apply directly to the original eight-box prime test of \cite{prime}: its transform is $O((1+|\Ima z|)^{-8})$ on fixed strips, enough for (3) through the four derivatives used here, and its zeros are all imaginary.
+
+For any fixed $d\ge3$, fixed-field effective Chebotarev and the zero mean of the cubic trace give $\sum_{j\le t}\Lambda_A(j)\ll t\exp(-c\sqrt{\log t})$, with some $c>0$. Higher powers and ramification contribute $O(\sqrt t\log^2(2t))$. Partial summation against $j^{-1/2}g^{(k)}(\log j-v)$ on $j\asymp e^v$ gives the same extra factor in the elementary bound $F^{(k)}(v)\ll e^{v/2-c'\sqrt v}$. The second-derivative estimate for $F(d\log t)$ and (1) therefore imply
+\[
+ |D_d(n)|\ll_{d,g,D} x^{1/2-2/d}e^{-c'\sqrt{\log x}}+x^{-1},\qquad x=n^d.
+\]
+In particular the unnormalized curvature on the fourth powers tends to zero unconditionally.
+
+\paragraph{Direct calculation.}
+For $q=2$ and $D\ge\max(10^6,D_0)$, where $D_0$ suffices for (1), the finite cutoffs in the calculation contain the full convolution. The verifier checks each coefficient of $\log p$ in $\sum_{lm=j}c_la_m\log m$ against the independent cubic Frobenius calculation. All curvatures in the following ranges are strictly signed.
+\begin{center}\begin{tabular}{clll}\toprule
+$d$ & $n$ tested & $D_d(n)>0$ & $D_d(n)<0$\\\midrule
+3 & $2,\ldots,13$ & $3,4,7,9,10,12$ & $2,5,6,8,11,13$\\
+4 & $2,\ldots,9$ & $4,8$ & $2,3,5,6,7,9$\\\bottomrule\end{tabular}\end{center}
+On $[-B,B]$ the periodic Fourier coefficients of $2Bg$ are $c_k=\prod_{j\ge1}\sinc(sk/j^2)$ with $s=\pi/\zeta(2)$. Truncating a product after $J$ factors changes its tail multiplier by at most $(sk)^2/(18J^3)$, since $|1-\sinc u|\le u^2/6$. Keeping the first $r$ factors gives $\sum_{k>M}|c_k|\le(r!)^2 M^{1-r}/(s^r(r-1))$. The checker uses $(J,M,r)=(512,128,14)$ and interval arithmetic \cite{check}.
+
+\begin{thebibliography}{9}\footnotesize\setlength\itemsep{0pt}
+\bibitem{prime} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_prime_bound.tex}{Downward fluctuations at discriminant $-23$}.
+\bibitem{windows} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_windows.tex}{Bounds and sign changes for the level-23 companions}.
+\bibitem{rez} I. S. Rezvyakova, \href{https://arxiv.org/abs/2411.18492}{The Epstein zeta-function contains a positive proportion of non-trivial zeros on the critical line}, Lemma 2.
+\bibitem{first} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_critical_zero.py}{Critical-line ordinate certificate}.
+\bibitem{check} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_sparse_curvature.py}{Power-grid curvature verifier}.
+\end{thebibliography}
+\end{document}
