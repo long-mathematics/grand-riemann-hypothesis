@@ -1,0 +1,288 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\re}{\mathop{\rm Re}}
+\newcommand{\im}{\mathop{\rm Im}}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries An explicit zero-repulsion bound for the\\[2pt] discriminant $-23$ heat flow}\\[5pt]
+Long Mathematics
+\end{center}
+Let $A(s)$ be the standard Artin factor of $x^3-x-1$, or equivalently the
+Hecke function of a nontrivial cubic class character of $\mathbb Q(\sqrt{-23})$.
+Put $C=\sqrt{23}/(2\pi)$ and $\Xi(s)=C^s\Gamma(s)A(s)=\Xi(1-s)$. With
+$\theta(y)=\eta(\ii y/(2\pi))\eta(23\ii y/(2\pi))$, put
+\[
+ h(u)=e^{u/2}\theta(e^u/C),\qquad
+ H_t(z)=\int_{\mathbb R}e^{tu^2}h(u)e^{\ii zu}\dd u,\qquad
+ X_t(s)=H_t((s-1/2)/\ii).
+\]
+The positive, even, doubly exponentially decreasing kernel gives
+$X_0=\Xi$. Write $w=\sup_{\Xi(\rho)=0}|\re\rho-1/2|\le1/2$, and let
+$\Lambda_{23}$ be the infimum of times at which every zero of $H_t$ is real.
+All numerical times use the actual critical-line ordinate, as above.
+\begin{theorem}
+With $r=5/8$,
+\[
+        0\le\Lambda_{23}\le \frac1r\log(1+rw^2/2).
+\]
+In particular $\Lambda_{23}<0.120357474$ unconditionally. The strips stated
+by Hu and Liu give $0.068811369$ and $0.068213649$ as respective strict
+upper bounds. These positive upper bounds leave the case $t=0$ open.
+\end{theorem}
+The input beyond the classical strip is a lower bound for one logarithmic
+derivative throughout $0\le t\le1/8$. We obtain it from the Euler product
+and a horizontal Gaussian estimate. The use of such a probe in the
+top-zero motion follows the approach of
+\href{https://hexagonmath.org/pdf/2611.00460v2}{Raymond, Sections 2--3}, for the
+ordinary zeta function. Our estimate uses a single probe and elementary
+gamma bounds. The lower bound for the Newman constant is
+\href{https://arxiv.org/abs/2005.05142}{Dobner's theorem for the extended
+Selberg class}. The optional strip inputs are
+\href{https://hexagonmath.org/2610.00216v2}{Hu, Theorem 1.2}, and
+\href{https://hexagonmath.org/2611.00741v1}{Liu, Theorem 7.33}.
+
+\section*{A source bound throughout the heat flow}
+Write $s=\sigma+\ii x$, $R=|s|$, $\ell=\log(Cs)=L+\ii\phi$ using the
+principal branch, and put $M_t(s)=C^s\Gamma(s)e^{t\ell^2}$.
+For all $\sigma\ge8$ and $0\le t\le1/8$ we claim
+\begin{equation}
+             |X_t(s)/M_t(s)-1|<0.262.                         \tag{1}
+\end{equation}
+At $t>0$ the Gaussian density $g_t(u)=e^{-u^2/(4t)}/\sqrt{4\pi t}$ gives
+\[
+                  X_t(s)=\int_{\mathbb R}g_t(u)\Xi(s+u)\dd u.
+\]
+Completing a Gaussian square inside the defining kernel integral proves
+this identity, with Fubini justified by double exponential decay.
+At $t=0$ (1) follows from $|A(s)-1|\le\zeta(\sigma)^2-1$.
+
+For $\re z>0$ the digamma function satisfies
+\[
+ \left|\psi(z)-\log z+\frac1{2z}\right|\le\frac1{4|z|^2}.
+\]
+Indeed, Euler--Maclaurin for $\psi$ after the $-1/(12z^2)$ term has
+remainder bounded by $\frac16\int_0^\infty|z+v|^{-3}\dd v
+=1/(6|z|(|z|+\re z))$. For $u\ge-2$, the segment from $s$ to $s+u$
+stays in $\re z\ge6$ and $|z|\ge3R/4$. Integration first of $1/z$
+and then of $\psi$ gives
+\[
+ \left|\log\Gamma(s+u)-\log\Gamma(s)-u\log s\right|
+ \le \frac{0.8|u|+0.7u^2}{R}
+ \le \frac{0.4+1.1u^2}{R}.
+\]
+On this part of the integral $|A(s+u)-1|\le\zeta(6)^2-1<0.045$,
+since the absolute Dirichlet coefficients are bounded by $d(n)$.
+
+Under the tilt $g_t(u)e^{Lu-tL^2}$ the random variable $V=u$ has mean
+$2tL$ and variance $2t$. The Gaussian moment calculation yields
+\[
+ \mathbb E e^{(0.4+1.1V^2)/R}\le
+ K(R)=\frac{e^{0.4/R}}{\sqrt{1-0.55/R}}
+       \exp\!\left(\frac{1.1(\log R)^2}{16(R-0.55)}\right)\le K(8).
+\]
+Here $0<L<\log R$ and each factor decreases for $R\ge8$. Put
+$D=e^{\pi^2/32}$. The absolute integral of the linear gamma model divided
+by $|M_t(s)|$ is $e^{t\phi^2}\le D$. Consequently the difference between
+the integrals of $\Xi(s+u)$ and $C^s\Gamma(s)e^{u\ell}$ against $g_t$
+on $u\ge-2$ is at most $D(1.045K(8)-1)|M_t(s)|$.
+
+For $v=\sigma+u$, let $v_*=\max(v,1-v)$. Reflection and reality give
+$|\Xi(v+\ii x)|=|\Xi(v_*+\ii x)|$. For $1/2\le v_*\le2$,
+\[
+                |\Xi(v_*+\ii x)|\le 3|\Gamma(v_*+4+\ii x)|.
+\]
+Apply the three-lines principle to $\Xi(z)/\Gamma(z+4)$ on $-1\le\re z\le2$.
+The right edge uses $\zeta(2)^2<3$ and the gamma recurrence.
+The left edge uses reflection, where the absolute gamma ratio is $1/|2+\ii x|$.
+The kernel bounds $\Xi$ uniformly in this strip, so the reciprocal-gamma
+growth meets the Phragmén--Lindelöf condition. Also
+$C^v|\Gamma(v+\ii x)|$ increases with $v\ge2$, since
+$\re\psi(v+\ii x)\ge\psi(v)\ge\psi(2)>-\log C$ by the digamma series.
+It follows that $|\Xi(v+\ii x)|\le17|C^s\Gamma(s)|$ whenever
+$v_*\le\sigma-2$. Indeed, for $v_*\le2$ use $v_*+4\le6\le\sigma$
+and $3 C^{-6}<17$, and for $v_*\ge2$ use the Euler product.
+
+In the middle interval $3-2\sigma\le u<-2$ this last estimate applies.
+Its contribution relative to $|M_t(s)|$ is at most $17e^{-8}$, since the
+Gaussian variance is at most $1/4$ and $L\ge\log6>\pi/2$. For $u<3-2\sigma$
+put $v=1-2\sigma-u>-2$ and reflect. Compared with the absolute integral
+on $v\ge-2$, the Gaussian density gains the factor
+\[
+ \frac{g_t(v+2\sigma-1)}{g_t(v)}
+ \le e^{-(2\sigma-1)(2\sigma-5)/(4t)}\le e^{-330}.
+\]
+The omitted part $u<-2$ of the linear gamma model costs at most $De^{-8}$
+by the tilted Gaussian tail, since its mean is nonnegative. Its full integral
+is exactly $M_t(s)$. Adding the errors proves (1), since
+\[
+ D(1.045K(8)-1)+(17+D)e^{-8}+e^{-330}D\,1.045K(8)<0.262 .
+\]
+
+Use a disk of radius $5/2$ centered at $s=10.5+\ii x$ in (1). Cauchy's
+inequality gives a logarithmic derivative error at the center at most
+$0.262/(2.5(1-0.262))$. There
+$\re(2t\ell/s)=2t(L\sigma+\phi x)/R^2\ge0$. The digamma bound gives
+for every real $x$ and $0\le t\le1/8$,
+\begin{equation}
+ \PP_t(10,x):=\re\frac{X_t'(10.5+\ii x)}{X_t(10.5+\ii x)}
+ \ge \log(3\cdot10.5/4)-\frac{0.525}{10.5}
+             -\frac{0.262}{2.5(1-0.262)}>1.86 .                \tag{2}
+\end{equation}
+
+\section*{Comparison of conjugate zero pairs}
+De Bruijn's strip contraction gives $|\im z|\le w\le1/2$ for each zero of
+$H_t$ at $t\ge0$. By evenness and double exponential kernel decay, $H_t$
+has a symmetric order-at-most-one Hadamard product, with $H_t(0)>0$.
+For $B>w$ and $s=1/2+B+\ii x$ it gives the absolutely convergent sum
+\[
+ \PP_t(B,x)=\re (X_t'/X_t)(s)=\sum_{z'=x'+\ii b}
+           \frac{B-b}{(x-x')^2+(B-b)^2}.
+\]
+In the $s$ coordinate evaluation corresponds to the lower side of the
+$z$ plane; conjugation of the zero set gives the displayed upper-side sum.
+At a simple zero $x+\ii y$ attaining the maximal positive height,
+$q=y^2$ and $\partial_t H_t=-H_t''$ give
+\[
+                  q'=-4y\sum_{z'\ne x+\ii y}
+                   \frac{y-\im z'}{(x-\re z')^2+(y-\im z')^2}.
+\]
+Both identities follow by symmetric pairing; the sums displayed converge
+absolutely by the bounded strip and the order-one zero count.
+
+The distinguished conjugate zero costs exactly $-2$ in $q'$. For another
+conjugate pair $x'\pm\ii b$ its restoring sum before multiplication
+by $-4y$, with $d=x-x'$, is at least $2y/(d^2+4y^2)$, by replacing both
+denominators by their upper bound. Its Poisson contribution at $B\ge3y$
+is at most $2(B+y)/(d^2+(B-y)^2)$. Half the paired comparison applies
+to a single real zero. Removing the distinguished pair from the probe gives
+\begin{equation}
+ q'\le-2-\frac{4q}{B+y}
+       \left(\PP_t(B,x)-\frac{2B}{B^2-y^2}\right).              \tag{3}
+\end{equation}
+At $B=10$ this gives $q'<-2-rq$ for $q>0$, since
+$4(1.86-20/(100-1/4))/(10.5)>5/8$.
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_heat_zeros.tex}{positive-time
+high-zero theorem} confines all nonreal zeros to a common compact set on
+each compact interval of positive times. Start at time $\tau>0$ with the
+strict ceiling $Q(\tau)=w^2+\epsilon$, and solve $Q'=-2-rQ$. A first
+upper contact with $Q>0$ is attained by compactness and local continuity
+of the zeros. A simple contact contradicts (3). A multiple contact
+of multiplicity $m\ge2$ at $(t_*,z_*)$ is also impossible.
+At time $t_*-h$ the scaled zeros near $z_*$ converge, in coordinates
+$(z-z_*)/\sqrt h$, to the roots of $e^{\partial_v^2}v^m$ by the
+analytic heat equation and its Taylor expansion. These are $\ii$ times
+the real, simple roots of a rescaled Hermite polynomial. One has strictly
+positive imaginary part. Thus an earlier zero exceeds $\im z_*+c\sqrt h$
+for some $c>0$, inconsistent with the smooth, positive ceiling $\sqrt Q$.
+Letting $Q$ reach zero gives an all-real time by continuity. The terminal
+time is $\tau+r^{-1}\log(1+r(w^2+\epsilon)/2)$ and is below $1/8$ for
+small $\epsilon,\tau$. Sending them to zero proves the theorem.
+
+\section*{How much force do the 9,188 low zeros supply?}
+At time zero a simple highest displaced zero $x+\ii y$, if one exists,
+has $|x|>4096$ by the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{critical-line certificate}.
+Use the undeformed Euler product at $s=2+\ii x$.
+Its log derivative is bounded by $2\sum_n\Lambda(n)n^{-2}<1.142$,
+by summation to $10^4$ and the integral tail $2(1+\log(10^4))/10^4$.
+The digamma bound gives $\PP_0(3/2,x)\ge \log(C|x|)-1.142-0.501/4096$.
+Equation (3) yields
+\[
+                  q'(0)\le-2-2q\big(\log(C|x|)-2.65\big).
+\]
+The actual ordinates $\pm\gamma_j$ in the certificate give
+$q'(0)\le-2-4q\sum_{j,\pm}((x\pm\gamma_j)^2+q)^{-1}$.
+For $4096<|x|\le4096.25$, the sum exceeds $4.13107$, using the more distant
+endpoint of each bracket and $q\le1/4$ in every denominator.
+As $|x|\to\infty$ this finite sum is asymptotic to $18376/x^2$.
+The growing logarithmic force at the initial instant comes from
+the full Euler product. Its propagation at $B=3/2$ would require
+a separate time-dependent source bound and control of contact heights.
+
+\section*{The initial contraction detects attainment of the outer edge}
+Suppose $w>0$, and put $D(t)=\sup_{H_t(z)=0}|\im z|$.
+De Bruijn gives $D(t)\le w$, and persistence of each initial zero gives
+$D(t)\to w$ as $t\downarrow0$. The following right derivative exists in the
+extended reals:
+\[
+ \lim_{t\downarrow0}\frac{w^2-D(t)^2}{t}
+ =
+ \begin{cases}
+ +\infty,&\text{if no initial zero has imaginary part }w,\\[2pt]
+ \displaystyle\min_{\im z_0=w}\beta(z_0),&\text{otherwise}.
+ \end{cases}                                                     \tag{4}
+\]
+For an initial zero $z_0$ of multiplicity $m$, write
+$H_0(z_0+u)=a_m u^m+a_{m+1}u^{m+1}+O(u^{m+2})$ and set
+$\beta(z_0)=-4w\im(a_{m+1}/a_m)$.
+In both cases the limit in (4) is at least
+\[
+                 2+2w^2\big(\log(4096C)-2.65\big)>2+10.7952w^2 .
+\]
+
+First, at any positive-time simple highest contact keep the factor $R$ in
+the logarithm in (2). Since $0.525/10.5+0.262/(2.5(1-0.262))
++20/(100-1/4)<0.4$, (3) gives
+\begin{equation}
+ q'<-2-\frac{8q}{21}\left(\log(C\sqrt{10.5^2+x^2})-0.4\right),
+           \qquad 0<t\le1/8 .                                  \tag{5}
+\end{equation}
+The parenthesis is positive. Consequently for any prescribed finite
+$c>0$, at sufficiently large $|x|$ every such contact with $q\ge w^2/2$
+has $q'<-c$, uniformly down to time zero.
+
+For an attained edge, the paired Hadamard formula for the regular
+logarithmic derivative of $H_0$ at $z_0$ shows that $\beta(z_0)$ is
+$4w$ times the restoring sum over all zeros other than its $m$ copies.
+Its conjugate has multiplicity $m$, so for $B\ge3w$ the same kernel
+inequality as in (3) gives
+\[
+ \beta(z_0)\ge 2m+\frac{4w^2}{B+w}
+       \left(\PP_0(B,x)-m\frac{2B}{B^2-w^2}\right).
+\]
+Here $2-(4w^2/(B+w))(2B/(B^2-w^2))>0$, since writing $k=B/w\ge3$
+makes the subtracted factor $8k/((k+1)(k^2-1))\le3/4$.
+We may therefore replace $m$ by $1$ in this lower bound.
+The preceding $B=3/2$ Euler-product estimate implies
+$\beta(z_0)\ge 2+2w^2(\log(C|x|)-2.65)$. Every such $|x|>4096$,
+and this bound grows without limit with $|x|$. The minimum in (4)
+is attained whenever the edge is attained.
+
+Locally, a zero of multiplicity $m$ splits at time $t>0$ into branches
+\[
+ z_j(t)=z_0+h_j\sqrt t+2(a_{m+1}/a_m)t+O(t^{3/2}).
+\]
+Indeed, under $z=z_0+v\sqrt t$ the function divided by $t^{m/2}$ is
+$a_m\mathcal H_m(v)+\sqrt t\,a_{m+1}\mathcal H_{m+1}(v)+O(t)$, where
+$\mathcal H_m=e^{-\partial_v^2}v^m$ has real simple roots $h_j$.
+The recurrence $\mathcal H_{m+1}=v\mathcal H_m-2\mathcal H_m'$ gives the
+coefficient of $t$ by the implicit function theorem. Thus each descendant
+of an initial edge zero has squared height $w^2-\beta(z_0)t+O(t^{3/2})$.
+In particular the limsup in (4) is at most the proposed finite minimum.
+
+For the reverse bound take any positive $c$ strictly below that minimum,
+or any positive $c$ when the edge is unattained. By (5) choose $X_0$ so
+all possible simple highest contacts beyond $|x|=X_0$ with $q\ge w^2/2$
+have $q'<-c$. In the compact region $|x|\le X_0$, for all sufficiently
+small $t>0$ every zero satisfies $q<w^2-ct$. This follows by the preceding
+expansions at the finitely many initial edge zeros in a slightly enlarged
+box, and continuity and a strict height gap for the other zeros there.
+Start the linear upper barrier $Q(t)=w^2+\epsilon-c(t-\tau)$ at $\tau>0$
+and use the same first-contact argument as for (3). On a fixed sufficiently
+short interval $Q(t)\ge w^2/2$; contact is excluded in the compact box
+by the strict local bounds, and outside it by (5), with multiple contacts
+excluded by the backward Hermite expansion. Taking $\tau,\epsilon\downarrow0$
+gives $D(t)^2\le w^2-ct$ on this interval. Taking the supremum over $c$
+proves (4).
+
+All numerical comparisons are reproduced by
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_heat_repulsion.py}{the Arb verifier}.
+\end{document}

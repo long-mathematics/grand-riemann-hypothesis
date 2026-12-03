@@ -27,10 +27,10 @@ def kernel_bound(theta):
     return theta.cos().bessel_k(0)**2/(2*arb.pi()*K0)
 
 
-def fricke_samples():
-    """Compute theta(b exp(v)) for v = 0,1/16,...,5 using exact eta coefficients."""
+def fricke_samples(scale=scale, coefficients=coefficients, end=5):
+    """Enclose theta values from exact Fourier coefficients on the Fricke half-mesh."""
     out = []
-    for j in range(81):
+    for j in range(16*end+1):
         v = arb(j)/16
         r = (-scale*v.exp()).exp()
         poly = arb(0)
@@ -42,7 +42,7 @@ def fricke_samples():
     return out
 
 
-def hecke(s, samples):
+def hecke(s, samples, scale=scale, shifted_bound=201):
     """Value and negative logarithmic derivative of A on Re s=1.5 or 3."""
     factor = (s/16).exp()
     other = ((1-s)/16).exp()
@@ -55,13 +55,14 @@ def hecke(s, samples):
         derivative += theta*v*(a-b)
     # Poisson for e^{sv}theta(b exp(v)) and v times that function.
     # The transforms are Xi(s+it), Xi'(s+it); the strip shift by 1 bounds
-    # either by 201 exp(-|t|) for 1.5<=Re s<=3, using the Fricke relation.
-    alias = 402*(-32*arb.pi()+abs(s.imag)).exp()/(1-(-32*arb.pi()).exp())
-    # Beyond v=5, both integrands at mesh points are bounded by
-    # 2 exp(4v-b exp(v)); their successive ratio is at most the ratio at v=5.
-    v = arb(5)
+    # either by shifted_bound exp(-|t|) for 1.5<=Re s<=3, using Fricke.
+    alias = 2*shifted_bound*(-32*arb.pi()+abs(s.imag)).exp()/(1-(-32*arb.pi()).exp())
+    # Beyond the final node, both integrands at mesh points are bounded by
+    # 4 exp(4v-b exp(v)); their successive ratio decreases from the last node.
+    v = samples[-1][0]
     ratio = (arb(1)/4-scale*v.exp()*((arb(1)/16).exp()-1)).exp()
-    tail = (4*v-scale*v.exp()).exp()/8*ratio/(1-ratio)
+    assert ratio < 1 and (-scale*v.exp()).exp() < arb(".001")
+    tail = (4*v-scale*v.exp()).exp()/4*ratio/(1-ratio)
     value = value/16+box(alias+tail)
     derivative = derivative/16+box(alias+tail)
     answer = value*(scale.log()*s).exp()/s.gamma()
@@ -78,6 +79,10 @@ def prime_data():
         if prime[p] and p != 23 and pow(p, 11, 23) == 1:
             rows.append((arb(p).log(), 2 if principal[p] else -1))
 
+    return rows, omitted_prime_powers(bound)
+
+
+def omitted_prime_powers(bound):
     # Omitted p>bound: bound both 1/j and log(p) by log p here.
     # Sum of all powers j>=5 bounded by p^(-7.5)/(1-2^(-1.5)).
     integral = arb(bound)**arb("-6.5")*(arb(bound).log()+arb(2)/13)*2/13
@@ -87,7 +92,7 @@ def prime_data():
     integral = arb(2)**(1-exponent)*(arb(2).log()+1/(exponent-1))/(exponent-1)
     tail_j = 2*(arb(2).log()*arb(2)**(-exponent)+integral)/(1-arb(2)**arb("-1.5"))
     assert tail_p+tail_j < arb("1e-20")
-    return rows, tail_p+tail_j
+    return tail_p+tail_j
 
 
 def quadratic_or_zeta(s, chi=None):
@@ -96,18 +101,19 @@ def quadratic_or_zeta(s, chi=None):
     return val[0].log(), -val[1]/val[0]
 
 
-def prime_transforms(s, chi, rows, truncation, samples):
+def prime_transforms(s, chi, rows, truncation, samples, conductor=23,
+                     scale=scale, shifted_bound=201):
     """Adams subtraction at 2 and 3 leaves powers j>=5 coprime to 6."""
     # All individual Euler logarithms use the principal branch:
     # 2 log zeta(1.5) < pi. Logarithms of virtual products are added.
-    a, da = hecke(s, samples)
-    a2, da2 = hecke(2*s, samples)
+    a, da = hecke(s, samples, scale, shifted_bound)
+    a2, da2 = hecke(2*s, samples, scale, shifted_bound)
     z2, dz2 = quadratic_or_zeta(2*s)
     d2, dd2 = quadratic_or_zeta(2*s, chi)
     z3, dz3 = quadratic_or_zeta(3*s)
     d3, dd3 = quadratic_or_zeta(3*s, chi)
     z6, dz6 = quadratic_or_zeta(6*s)
-    lp = arb(23).log()
+    lp = arb(conductor).log()
     f = (-lp*s).exp()
     log_sum = acb(0)
     deriv_sum = acb(0)
@@ -152,18 +158,16 @@ def alias_bound():
     return positive+negative+spectral
 
 
-def main():
+def panel_bounds(chi, rows, truncation, samples, conductor, scale, shifted_bound):
     assert 2*arb("1.5").zeta().log() < arb.pi()
     # The absolute prime transforms on Re(s)=1.5 are below 10.
     assert 2*(arb(2)**arb("-1.5")+arb(3).log()*arb(3)**arb("-1.5")
               +arb(3)**arb("-.5")*(2*arb(3).log()+4)) < 10
-    chi = dirichlet_char(23, 22)
-    rows, truncation = prime_data()
-    samples = fricke_samples()
     spectra = [[], []]
     for j in range(MODES+1):
         z = acb(1, DELTA*j)
-        vals = prime_transforms(z+arb(".5"), chi, rows, truncation, samples)
+        vals = prime_transforms(z+arb(".5"), chi, rows, truncation, samples,
+                                conductor, scale, shifted_bound)
         # Complex K_0 may use a cancellation-prone hypergeometric series at
         # intermediate arguments. Re-create its input at the extra precision.
         with ctx.workprec(512):
@@ -173,6 +177,7 @@ def main():
             a.append((1 if j == 0 else 2)*moment*val/PERIOD)
 
     err = alias_bound()
+    bounds = []
     for j, spec in enumerate(spectra):
         # At each center evaluate signed Taylor coefficients before taking
         # absolute values. The remainder uses the real-axis derivative of exp(itU).
@@ -198,6 +203,15 @@ def main():
             worst = worst.max(scaled)
             if panel >= 4:
                 from_one = from_one.max(scaled)
+        bounds.append((worst, from_one))
+    return bounds
+
+
+def main():
+    rows, truncation = prime_data()
+    bounds = panel_bounds(dirichlet_char(23, 22), rows, truncation, fricke_samples(),
+                          23, scale, 201)
+    for j, (worst, from_one) in enumerate(bounds):
         target = arb("-.01282") if j == 0 else arb("-.38424")
         assert from_one < target
         assert worst < (arb("-.01282") if j == 0 else arb("-.29639"))

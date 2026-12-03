@@ -1,0 +1,323 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dd}{\,\mathrm d}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A finite prime test for a displaced cubic zero}\\[5pt]
+Long Mathematics
+\end{center}
+
+Let $A(s)$ be the Hecke $L$-function of a nontrivial class character of
+$\mathbb Q(\sqrt{-23})$ and $a_n$ its Dirichlet coefficients. At $p\ne23$,
+$a_p$ counts the roots of $X^3-X-1$ modulo $p$, less one; $a_{23}=1$.
+Put $C=27/2$, $k(t)=(1-t)_+^2/2$, and define the six-cofactor cutoff
+\[
+ L(y)=\mathbf1_{[1,C]}(y)
+ \big[k(1/y)-k(2/y)-k(3/y)+k(6/y)+k(8/y)-k(13/y)\big].
+\]
+For $j=0,1$ and $N\ge1$ set
+\[
+ F_j(N)=N^{-1/2}\sum_p a_p(\log p)^j L(N/p),\qquad
+ D(N)=\sum_{\substack{n\le N\\ P^+(n)\le N/C}} a_n \binom{N-n+2}{2}.
+\]
+Here $P^+(1)=0$. The signed product of \cite{runs} satisfies
+$\log G(N)=2N^{5/2}F_1(N)$. The following bound uses the location of
+one zero. It is uniform in the positions and multiplicities of every
+other zero.
+
+\begin{theorem}
+Suppose $A(1/2+\delta+i\gamma)=0$ with $\delta>0$. Let $0\le b<\delta$,
+$d=\delta-b$, $H=10+|\gamma|$, $X_0\ge2$, and $K\ge1$. Set
+\[
+ V_*=\frac{200000}{d}
+  \left[\log(2X_0)+\log(10^9(K+1))+\log H\log(100/d)\right].
+\]
+For each of the three sequences $F_1(N),F_0(N),D(N)/N^{5/2}$,
+there are integers $X_0\le N_+,N_-\le\exp V_*$ where the respective
+values exceed $K N_+^b$ and fall below $-K N_-^b$.
+\end{theorem}
+
+For example, checking just $G(N)\le1$ throughout the stated finite
+interval with $K=1$, $b=0$ excludes the specified zero. In applications
+a different starting point can discard any known initial sign changes.
+The bound is large and gives no sign beyond an interval that has been
+verified. Earlier work \cite{runs} gives long sign blocks on eventually
+shorter power intervals with a starting size depending on the zero set.
+The finite-witness question for the prime number theorem goes back to
+Littlewood, Tur\'an, and Pintz; see \cite{revesz}. Here the six-term
+cutoff allows a uniform polynomial dependence of $\exp V_*$ on $H$
+at fixed displacement and fixed $X_0,K$.
+
+\paragraph{Arithmetic bounds.}
+Write $f_j(u)=F_j(e^u)$. Both functions vanish for $u<0$. The cutoff is
+continuous at $C$ because its six terms sum to zero there. On its
+support $|L|\le3$ and $|yL'(y)|\le 6/4$ away from the knots.
+The elementary Chebyshev bound $\sum_{p\le x}\log p\le4x$
+(obtained by dyadic summation of the central binomial bound)
+therefore gives
+\[
+ |f_j(u)|+|f'_j(u)|\le100e^{u/2}\qquad(u\ge0)
+ \tag{1}
+\]
+with the derivative understood almost everywhere. Both functions are
+locally absolutely continuous.
+
+For integer $N>C^2$ a norm with a prime factor $p>N/C$ has just one
+such factor, and its cofactor $m<C$ is coprime to $p$. The six displayed
+coefficients are the only nonzero $a_m$ there. Put
+$M(x)=\sum_{n\le x}a_n k(n/x)$. The two forms
+$Q_0=u^2+uv+6v^2$, $Q_1=2u^2+uv+3v^2$ have equal determinant,
+and $a_n=(r_{Q_0}(n)-r_{Q_1}(n))/2$. Counting unit lattice squares
+between ellipses of radii $(\sqrt x-3)_+$ and $\sqrt x+3$ in either
+quadratic norm bounds the discrepancy of each count from its area by
+$100\sqrt x$ for $x\ge1$. Indeed the norm of every point of a centered
+unit square is less than three, and the area per squared radius is
+$2\pi/\sqrt{23}$. This gives $|M(x)|\le100\sqrt x$ by partial summation,
+and $\sum_{n\le x}|a_n|\le110x$. The binomial differs from
+$N^2k(n/N)$ by at most $2N+1$. Consequently
+\[
+ \left|D(N)/N^{5/2}+F_0(N)\right|<1000.                    \tag{2}
+\]
+
+\paragraph{The transforms near the real axis and at the zero.}
+For $s=1/2+z$ and $\Re z>1/2$ the Laplace transform of $f_j$ is
+$W(s)P_j(s)$, where $P_j(s)=\sum_p a_p(\log p)^j p^{-s}$ and
+\[
+ W(s)=\int_1^C L(y)y^{-s-1}\dd y
+ =\frac{(1-2^{-s}-3^{-s}+6^{-s}+8^{-s}-13^{-s})/s-(2/9)C^{-s}}
+             {(s+1)(s+2)}.
+\]
+Euler expansion gives $P_1=-A'/A+E_1$, $P_0=\log A+E_0$, with
+$E_0,E_1$ regular in $\Re s>1/2$ and $E'_0=-E_1$. If
+$\Re s\ge1/2+d/8$, then $|E_0|,|E_1|\le 1000/d^2$.
+Indeed the higher power traces have modulus at most two, and their
+absolute log-weighted sum is bounded by
+$7\sum_{n\ge2}(\log n)n^{-1-d/4}$, which satisfies this inequality by
+integral comparison. The unlogged sum obeys the same bound using
+$1/l\le\log p$ at powers $p^l$, $l\ge2$.
+
+Put $c=3/4$, $z_0=c+i\gamma$, $r_0=c-b-d/8$ and $z_*=\delta+i\gamma$.
+The height certificate \cite{runs} gives $|\gamma|>4096$ for any
+displaced zero and no zeros at $|\Im s|\le 3/2$ in the critical strip.
+On $|z-z_0|\le c$ one has
+\[
+ |W(1/2+z)|\ge 10^{-4}H^{-2},\qquad |W|+|W'|<30.             \tag{3}
+\]
+For the lower bound, $|\Im s|>4095$; the absolute sum of the six
+terms before division by $s$ is at most six for $1/2\le\Re s\le3/2$
+and at most two for $3/2\le\Re s\le2$. In these strips the modulus of
+$(2/9)C^{-s}$ is respectively at least $(2/9)C^{-3/2}$ and
+$(2/9)C^{-2}$. The upper bounds follow from the integral for $W$,
+also on $|z-c|\le c$.
+
+Here are explicit bounds used for the logarithmic derivative. For
+$h=10+|t|$,
+\[
+ \sum_{\rho}\frac1{1+(\Im\rho-t)^2}\le20\log h.             \tag{4}
+\]
+In the centered Hadamard product the real part of the completed log
+derivative at $2+it$ is
+$\sum_\rho(2-\Re\rho)/|2+it-\rho|^2$ with multiplicities.
+This follows by pairing under $\rho\mapsto1-\rho$ in the even
+completion. Twice this sum majorizes the left side. The completed
+derivative adds $\log(\sqrt{23}/(2\pi))+\psi(2+it)$ to $A'/A$.
+Here $|A'/A(2+it)|\le2\sum_{n\ge2}(\log n)n^{-2}<4$.
+In the standard digamma series cut at $n=\lceil|t|\rceil+2$.
+The head is bounded above by $1+\log(4+|t|)$ and the remaining
+real differences by $\sum(1/((n+1)(n+2))+t^2/(n+2)^3)<2$.
+This proves (4).
+
+At most $200\log h$ zeros satisfy $|\Im\rho-t|\le3$. For
+$1/2\le\Re s\le2$, $|\Im s-t|\le3/4$ and distance at least
+$0<\eta\le1$ from those zeros, we have
+\[
+ |A'/A(s)|\le1000\log h\,(1+1/\eta).                        \tag{5}
+\]
+Subtract the log derivatives at $s$ and at $2+it$. Each near zero
+costs at most $1+1/\eta$. In the far sum each term is bounded by
+$4/(1+(\Im\rho-t)^2)$. The gamma difference is bounded by
+$2\sum_{n\ge0}(n+1/2)^{-2}<10$ by integration along the segment.
+In the low disk $|z-c|\le r_0$, take $t=0$, $\eta=3/4$. The Euler
+branch of $\log A$ there has modulus below $15000$, by integrating
+from $s=2$ inside the same zero-free low rectangle.
+
+\paragraph{Finite one-sided data bound every low Taylor coefficient.}
+Fix $j$, a sign $\tau=\pm1$, and put
+\[
+ U_0=2+\log\max(200,X_0),\quad K_0=10^4(K+1),\quad
+ S=U_0+\log(100+K_0),
+\]
+\[
+ n=\left\lceil\frac{4000}{d}\big[S+\log H\log(100/d)\big]\right\rceil,
+ \qquad V=32(n+S+1).
+\]
+Write $g(u)=\tau f_j(u)-K_0 e^{bu}$ for $u\ge0$. Its tail transform
+from $U_0$ onwards is initially
+\[
+ B(z)=\tau W(s)P_j(s)-K_0/(z-b)-J(z),\qquad
+ J(z)=\int_0^{U_0}g(u)e^{-zu}\dd u .                       \tag{6}
+\]
+For $\Re z\ge b$, (1) gives $|J|+|J'|\le e^{4S}$. The low disk
+bounds give $|B|\le M=10^7e^{4S}/d^2$ on $|z-c|\le r_0$,
+using the branch of $P_0$ there. Suppose $g\le0$ on $[U_0,V]$.
+For each $0\le l\le n$, comparison of the integrals at $c+i\gamma$
+and at $c$, followed by Cauchy's inequality at $c$, gives
+\[
+ \frac{|B^{(l)}(z_0)|}{l!}
+ \le Mr_0^{-l}
+       +2\int_V^\infty (100+K_0)e^{-u/4}\frac{u^l}{l!}\dd u
+ \le (M+1)r_0^{-l}.                                          \tag{7}
+\]
+Indeed the omitted integral with its factor two is at most
+$16(100+K_0)8^l e^{-V/8}$. In this comparison one uses the one sign
+on the finite interval and the triangle inequality only on the tail.
+
+\paragraph{A contour enclosing a whole cluster.}
+Let $N_h$ count zeros with $|\Im\rho-\gamma|\le3$, including
+multiplicities. Select
+\[
+ R\in[c-\delta+d/2,c-\delta+5d/8],\qquad
+ \eta=d/(64(N_h+1)).
+\]
+Delete from this interval the radii within $\eta$ of the distance of
+$\rho-1/2$ to $z_0$ for the $N_h$ zeros. Their total excluded length
+is less than $d/32$, so the outer circle of radius $R$ can be chosen
+at distance at least $\eta$ from every zero. Also $r_0-R\ge d/4$.
+Let $T_n$ be the degree $n$ Taylor polynomial of $B$ at $z_0$.
+Equation (7) and geometric summation give $|T_n|\le4(M+1)/d$,
+$|T_n'|\le16(M+1)/d^2$ on the closed outer disk.
+
+Starting at $z_0$, form the meromorphic expression
+\[
+ H_1(z)=\frac{B(z)-T_n(z)}{W(s)}\quad(j=1),\qquad
+ H_0(z)=\frac{\dd}{\dd z}\left(\frac{B(z)-T_n(z)}{W(s)}\right)\quad(j=0).
+\]
+The derivative eliminates the logarithmic branch in $P_0$. Throughout
+the disk the only poles are simple poles at zeros of $A$, with
+residues $-\tau m_\rho$ for $j=1$ or $\tau m_\rho$ for $j=0$.
+Both expressions vanish to order at least $n$ at $z_0$. From
+(3)--(7), on the outer circle we have the common bound
+\[
+ |H_j|\le B_*=10^{20}e^{4S}(1+\log H)^2 H^4d^{-6}.          \tag{8}
+\]
+For example, (6) leaves $\tau P_1$ or $\tau P'_0$ plus terms involving
+$J,T_n,K_0/(z-b)$ and their first derivatives. Here $|z-b|\ge3d/8$,
+$|1/W|\le10^4H^2$, $|(1/W)'|\le30\cdot10^8 H^4$, and (5) applies
+with $1/\eta\le64(200\log H+1)/d$.
+
+Let $Q(z)$ be the product of $(z-(\rho-1/2))/2$ over the zeros in
+the outer disk, with multiplicity. It has modulus at most one there.
+The maximum principle applied to $QH_j/(z-z_0)^n$ gives
+\[
+ |Q(z)H_j(z)|\le B_*(|z-z_0|/R)^n.
+\]
+There exists $r\in[d/8,d/4]$ for which on the entire circle
+$|z-z_*|=r$ one has $|Q(z)|\ge(d/100)^{N_h}$. Indeed each zero at
+distance $a$ from $z_*$ costs at most $\log(2/|r-a|)$ in the log
+of the inverse product. On an interval of length $d/8$ the mean
+of this majorant is at most $\log(32e/d)$, with the largest mean
+when $a$ is the midpoint. Sum before selecting $r$. The circle is
+at least $d/4$ inside the outer circle, so
+\[
+ \max_{|z-z_*|=r}|H_j(z)|
+ \le B_*(100/d)^{N_h}e^{-nd/3}<1.
+\]
+The last inequality follows from (4), (8), and the specified $n$.
+Yet the integral of $H_j/(2\pi i)$ around this circle is an integer
+with absolute value at least one: it contains $z_*$ and every residue
+has the same sign. Its modulus is at most $r\max|H_j|<1$.
+This contradiction yields $\tau f_j(u)>K_0e^{bu}$ somewhere in
+$[U_0,V]$ for each sign.
+
+Take $N=\lceil e^u\rceil$. By (1), rounding costs at most
+$101e^{-u/2}$ in $f_j$, and $N^b\le2e^{bu}$. With (2) the margin
+$K_0$ suffices for all three sequences. We have $N\ge X_0$
+and $\log N\le V+1\le V_*$ by the definitions
+($U_0+\log(100+K_0)\le\log(2X_0)+\log(10^9(K+1))$).
+This proves the theorem.
+
+\paragraph{The original short cofactors and their companions.}
+Use the compact weight and the two arithmetic sums $T(x;P(x))$,
+$U(x;P(x))$ of \cite{comp}. Thus $k_0=2+\varepsilon$, $q=k_0/2>1$,
+$P(x)=D_0(\log(2x))^{k_0}$, and $g$ is the convolution of the uniform
+probability densities on $[-h_l,h_l]$, with $h_l=h_1l^{-q}$ and
+$\sum_l h_l=(\log2)/2$. Choose $D_0$ large enough for the uniform
+$O(x^{-1})$ error in identity (C) there. Then the same zero as above
+forces values of both signs exceeding $K N^b$ in absolute value, for
+each of the original two sums separately, on integers in
+\[
+ \left[X_0,\ \exp\left\{\frac{C_{g,D_0}}d
+   \left(\log(2KX_0)+ H^{1/q}+H^{1/(q+1)}\log(H/d)\right)\right\}\right].
+ \tag{9}
+\]
+The constant here depends on the chosen window and cofactor cutoff.
+
+Indeed write $S(x)=\sum_n\Lambda_A(n)n^{-1/2}g(\log(n/x))$.
+The arithmetic identity of \cite{comp} gives $T=S+O(x^{-1})$ and
+$U=-S+O(x^{-1})$. For $S(e^u)$ the transform is
+$-W_g(z) A'/A(1/2+z)$ with
+$W_g(z)=\prod_l \sinh(h_lz)/(h_lz)$. The function $S(e^u)$ and its derivative with respect to $u$ are $O_g(e^{u/2})$ by
+$|\Lambda_A(n)|\le2\Lambda(n)$, Chebyshev's bound, and the bounded
+support and first derivative of $g$. The sum vanishes at $u\le0$.
+The integral defining $W_g$ gives bounded $W_g,W_g'$ on these
+disks. On the high outer disk $\Re z\ge3d/8$, $|z|\le H$,
+take $J=\max(1,\lceil(2h_1H)^{1/q}\rceil)$. For $l>J$ the Taylor series gives
+$\log|\sinh(w)/w|\ge-2|w|^2$ at $w=h_lz$. The total loss in the
+logarithm from this tail is $O_g(H^2 J^{1-2q})=O_g(H^{1/q})$.
+
+For the head, put $I=\lceil H^{1/(q+1)}\rceil$ and $y_l=h_l|\Im z|$.
+Every individual factor has modulus $\ge3d/(8H)$ by its real part.
+Use this for $l\le I$. For $I<l\le J$, divide the $y_l$ among cells
+$|y_l-j\pi|\le\pi/2$, $j\ge0$, assigning any boundary to one cell.
+Only $O_g(I)$ cells occur since $y_I\ll_g HI^{-q}\le I$.
+In cell zero the factor has modulus bounded below by
+$(2/\pi)|\Im z|/|z|$ using $\sin y_l\ge2y_l/\pi$. In each other
+cell set aside the nearest point on either side of $j\pi$, treating
+a point exactly at $j\pi$ as belonging to one side. Use the individual
+factor bound for these $O_g(I)$ exceptions. For the other points,
+successive $y_l$ on one side are separated by at least
+$c_g j^{1+1/q}/J$. Indeed for $y=(h_1|\Im z|)l^{-q}$ one has
+$|dy/dl|=q(h_1|\Im z|)^{-1/q}y^{1+1/q}$ throughout that cell.
+The $r$th remaining point on the side has distance at least
+$r c_g j^{1+1/q}/J$ from $j\pi$. Its negative log sine costs in
+total on that side at most
+\[
+ \sum_{r\ge1}\log^+\frac{C_g J}{r j^{1+1/q}}
+ \le \frac{C_g J}{j^{1+1/q}},
+\]
+by integral comparison and $|\sin y|\ge2|y-j\pi|/\pi$. Summing
+over $j\ge1$ costs $O_g(J)$. The denominator costs at most
+$\sum_{l\le J}\log^+(h_l H)=O_g(J)$ by the same integral comparison.
+We conclude throughout the outer disk that
+\[
+ \log^+|1/W_g(z)|\ll_g H^{1/q}+H^{1/(q+1)}\log(H/d).
+\]
+At fixed $d$ the leading power is of the right order for this modulus
+estimate: for $l\le(h_1|\Im z|/4)^{1/q}$ one has
+$|\sinh(h_lz)|\le\cosh(h_l\Re z)<2$ and $|h_l z|\ge4$, and the product
+of all remaining factors is bounded by $\exp(|\Re z|\sum_l h_l)$.
+
+Repeat (6)--(8) with $j=1$ and $W_g$ in place of $W$; after division
+by $W_g$ all residues again have the same sign. The previous cost
+$N_h\log(100/d)$ is absorbed since $\log H\ll_q H^{1/(q+1)}$. Taking $n$ a sufficiently large window-dependent
+multiple of the exponent in (9) yields the contradiction on the
+detecting circle. Rounding using the derivative of $S(e^u)$ and
+enlarging the threshold by the fixed error bound proves (9). The same
+integer witnesses give opposite signs for $T$ and $U$ because their
+uniform approximations use the same $S$ with opposite signs.
+
+\begin{thebibliography}{9}\small
+\bibitem{runs} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_fixed_smooth_intervals.tex}{Positive runs of smooth norm counts in every power interval}, and the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{complete positive-ordinate brackets through 4096}.
+\bibitem{comp} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_signed_cofactors.tex}{Signed cofactor identities}, identity (C), and
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_packets.tex}{Companion sums}, definitions of $S,T,U$.
+\bibitem{revesz} Sz. Gy. R\'ev\'esz,
+\href{https://www.renyi.hu/~revesz/actaarithmetica.pdf}{Effective oscillation theorems for a general class of real-valued remainder terms}, Acta Arith. 49 (1988), 481--505.
+\end{thebibliography}
+\end{document}

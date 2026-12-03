@@ -1,0 +1,223 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A common zero certificate and a prime inequality\\
+for sixteen cubic class characters}\\[5pt]
+Long Mathematics
+\end{center}
+Let $-d$ run through the negative fundamental discriminants of class
+number three. The two nontrivial class characters give the same
+Hecke function $A_d(s)=\sum_{n\ge1}a_n n^{-s}$. With $K_\nu$ the modified Bessel function, set
+\[
+ k(v)=\frac{K_{iv/2}(1)^2}{2\pi K_0(2)},\qquad
+ P_{j,d}(U)=\sum_{p\ne d} \frac{a_p(\log p)^j}{\sqrt p}\, k(U-\log p)
+ \qquad(j=0,1).
+\]
+The good-prime trace is $2,0,-1$ for identity, transposition and
+three-cycle Frobenius, respectively. Every $d$ in the table is prime.
+\begin{theorem}
+All nontrivial zeros of $A_d$ with $|\Im s|\le2048$ are simple and have
+real part $1/2$, for all sixteen fields. There are 77,866 such zeros
+of positive ordinate summed over the fields.
+
+Both $P_{0,d}(U)$ and $P_{1,d}(U)$ are strictly negative for every
+$0\le U\le\exp(2048)$. Uniform bounds on the two parts of this range are
+\[
+\begin{array}{c|cc}
+0\le U\le30&P_{1,d}(U)<-0.1258&P_{0,d}(U)<-0.01234\\
+30\le U\le e^{2048}&P_{1,d}(U)<-0.4518&U P_{0,d}(U)<-0.1436 .
+\end{array}
+\]
+On RH for the individual $A_d$, the second row holds for every $U\ge30$.
+For each $j$ separately, the eventual inequality $P_{j,d}(U)\le0$
+is equivalent to RH for $A_d$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$d$&23&31&59&83&107&139&211&283\\
+positive zeros&4143&4240&4450&4561&4644&4729&4864&4961\\
+\midrule
+$d$&307&331&379&499&547&643&883&907\\
+positive zeros&4987&5012&5055&5146&5175&5228&5331&5340\\
+\bottomrule
+\end{tabular}
+\end{center}
+The separate discriminant $-23$ certificate already reaches 4096.
+The prime-center variable is $U=\log X$. This finite sign theorem
+uses a single fixed density at all centers and in all fields.
+
+\paragraph{Counting zeros in the full rectangle.}
+Watkins's classification \cite{watkins} gives the number of fields and
+the largest $d$. Enumerating primitive reduced forms verifies class
+number three for each listed $d$. If $Q_0$ is the principal reduced form
+and $Q_1$ either nonprincipal one, $a_n=(r_{Q_0}(n)-r_{Q_1}(n))/2$
+by pairing conjugate ideals. The exact enumeration uses
+$4aQ(u,v)=(2au+bv)^2+dv^2$ for $Q=[a,b,c]$.
+The Euler factors give $|a_n|\le d(n)\le n$ for $n\ge1$.
+Put $c_d=2\pi/\sqrt d$, $\theta(y)=\sum a_ne^{-ny}$,
+$h(v)=e^{v/2}\theta(c_d e^v)$. Fricke symmetry makes $h$ even.
+The completion $\Xi(s)=c_d^{-s}\Gamma(s) A_d(s)$ equals
+$\int_{\mathbb R}h(v)e^{(s-1/2)v}\,dv$ and is positive on the real axis
+by the class theta comparison \cite{parity}.
+
+The verifier \cite{zeros} samples $v$ at step $2\pi/8192$.
+For $-1\le\sigma\le2$ and real $t$, contour translation by one imaginary
+unit gives $|\Xi(\sigma+it)|\le20000e^{-|t|}$. Indeed on the positive
+half of the line $c_d\cos(1)>.11$, so the absolute theta bound is
+$e^{-.11e^v}/(1-e^{-.11})^2$. Fricke reflection gives the same estimate
+on the other half with $\sigma$ replaced by $1-\sigma$.
+Integrating $2r e^{-.11r}/(1-e^{-.11})^2$ over $r\ge1$ gives the
+claimed constant. Poisson summation now bounds the sum of the other
+transforms by $40000 e^{2048}/(e^{8192}-1)$. For a theta truncation at
+$n=M$, write $t=c_de^v$, $q=e^{-t}$; its tail is bounded by
+$q^{M+1}((M+1)/(1-q)+q/(1-q)^2)$. For the omitted spatial nodes beyond
+$V\ge\log((4\cdot2048+256)/c_d)$ integrate the decreasing majorant
+$2e^{2v-c_de^v}/(1-e^{-c_d})^2$ from $V$. In the implementation $V$
+is rounded up to an integer and the included last node is at or above it.
+These errors apply to the line and the horizontal segment, uniformly.
+
+A complex ball Fourier transform gives the signs at multiples of $1/64$
+on the central line. Independently the argument principle counts all
+zeros in $-1\le\Re s\le2$, $0<\Im s\le2048$. The Euler branch on the
+right satisfies $|\Im\log A_d(2+it)|\le2\log\zeta(2)<\pi/2$.
+Thus the unwrapped gamma argument and the principal argument of the
+Euler value give the full right-edge change. The verifier follows the
+upper half-edge from $2+iH$ to $1/2+iH$, $H=2048$, by a Taylor polynomial
+in $\Re s-1/2$ for the finite transform. Its uniform remainder is bounded
+using $e^r r^{n+1}/(n+1)!$, $r=(3/2)\max|v|$, times the absolute
+quadrature mass and the common rescaling $e^{\pi H/2}$.
+Adaptive panels with image inside an open coordinate half-plane fix each
+argument increment. Conjugation and reflection give the other two
+edge contributions, so the count is the sum of the two variations
+divided by $\pi$. Equality with the number of disjoint open sign brackets
+forces exactly one simple critical-line zero per bracket and exhausts
+the rectangle, including exclusion of zeros on its boundary.
+
+At $d=499$ the original grid misses two sign changes in one cell.
+Refinement to $1/128$ separates them at the three successive numerators
+$190676,190677,190678$. The stored brackets use a common denominator of
+128. The $d=23$ brackets also overlap the independent eta-product
+certificate for every zero in this height range.
+
+\paragraph{The contributions from the verified zeros.}
+The bilateral transform of the even density is
+$M(z)=K_0(2\cos z)/K_0(2)$ on $|\Re z|<\pi/2$. For $j=1,2$, the
+following are bounds on the sum over both signs of the cubic ordinates up
+to $H$, each weighted by $|M(1/(2j)-1/2-u+i\gamma/j)|$:
+\[
+\begin{array}{c|cc}
+ & j=1 & j=2\\
+u=0&0.038&1.121\\
+0\le u\le3/4&0.190&5.595 .
+\end{array}                                                     \tag{1}
+\]
+For $t=|\gamma|$ use the bound
+$K_0(c\cosh(t/j))/K_0(2)$, $c=2\cos(1/(2j)-1/2-u)$.
+It decreases in $t$ and increases in $u$. Use each lower absolute
+bracket endpoint below 24. For $t\ge24$, $x=c\cosh(t/j)>1$,
+$|M|\le12 e^{-x}$. The monotone majorant $(1+t^2)12e^{-x}$ there,
+times the bound $6+\log d$ for $\sum_\rho(1+\gamma^2)^{-1}$ from
+the Hadamard product at 2 \cite{bessel}, gives an error below $10^{-30}$.
+Under cubic RH this also bounds all remaining ordinates for (1).
+
+\paragraph{From the zero brackets to actual prime sums.}
+We give the constants for using the two explicit formulas in \cite{bessel}.
+The log derivatives are those of $A_d$ and $\zeta A_d/L(s,\chi_{-d})$.
+The pole at 1 of the latter gives $-M(-u)/2\le-1/2$ in their difference.
+For the abelian zeros Platt's theorem verifies all the present odd moduli
+through at least $10^8/907$, and the zeta certificate extends higher
+\cite{platt}. The combined reciprocal abelian mass is less than 6.572.
+The verification at $s=2$ uses the upper bound
+\[
+ 3-\log\pi+\psi(1)+2\zeta'(2)/\zeta(2)
+ +\log(d/\pi)+\psi(3/2)+2L'(2,\chi_{-d})/L(2,\chi_{-d})
+\]
+from the two real Hadamard products. For the degree-one contributions
+in the $j=2$ formula use the pointwise bounds $4.58/(1+t^2)$ at $u=0$
+and $16/(1+t^2)$ at $u\le3/4$ from \cite{bessel}. There is an additional
+factor $e^{-U/4}/2$ for each low zero in this formula.
+
+For $j=1$ the total absolute contribution above $H$ is less than
+$10^{-100}$ on $30\le U\le e^H$. For a displaced zero with
+$\delta=\Re\rho-1/2>0$ use $\delta U\le e^H/2$ and
+$\cos(\delta-u)\ge\cos(3/4)>0.73$. When $\delta\le0$ the time factor
+has modulus at most one. Thus the high transforms with their exponentials
+are bounded by $31\exp(-0.2e^t)$; the cubic reciprocal mass is below 13.
+In the $j=2$ formula the time factor is at most one unconditionally
+and the majorant is $31\exp(-0.63\cosh(t/2))$, with total reciprocal
+mass below 20. If cubic RH holds all these bounds continue to hold
+at arbitrary $U\ge30$. This last assertion needs only the two finite
+abelian verifications, since their high time factors stay bounded.
+
+On the contour shifts to $-1/2,-1/4$, double the two field-23
+integral bounds in \cite{bessel}: all Dirichlet-series majorants on
+the reflected lines and gamma derivative bounds are independent of $d$.
+The change in the conductor terms in either logarithmic derivative
+is at most $2\log(907/23)<8$. The previous absolute majorants
+$100(1+|t|),200(1+|t|)$ can therefore be replaced by twice either
+one. At the single bad prime the bound uses
+$\log d/(\sqrt d-1)\le\log23/(\sqrt{23}-1)$.
+The odd good powers and the bad powers consequently cost at most
+$2.71 e^{-U/4}$ at zero tilt and $11e^{-U/4}$ throughout the tilt
+range. Combining (1) with these bounds yields
+\begin{align*}
+P_{1,d}(U) &\le -1/2+.038+
+ \big[(1.121+4.58\cdot6.572)/2+2.71\big]e^{-U/4}
+ +1600e^{-U}+2400e^{-3U/4}+10^{-90},\\
+U P_{0,d}(U)&\le -\tfrac12(1-e^{-3U/4})+.190+
+ \big[(5.595+16\cdot6.572)/2+11\big]e^{-U/4}\\
+ &\qquad+240000e^{-3U/4}+440000e^{-5U/8}+1.7Ue^{-U/5}+10^{-90}.
+\end{align*}
+For the second inequality integrate the tilted prime sum against
+$Ue^{-uU}\,du$ over $0\le u\le3/4$ as in \cite{bessel}. Evaluation
+at $U=30$ bounds both rows on the full interval.
+
+\paragraph{Covering the initial prime centers.}
+The verifier \cite{initial} periodizes $e^{-U}P_{j,d}(U)$ at period 256
+and keeps Fourier frequencies $2\pi l/256$, $|l|\le208$. The alias and
+omitted-frequency bounds, each prime-power truncation, and the degree-20
+Taylor enclosures on panels of width $1/4$ are those of \cite{bessel},
+independent of $d$. In the Fricke evaluation of $A_d$ and $A_d'/A_d$,
+replace the eta coefficients by the first 800 exact quadratic-form
+coefficients, using the same geometric tail bound as above. Take nodes
+$v=0,1/16,\ldots,7$, with the other half supplied by Fricke symmetry.
+For the shifted Mellin integrals of $\Xi$ and $\Xi'$ at
+$3/2\le\Re s\le3$, a common bound after removing $e^{-|\Im s|}$ is
+$24/((1-e^{-.11})^2(.11)^4)<2\cdot10^7$.
+This follows from $1+\log r\le2r$ for $r\ge1$ in the translated
+integrals on the two half-lines. Past the last node the integrands
+are bounded together by $4\exp(4v-c_d e^v)$, whose ratios along the
+mesh are decreasing. At good primes below 2000 the checker uses the
+same exact form counts for the characters; it removes the Euler factor
+at $d$ before isolating the first prime powers. All sixteen fields
+pass both strict bounds throughout the 120 panels.
+
+Finally, an eventual one-sided sign continues the Laplace transform of
+the prime sum to the right half-plane by Landau's theorem, since it is
+regular on the positive real axis. Any displaced zero would create a
+pole or logarithmic monodromy multiplied by the nonzero $M(z)$, as
+proved for arbitrary $B>0$ in \cite{bessel}. This proves the converses.
+In particular an unweighted mean of the sixteen prime sums is negative
+throughout the same finite range. The mean also detects simultaneous
+cubic RH by addition of the residues or of the monodromies at a shared
+zero.
+
+\begin{thebibliography}{9}\small
+\bibitem{watkins} M. Watkins,
+\href{https://doi.org/10.1090/S0025-5718-03-01517-5}{Class numbers of imaginary quadratic fields}.
+\bibitem{parity} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_primitive_parity.tex}{A one-sided parity test on primitive quadratic norms}, formula (8).
+\bibitem{zeros} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_class_three_zero_height.py}{Arb zero verifier} and
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/class_three_zeros.json}{brackets and contour counts}.
+\bibitem{bessel} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_fixed_bessel_prime.tex}{A fixed Bessel test of the cubic prime bias}.
+\bibitem{platt} D. Platt, \href{https://arxiv.org/abs/1305.3087}{Numerical computations concerning the GRH}, Theorem 7.1;
+D. Platt and T. Trudgian, \href{https://arxiv.org/abs/2004.09765}{The Riemann hypothesis is true up to $3\cdot10^{12}$}.
+\bibitem{initial} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_class_three_prime_signs.py}{Interval computations for the sixteen prime tests}.
+\end{thebibliography}
+\end{document}
