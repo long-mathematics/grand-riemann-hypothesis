@@ -2,6 +2,10 @@
 
 Latest update, 3 December 2026.
 
+## Norm-square sieve and prime square cofactors
+
+Run `make square-cofactor-check` and `make square-cofactor-pdfs`. The integer checker verifies 95,640 divisor identities and the norm-form count at 2,917 conductors. Passing `--pari` to the lattice checker independently verifies eight cubic-field enumerations. The Arb verifiers enclose the coefficients of a sharp ideal cutoff and a fixed interval of ideal norms, and prove a unique zero of the completely split prime sum between 48,227,426 and 48,227,427 using interval values and a bound on its second derivative. [Lattice checker](scripts/check_level23_norm_square_cutoff.py) · [Cutoff integrals](scripts/check_level23_ideal_cutoff_profile.py) · [Prime sum](scripts/check_level23_prime_square_cofactors.py)
+
 ## Cubic fields of discriminant 69 times a square
 
 Run `make ring-class-counts-check` for the three verifiers and `make ring-class-counts-pdf` to rebuild the paper. The group enumeration checks 392 conductors and all 253 distinct pairs of good primes up to 101. Running `python3 scripts/check_level23_ring_class.py --pari` also checks eleven group decompositions and two exact cubic-field counts with PARI/GP. The other two verifiers enclose the linear and cube-root coefficients with Arb and enclose the field counts, the two signed sums, and both square-ideal averages at five centers through 100,000. Each sum includes a bound for its infinite tail. [Paper](papers/level23_ring_class_counts.tex) · [Class groups](scripts/check_level23_ring_class.py) · [Density coefficients](scripts/check_level23_conductor_constants.py) · [Smoothed sums](scripts/check_level23_conductor_sums.py)
