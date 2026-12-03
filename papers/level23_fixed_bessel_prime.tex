@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in,top=.87in,bottom=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\epsilon}
+\newcommand{\dd}{\,d}
+\begin{document}
+\begin{center}{\LARGE\bfseries A fixed Bessel test of the cubic prime bias}\\[6pt]3 December 2026\end{center}
+
+Let $A(s)$ be the Artin $L$-function of the standard representation of the splitting field of $x^3-x-1$, of conductor 23. At good primes $a_p$ is the number of roots of the cubic modulo $p$ less one. For any Euler product $F$ in use write $-F'/F=\sum\Lambda_F(n)n^{-s}$. Define the fixed even probability density
+\[
+ k(v)=\frac{K_{iv/2}(1)^2}{2\pi K_0(2)}.
+\]
+At center $U=\log X$ put
+\[
+ Y(U)=\sum_{n\ge1}\frac{\Lambda_A(n)}{\sqrt n}k(U-\log n),\qquad
+ P_j(U)=\sum_{p\ne23}\frac{a_p(\log p)^j}{\sqrt p}k(U-\log p)
+ \quad (j=0,1).
+\]
+\begin{theorem}\label{thm:bessel}
+Throughout $30\le U\le\exp(4096)$ one has
+\[
+ |Y(U)|<4.2\cdot10^{-7},\qquad
+ P_1(U)<-0.496,\qquad U P_0(U)<-0.3139.
+\]
+In the first bound one may use $1.36e^{-U/2}+800e^{-U}+10^{-68}$.
+For $0\le U\le30$ the finite transform computation gives $P_0(U)<-0.01282$ and $P_1(U)<-0.29639$. Thus both prime sums are strictly negative for every $0\le U\le e^{4096}$.
+
+Each of the two assertions $P_j(U)\le0$ for all sufficiently large $U$, $j=0,1$, is separately equivalent to RH for $A$. On that RH the three displayed inequalities hold for every $U\ge30$.
+\end{theorem}
+The finite range uses the classical critical strip and the verified critical-line zeros of $A,\zeta,L(s,\e)$ through $H=4096$, where $\e=(-23/\cdot)$. For the cubic factor the first positive ordinate exceeds $g=327/64$. We use the following sums over nontrivial zeros, with both signs and multiplicities:
+\[
+ m_A<10,\qquad m_\zeta+m_{L(\cdot,\e)}<1.67,\qquad
+ m_F=\sum_{\beta+i\gamma}(1+\gamma^2)^{-1}.
+\]
+The complete degree-two count, finite degree-one checks, exclusion of real zeros and the real-part Hadamard bounds for these masses are detailed in \cite{eta}. The checker \cite{check} verifies the scalar inequalities below.
+
+\section{Transform bounds}
+
+For $|\Re z|<\pi/2$ and $0<\theta<\pi/2$ we have
+\[
+ M(z)=\int_{\R}k(v)e^{-zv}\dd v=K_0(2\cos z)/K_0(2),\qquad
+ k(v)\le B_\theta e^{-\theta|v|},\quad
+ B_\theta=\frac{K_0(\cos\theta)^2}{2\pi K_0(2)}.
+\]
+These follow by squaring the integral for $K_{iv/2}$ and translating its contour, as in \cite{bessel}. For $w$ in the right half-plane use
+$|K_0(w)|\le K_0(\Re w)\le e^{-\Re w}\sqrt{\pi/(2\Re w)}$, by $\cosh x\ge1+x^2/2$ in the defining integral \cite{dlmf}. In particular for $x=2\cos(\Re z)\cosh(\Im z)>0$,
+\begin{equation}
+ |M(z)|\le \frac{\sqrt{\pi/2}}{K_0(2)}x^{-1/2}e^{-x},\qquad
+ \frac{\sqrt{\pi/2}}{K_0(2)}<12. \label{eq:K}
+\end{equation}
+$M$ has no zeros throughout the indicated strip. If $K_0(w)=0$ for $\Re w>0$, put $f(x)=K_0(wx)$ on $x\ge1$. The equation $(xf')'=w^2xf$, the boundary value $f(1)=0$, and exponential decay at infinity give
+$w^2\int_1^\infty x|f|^2\dd x=-\int_1^\infty x|f'|^2\dd x$. Both integrals are positive since the Bessel solution is nontrivial. This contradicts $\Re w>0$. Apply this with $w=2\cos z$.
+
+\section{Two logarithmic derivatives and their zeros}
+
+Set $F_1=A$, $F_2=\zeta A/L(s,\e)$. At good $p$ the coefficients $\Lambda_{F_j}(p^l)$ equal $\log p$ times the trace of the $jl$th power of Frobenius. This follows from the values $2,2,-1$ of the trace function on squares $g\mapsto\mathrm{tr}(g^2)$ at the identity, transpositions and three-cycles. At 23 the coefficients are respectively $\log23$ and $2\log23$ for every $l$. For $0\le u\le3/4$ set $k_u(v)=e^{uv}k(v)$ and
+\[
+ T_{j,u}=\sum_n\frac{\Lambda_{F_j}(n)}{n^{j/2}}k_u(U-j\log n)
+ =\frac1{2\pi i j}\int_{(2)}\frac{-F'_j}{F_j}(s)
+ M(s/j-1/2-u)e^{(s/j-1/2)U}\dd s .
+\]
+The series and inversion are absolutely convergent. Move to $\Re s=-1/2$ when $u=0$, and to $-1/4$ when $0\le u\le3/4$. In the second case $-1.5\le\Re(s/j-1/2-u)\le1.5$ throughout the shift; for $u=0$ the range is $[-1,1.5]$. The double-exponential decay \eqref{eq:K} permits horizontal contours at standard common heights avoiding the zeros, where the logarithmic derivatives are $O(\log^2(2+|\Im s|))$. A zero $\rho$ contributes
+\[
+ -j^{-1}M(\rho/j-1/2-u)e^{(\rho/j-1/2)U}
+\]
+with its signed order, and a pole contributes with opposite sign. Both contours cross a simple trivial zero at zero in each $F_j$. In $T_{1,u}-T_{2,u}$ their net contribution is $-M(-1/2-u)e^{-U/2}/2\le0$. The simple pole of $F_2$ at 1 contributes $-M(-u)/2\le-1/2$ in the difference by evenness and positivity.
+
+For the integrals on the new lines, the logarithmic derivatives there have bounds $100(1+|t|)$ at $-1/2$ and $200(1+|t|)$ at $-1/4$. The first bound is given in \cite{eta}. For the second use the functional equations of $\zeta,A,L(s,\e)$ individually: on the reflected line $\sum_{n\ge2}(\log n)n^{-5/4}<17$ per degree; the combined degrees are at most four. The gamma derivatives are bounded by $|\psi(w)|\le1+5|w-1|$ after recurrence to $\Re w\ge1/4$ as in \cite{eta}, with $|1/w|\le8$ in the recurrence at the negative arguments on these lines. For the test on the $-1/2$ line at $u=0$, use $|M|\le12e^{-|t|/j}$; for the $-1/4$ line use $2\cos(1.5)>0.14$ and $|M|\le31e^{-0.14|t|/j}$. Integration of these majorants gives
+\[
+\begin{array}{c|cc}
+ & j=1 & j=2\\ \hline
+ u=0,\ \Re s=-1/2 &800 e^{-U}&1200 e^{-3U/4}\\
+ 0\le u\le3/4,\ \Re s=-1/4 &120000 e^{-3U/4}&220000 e^{-5U/8}.
+\end{array}
+\]
+
+\paragraph{The unchecked zeros.}
+The sum of absolute high-zero contributions for each $T_{j,u}$ is below $10^{-100}$ in the finite range. To see this for $j=1$, put $t=|\gamma|>H$, $\delta=\beta-1/2$. If $\delta>0$ then $\cos(\delta-u)\ge\cos(3/4)>0.73$ and $\delta U\le e^H/2$. If $\delta\le0$, $\cos(\delta-u)\ge\cos(1.25)>0.315$ and there is no positive exponential factor. Hence \eqref{eq:K} bounds each contribution by $31\exp(-0.2e^t)$. For $j=2$, $\beta/2-1/2\le0$, and $|M|\le31\exp(-0.63\cosh(t/2))$. Multiply these majorants by $1+t^2$, take their maxima above $H$ at $H$, and use the reciprocal masses. If cubic RH holds, the $j=1$ exponent always has real part zero, yielding the same bounds for every $U\ge30$.
+
+\paragraph{The verified zeros.}
+For $j=1$ and $u=0$ the low-zero sum in absolute value is at most
+$120(1+g^2)e^{-2\cosh g}<5\cdot10^{-69}$. Indeed $(1+t^2)e^{-2\cosh t}$ decreases for $t\ge g$. Uniformly in the tilt $0\le u\le3/4$ use $2\cos(3/4)>1.46$ and obtain $120(1+g^2)e^{-1.46\cosh g}<10^{-48}$. Thus $Y=T_{1,0}$ satisfies the first estimate of Theorem~\ref{thm:bessel}, since its trivial zero costs $M(-1/2)e^{-U/2}<1.36e^{-U/2}$.
+
+For $j=2$, a low zero contributes $e^{-U/4}|M(-1/4-u+i\gamma/2)|/2$. At $u=0$ use $2\cos(1/4)>1.9$ and
+\[
+ (1+t^2)12e^{-1.9\cosh(t/2)}
+ \le12e^{-1.9}(1+8/(1.9e))<4.58.
+\]
+The $A$ zeros have $t\ge g$; before division by two their absolute test sum is at most $120(1+g^2)e^{-1.9\cosh(g/2)}<0.015$, again by monotonicity. The combined low-zero contribution to $T_{2,0}$ therefore costs at most $3.84e^{-U/4}$. For arbitrary $u\le3/4$, $2\cos(1)>1.08$. Replacing $1.9$ by $1.08$ in the displayed bound gives an upper bound of 16. The total low contribution costs at most $94e^{-U/4}$.
+
+\section{Recovering the prime signs}
+
+Write $S_u=\sum_{p\ne23} a_p(\log p)p^{-1/2} k_u(U-\log p)$. At good primes $T_{1,u}-T_{2,u}$ keeps just the odd exponents. All multiples of three have nonnegative trace. For an odd exponent $l\ge3$ coprime to three the only negative trace is $-1$. Consequently the increase when removing the remaining good powers from $T_{1,u}-T_{2,u}$ is at most
+\[
+ B_{u+1/4} e^{-U/4}\Bigl(-\frac{\zeta'}{\zeta}(5/4)\Bigr)
+   \frac{1+2^{-1/2}}{1-2^{-3/2}}.
+\]
+Indeed $k_u(U-\log n)\le B_{u+1/4}e^{-U/4}n^{1/4}$ and the exponents to bound are $5,7,11,13,\ldots$. At 23 the coefficients alternate in sign, beginning with $+\log23$. Removing these powers increases the result by at most
+$B_{u+1/4}e^{-U/4}\log(23)/(\sqrt{23}-1)$. Together the two upper bounds cost less than $2.71 e^{-U/4}$ at $u=0$ and $11e^{-U/4}$ for all $0\le u\le3/4$.
+
+Thus
+\[
+ P_1(U)\le-\tfrac12+6.55e^{-U/4}+800e^{-U}
+                +1200e^{-3U/4}+10^{-67}<-0.496.
+\]
+For the unlogged sum, use the exact formula
+\[
+ U P_0(U)=\int_0^{3/4} U e^{-uU} S_u\dd u+
+ U\sum_{p\ne23}\frac{a_p}{p^{5/4}} k(U-\log p).
+\]
+It follows by integrating $(\log p)p^{-u}$. The remainder costs at most $2U B_{1/5}e^{-U/5}\log\zeta(1.05)<1.7Ue^{-U/5}$, since $\sum_p p^{-1.05}\le\log\zeta(1.05)$. All positive errors decrease on $U\ge30$. We obtain
+\[
+\begin{split}
+ UP_0(U)\le{}&-\tfrac12(1-e^{-3U/4})+105e^{-U/4}+120000e^{-3U/4}\\
+ &+220000e^{-5U/8}+1.7Ue^{-U/5}+10^{-47}<-0.3139.
+\end{split}
+\]
+This proves the numerical bounds from the stated spectral inputs.
+
+\section{The initial interval}
+
+Here are details of the independent interval calculation \cite{initial}. For $j=0,1$ set $f_j(U)=e^{-U}P_j(U)$ and $V_j(s)=\sum_{p\ne23}a_p(\log p)^jp^{-s}$. The Fourier transform of $f_j$ at angular frequency $t$ is $M(1+it)V_j(3/2+it)$, by absolute convergence. Periodize $f_j$ with period $T=256$ and retain the Fourier coefficients at $t_l=2\pi l/T$, $|l|\le208$. For the omitted translates use $|f_j(W)|\le100e^{-W/4}$ on the positive side and $|f_j(W)|\le100e^{0.4W}$ on the negative side. Indeed, bound $k(v)$ by $B_\theta e^{\theta v}$ with $\theta=3/4,1.4$ respectively and sum $2\max(1,\log n)n^{-1/2-\theta}$ over integers. The omitted Fourier coefficients use $|V_j(3/2+it)|<10$ and $|M(1+it)|\le12\exp(-\cos(1)e^{|t|})$ at these heights. The three geometric tails together cost less than $10^{-24}$ in $f_j$, uniformly on $0\le U\le30$. Absolute convergence of both the periodization and its Fourier series justifies Poisson summation.
+
+For the retained frequencies one needs $A,A'/A$ at $s=3/2+it_l$ and $2s$, together with degree-one Euler products. Write $F_3=\zeta L(\cdot,\e)$ and $F_6=\zeta^2$, and superscript $(23)$ for deletion of the ramified factor. With $\mu$ the Möbius function, the exact identity is
+\[
+ V_0(s)=\sum_{d\mid6}\frac{\mu(d)}{d}\log F_d^{(23)}(ds)
+       -\sum_{p\ne23}a_p\!\sum_{\substack{l\ge5\\ (l,6)=1}}\frac{p^{-ls}}{l},
+ \qquad V_1(s)=-V_0'(s).
+\]
+For each good prime, expansion of the logarithms removes all exponents divisible by 2 or 3; on each remaining exponent the Frobenius trace equals $a_p$. Individual Euler logarithms of $A,\zeta,L$ are on their principal branches since their Euler series have absolute value at most $2\log\zeta(3/2)<\pi$. The logarithms for products and quotients are combined additively. In the last double sum take $p\le2000$, $l\le48$. For the first omitted range bound by $2\int_{2000}^\infty (\log t)t^{-7.5}\dd t/(1-2^{-1.5})$. For $l\ge49$ use $2\sum_{n\ge2}(\log n)n^{-73.5}/(1-2^{-1.5})$. The combined error is less than $10^{-20}$ for each transform.
+
+To evaluate $A$ put $b=2\pi/\sqrt{23}$, $\Xi(s)=b^{-s}\Gamma(s)A(s)$ and $\theta(t)=\sum a_ne^{-nt}$. Integrate $e^{sv}\theta(be^v)$ and its product with $v$ for $\Xi,\Xi'$ by the trapezoidal sum at $v=m/16$, $|m|\le80$. Fricke pairs the values at opposite $v$. The first 125 eta coefficients suffice since $|a_n|\le n$ and the remaining geometric derivative series bounds the tail. The omitted mesh points cost at most $(1/8)\sum_{m>80}\exp(4m/16-b e^{m/16})$ for each integral; here the sum already bounds both halves after pairing. The other terms from Poisson summation have total absolute bound
+\[
+        \frac{402e^{-32\pi+|\Im s|}}{1-e^{-32\pi}}.
+\]
+To justify it throughout $3/2\le\Re s\le3$, translate the original integral by one imaginary unit in the direction of decay. On $v\ge0$ the shifted theta series is bounded by $4\exp(-0.7 e^v)$ using $b\cos1>0.7$; use Fricke on $v<0$. This bounds $e^{|t|}|\Xi'(\sigma+it)|$ by
+$8\int_1^\infty r^2(1+\log r)e^{-0.7r}\dd r\le 8\cdot6/(0.7)^4<201$. The same bound holds for $\Xi$. Summation over the nonzero Fourier translates by $32\pi$ yields the indicated error.
+
+Finally divide $[0,30]$ into 120 panels of radius $1/8$. For each retained Fourier polynomial, sum its signed Taylor coefficients at the panel midpoint before taking absolute values of orders 1 through 20. If the positive-frequency coefficients incorporate the conjugate factors of two, write them as $c_l$; include the constant separately with its actual coefficient. The degree-20 remainder costs at most $(\sum_l|c_l|)(|t_{208}|/8)^{21}/21!$ by the real-variable derivative bound on each exponential. Add the alias and truncation errors, then multiply a negative upper bound for $f_j$ by the exponential of the left panel endpoint. The largest resulting upper bounds are below $-0.01282$ and $-0.29639$ respectively. On $1\le U\le30$ the logged upper bound improves to $-0.38424$.
+
+\paragraph{Detecting a displaced zero.}
+For $1/2<\Re z<\pi/2$, the bilateral Laplace transform in $U$ of $P_j(U)$ is
+\[
+ M(z)\sum_{p\ne23}a_p(\log p)^j p^{-1/2-z}.
+\]
+The contribution from $U<0$ is holomorphic for $\Re z<\pi/2$, by the kernel's exponential bounds with any $1/2<\theta<\pi/2$ and $\theta>\Re z$. For $s=1/2+z$ the prime series differs from $-A'/A(s)$ when $j=1$, and from $\log A(s)$ when $j=0$, by a function holomorphic on $\Re s>1/2$. These are the absolutely convergent higher prime powers and a ramified correction. Since $A$ is positive on the positive real axis by the eta Mellin integral, both transforms continue regularly down the positive real $z$-axis from the initial strip. If $P_j\le0$ eventually, Landau's real-singularity theorem for its sign-definite tail gives convergence and holomorphy for all $\Re z>0$. At any displaced zero the first transformed function would have a pole or the second would have logarithmic monodromy, since $M$ is nonzero there. Hence there are no zeros with $\Re s>1/2$, and the functional equation gives RH. The previously proved upper bounds supply the direct implications.
+
+The logarithmic test further localizes any sign reversal. For all $U\ge30$, if $P_1(U)\ge0$, there is a zero $\beta+i\gamma$ above $H$ in absolute ordinate, with $\delta=\beta-1/2>0$ and
+\[
+ \delta U>2\cos(\delta)\cosh|\gamma|-\log(1+\gamma^2)-7.
+\]
+Indeed all contributions except the $j=1$ high zeros still give an upper bound below $-0.496$, at every such $U$. If the displayed inequality failed at every high zero, \eqref{eq:K} would bound their total by $12e^{-7}m_A<0.11$. Its right side is positive for $|\gamma|>H$ and $|\delta|\le1/2$. Thus a nonnegative value would identify an off-line zero whose ordinate is at most $\log U+O(1)$.
+
+\section{One density for every imaginary quadratic field of class number three}
+
+Let $K$ have fundamental discriminant $-d$ and class number three. Let $A_d$ be the Hecke function of either nontrivial ideal class character; its degree-two Artin parameter has group $S_3$. Define $P_{j,d,B}$ as $P_j$ above with the good-prime traces of this parameter, omitting $p\mid d$, and with
+\[
+ k_B(v)=\frac{K_{iv/2}(B)^2}{2\pi K_0(2B)},\qquad
+ M_B(z)=\frac{K_0(2B\cos z)}{K_0(2B)}.
+\]
+\begin{theorem}\label{thm:family}
+The single choice $B=64$ works for all sixteen fields. For each field, RH for $A_d$ is equivalent to eventual nonpositivity of $P_{1,d,64}$, and separately to eventual nonpositivity of $P_{0,d,64}$. On RH for that field,
+\[
+ \begin{split}
+ \limsup_{U\to\infty}|P_{1,d,64}(U)+1/2|&<0.071,\\
+ UP_{0,d,64}(U)-P_{1,d,64}(U)&=O_d(1/U).
+ \end{split}
+\]
+\end{theorem}
+
+The class theta comparison \cite[formula (8)]{parity} gives strict positivity of the completion on the real axis and excludes zeros in the critical strip up to absolute ordinate
+$h_d=\pi/[3\log(4\sqrt d/\pi)]$. At $s=2$ the centered Hadamard product, as above, gives
+\[
+ m_{A_d}\le 2\Xi_d'(2)/\Xi_d(2)
+ =\log d-2\log(2\pi)+2\psi(2)+2A_d'(2)/A_d(2)<6+\log d
+\]
+using $|A_d'(2)/A_d(2)|\le2\sum_{n\ge2}(\log n)n^{-2}<2$.
+For real $t$, the positive-real integral for $K_0$ gives
+$0<M_B(it)\le e^{-2B(\cosh t-1)}\le e^{-Bt^2}$. For $B\ge1$ the function $(1+t^2)e^{-Bt^2}$ decreases for $t>0$. Thus the total weight at critical-line ordinates, with multiplicities, is bounded by
+\[
+      (6+\log d)(1+h_d^2)e^{-Bh_d^2}.
+\]
+For example $B=1+h_d^{-2}\log(8(1+h_d^2)(6+\log d))$ makes the expression smaller than $1/8$. Watkins's table \cite{watkins} gives sixteen fields and maximal $d=907$. With $B=64$ the bound increases with $d$ and is less than $0.070771$ at 907.
+
+Assume RH for $A_d$. For every fixed $B>0$ the transform $M_B$ and its derivative decay faster than any polynomial in the ordinate on closed substrips of $|\Re z|<\pi/2$, by the Bessel integral and Cauchy's estimate. Apply the two explicit formulas above with $F_1=A_d$, $F_2=\zeta A_d/L(\cdot,\chi_{-d})$, and $u=0$. Contributions of the finitely many ramified primes decay exponentially. In $T_{2,0}$ each nontrivial zero contributes $O_{B,\rho}(e^{(\beta/2-1/2)U})=o(1)$, since the three functions $\zeta,A_d,L(\cdot,\chi_{-d})$ have no zeros on $\Re s=1$. The zero contributions are dominated by a summable function of the ordinate, using the unit-interval zero count. The simple pole still contributes $1/2$. After even exponents are removed, all remaining odd powers of exponent $l\ge3$ have total absolute contribution $O_B(e^{-U/8})$; use the earlier exponential kernel bound and $\sum_{p,\,l\ge3}(\log p)p^{-3l/8}<\infty$. This yields
+\[
+ P_{1,d,B}(U)=-\tfrac12-\sum_{\gamma}M_B(i\gamma)e^{i\gamma U}+o_{d,B}(1).
+\]
+
+For the estimate after removing the logarithm write $v_p=U-\log p$. Use the test $v k_B(v)e^{uv}$ for $0\le u\le3/4$. Its transform is $-M_B'(z-u)$. The same contour shift to $\Re s=-1/4$ and the same power subtraction give, uniformly in this compact tilt interval,
+\[
+ G(u,U)=\sum_{p\nmid d}\frac{a_p\log p}{\sqrt p}\,v_p k_B(v_p)e^{u v_p}=O_{d,B}(1).
+\]
+Indeed under cubic RH the $j=1$ zero exponent has modulus one and the $j=2$ exponents have modulus at most one unconditionally. The transformed zero sums and the pole contribution are uniformly bounded, and the shifted argument stays in $-1.5\le\Re(z-u)\le1.5$. For the remaining powers the extra $|v|$ is absorbed by choosing a kernel decay exponent strictly greater than $u+1/8$. The exact identity
+\[
+ UP_{0,d,B}(U)-P_{1,d,B}(U)
+   =\int_0^{3/4}e^{-uU}G(u,U)\dd u
+     +\sum_{p\nmid d}\frac{a_p}{p^{5/4}}v_p k_B(v_p)
+\]
+now costs $O_{d,B}(1/U)+O_B(e^{-U/8})$, using $\sum_p p^{-9/8}<\infty$ for the remainder. The fieldwise upper bounds follow. Finally $M_B(z)$ has no zeros on $|\Re z|<\pi/2$ by the same differential-equation argument. Real-axis positivity and the pole or logarithmic monodromy at any displaced zero therefore give both converses by Landau's theorem.
+
+\begin{thebibliography}{9}\small
+\bibitem{bessel} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_bessel_positive_kernel.tex}{\emph{Positive Bessel kernels and the cubic class character of discriminant $-23$}}, Section 2.
+\bibitem{eta} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_eta_spectral_range.tex}{\emph{A finite spectral range for the unlogged level-23 eta prime sum}}, with the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{complete cubic zero count through 4096}. For the abelian finite checks see \href{https://arxiv.org/abs/1305.3087}{D.~Platt} and \href{https://arxiv.org/abs/2004.09765}{D.~Platt and T.~Trudgian}.
+\bibitem{parity} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_primitive_parity.tex}{class theta comparison and zero-free rectangle}, formula (8).
+\bibitem{watkins} M.~Watkins, \href{https://doi.org/10.1090/S0025-5718-03-01517-5}{\emph{Class numbers of imaginary quadratic fields}}, Math. Comp. 73 (2004), 907--938, table of class numbers and largest discriminants.
+\bibitem{dlmf} NIST, \emph{Digital Library of Mathematical Functions}, \href{https://dlmf.nist.gov/10.25}{modified Bessel equation} and \href{https://dlmf.nist.gov/10.32}{integral representations}.
+\bibitem{initial} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_bessel_initial.py}{interval verifier for the initial Bessel prime sums}.
+\bibitem{check} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_fixed_bessel_prime.py}{Arb check of the explicit constants}.
+\end{thebibliography}
+\end{document}

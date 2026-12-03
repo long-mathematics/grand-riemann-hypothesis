@@ -1,6 +1,12 @@
 # Verification record
 
-Latest update, 2 December 2026.
+Latest update, 3 December 2026.
+
+## Long six-cofactor runs and fixed Bessel prime signs
+
+Run `make sparse-cubic-check` and rebuild the five notes with `make sparse-cubic-pdfs`. The fixed-point prime-product sweep certifies the sign at every real cutoff from 1 through one million using piecewise quadratics, and resolves both crossings above 2. The two-frequency estimate uses the 142 regular differences and two certified zero brackets. The sparse-sample verifier compares its windows with the exact integer smooth-norm run. [Product](scripts/check_level23_six_prime_product.py) · [Peak bound](scripts/check_level23_fixed_smooth_spectrum.py) · [Sample intervals](scripts/check_level23_sparse_samples.py)
+
+The Bessel calculation uses Fourier inversion with interval enclosures on $0\le U\le30$ and an explicit formula for $30\le U\le e^{4096}$. Its high-frequency bound uses the classical critical strip, the cubic zero count through 4,096 and the finite Dirichlet zero checks cited in the paper. The heat-deformation theorem is asymptotic and does not evaluate the onset height. [Initial interval](scripts/check_level23_bessel_initial.py) · [Explicit constants](scripts/check_level23_fixed_bessel_prime.py) · [Heat proof](papers/level23_heat_zeros.tex)
 
 ## Eta prime signs and additive norm counts
 

@@ -123,9 +123,36 @@ def check_linear_window(brackets, mass):
     assert drift-low_sum-tail > arb('.01012841')
 
 
+def check_two_frequency_peak(brackets):
+    # The midpoint-mark verifier excludes the other 142 difference frequencies
+    # of the 9-by-9 grid. Here we evaluate this window's two Fourier amplitudes.
+    amplitudes = []
+    for low, high in brackets[:2]:
+        sign = completed(low)
+        assert sign*completed(high) < 0
+        for _ in range(22):
+            middle = (low+high)/2
+            value = sign*completed(middle)
+            if value < 0:
+                high = middle
+            else:
+                assert value > 0
+                low = middle
+        s = acb(arb(1)/2, low.union(high))
+        cofactor = 1-acb(2)**(-s)-acb(3)**(-s)+acb(6)**(-s)+acb(8)**(-s)-acb(13)**(-s)
+        boundary = (arb(2)/9)*acb(arb(27)/2)**(-s)
+        amplitudes.append(abs((cofactor/s-boundary)/((s+1)*(s+2))))
+    assert amplitudes[0] > arb('.00327631') and amplitudes[1] > arb('.00328288')
+    # The half central value exceeds .04526771, checked independently below.
+    peak = arb('.04526771') + 2*(arb.pi()/10).cos()*sum(amplitudes)
+    assert peak > arb('.0577440')
+    print('Six-cofactor two-frequency amplitudes and peak bound:', *amplitudes, peak, flush=True)
+
+
 def main():
     ctx.prec = 352
     brackets = zero_brackets()
+    check_two_frequency_peak(brackets)
     ctx.prec = 96
     mass = tail_mass(brackets)
     print('High signed reciprocal-square mass <', mass, flush=True)
