@@ -189,3 +189,22 @@ zero-height-4096-check:
 	mkdir -p build
 	uv run scripts/check_level23_zero_height.py --height 4096 --grid 64 --json build/level23_zeros_4096.json
 	cmp build/level23_zeros_4096.json output/level23_zeros_4096.json
+
+POSITIVE_NOTES := level23_positive_heat level23_cubic_twist_jets
+.PHONY: positive-heat-pdfs positive-heat-check cubic-twist-check
+
+positive-heat-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(POSITIVE_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(POSITIVE_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(POSITIVE_NOTES))) output/
+
+positive-heat-check:
+	uv run scripts/check_level23_positive_heat.py
+
+cubic-twist-check:
+	python3 scripts/check_level23_cubic_twist.py
+	uv run scripts/check_level23_twist_center.py

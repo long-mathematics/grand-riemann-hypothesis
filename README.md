@@ -32,9 +32,19 @@ The December notes study the odd cubic class character at discriminant −23 and
 | [Two-prime cancellation](output/level23_two_prime.pdf) | A logarithmic saving for the signed prime pair, an equivalent excess count on the principal quadratic form, and a uniform finite certificate. | The subpower upper bound at unbounded centers. |
 | [Primitive parity on quadratic norms](output/level23_primitive_parity.pdf) | A one-sided test using one quadratic form, two-sided square-root oscillation, and a zero-free rectangle for every class-number-three example. | An upper bound for the parity sum at all square cutoffs. |
 | [Square-root estimates for marked prime factors](output/level23_marked_transfer.pdf) | Square-root errors for squarefree products of completely split primes and for two positive prime-factor weights. | A one-sided error bound for the signed average over the fixed interval $[1,2]$. |
+| [Positive excursions of the sharp marked count](output/level23_positive_heat.pdf) | Exact exponential rate of either positive-part Gaussian average at every large center. A certified negative interval gives an upper bound below $4.78\times10^{-519}$ at ten million. | Subexponential growth at one unbounded sequence of centers. |
+| [Two cubic twists of an elliptic curve](output/level23_cubic_twist_jets.pdf) | A single pair of curves over the totally real field of discriminant 69 realizes the cubic representation. Its Taylor coefficients give a rational denominator with exact local exponents. | The one-sided upper bound for the primitive denominator. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## Positive excursions and the cubic twist
+
+For the centered marked sum $J$ defined in the previous note, take the positive part of $J(x)/\sqrt x$ and average it on the log scale with Gaussian variance $2a\log x$. For every fixed $a>0$ its exponential growth rate at **every** large center is $w+a w^2$, where $w$ is the supremum of the real parts of the cubic zeros minus one half. The same holds for the negative part. Thus any single unbounded sequence of centers with a subexponential upper bound for either sign would prove RH. This includes the case where no zero attains the supremum. [Proof](papers/level23_positive_heat.tex)
+
+At $a=3\times10^{-8}$ and $x=10^7$, the positive-part average is below $4.78\times10^{-519}$. Interval arithmetic proves $J(x)<0$ for every real $x$ from 9,500,000 to 10,500,000 and bounds both infinite Gaussian tails. This supplies one center. [Verifier](scripts/check_level23_positive_heat.py)
+
+A separate arithmetic construction uses the curves $y^2=x^3+1$ and $y^2=x^3+a^2$ for $a=(27+3\sqrt{69})/2$. Their geometric homomorphisms realize the cubic representation over a totally real base. Their formal Taylor coefficients give an explicit integer $d_{2n}/d_n^2$. An upper bound for its logarithm by $\tfrac{5}{12}\log\binom{2n}{n}+O_\varepsilon(n^{1/2+\varepsilon})$ would give RH for both the target and its quadratic twist by $\chi_{-3}$, using the Dirichlet inputs. An eta-product phase calculation proves real nonvanishing of the twist and a zero-free rectangle through height $2/3$ for its completion. Thus either sign of the proposed bound suffices. The archimedean coefficient bounds and the finite prime exponents are proved. The bound for the common denominator remains open. [Local and global calculations](papers/level23_cubic_twist_jets.tex) · [Exact checker](scripts/check_level23_cubic_twist.py)
 
 ## Square-root estimates for completely split primes
 
