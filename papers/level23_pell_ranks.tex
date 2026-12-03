@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\title{Pell orders and the common denominator at discriminant $-23$}
+\author{}\date{}
+\begin{document}\maketitle
+Let $k=\mathbb Q(\sqrt{69})$ and set
+\[
+ E=(25+3\sqrt{69})/2,\qquad \pi_0=(9+\sqrt{69})/2,\qquad a=1+E.
+\]
+Here $E+E^{-1}=25$, $\pi_0^2=3E$, $3\pi_0=a$, and $a=\pi_0^3/E$.
+For the common denominator of the two $j=0$ twists we construct
+a positive rational integer containing all sufficiently large prime
+divisors for which the reduction of $E$ has order at most $n^{1/4}$.
+Its logarithm is $O(\sqrt n)$. We also bound contributions from
+smooth orders of arbitrarily large size. Section 4 applies the same
+unit to all primes splitting in $\mathbb Q(\sqrt{-23})$, including
+the other local torus, without imposing a binomial carry.
+
+\section{Which primes must be controlled?}
+Write $C_n=\binom{2n}{n}$ and $J_m=d_m^{-1}\mathcal O_k[1/138]$
+for the product ideal of the logarithm comparison between
+$y^2=x^3+1$ and $y^2=x^3+a^2$. The
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_cubic_twist_jets.tex}{local jet theorem}
+gives $I_n=[J_{2n}:J_n^2]=D_n^2$ with $D_n=d_{2n}/d_n^2$ an
+integer coprime to $138$. The desired one-sided estimate compares
+$\log I_n$ with $(5/6)\log C_n$ at error $O_\epsilon(n^{1/2+\epsilon})$.
+For each retained $p$, $v_p(D_n)\log p\le\log(2n)$, since each
+base-$p$ or base-$p^2$ carry is at most one. Hence
+$p\le\sqrt{2n}$ altogether contribute $O(\sqrt n)$ by
+$\pi(x)\ll x/\log(2x)$, and the remaining primes have exponent at
+most one. Put $\eta(p)=(69/p)$ and $\delta(p)=(-3/p)$.
+
+For $p>\sqrt{2n}$ the supersingular primes $\delta(p)=-1$ contribute
+zero. Every ordinary inert prime $\delta(p)=1$, $\eta(p)=-1$
+contributes $v_p(C_n)$ to $v_p(D_n)$, so these primes are specified
+by rational quadratic characters. At $\delta(p)=\eta(p)=1$ take
+$r_p$ to be the multiplicative order of $E$ at either place of $k$
+over $p$, and put $j_p=(p-1)/r_p$. Conjugation inverts $E$, so the
+two orders agree. Since $a=\pi_0^3/E$ and the group is cyclic, the
+local theorem gives exactly
+\[
+ v_p(D_n)=v_p(C_n)\,\boldsymbol{1}_{3\nmid j_p}.
+\]
+In particular $v_3(r_p)=v_3(p-1)\ge1$ for all these noncubic
+primes. Also $2\mid j_p$ precisely when $E$ is a square modulo $p$.
+From $\pi_0^2=3E$ and quadratic reciprocity this is equivalent to
+$p\equiv1\pmod {12}$ among $p\equiv1\pmod3$. Thus $j_p=1$ is
+possible only for $p\equiv7\pmod {12}$.
+
+\newpage
+\section{An explicit integer multiple}
+For $m\ge3$ write $\Phi_m$ for the $m$th cyclotomic polynomial and set
+\[
+ H_m=E^{-\varphi(m)/2}\Phi_m(E),\qquad
+ Q(Y)=\prod_{\substack{3\mid m\\m\le Y}} H_m.
+\]
+Since $\varphi(m)$ is even, $E$ is a unit and $\Phi_m$ is reciprocal,
+$H_m$ is an algebraic integer fixed by conjugation. It is positive
+in the chosen real embedding and hence is a positive rational integer.
+If $r_p=m$, then $m\mid p-1$ and $E$ at this prime is a root of
+$\Phi_m$ modulo $p$. Thus $p\mid H_m$. We obtain the integer divisibility
+\[
+ \prod_{\substack{p>\sqrt{2n},\ \delta(p)=\eta(p)=1\\r_p\le Y}}
+            p^{v_p(D_n)}\ \bigm|\ Q(Y).
+\]
+The cyclotomic product formula gives
+\[
+ \log H_m=\tfrac12\varphi(m)\log E+
+       \sum_{d\mid m}\mu(m/d)\log(1-E^{-d})
+       =\tfrac12\varphi(m)\log E+O(1).
+\]
+The last error is uniform since $\sum_{d\ge1}|\log(1-E^{-d})|<\infty$.
+Moreover $\sum_{3\mid m,\,m\le Y}\varphi(m)=3Y^2/(4\pi^2)+O(Y\log(2Y))$.
+Indeed $\sum_{k\le t,\,3\nmid k}k=t^2/3+O(t)$ and
+$\sum_{3\nmid d}\mu(d)/d^2=9/(8\zeta(2))$ give the complementary
+sum by M\"obius inversion. Therefore
+\[
+ \log Q(Y)=\frac{3\log E}{8\pi^2}Y^2+O(Y\log(2Y)).
+\]
+Taking $Y=n^{1/4}$ proves the stated square-root upper bound,
+uniformly in the rational primes. Taking all $m\le Y$, instead of
+multiples of $3$, also bounds the contribution of cubic-residue
+primes of small order to a signed trace sum. Orders one and two
+among retained primes are impossible, since
+$|N(E-1)|=23$ and $N(E+1)=27$.
+
+There is an even shorter multiple for orders dividing one prescribed
+integer $M=3^t M_0$, $3\nmid M_0$. By cyclotomic factorization,
+\[
+ \prod_{\substack{m\mid M\\3\mid m}}H_m
+     =E^{-(M-M_0)/2}\frac{E^M-1}{E^{M_0}-1}.
+\]
+Its logarithm is $(M-M_0)\log(E)/2+O(1)$. Thus any single list of
+divisors of $M\le\sqrt n$ is affordable at the square-root scale,
+even when the individual orders exceed $n^{1/4}$.
+
+\paragraph{One order of unrestricted size.}
+Let $S_m(n)=\sum_{p>\sqrt{2n},\,\delta(p)=\eta(p)=1,\,r_p=m}
+v_p(C_n)\log p$, which bounds both the raw denominator and, up to a
+constant, the signed trace on those primes. Divisibility gives
+$S_m(n)\le\log H_m\ll\varphi(m)$. For $m\le n^{3/4}$, the
+\href{https://doi.org/10.1112/S0025579300004708}{Montgomery--Vaughan
+Brun--Titchmarsh bound} also gives
+$S_m(n)\ll n/\varphi(m)$, since $p\equiv1\pmod m$.
+For $m>n^{3/4}$ the elementary progression count gives
+$S_m(n)\ll n^{1/4}\log(2n)$. Consequently $S_m(n)\ll\sqrt n$ for
+every $m$. In particular any $n^{o(1)}$ prescribed orders have
+total contribution $O_\epsilon(n^{1/2+\epsilon})$.
+
+\newpage
+\section{Smooth orders and surviving cofactors}
+Let $y=\log(2n)$ and let $s_y(h)$ denote the largest divisor of $h$
+all of whose prime factors are at most $y$. There are $(2n)^{o(1)}$
+$y$-smooth integers up to $2n$. Indeed for any $0<\alpha<1$ their
+number is bounded by
+$(2n)^\alpha\prod_{p\le y}(1-p^{-\alpha})^{-1}$,
+whose logarithm is at most
+$\alpha\log(2n)+O_\alpha(y^{1-\alpha})$.
+The per-order estimate therefore controls every prime with
+$y$-smooth $r_p$ at total cost $O_\epsilon(n^{1/2+\epsilon})$.
+Likewise, all primes for which $s_y(p-1)\ge\sqrt n$ have
+$O_\epsilon(n^{1/2+\epsilon})$ total log weight:
+for each such smooth divisor $d$, the progression $1\bmod d$
+contains at most $2n/d$ primes through $2n$. Both conclusions
+hold with $y=(\log n)^{1+o(1)}$ by the same argument.
+
+There is an $O(\sqrt n)$ bound with no $n^\epsilon$ loss for the
+union of \emph{all} pure $3$-power orders. Choose $3^k\asymp\sqrt n$.
+The primes with orders $3^j\le3^k$ together divide the
+single-order-list multiple with $M=3^k$ above. For all higher orders $p\equiv1\bmod
+3^k$, so Brun--Titchmarsh gives $O(n/\varphi(3^k))=O(\sqrt n)$.
+
+After deleting these factors, along with the primes through
+$\sqrt{2n}$, from the noncubic part of $D_n$, its logarithm
+changes by at most $O_\epsilon(n^{1/2+\epsilon})$. Every remaining
+prime must have $p\le2n$, a carry $v_p(C_n)=1$, and
+\begin{gather*}
+ 3\nmid j_p,\qquad r_p>n^{1/4},\qquad j_p<(p-1)n^{-1/4},\\
+  r_p\text{ has a prime divisor greater than }y,\qquad
+  s_y(p-1)<\sqrt n.
+\end{gather*}
+These restrictions leave small cofactors including $j_p=1$.
+Uniform control of the remaining primes relative to the index
+main term would still be needed to settle the one-sided estimate.
+
+\paragraph{Exact finite check.}
+At $n=1{,}002{,}000$, the checker tested all $37{,}283$ ordinary
+primes splitting in $k$ through $2n$. For each it computed the
+order in $\mathbb F_p[X]/(X^2-25X+1)$ and independently tested
+$Z^p=Z$ modulo $(p,Z^3-Z-1)$. Complete cubic splitting agreed
+with $3\mid j_p$ throughout. There were $16{,}925$ noncubic carried
+primes above $\sqrt{2n}$. Only $p=4129$, of order $24$, had
+$r_p\le\lfloor n^{1/4}\rfloor=31$; it divides $Q(31)$.
+There were $175$ with $13$-smooth order, and $14{,}710$ survived
+all three exclusions displayed above. The prime $2203$ has
+$(r_p,j_p)=(2202,1)$ and survives. The first such cofactor-one
+survivor above $n$ is $p=1{,}002{,}091$. The script
+\texttt{scripts/check\_level23\_pell\_ranks.py} reproduces the
+counts using integer arithmetic. It obtains $H_m^2$ from
+$\prod_{d\mid m}(V_d-2)^{\mu(m/d)}$, where the integer traces
+satisfy $V_0=2$, $V_1=25$, $V_{d+2}=25V_{d+1}-V_d$.
+
+\newpage
+\section{Both norm-one tori for the original cubic character}
+Let $K=\mathbb Q(\sqrt{-23})$, $D=k(\omega)$ with $\omega^3=1$,
+$\omega\ne1$, and let $H$ be the splitting field of $Z^3-Z-1$.
+For each $p\nmid138$, put
+\[
+ T_p=\ker\bigl(N:(\mathcal O_k/p)^\times\longrightarrow
+                     \mathbb F_p^\times\bigr),\qquad
+ r_p=\operatorname{ord}_{T_p}(E),\qquad j_p=(p-\eta(p))/r_p.
+\]
+For $\eta=1$, this is the group of pairs $(v,v^{-1})$ in the split
+algebra and has order $p-1$. For $\eta=-1$, it is the norm-one group
+in $\mathbb F_{p^2}^\times$ and has order $p+1$. Both are cyclic.
+The ordinary definition on the first page is recovered when $\eta=1$.
+
+The quadratic character for $K$ is $\delta\eta$. If $\delta\ne\eta$,
+Frobenius is a transposition and the cubic has one root modulo $p$.
+If $\delta=\eta$, it is the identity or a three-cycle. In that case
+$3\mid p-\eta$ and complete splitting is equivalent to $3\mid j_p$.
+For $(\delta,\eta)=(1,1)$ this is the Kummer test from Section 1.
+For $(-1,-1)$ the residue degree of $p$ in $D$ is two. Thus rational
+Frobenius $g$ on $H$ becomes $g^2$ over $D$, which is trivial
+precisely when $g$ is trivial, since $g$ has order one or three.
+By $Hk=D(\sqrt[3]{a})$ this tests whether $a$ is a cube in
+$\mathbb F_{p^2}^\times$, equivalently whether $E$ is a cube there.
+A generator of $T_p$ is a $(p-1)$st power of a generator of
+$\mathbb F_{p^2}^\times$. As $3\nmid p-1$, a torus element is a
+cube in the ambient group precisely when it is a cube in $T_p$.
+This proves the test in the second torus. The trace of the original
+two-dimensional cubic representation at split-$K$ primes is therefore
+$2$ if $3\mid j_p$, and $-1$ otherwise. These inert-in-$k$ primes can
+contribute to the original prime sum even at $p>\sqrt{2n}$, where
+they have zero valuation in the comparison of the two jets.
+
+In either torus, $2\mid j_p$ if and only if $(3/p)=1$.
+The split case was proved in Section 1. In the inert case
+$\pi_0^{p+1}=N(\pi_0)=3$ modulo $p$, giving
+$E^{(p+1)/2}=3^{-(p-1)/2}=(3/p)$. Thus a split-$K$ prime with
+$j_p=1$ must be $5$ or $7$ modulo $12$.
+
+\paragraph{Bounds without carries.}
+For $X\ge3$, on the entire dyadic interval, one has
+\begin{align*}
+ \sum_{\substack{X<p\le2X,\ p\nmid138\\r_p\le X^{1/4}}}\log p
+   &\ll \sqrt X,\\
+ \sum_{\substack{X<p\le2X,\ p\nmid138\\r_p\ \mathrm{is}\
+                 (\log X)\text{-smooth}}}\log p
+   &\ll_\epsilon X^{1/2+\epsilon}.
+\end{align*}
+In particular the corresponding counts of split-$K$ primes are
+$O(\sqrt X/\log X)$ and $O_\epsilon(X^{1/2+\epsilon}/\log X)$.
+In either torus $r_p=m$ implies $p\mid H_m$, by reduction at a prime
+of $k$ followed by $H_m\in\mathbb Z$. Hence multiplying all $H_m$
+through $X^{1/4}$ proves the first bound. At fixed $m$ the primes
+belong to the two progressions $\pm1\bmod m$. The same two bounds
+as in Section 2, doubling the progression bound, give $O(\sqrt X)$
+per order, including $m$ as large as $2X+1$. Rankin's bound from
+Section 3 proves the second estimate. Both estimates apply separately
+to either Frobenius class, or to the absolute value of a sum weighted
+by its trace, since the trace is bounded by two.
+
+The finite check classified every one of the $149{,}203$ retained
+primes through $2n$ by the first two Frobenius powers on $Z$ modulo
+$Z^3-Z-1$. At $29$ and $59$, both inert in $k$ and split in $K$,
+the pairs $(r_p,j_p)$ are $(30,1)$ and $(5,12)$ respectively.
+The cubic has no root at $29$ and three roots at $59$. On
+$n<p\le2n$, there were $17{,}686$ rational primes splitting in both $K$ and $k$,
+and $17{,}638$ splitting in $K$ and inert in $k$. Of these, $99$
+and $98$, respectively, had $13$-smooth order.
+\end{document}
