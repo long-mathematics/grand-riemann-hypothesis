@@ -2,6 +2,14 @@
 
 Latest update, 2 December 2026.
 
+## Weighted prime race at discriminant −23
+
+Run `make level23-prime-race-check` to reproduce the interval certificates. The centered sum is positive at all 959,887 completely split primes through $10^8$. Its normalized minimum over those primes occurs uniquely at 58,100,557. The uncentered comparison at $X$ and $5X/3$ checks 4,069,111 upward slope jumps and the endpoint. Concavity extends both positive signs to all real cutoffs in their stated ranges. The separate zero calculation proves an asymptotic margin greater than 0.00198 under RH. [Proof](papers/level23_sparse_prime_race.tex) · [Centering verifier](scripts/check_level23_centered_primes.py) · [Prime-race verifier](scripts/check_level23_sparse_prime_race.py)
+
+## CM eigenforms, angular separation and two-prime selections
+
+Run `make dihedral-packet-check` to check 1,116 local eigenform identities at discriminants −23, −31 and −59, test both angles on 20,301 distinct prime pairs through 10,000 in the Gaussian stratum, and reproduce the exact sign calculation on seven cofactor primes at $x=10^{12}$. The separation checker tests all 324,816 relative orientations. The proof gives the separation for every prime and prime power in the specified strata. Rebuild the four papers with `make dihedral-packet-pdfs`. [Eigenpacket checker](scripts/check_dihedral_cm_eigenpacket.py) · [Two-angle checker](scripts/check_level23_two_cm_angles.py) · [Two-prime checker](scripts/check_level23_balanced_prime_rectangles.py)
+
 ## Two-interval Weil pairing
 
 Run `uv run scripts/check_level23_weil_intervals.py --limit 100000000` to reproduce the continuous minimum. The 176-bit Arb calculation integrates the Fricke-split eta product, encloses the Fourier and integration tails, and uses all 9,188 certified positive zero brackets when bounding the high-zero mass. It checks 227 early subintervals and 960,754 later positive jumps or endpoints. At the unique minimizer $X=23$ it encloses the pairing at $0.3956772898236086825468437732307212$ with radius below $5.3\times10^{-35}$. [Proof and normalization](papers/level23_weil_intervals.tex)

@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.98in,top=.88in,bottom=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Two quadratic fields}\rhead{Cubic Frobenius traces}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\hypersetup{pdftitle={Separating cubic primes with two quadratic angles}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Separating cubic primes with two quadratic angles}\\[6pt]2 December 2026\end{center}
+An irreducible prime for $x^3-x-1$ splits in $K=\mathbb Q(\sqrt{-23})$. Its two prime ideals have nonprincipal ideal classes. Using a second imaginary quadratic field, we separate split primes within each fixed class and all powers with three-cycle Frobenius up to $X$ at angular distance $\gg X^{-1/2}$. A positive average of squared mixed Hecke moments then recovers the three-cycle contribution to the two-interval Weil pairing. Each moment runs over rational prime powers with a quadratic congruence restriction; three Hecke traces perform the cubic class test. Its two angular degrees are each $O(\sqrt X\log(2X))$. The resulting formula has absolute error $O(X^{-5/2})$ for the critical pairing. A one-sided bound on this average remains necessary to prove the Riemann hypothesis. Alp\"oge's \href{https://alpo.ge/remark.pdf}{account} uses a chain of theta lifts; the parameters here are harmonic degrees of ideals in two fields.
+
+\paragraph{Separation lemma.} Fix two distinct imaginary quadratic fields $K_i$ of fundamental discriminants $-D_i$. Choose in each an integral ideal $\mathfrak c_i$ of norm $d_i$. For every prime $p$ in the set under consideration choose prime ideals $\mathfrak p_{i,p}$ of norm $p$ with $\mathfrak c_i\mathfrak p_{i,p}=(\alpha_{i,p})$. Define $z_{i,p}=\alpha_{i,p}/\bar\alpha_{i,p}$. All choices of generators are allowed. For distinct $p,q\le X$ put $R=2d_1d_2\sqrt{pq}$. Then
+\[
+ \max_{i=1,2}|z_{i,p}-z_{i,q}|^2
+       \ \ge\ \frac8R-\frac4{R^2}
+       \ \ge\ \frac{4}{d_1d_2 X}-\frac{1}{d_1^2d_2^2 X^2}.             \tag{1}
+\]
+Indeed write $\alpha_{i,p}\bar\alpha_{i,q}=(u_i+v_i\sqrt{-D_i})/2$ with $u_i,v_i\in\mathbb Z$. Its norm gives
+\[
+ R^2=(d_2u_1)^2+D_1(d_2v_1)^2=(d_1u_2)^2+D_2(d_1v_2)^2.
+\]
+The nonnegative integers $|d_2u_1|,|d_1u_2|$ are different. Equality would force $v_1=v_2=0$ since $D_1/D_2$ is not a rational square. But then $\alpha_{i,p}/\alpha_{i,q}$ would be rational with norm $p/q$, impossible for distinct primes. One of the two integers is at most $R-1$. For the corresponding phasors the squared chord equals $4(1-(d_{3-i}u_i/R)^2)$, proving (1).
+
+\paragraph{Cover at discriminant $-23$.} For all odd good primes splitting in $K$, at least one of the fields
+\[
+ K'=\mathbb Q(i),\quad\mathbb Q(\sqrt{-2}),\quad\mathbb Q(\sqrt{-46})
+\]
+also splits there: the product of their quadratic characters is $\epsilon=(\frac{-23}{\,\cdot\,})$ away from $2,23$. Assign the prime to the first such field in this order. For irreducible cubic primes fix one of the nonprincipal $K$-classes and take the unique prime ideal above $p$ in that class. An opposite class ideal has norm two. In $K'$ choose one prime ideal over $p$ and partition further by its class. In the first two fields take $d_2=1$; for the third one can take $d_2\le5$. Indeed reduction at discriminant $-184$ gives $[1,0,46],[2,0,23],[5,4,10],[5,-4,10]$, and the leading coefficients give norms of class representatives. Principal split primes can be partitioned in the same way with $d_1=1$. For this initial geometric construction, one can fix a prime ideal ordering and a generator convention throughout; (1) is uniform in these choices. Each stratum thus has $d_1d_2\le10$.
+
+\newpage
+\section*{Mean-square reconstruction by two angles}
+Write $z_{i,p}=e^{2\pi i t_{i,p}}$ and let $\|\cdot\|$ denote distance to the nearest integer. Put $\delta=1/(16\sqrt X)$ for $X\ge2$. In each stratum $S$ above,
+\[
+ \max_i\|t_{i,p}-t_{i,q}\|\ge\delta \qquad(p,q\in S,\ p\ne q).
+\]
+Indeed the chord is at most $2\pi$ times the circular distance, and (1) with $d_1d_2\le10$ gives the stated constant. For arbitrary complex coefficients $b_p$ put
+\[
+ L(m,n)=\sum_{p\in S,\,p\le X} b_p z_{1,p}^m z_{2,p}^n .
+\]
+For any $A>0$ there exist explicit nonnegative numbers $\lambda_m$ of total mass one, supported on positive integers $m\ll_A\sqrt X\log(2X)$, such that
+\[
+ \left|\sum_{m,n}\lambda_m\lambda_n |L(m,n)|^2-\sum_p|b_p|^2\right|
+              \le X^{-A}\sum_p|b_p|^2 .                                \tag{2}
+\]
+These weights depend on $X,A$ alone. No prime phases, ideal classes, or zero estimates enter their choice.
+
+To see this, let $J=\lceil 2/\delta\rceil$. Set
+\[
+ D_J(t)=\left|J^{-1}\sum_{a=0}^{J-1}e^{2\pi i at}\right|^2 .
+\]
+We have $D_J(0)=1$, $0\le D_J\le1$, and $D_J(t)\le(2J\|t\|)^{-2}$ for $t\not\equiv0$. For any two distinct points at least one coordinate gives $D_J\le1/16$. Set $r=\lceil (A+1)\log(2X)/\log16\rceil$. The Fourier coefficients of $D_J^r$ are nonnegative of total mass one, supported on $[-r(J-1),r(J-1)]$. Shift them to center $1+r(J-1)$ to define $\lambda_m$. Expanding the squared moments produces the diagonal $\sum |b_p|^2$. Each off-diagonal kernel is a complex number of modulus at most $16^{-r}$. The total error is at most $16^{-r}(\sum |b_p|)^2$, proving (2).
+
+A fixed relative error already requires only $O(\sqrt X)$ degrees in each variable in this construction. Use $r=2$ and increase $J$ to $\lceil C/\delta\rceil$ with a sufficiently large absolute $C$. In the sup metric, at most $O((j+2)^2)$ separated points lie at a distance in $[j\delta,(j+1)\delta)$ from a given point, by packing disjoint squares of side $\delta$ on the torus. Every off-diagonal kernel there has modulus $O((Jj\delta)^{-4})$. Summing over $j\ge1$ bounds its absolute row sum by $O(C^{-4})$. The inequality $2|b_p b_q|\le |b_p|^2+|b_q|^2$ gives the same relative error for the quadratic form. Choosing $C$ once gives lower and upper frame bounds $1/2$ and $3/2$ for all $X$.
+
+There is also an exact infinite expansion omitting \emph{both} zero frequencies. For integer $Q>1/\delta$, the periodic tent $B(t)=(1-Q\|t\|)_+$ has coefficients $Q^{-1}\mathrm{sinc}^2(\pi m/Q)$, with $\mathrm{sinc}(u)=\sin(u)/u$. Its modulation $e^{2\pi iQt}B(t)$ still equals one at zero and has zero constant Fourier coefficient. The product of these modulated tents at the two phase differences is exactly zero for $p\ne q$. Thus the mean in (2) is exactly $\sum |b_p|^2$ with the infinite weights $\lambda_m=Q^{-1}\mathrm{sinc}^2(\pi(m-Q)/Q)$. These weights can use negative degrees. The finite version (2) uses only positive degrees. All finite spectra can also be translated by any pair of integers: the off-diagonal kernels change by unit phases. In particular, for $b_p=\log p$ in a dyadic prime interval, every translated square of sufficiently large side $C\sqrt X$ contains a frequency with $|L(m,n)|\ll\sqrt{X\log X}$, by the fixed-relative-error upper bound and Chebyshev's estimate. This is a bound for some mixed angular mode, not for a specified one.
+
+\newpage
+\section*{Hecke moments over rational prime powers}
+For the Hecke moments below, the index set consists of rational prime powers.
+Only quadratic congruences on the rational prime select the auxiliary field.
+A linear combination of modular traces performs the cubic class projection. We omit $2,23$ throughout.
+
+For $J=K$ or one of the three auxiliary fields put $e_J=2$ for
+$J=\mathbb Q(i)$ and $e_J=1$ otherwise. The rule
+$(\alpha)\mapsto(\alpha/\bar\alpha)^{e_J}$ is independent of the unit
+used to choose $\alpha$. Fix an extension $\nu_J$ to fractional ideals:
+lift cyclic generators of the class group and take roots of the prescribed
+unit-modulus values on their principal powers. This gives a conductor-one
+unitary Hecke character, trivial on positive rational integers, with
+$\nu_J(\bar{\mathfrak a})=\overline{\nu_J(\mathfrak a)}$.
+For a class character $\eta$, write $T_{J,m,\eta}(p,k)$ for the $k$th
+unitarily normalized Satake power trace of the theta series induced by
+$\nu_J^m\eta$. For $m>0$ this is the normalized CM cusp eigenform of
+weight $2e_Jm+1$ in classical normalization. At split $p$ the power trace is
+$\sum_{\mathfrak p\mid p}\nu_J(\mathfrak p)^{mk}\eta([\mathfrak p]^k)$.
+At an inert prime all these traces are independent of $\eta$, since the prime
+ideal $(p)$ is principal.
+
+Write $g_p$ for the Frobenius conjugacy class in the splitting field of $x^3-x-1$.
+Fix $\chi$ of order three on $\mathrm{Cl}(K)$ and $\omega=e^{2\pi i/3}$.
+Define
+\[
+ A_m(p,k)=\tfrac13\sum_{j=0}^2\omega^{-j}T_{K,m,\chi^j}(p,k),\qquad
+ B_{F,n,h}(p,k)=\frac{1}{|\mathrm{Cl}(F)|}
+   \sum_{\eta\in\widehat{\mathrm{Cl}(F)}}\overline{\eta(h)}\,T_{F,n,\eta}(p,k).
+\]
+Character orthogonality makes $A_m$ zero unless $g_p^k$ is a three-cycle.
+In that case exactly one $\mathfrak p\mid p$ has $\chi([\mathfrak p]^k)=\omega$
+and $A_m=\nu_K(\mathfrak p)^{mk}$. Assign each $p$ to the first auxiliary
+$F$ in the stated order in which it splits, discarding $p$ if there is no
+such field. The cover ensures every active $p^k$ is retained. At a prime
+assigned to $F$, $B_{F,n,h}$ sums $\nu_F(\mathfrak q)^{nk}$ over
+$\mathfrak q\mid p$ with $[\mathfrak q]^k=h$. Take one $h$ per orbit of
+$h\mapsto h^{-1}$ and set $r_h=1$ if $h\ne h^{-1}$, $r_h=2$ otherwise.
+In the contributing orbit there are exactly $r_h$ selected prime ideals.
+This also treats powers of an order-four class that have become ambiguous.
+
+For arbitrary complex weights $b_{p,k}$ on $p^k\le X$ form
+\[
+ L_{F,h}(m,n)=
+ \sum_{\substack{p^k\le X\\p\ {\rm assigned\ to}\ F}}
+            b_{p,k} A_m(p,k) B_{F,n,h}(p,k).
+\]
+For the positive-frequency weights of (2), with the same uniform
+$\delta=1/(16\sqrt X)$, one has
+\begin{equation*}
+ \left|\sum_{F,h}\frac1{r_h}\sum_{m,n}\lambda_m\lambda_n
+      |L_{F,h}(m,n)|^2-\sum_{g_p^k\ {\rm a\ three\text{-}cycle}}|b_{p,k}|^2\right|
+   \le X^{-A}\sum_{g_p^k\ {\rm a\ three\text{-}cycle}}|b_{p,k}|^2 .
+\end{equation*}
+Each sum indexed by three-cycles is over good $p\nmid46$ with $p^k\le X$.
+The field assigned to $p$ is independent of $k$. Denote the positive
+average on the left by $\mathcal M_X(b)$.
+
+\newpage
+\section*{Separation for powers and conjugate ideals}
+In each component use
+fixed inverse-class ideals $\mathfrak c_J$ with norms $d_J$. The phase
+$\nu_J(\mathfrak p)^k$ equals
+$\nu_J(\mathfrak c_J)^{-1}(\alpha/\bar\alpha)^{e_J}$ for
+$(\alpha)=\mathfrak c_J\mathfrak p^k$, so the fixed scalar cancels from
+distances. For distinct powers $p^k,q^l$, the proof of (1) applies with
+$R=2d_Kd_F\sqrt{p^k q^l}$. If both imaginary parts in that proof vanished,
+the primary generator quotient would be rational. The ideal
+$\mathfrak p^k/\mathfrak q^l$ would then have equal valuations on every
+pair of conjugate split prime ideals. Unique ideal factorization rules this
+out even when $p=q$ but $k\ne l$, or when $p^k/q^l$ is a rational square.
+In the Gaussian field compare $w^2$ and $(w')^2$, where $w=\alpha/\bar\alpha$.
+Use a Gaussian unit on the second generator to take the smaller of
+$|w-w'|$ and $|w+w'|$ in (1). The product of those two distances is
+$|w^2-(w')^2|$ and their maximum is at least $\sqrt2$. Hence (1) still
+gives the requisite separation.
+
+Two auxiliary orientations can also occur at the \emph{same} power $p^k$
+in a self-inverse class. In $\mathbb Q(\sqrt{-46})$ choose the unit ideal
+or the conjugation-invariant ramified ideal of norm two as the inverse-class
+representative; these give the two self-inverse classes by the reduced forms
+above. In the two class-number-one fields choose the unit ideal.
+The two generators are then $\beta,\bar\beta$ up to units.
+For $F=\mathbb Q(\sqrt{-2})$ or $\mathbb Q(\sqrt{-46})$ the ring is
+$\mathbb Z[\sqrt{-d}]$; both rectangular coordinates of $\beta$ are
+nonzero, since the ideals generated by $\beta$ and $\bar\beta$ differ.
+Both absolute coordinates are at least one, and the larger is at least
+$|\beta|/\sqrt2$. The chord between $w=\beta/\bar\beta$ and $\bar w$
+is $4|\Re\beta\,\Im\beta|/|\beta|^2\ge2\sqrt2/|\beta|$, and
+$|\beta|^2=d_Fp^k\le2X$ here. In the Gaussian case the angle $\varphi$
+of $\beta$ from the nearest ray of argument $j\pi/4$ satisfies
+$0<\varphi\le\pi/8$ and
+$\sin\varphi\ge1/(\sqrt2|\beta|)$, by perpendicular distance from
+a Gaussian lattice point to those axes and diagonals. A point on a ray
+would make its ideal conjugation-invariant. The chord between $w^2$ and
+$\bar w^2$ is $2\sin(4\varphi)\ge16\sin\varphi/\pi$.
+These lower bounds imply circular separation by at least $\delta$.
+Thus within each $(F,h)$ at most $2X$ distinct phase points occur.
+Expanding the positive kernel with weights $b_{p,k}/\sqrt{r_h}$ at
+each point gives the claimed diagonal; the off-diagonal bound
+$2X\,16^{-r}\le X^{-A}$ uses the same choice of $r$ as (2).
+The modulated tent identity also applies to these points, with signed
+integer powers interpreted by conjugation.
+
+Finally $A_m B_{F,n,h}$ is a finite linear combination of
+$T_{K,m,\chi^j}T_{F,n,\eta}$. This is the normalized local logarithmic
+trace (with $\log p$ suppressed) of the tensor-product parameter at $p^k$:
+indeed $\mathrm{tr}((S\otimes T)^k)=\mathrm{tr}(S^k)\mathrm{tr}(T^k)$.
+Equivalently each factor is a Petersson period. If $f$ has classical
+weight $w=2e_Jm+1$, normalized Fourier coefficients $c_f(l)$ in the
+convention $c_f(1)=1$, and quadratic nebentypus $\epsilon_J$, unfolding
+against the weight-$w$ Poincar\'e series $P_l$ gives
+\[
+ V_l=\frac{(4\pi)^{w-1}l^{(w-1)/2}}{\Gamma(w-1)}P_l,
+ \qquad
+ T_{J,m,\eta}(p,k)=
+       \langle f,V_{p^k}-\epsilon_J(p)V_{p^{k-2}}\rangle .
+\]
+Here $V_{p^{-1}}=0$. We take the inner product linear in $f$, the measure
+$y^{w}\,dx\,dy/y^2$, and the Poincar\'e series with seed $e^{2\pi ilz}$ on $\Gamma_1(|\mathrm{disc}(J)|)$.
+The subtraction removes the lower Satake powers in the Fourier
+coefficient, including at $k=2$. Thus the products are periods in the
+tensor product of two Petersson spaces. The averaging measure on pairs of positive degrees is independent of all the local traces.
+
+\newpage
+\section*{Reconstructing the complete Weil pairing}
+For $X\ge2$ put $w_X(p,k)=\log p\,(X/p^k-1)$ for $p^k\le X$. Let
+$E_*(X)$ be the sum of these weights over $p\nmid46$ for which $g_p^k$
+is a three-cycle. Take $b_{p,k}=\sqrt{w_X(p,k)}$ and exponent $A=4$
+in the kernel construction, and set $M_*(X)=\mathcal M_X(b)$. Then
+\[
+ |M_*(X)-E_*(X)|\le X^{-4} E_*(X)
+       \ll X^{-3}\log^2(2X).
+\]
+Indeed $\sum_{p^k\le X}\log p/p^k\le\sum_{2\le n\le X}\log n/n
+\ll\log^2(2X)$. Every good power is now accounted for by the character identity
+\[
+ \mathrm{tr}\,\rho(g_p^k)=1+\epsilon(p)^k
+                   -3\,{\bf1}_{\{g_p^k\ {\rm is\ a\ three\text{-}cycle}\}},
+\]
+since the traces of the identity, a transposition and a three-cycle on the
+standard representation $\rho$ are $2,0,-1$. Put
+\begin{align*}
+ B_*(X)&=\sum_{\substack{p^k\le X\\p\nmid46}}(1+\epsilon(p)^k)w_X(p,k),\\
+ R(X)&=\sum_{2^k\le X}(2-3\,{\bf1}_{3\nmid k})w_X(2,k)
+                     +\sum_{23^k\le X}w_X(23,k).
+\end{align*}
+All power indices start at $k=1$. The cubic is irreducible modulo $2$, and
+at $23$ Frobenius acts as the identity on the one-dimensional inertia
+invariants. Thus for $A(s)=L_K(s,\chi)$ and
+$-A'/A(s)=\sum_n\Lambda_A(n)n^{-s}$ the exact identity is
+\[
+ P(X)=\sum_{n\le X}\Lambda_A(n)(X/n-1)=B_*(X)+R(X)-3E_*(X).
+\]
+
+Write $C_0=\sqrt{23}/(2\pi)$, $\Xi(s)=C_0^s\Gamma(s)A(s)$,
+$S_0=2\Xi'(1)/\Xi(1)$, and $h_{X,c}={\bf1}_{(0,1]}+c{\bf1}_{(0,1/X]}$.
+In the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_weil_intervals.tex}{two-interval explicit formula},
+$W_A(h)=\sum_\rho\widehat h(\rho)\overline{\widehat h(1-\bar\rho)}$
+with $\widehat h(s)=\int_0^\infty h(t)t^{s-1}\,dt$, and
+\begin{align*}
+ H(X)&=(\gamma_E-\log C_0)(X-1)+(X-1)\log(X-1)-X\log X
+                      +\tfrac12 S_0(\sqrt X+1)^2,\\
+ W_A(h_{X,\sqrt X})&=\frac{2}{\sqrt X}\{H(X)+P(X)\}.
+\end{align*}
+Consequently the full pairing has the finite reconstruction
+\[
+ W_A(h_{X,\sqrt X})
+ =\frac{2}{\sqrt X}\big\{H(X)+B_*(X)+R(X)-3M_*(X)\big\}
+                  +O(X^{-7/2}\log^2(2X)).                             \tag{3}
+\]
+In particular its absolute error is $O(X^{-5/2})$, uniformly in real $X\ge2$.
+For any real $c$ the same two-interval formula gives
+$W_A(h_{X,c})=(1-c/\sqrt X)^2 S_0+2c\{H(X)+P(X)\}/X$.
+Replacing $P(X)$ here by $B_*+R-3M_*$ costs
+$O(|c|X^{-4}\log^2(2X))$.
+
+\newpage
+\section*{The one-sided comparison at split primes}
+Prime-only weights give a second criterion with a simpler right-hand side.
+Put $b_{p,1}=\sqrt{w_X(p,1)}$ and $b_{p,k}=0$ for $k\ge2$.
+Then $M(X)=\mathcal M_X(b)$ recovers
+\[
+ E(X)=\sum_{\substack{p\le X,\ p\nmid46\\x^3-x-1\ {\rm irreducible}\bmod p}}
+       w_X(p,1),\qquad
+ |M(X)-E(X)|\le X^{-4} E(X)\ll X^{-3}\log^2(2X).
+\]
+Here the Hecke moments determining $M(X)$ are evaluated using \emph{all}
+primes assigned to the auxiliary field. The cubic indicator appears only in
+the diagonal quantity $E(X)$.
+
+Let $d$ be the absolutely convergent sum of $\Lambda_A(n)/n$ over the
+union of $\{23\}$ and all prime powers of exponent at least two. Put
+$\lambda=(A'/A)(1)+d$ and
+\[
+ B(X)=\sum_{\substack{p\le X\\p\nmid46}}(1+\epsilon(p))w_X(p,1),
+ \qquad C(X)=B(X)+\lambda X-(X/2-1)\log2 .
+\]
+Then RH for $A$ is equivalent to
+\[
+                        3M(\ell)\le C(\ell)                            \tag{4}
+\]
+at every sufficiently large completely split prime $\ell$.
+Indeed the centered first-power sum in the two-interval proof is exactly
+$G(X)=C(X)-3E(X)$. Under RH that proof gives
+$G(X)\ge(2-S_0-o(1))\sqrt X$, with $0<S_0<0.34$, proving (4)
+with room for the reconstruction error. Conversely (4) gives
+$G(\ell)\ge-O(\ell^{-3}\log^2(2\ell))$ at those primes. By concavity
+between consecutive completely split primes and the explicit formula,
+the weaker bound $G(\ell)\ge-O(\sqrt\ell)$ already gives RH.
+A related formulation is developed in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_sparse_prime_race.tex}{companion on the sparse prime race}.
+The frame inequality estimates the reconstruction error.
+The upper bound (4) for the value of the measured diagonal remains open.
+
+For any stratum with $\gg X/\log X$ primes, a one-angle family of only $O(\sqrt X\log X)$ consecutive harmonics has a nonzero vector of prime weights annihilating all those moments, by dimension. Such a stratum exists along an unbounded sequence by the cubic prime ideal theorem and the finite partition. For the two-angle family (2) holds for \emph{all} prime weights on each stratum. This is the improvement from the independent quadratic norm identity.
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_two_cm_angles.py}{integer checker} tests the simultaneous separation on primes splitting in $\mathbb Q(i)$ and irreducible for the cubic. There are $202$ such primes through $10{,}000$. The check covers $20{,}301$ pairs and all $324{,}816$ relative choices in the two fields. The closest pair for the scaled joint distance is $73,3209$. Each field separately admits a pair violating the corresponding $1/(pq)^{1/4}$ distance. The proof extends the simultaneous bound to the full cover.
+\end{document}

@@ -49,9 +49,19 @@ The December notes study the odd cubic class character at discriminant −23 and
 | [Orientations at the primes two and three](output/level23_prime_three_orientations.pdf) | Every embedding has the same sign in each rank, with exact generating functions for both counts. | Both signs occur in higher rank at other primes of the same splitting type. |
 | [Pairings of ideals of equal norm](output/level23_class_seesaw.pdf) | A mixed theta period has the cubic factor squared. A positive coefficient determinant acquires extra zeros. | The sign of the class-projected Weil determinant. |
 | [Frobenius graph intersections](output/level23_frobenius_graphs.pdf) | An explicit divisor correspondence gives the signed local cubic trace after restriction to a real quadratic field. | A period comparison across rational primes. |
+| [Three CM eigenforms for the cubic family](output/dihedral_cm_eigenpacket.pdf) | One positive operator detects the three-cycle contribution at every rational prime power. The angular factors cancel in its Rankin–Selberg quotient. | A cumulative estimate with the required main term. |
+| [Two quadratic angles](output/level23_two_cm_angles.pdf) | Mixed angular moments recover the negative prime-power mass with polynomially small error. Both angular degrees are positive. | An upper bound for their weighted mean square. |
+| [A prime race with no centering constant](output/level23_sparse_prime_race.pdf) | RH is equivalent to a strict comparison of two products of rational primes at integer cutoffs $n^d$ for any fixed integer $d>1$. The weighted sign holds at every real cutoff from $6/5$ (exclusive) to $10^8$. | Eventual dominance of the irreducible-prime product over the squared split-prime product. |
+| [Balanced selections in the two-prime sum](output/level23_balanced_prime_rectangles.pdf) | Both signs persist at the full unsigned scale in selected prime rectangles after any fixed finite list of marginal density moments cancels. | Cancellation when the splitting classes are recombined in the full sum. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## Three CM eigenforms and two quadratic angles
+
+For every imaginary quadratic field with a cubic ideal class character, the variance of three weight-three CM eigenforms gives the three-cycle indicator at every prime power. The sum of their three diagonal Rankin–Selberg logarithms minus the three mixed logarithms cancels the angular factors exactly. At discriminant $-23$, a second imaginary quadratic field separates distinct active prime powers up to $X$ at angular distance $\gg X^{-1/2}$. Positive Fourier weights of order $O(\sqrt X\log X)$ in each of the two variables recover the negative mass in the interval test to absolute error $O(X^{-2})$. The inner sums can be taken over rational primes using products of holomorphic CM periods and quadratic congruence conditions. An upper bound at the first completely split prime in each occupied interval $[n^d,(n+1)^d)$, for any fixed $d>1$, would suffice. [Three-form proof](papers/dihedral_cm_eigenpacket.tex) · [Angular reconstruction](papers/level23_two_cm_angles.tex)
+
+For the original two-prime sum, one can choose actual prime intervals for which both marginal cubic density terms cancel. Even after requiring any fixed finite list of Mellin moments to cancel in each variable, these selected contributions can have either sign and magnitude of order $\sqrt x/\log M$. The full sum admits a Fourier approximation with $O(\sqrt M)$ modes and polynomially small absolute error at the prescribed cofactor scale. [Two-prime proof](papers/level23_balanced_prime_rectangles.tex)
 
 ## Two-interval tests and oriented theta coefficients
 

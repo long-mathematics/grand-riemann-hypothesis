@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{2em}
+\title{Density cancellation in two-prime rectangles at discriminant $-23$}
+\author{Research working note prepared with ChatGPT}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+For an unramified prime $p$, put $a_p=\#\{z\bmod p:z^3-z-1=0\}-1$.
+Completely split primes have trace $2$ and density $1/6$. Primes with irreducible cubic have trace $-1$ and density $1/3$. Both strata therefore contribute signed prime densities of absolute size $1/3$. Consider the sum
+\[
+ B_M(x)=\sum_{p,q\ne23}\frac{a_pa_q\log q}{\sqrt{pq}}\,
+             \psi(p/M)g(\log(pq/x)),\qquad Q=x/M,
+\]
+over primes. Here $M=D(\log(2X))^k$, $D>0$, $k>2$, $X\le x\le X\log X$, and $\psi$ is a fixed nonzero smooth nonnegative function supported in $[1/2,1]$. The probability density $g$ is the convolution of the uniform densities on $[-h_j,h_j]$, where $h_j=Bj^{-k/2}/\zeta(k/2)$ and $B=(\log2)/2$. It is smooth and positive on $(-B,B)$ with support $[-B,B]$. For positivity, convolve the first uniform density with the remaining law, whose support is the entire interval $[-B+h_1,B-h_1]$ by independence and the summability of the half-widths.
+
+\section*{Two intervals in each prime variable}
+\begin{theorem}\label{th:two}
+For either sign one can select two disjoint log intervals for $p/M$ and two for $q/Q$, keeping just the completely split primes in the first interval of each pair and the irreducible primes in the second. The resulting restricted sum satisfies
+\[
+ B_M^{\rm sel}(x)=(c+o(1))\sqrt{x}/\log M
+\]
+with $c$ of the prescribed sign, uniformly for $X\le x\le X\log X$. The signed Chebotarev main term in each of the two marginal prime measures is exactly zero. All four intervals have limiting positive lengths.
+\end{theorem}
+Write $u=\log(p/M)$ and $v=\log(q/Q)$. Normalize the signed prime measures in these coordinates as
+\[
+ \mu_M=\frac{\log M}{\sqrt M}\sum_p\frac{a_p\psi(p/M)}{\sqrt p}\delta_u,
+ \qquad \nu_Q=\frac1{\sqrt Q}\sum_q\frac{a_q\log q}{\sqrt q}\delta_v .
+\]
+The normalized sum is $\iint g(u+v)\dd\mu_M(u)\dd\nu_Q(v)$. On a chosen split or irreducible interval the respective main-term densities are
+\[
+ \pm\tfrac13 A_M(u)\dd u,\quad
+ A_M(u)=\frac{e^{u/2}\psi(e^u)}{1+u/\log M},
+ \qquad \pm\tfrac13 C(v)\dd v,\quad C(v)=e^{v/2}.
+\]
+These expressions follow by partial summation from fixed-field Chebotarev \cite{cheb}. On each fixed compact log range, smooth tests integrated over subintervals have error $O(e^{-c_1\sqrt{\log M}})$ or $O(e^{-c_1\sqrt{\log Q}})$ after normalization, uniformly in the endpoints. A possible fixed exceptional real zero is absorbed in these bounds.
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{th:two}]
+Choose two interior points $u,u+h$ in an interval where $\psi(e^u)>0$, with $h>0$ small. For the cofactor intervals starting at these points, choose both right endpoints by integrating $A_M$ up to the same small mass $t>0$. For the other variable start at $v,v+h$ and integrate $C$ up to $t$. These strictly increasing integrals determine unique endpoints. For large $M$ the intervals are disjoint within each variable, and those in $u$ converge as $A_M\to A_\infty=e^{u/2}\psi(e^u)$. This gives exact marginal main-term cancellation at each $M$. The finite prime sums themselves can have discrepancies.
+
+Replacing the prime measures successively by their main terms gives a limiting normalized integral. This follows also from weak convergence on compact sets and uniform boundedness of the total variations. As $t\downarrow0$ this limit divided by $t^2/9$ tends to
+\[
+ g(y)-2g(y+h)+g(y+2h),\qquad y=u+v.
+\]
+The second difference is compactly supported, integrates to zero and is nonzero: near the left edge of its support the last translate is the only one present. Hence it takes both signs. Choose $v$ for the desired sign, then fix $t$ small enough to retain that sign. The limits are uniform as $M,Q\to\infty$ in the stated range.
+\end{proof}
+The earlier \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_two_prime.tex}{two-prime estimate} holds the full signed cofactor sum fixed and isolates one splitting type of the large prime. Here both variables contain both signs and each marginal main term already cancels. The choice of splitting type depends on the log interval. Chebotarev gives a main term of maximal order for these selections. In the full sum the two splitting types coexist at each location, so the theorem leaves its one-sided bound open.
+
+\section*{Cancellation at any fixed list of Mellin frequencies}
+The same obstruction persists if the selected prime ranges must cancel more than just their total density. Fix a finite conjugation-invariant list of complex numbers $\lambda$, with positive multiplicities $m_\lambda=m_{\bar\lambda}$; include $0$. In each variable separately we can require the selected signed main-term measure to annihilate all
+\[
+     w^j e^{\lambda w},\qquad 0\le j<m_\lambda,\quad w=u\ \hbox{or}\ v .
+\]
+The conclusion of Theorem~\ref{th:two} still holds, with more intervals and $c$ depending on the list. A list chosen separately in each variable can be handled by taking their union.
+
+To see this, put $d=\sum m_\lambda$, and choose $h>0$ so small that $u_0,\ldots,u_d$, $u_i=u_0+ih$, lie inside a positive cofactor interval. Make the nodes $e^{h\lambda}$ distinct and their real parts positive by reducing $h$. Write
+\[
+ P(z)=\prod_\lambda (z-e^{h\lambda})^{m_\lambda}=\sum_{i=0}^d c_i z^i .
+\]
+The coefficients alternate strictly in sign: the factors from real roots are linear with positive roots, and each conjugate pair gives the coefficients $(|e^{h\lambda}|^2,-2\Re e^{h\lambda},1)$ in increasing order. From the roots and their multiplicities, the signed atomic weights $c_i$ at the nodes $u_i$ annihilate all the displayed functions. The same holds at $v_i=v_0+ih$.
+
+\newpage
+Use the positive density $A_M$ or $C$ to parametrize each interval starting at its node $w_i$ by its unsigned mass $s_i$. Assign its prime type according to $\mathrm{sign}(c_i)$. Fix $s_d=t$. Impose the $d$ real moment equations on the other $d$ masses, using real and imaginary parts for conjugate pairs. At $s_i=0$ the Jacobian has columns given by the moment functions at $w_i$ times $\mathrm{sign}(c_i)$, $0\le i<d$. It is invertible: any column dependence would give a polynomial of degree $<d$ with roots $e^{h\lambda}$ of the prescribed multiplicities, as follows by differentiating $e^{\lambda w_0}\sum_{\ell=0}^{d-1} b_\ell e^{\ell h\lambda}$ in $\lambda$. For the implicit function theorem one can first allow signed lengths in defining the integrals. It gives $s_i=t|c_i|+O(t^2)>0$ for small $t$, since $c_d=1$ and the linearized moment equations have this unique solution. For $A_M$ use $1/\log M$ as an additional parameter near zero; the solution converges to the limiting one and all widths stay disjoint. This constructs exact cancellation of every designated Chebotarev moment.
+
+The limiting integral divided by $t^2/9$ now tends, as $t\downarrow0$, to
+\[
+   \sum_{i,j=0}^d c_i c_j\,g(y+(i+j)h).
+\]
+It is nonzero by the unique extreme translate, and its integral vanishes because $P(1)=0$. Choosing $y=u_0+v_0$ and then $t$ proves both signs. The selected intervals and sizes are allowed to depend on this fixed list. This construction does not give a uniform lower bound when the number of frequencies increases with $X$.
+
+\section*{The sign of the Hankel matrix on actual prime sets}
+Place the cofactor primes $p_1<\cdots<p_N$ at which the cubic is irreducible in any fixed compact subinterval of the open set $\psi(p/M)>0$ in the rescaled coordinate $p/M$. Choose a subinterval of positive length, so $N\asymp M/\log M$. For each $i$ choose an irreducible prime $q_{N+1-i}$ with
+\[
+    1-\frac1{3M}<\frac{p_i q_{N+1-i}}{e^B x}<1-\frac1{4M}.
+\]
+These intervals are disjoint and reverse the ordering of the $p_i$, since $p_{i+1}/p_i\ge1+1/M$. Their lengths are $\asymp Q/M$ and their locations are $\asymp Q$. Fixed-field effective Chebotarev supplies a prime in every interval for all sufficiently large $X$, since $M e^{-c\sqrt{\log Q}}\to0$. In the resulting increasing ordering of both variables, the matrix $K_{ij}=g(\log(p_iq_j/x))$ satisfies
+\[
+ K_{ij}=0\quad (i+j>N+1),\qquad K_{i,N+1-i}>0 .
+\]
+The same properties hold after arbitrary positive row and column scaling. Thus $K$ has rank $N$. Its symmetric part in this matching has precisely $\lceil N/2\rceil$ positive and $\lfloor N/2\rfloor$ negative eigenvalues. Indeed, scale all entries off the antidiagonal in the symmetric part continuously to zero. The determinant remains the signed product of the antidiagonal, whose entries are strictly positive. At the endpoint its $2\times2$ blocks have one sign each, and its central entry, if present, is positive.
+
+\newpage
+Let $v_p$ be the vector of the three prime coefficients of the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/dihedral_cm_eigenpacket.tex}{weight-three CM eigenforms}, with their mean subtracted. At a split prime these coefficients are $2\Re(z\chi(\mathfrak p)^j)$, $0\le j\le2$, with $|z|=p$ and $\mathfrak p\mid p$. They coincide on the principal class, and their squared deviations sum to $6p^2$ on the two nonprincipal classes. At an inert prime they all vanish. For the cyclic rotation $R$ in the mean-zero plane one obtains
+\[
+  \sum_{j=0}^2 |v_p\wedge R^jv_q|^2
+      =\tfrac32 |v_p|^2 |v_q|^2=54p^2q^2 I_pI_q ,
+\]
+where $I_p$ indicates an irreducible prime and $|v_p|^2=6p^2I_p$. The first equality follows by summing the three squared sines at angles differing by $2\pi/3$. On the prime sets just constructed, this factor acts by positive row and column scaling. The full-rank triangular submatrix thus consists entirely of pairs with both arithmetic indicators equal to one. The two prime ranges are different spaces. The symmetric part above tests the specific increasing identification of the two bases; its signature concerns that identification. Flatness of $g$ at $B$ allows the positive antidiagonal entries to be very small. At $x=10^{12}$, $M=1024$, the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_balanced_prime_rectangles.py}{integer verifier} takes precisely the seven irreducible primes in $3M/5<p<4M/5$, picks seven irreducible large primes from $1743222251$ to $2185089971$, and certifies four positive and three negative eigenvalues by exact product comparisons.
+
+\section*{A quantitative Fourier approximation to the full sum}
+Despite this exact rank, $O(\sqrt M)$ separated Fourier modes suffice for an arbitrarily small absolute error in the original sum. Restrict $v$ to $[-B,B+\log2]$, which contains all contributing large primes, and $u$ to $[-\log2,0]$. Then $|u+v|\le B+\log2<2$. Extend $g$ periodically with period four, writing its Fourier coefficients as $d_j$. For some $c_2,C_2>0$ depending only on $k$,
+\[
+ |d_j|\le C_2 e^{-c_2|j|^{2/k}},\qquad
+ d_j=\frac14\prod_{i\ge1}\frac{\sin(\pi jh_i/2)}{\pi j h_i/2}.
+\]
+For $1\le i\le(\pi |j|h_1/4)^{2/k}$ the sinc factor has absolute value at most $1/2$. The rest have absolute value at most one. Summation of this bound gives $\sum_{|j|>J}|d_j|\ll e^{-c_3 J^{2/k}}$ with some $c_3>0$. Let $U_j=\int e^{\pi iju/2}\dd\mu_M$, $V_j=\int e^{\pi ijv/2}\dd\nu_Q$ on the above ranges, with both splitting types present. Chebyshev's prime estimate gives $\|\mu_M\|_{\rm TV}+\|\nu_Q\|_{\rm TV}\ll_\psi1$. Therefore, for every $J\ge1$,
+\[
+ B_M(x)=\frac{\sqrt{x}}{\log M}\sum_{|j|\le J}d_j U_j V_j
+     +O_{g,\psi}\!\left(\frac{\sqrt{x}}{\log M}e^{-c_3 J^{2/k}}\right).
+\]
+For any fixed $A>0$, take $J$ to be a sufficiently large constant multiple of $\sqrt M$, depending on $A,k,D$. The error is then $O(X^{-A})$ on the full range $X\le x\le X\log X$. This estimate identifies a growing set of actual signed prime sums whose combined upper bound would suffice. The construction with finitely many prescribed moments shows why controlling a fixed list solely from its marginal densities cannot provide that bound for class selections.
+
+\begin{thebibliography}{1}\small
+\bibitem{cheb} J. C. Lagarias and A. M. Odlyzko, \href{https://websites.umich.edu/~lagarias/PUBLICATIONS/algebraic.html}{Effective versions of the Chebotarev density theorem}, in \emph{Algebraic Number Fields}, Academic Press (1977), 409--464.
+\end{thebibliography}
+\end{document}
