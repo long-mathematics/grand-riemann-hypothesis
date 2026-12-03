@@ -51,11 +51,26 @@ The December notes study the odd cubic class character at discriminant −23 and
 | [Frobenius graph intersections](output/level23_frobenius_graphs.pdf) | An explicit divisor correspondence gives the signed local cubic trace after restriction to a real quadratic field. | A period comparison across rational primes. |
 | [Three CM eigenforms for the cubic family](output/dihedral_cm_eigenpacket.pdf) | One positive operator detects the three-cycle contribution at every rational prime power. The angular factors cancel in its Rankin–Selberg quotient. | A cumulative estimate with the required main term. |
 | [Two quadratic angles](output/level23_two_cm_angles.pdf) | Mixed angular moments recover the negative prime-power mass with polynomially small error. Both angular degrees are positive. | An upper bound for their weighted mean square. |
+| [A sharp weighted prime inequality](output/level23_weighted_prime_sign.pdf) | Irreducible primes dominate twice the completely split primes at every cutoff with weight $(\log p)/p^{9/10}$. The sharp upper bound for the signed sum comes from $p=2$. | A constant upper bound at exponent $1/2$ for unbounded cutoffs. |
+| [Generalized factorials of the cubic field](output/level23_cubic_factorials.pdf) | Exact prime-power valuations in a ratio of factorials, including the correction at 23. Its reduced numerator and denominator both have exponential growth. | A square-root bound, with an arbitrarily small loss in the exponent, on either sign of the log ratio of binomial factorials. |
+| [The eta-weighted prime and cofactor sums](output/level23_eta_prime_race.pdf) | A pointwise sign for each short cofactor sum with an exponential weight. A positive average of the original compact companion sum has an explicit main term. | Uniform control of the signed sum in the compact window at individual cutoffs. |
 | [A prime race with no centering constant](output/level23_sparse_prime_race.pdf) | RH is equivalent to a strict comparison of two products of rational primes at integer cutoffs $n^d$ for any fixed integer $d>1$. The weighted sign holds at every real cutoff from $6/5$ (exclusive) to $10^8$. | Eventual dominance of the irreducible-prime product over the squared split-prime product. |
 | [Balanced selections in the two-prime sum](output/level23_balanced_prime_rectangles.pdf) | Both signs persist at the full unsigned scale in selected prime rectangles after any fixed finite list of marginal density moments cancels. | Cancellation when the splitting classes are recombined in the full sum. |
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## A one-sided bound valid at every cutoff
+
+Put $a_p$ equal to the number of roots of $z^3-z-1$ modulo $p$, less one. For every real $x\ge2$ and $s\ge9/10$, we obtain
+
+$$
+\sum_{p\le x,\ p\ne23} a_p\frac{\log p}{p^s}\le-\frac{\log2}{2^s}.
+$$
+
+Equality holds exactly for $2\le x<3$. At $s=1/2$ interval arithmetic proves the same sharp bound through $10^8$. Even a constant upper bound at $1/2$ for all sufficiently large $x$ would imply cubic RH. The all-cutoff proof at $9/10$ uses Hu’s seven-eighths strip, the certified low zeros, and a bound on the high-zero contribution. Integrating two bounded prime prefixes also gives a lower bound for the signed two-prime sum with a logarithmic weight below the product cutoff. [Proof](papers/level23_weighted_prime_sign.tex) · [Interval verifier](scripts/check_level23_weighted_race.py)
+
+For the product comparison at $X$ and $5X/3$, an off-line zero would force more than $4096/\pi$ sign reversals per unit of $\log X$ in the limiting lower average, even when testing only cutoffs $n^d$ for any fixed integer $d>1$. An arithmetic upper bound on that rate would provide a route combining an all-height theorem with the finite zero certificate. [Sign-reversal theorem](papers/level23_sparse_prime_race.tex)
 
 ## Three CM eigenforms and two quadratic angles
 

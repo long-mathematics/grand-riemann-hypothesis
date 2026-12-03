@@ -115,7 +115,7 @@ Here $\epsilon=(\frac{-23}{\cdot})$. Evaluating the standard cubic character on 
  d_A=\frac{\log23}{22}+E_2+E_3-E_6+
  \sum_{p\ne23}a_p\log p\,\frac{p^{-5}+p^{-7}}{1-p^{-6}}.              \tag{*}
 \]
-For $Y\ge2$, the part of this last sum with $p>Y$ has modulus at most
+For an integer $Y\ge2$, the part of this last sum with $p>Y$ has modulus at most
 \[
  3\int_Y^\infty\frac{\log t}{t^5}\,dt
      =\frac3{Y^4}\left(\frac{\log Y}4+\frac1{16}\right).
@@ -159,5 +159,57 @@ In particular $G(X)>0$ for every real $1\le X\le10^8$. Its slope jumps upwards o
 
 \paragraph{Continuous verification of the uncentered race.}
 The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_sparse_prime_race.py}{race verifier} uses the integer variable $u=5X$ to order all rational knots. For $r=5/3$ a prime enters the second sum at $u=3p$ and passes into the first at $u=5p$. The slope with respect to $u$ changes by $-a_p\log p/(3p)$ and $+a_p\log p/(3p)$ respectively. The changes are grouped at a shared knot. The race vanishes through $u=6$ and then increases strictly on a right neighborhood of $6$ due to $a_2=-1$. Between successive upward slope jumps it is concave. The verifier certifies strict positivity at all $4{,}069{,}111$ subsequent upward jumps through $X=10^8$ and at the right endpoint, proving the claimed strict sign for every real $X$ in the range. At the endpoint $J_{5/3}(10^8)/10^4$ lies between $1.17891774973727463554$ and $1.17891774973727463555$.
+
+\newpage
+\section*{How often an off-line zero forces the products to reverse order}
+There is an alternative to proving the sign at every sufficiently large cutoff. Fix $r=5/3$ or $2$ and $d>1$. Let $V_d(X)$ count the reversals of sign in the ordered list $J_r(n^d)$, $n^d\le X$, deleting zero entries. Under RH $V_d(X)=O_d(1)$. If RH fails, then
+\[
+                   \liminf_{X\to\infty}\frac{V_d(X)}{\log X}
+                             >\frac{4096}{\pi}.                         \tag{R}
+\]
+In particular any arithmetic upper bound on this limit inferior by $4096/\pi$ suffices for RH. More generally, a finite upper bound $C$ on the limit inferior and a verification of all zeros through height $\pi C$ suffice. At positive integral $d$ the two products on page one give the signs by exact comparisons for $r=5/3$.
+
+Here is the more precise statement. If $w=\sup_\rho(\Re\rho-1/2)>0$ is attained, let $\Gamma$ be the least positive ordinate of a zero at that real part. The lower bound is then $\Gamma/\pi$. If $w$ is not attained the limit inferior is infinite. Both statements still hold after discarding every sample with $|J_r(n^d)|\le(n^d)^{1/2+b}$ for any fixed $0\le b<w$. These are bounds on reversals in the arithmetic sequence itself. They give no estimate of the first reversal. Related theorems count sign changes of the prime number theorem error, as in \href{https://arxiv.org/abs/2408.10399}{Grze\'skowiak, Kaczorowski, Pa\'nkowski and Radziejewski}. We give the argument for the two-cutoff race.
+
+\paragraph{Isolating an ordinate.}
+Write $z_\rho=\rho-1/2$. The normalized function $J_r(e^u)e^{-u/2}$ equals, on $u\ge0$,
+\[
+ 2(r-\sqrt r)+\sum_{\rho} c_\rho e^{z_\rho u}+O(1),
+ \qquad c_\rho=\frac{r-r^{\rho}}{\rho(1-\rho)} .
+\]
+The coefficients are absolutely summable and nonzero because $\Re\rho<1$. On $\log n^d\le u<\log(n+1)^d$ let $f(u)$ take the normalized value $J_r(n^d)/\sqrt{n^d}$, setting it to zero at samples discarded by the magnitude test. For $u<0$ set $f(u)=0$. The modulus estimate for $K$ above gives
+\[
+ f(u)=2(r-\sqrt r)+\sum_\rho c_\rho e^{z_\rho u}+O(e^{\theta u})\quad(u\ge0),
+ \qquad \theta=\max\{b,0,w-1/(2d)\}<w .
+\]
+In particular $|f(u)|\ll e^{wu}$ for $u\ge0$.
+
+For $a>0$ average $f(v)$ against the Gaussian with mean $U>0$ and variance $2aU$, writing the result as $F_a(U)$. A full-line exponential $e^{zv}$ gives $e^{q_a(z)U}$, where $q_a(z)=z+az^2$. For sufficiently small $a$ the contribution from $v<0$ of the extended zero series and constant is $O(e^{-U/(4a)})$ for $U\ge1$: the series is $O(e^{w|v|})$ there. Absolute summability justifies integrating the series. Thus
+\[
+ F_a(U)=2(r-\sqrt r)+\sum_\rho c_\rho e^{q_a(z_\rho)U}
+                        +O(e^{(\theta+a\theta^2)U}).
+\]
+Let $\lambda(a)=\max_\rho\Re q_a(z_\rho)$. This maximum is attained, since for $z=\delta+i\gamma$ the real part is $\delta+a(\delta^2-\gamma^2)$. Also $\lambda(a)\to w$ as $a\downarrow0$, by fixing one zero at a time for the lower bound and using $\delta\le w$ for the upper bound. Apart from countably many values of $a$, distinct pairs $(\delta,|\gamma|)$ give different real parts: their affine functions of $a$ either differ identically or meet at one point. At such a sufficiently small $a$ the leading pair is unique up to conjugation, has $\lambda(a)>\theta+a\theta^2$, and is separated from the other pairs by a positive gap. Multiple copies have identical coefficients. We obtain
+\[
+ e^{-\lambda(a)U}F_a(U)=2|c|\cos(\nu_a U+\varphi)+o(1),
+ \qquad \nu_a=(1+2a\delta_a)|\gamma_a|,\qquad c\ne0,
+\]
+where $c$ includes the multiplicity of the maximizing zero. In particular there are $\nu_a T/\pi+O_a(1)$ alternating extrema of the leading cosine at large $U\le T$ at which $F_a(U)$ has the indicated sign.
+
+\paragraph{Transferring alternations to the integer products.}
+Put $L_a=1+4\sqrt a$. Uniformly for $1\le U\le T$, restricting the Gaussian integral to $0\le v\le L_aT$ makes an error $O(e^{-T})$ for all sufficiently small fixed $a$. Indeed the omitted positive tail is bounded, up to a constant, by
+\[
+ \exp\left(T\left[w+aw^2-
+                \frac{(L_a-1-2aw)^2}{4a}\right]\right)
+\]
+by completing the square and using the Gaussian tail inequality. The bracket tends to $w-4<-1$. The signs at the indicated cosine extrema therefore persist in this truncated integral.
+
+Up to a positive factor depending on $U$, the truncated transform is
+\[
+ \int_0^{L_aT} e^{-v^2/(4aU)}\, e^{v/(2a)} f(v)\,dv .
+\]
+This is a Laplace transform in $s=1/(4aU)$ of a signed measure in the increasing variable $t=v^2$. It cannot change sign more often than $f$ on $[0,L_aT]$. For completeness, if the measure has $k$ sign changes and $t_0$ is its first change, multiply its transform by $e^{t_0s}$ and differentiate: the new transform, up to that same factor, comes from $(t_0-t)$ times the measure, with at most $k-1$ sign changes. Rolle's theorem and induction bound the number of distinct real zeros by $k$; at $k=0$ the nonzero measure has a strict sign. The step functions here give finite measures with finitely many sign changes on every truncated interval. The identically zero case cannot yield alternating sampled values. This is the Laplace-transform form of \href{https://doi.org/10.1017/S144678871100156X}{Descartes' rule of signs}.
+
+The input therefore changes sign at least $\nu_a T/\pi-O_a(1)$ times by $\log X=L_aT$. Sending $T\to\infty$ first gives a lower density of at least $\nu_a/(\pi L_a)$. If $w$ is attained, for all sufficiently small $a$ its point of smallest $|\gamma|=\Gamma$ maximizes the transformed real part. Higher ordinates cannot do better because $\delta+a\delta^2$ is increasing in $\delta$ on our strip, and among the finitely many lower ordinates there is a strict displacement gap. If $w$ is unattained, the maximizing ordinates escape every bounded interval as $a\downarrow0$, since their displacements must approach $w$. These two alternatives give the stated density bounds. The certificate through $4096$ places every possible maximizing edge zero strictly higher, proving (R). An arithmetic upper bound for the number of product reversals on unbounded ranges is still missing.
 
 \end{document}
