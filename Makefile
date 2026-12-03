@@ -338,3 +338,24 @@ eta-prime-research-check:
 	uv run scripts/check_level23_eta_spectral_range.py
 	uv run scripts/check_level23_midpoint_mark.py
 	uv run scripts/check_level23_eta_convolution.py
+
+SPARSE_CUBIC_NOTES := level23_fixed_smooth_intervals level23_sparse_eta_samples level23_fixed_bessel_prime level23_heat_zeros level23_transfer_orders
+
+.PHONY: sparse-cubic-pdfs sparse-cubic-check
+sparse-cubic-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(SPARSE_CUBIC_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(SPARSE_CUBIC_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(SPARSE_CUBIC_NOTES))) output/
+
+sparse-cubic-check:
+	uv run scripts/check_level23_six_prime_product.py
+	uv run scripts/check_level23_fixed_smooth_counts.py
+	uv run scripts/check_level23_sparse_samples.py
+	uv run scripts/check_level23_midpoint_mark.py
+	uv run scripts/check_level23_fixed_smooth_spectrum.py
+	uv run scripts/check_level23_fixed_bessel_prime.py
+	uv run scripts/check_level23_bessel_initial.py

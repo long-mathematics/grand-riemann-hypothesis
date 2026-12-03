@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.94in,top=.86in,bottom=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Heat deformation of the level-23 eta product}\rhead{Zeros at high ordinates}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Rea}{\mathop{\rm Re}}
+\newcommand{\Ima}{\mathop{\rm Im}}
+\hypersetup{pdftitle={Real zeros of the level-23 heat deformation at shrinking positive times}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Real zeros of the level-23 heat deformation\\[3pt] at shrinking positive times}\\[6pt]3 December 2026\end{center}
+
+Let $A(s)$ be the standard Artin factor of $x^3-x-1$, equivalently the unramified cubic class-character $L$-function over $\mathbb Q(\sqrt{-23})$. With $C=\sqrt{23}/(2\pi)$ its completion satisfies
+\[
+ \Xi(s)=C^s\Gamma(s)A(s)=\Xi(1-s).
+\]
+Write $\theta(y)=\sum a_ne^{-ny}=\eta(\ii y/(2\pi))\eta(23\ii y/(2\pi))$. Then $h(u)=e^{u/2}\theta(e^u/C)$ is even, positive and doubly exponentially decreasing, by the eta product and Fricke involution. Define
+\[
+ H_t(z)=\int_{\mathbb R}e^{t u^2}h(u)e^{\ii zu}\dd u,\qquad
+ H_0(z)=\Xi(1/2+\ii z),\qquad
+ w=\sup_{\Xi(\rho)=0}|\Rea\rho-1/2|.
+\]
+These functions are even and real on the real axis. Define $\Lambda_{23}$ as the infimum of the real $t$ for which $H_t$ has only real zeros. The ordinate convention here gives one fourth the time in the convention $H_0(z)=\Xi((1+\ii z)/2)$.
+
+\paragraph{Theorem.} Put $b=\min(w,1/3)$ and $d=1-b/w$ if $w>0$, with $d=0$ if $w=0$. Fix $t_0>0$ and $a>\max(1/4,b/(1-d^2))$. For some $T_0=T_0(A,a,t_0)$, whenever $H_t(z)=0$, $T=|\Rea z|\ge T_0$ and
+\[
+                 \frac{a}{\log(CT)}\le t\le t_0,                       \tag{1}
+\]
+the zero is real and simple. Consecutive zeros at a single such time have spacing $(\pi+o(1))/\log(CT)$ in the high range, uniformly as $T\to\infty$. In particular every fixed $t>0$ has only finitely many nonreal zeros. Without a zero-free hypothesis one may take any $a>3/8$. The strip stated by \href{https://hexagonmath.org/2611.00741v1}{Liu, Theorem 7.33}, permits any $a>0.337204179422454$.
+
+\paragraph{The Newman constant.} One has $0\le\Lambda_{23}\le w^2/2$, with strict upper inequality if $w>0$. In particular the strip stated by \href{https://hexagonmath.org/2610.00216v2}{Hu, Theorem 1.2}, gives $\Lambda_{23}<9/128$, and Liu's stated strip gives $\Lambda_{23}<0.069688629091159$. At $w=0$ one has $\Lambda_{23}=0$. The theorem at shrinking times supplies no high-ordinate conclusion at $t=0$.
+
+\href{https://arxiv.org/html/2005.05142}{Dobner, Theorems 1--3}, proves the nonnegative threshold for the extended Selberg class and restates de Bruijn's strip-shrinking theorem. Both apply to this self-dual Hecke $L$-function. The latter bounds the half-width at time $t\ge0$ by $\sqrt{\max(w^2-2t,0)}$. For positive fixed time the corresponding high-zero phenomenon for the Riemann xi function was proved by \href{https://www.sciencedirect.com/science/article/pii/S0001870809001133}{Ki, Kim and Lee}. The \href{https://rikkyo.repo.nii.ac.jp/record/8639/files/AA00610867_60-01%2C02_11.pdf}{survey of Ki, Section 3}, also discusses the applicability of those methods to degree two. A recent \href{https://arxiv.org/html/2610.27343v1}{Dirichlet-character treatment, Theorem 2.7 and Proposition 8.2}, obtains a two-term approximation for $T\ge\exp(K/t)$; its hypotheses concern primitive real Dirichlet characters. Below we derive a two-term formula for this degree-two Euler product, retaining its $A$-factor when $t\log(CT)$ stays bounded.
+
+\section*{A horizontal Gaussian and its two main terms}
+Write $\Xi_t(s)=H_t((s-1/2)/\ii)$ and $s=\sigma+\ii T$, $T>0$, $L=\log(CT)$. The even kernel and a Gaussian integral give
+\[
+ \Xi_t(s)=\int_{\mathbb R} q_t(u)\Xi(s+u)\dd u,\qquad
+ q_t(u)=\frac{e^{-u^2/(4t)}}{\sqrt{4\pi t}},\qquad t>0 .
+\]
+Fubini follows from double exponential decay of $h$. Splitting at $\Rea(s+u)=1/2$ and reflecting gives $\Xi_t(s)=J_t(s)+J_t(1-s)$, with
+\[
+ J_t(s)=\int_{1/2-\sigma}^\infty q_t(u)\Xi(s+u)\dd u .
+\]
+The summands need only be used as integrals. The model below is holomorphic on each of the two high half-strips. Put
+\[
+ \ell(s)=\log(Cs),\quad
+ M_t(s)=C^s\Gamma(s)e^{t\ell(s)^2},\quad
+ P_t(s)=M_t(s)A(s+2t\ell(s)),
+\]
+using the principal logarithm. Estimates involving $L$ below use $|T|$ at negative ordinates.
+
+Choose $\delta,\eta>0$ sufficiently small that $a(1-d^2)>b+3\delta$ and $1/2-\delta+2a>1+3\eta$. We prove, uniformly for $a/L\le t\le t_0$,
+\begin{align}
+ J_t(s)&=P_t(s)+o(|M_t(s)|), &&1/2-\delta\le\sigma\le1,               \tag{2}\\
+ |J_t(s)|&\ll_\nu e^{-\pi T/2}\big(T^{b+d(\sigma-1/2)+\nu}e^{d^2tL^2}
+                     +T^{\sigma-1/2+\nu}e^{tL^2}\big),
+                           &&0\le\sigma\le1 .                          \tag{3}
+\end{align}
+For every fixed $\nu>0$, estimate (3) holds uniformly. In (2),
+$|P_t(s)|\asymp |M_t(s)|\asymp e^{-\pi T/2}T^{\sigma-1/2}e^{tL^2}$, with constants allowed to depend on $a,t_0$. Indeed the shifted real part is at least $1+2\eta$ for sufficiently large $T$; both the Euler product and its inverse are uniformly bounded there.
+
+For $r=1/2+y$ with $0\le y\le1/2+2\eta$ we use
+\[
+        |A(r+\ii T)|\ll_\nu T^{(b-(1-d)y)_++\nu}.                 \tag{4}
+\]
+Here the \href{https://arxiv.org/abs/2102.05577}{Weyl bound of Leung, Theorem 1.3}, for fixed holomorphic Hecke cusp forms of arbitrary level and nebentypus applies to the weight-one eigenform $\eta(z)\eta(23z)$. This gives the exponent $1/3$ at $y=0$. Also $A$ is subpower on every fixed line right of $\Theta=1/2+w$. Indeed integrating the local partial-fraction formula for $A'/A$ from 2 a fixed distance to the right of all zeros gives $\log A=O(\log(2+T))$; three lines against its bounded value on $\Rea s=2$ gives $\log A=O((\log(2+T))^{1-\epsilon})$ on each fixed interior line. The functional equation on the reflection of such a line and interpolation across the strip give the exponent $w+\nu$ at $y=0$. Details of the subpower argument are in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_integer_prime_sign.tex}{integer-prefix note, section on boundary values}. Interpolating the better central exponent $b$ against any line just right of $y=w$ proves (4), including $w=0$ by the same limiting argument. Stirling bounds the completion throughout this fixed strip by
+\[
+             |\Xi(r+\ii T)|\ll_\nu e^{-\pi T/2}T^\nu
+                          \big((CT)^{b+dy}+(CT)^y\big).
+\]
+Thus the Gaussian integral of the first term gains $e^{d^2tL^2}$, whereas that of the second gains $e^{tL^2}$. In particular $b/(1-d^2)=w^2/(2w-1/3)$ for $w\ge1/3$; this function increases on $[1/3,1/2]$ and is $3/8$ at $1/2$.
+
+For $|u|\le L^2$, real $u$ and $\sigma+u\ge1/2$, the gamma ratio obeys
+\[
+ C^u\Gamma(s+u)/\Gamma(s)
+       =e^{u\ell(s)}\big(1+O((1+L)^4/T)\big).
+\]
+This follows by integrating $\psi(s+v)=\log s+O((1+|v|)/T)$. For $u>L^2$ one has
+$|\Gamma(s+u)/\Gamma(s)|\le\exp(u(\log(T+u+2)+O(1)))$, by the same log derivative bound in the right half-plane. Thus this tail, divided by $|C^s\Gamma(s)|$, is $O_{t_0}(e^{-cL^4})$: for $u\ge L^2$, $u/(8t_0)>\log(C(T+u+2))+O(1)$ when $T$ is sufficiently large. The Euler product there is bounded. These estimates and (4), integrating the two elementary terms and using $\int q_t(u)e^{u\Rea\ell(s)}\dd u=e^{t(\Rea\ell(s))^2}$, prove (3).
+
+For (2) first discard $1/2\le\sigma+u\le1+\eta$. The integrated first term from (4), divided by $T^{\sigma-1/2}e^{tL^2}$, is $O(T^{b-(1-d)(\sigma-1/2)+\nu}e^{-(1-d^2)tL^2})=o(1)$ for sufficiently small $\nu$. For the other term, completing the real Gaussian square moves its mean to $\mu=2t\Rea\ell(s)$. The lower bound on $\sigma+2a$ gives $\mu-(1+\eta-\sigma)\ge c tL$ for some fixed $c>0$. The Gaussian probability of the discarded region is $O(\exp(-c' tL^2))$, absorbing $T^\nu$ on decreasing $\nu$. The same tail bound permits inserting the constant model value $A(s+2t\ell(s))$ over the entire real line when integrating the gamma model.
+
+On the remaining range $\sigma+u\ge1+\eta$ the derivative of $A$ is bounded by absolute convergence. If $t\le L^{-1/2}$, replacing $A(s+u)$ by $A(s+2t\ell(s))$ costs $O_\eta(\sqrt t+t)=o(1)$ in mean absolute value under the translated real Gaussian: its variance is $2t$ and $|\Ima\ell(s)|\le\pi$. If $t>L^{-1/2}$, $\mu\gg\sqrt L$. On $u\ge\mu/2$ both $A$-values are $1+O_\eta(2^{-\mu/2})$, since $a_1=1$ and $|a_n|\le d(n)$. The remaining Gaussian probability is $O(e^{-c tL^2})$. Finally, the integral of the complex Gaussian model $e^{u\ell(s)}$ is exactly $e^{t\ell(s)^2}$, and its absolute integral is larger by the bounded factor $e^{t(\Ima\ell(s))^2}$. This proves (2).
+
+\section*{Locating every high zero}
+In the outer region $1/2+\delta\le\sigma\le1$, (2) for $s$ and (3) for $1-s$ show that $J_t(1-s)=o(|P_t(s)|)$. The two relative costs are $O(T^{b+\nu-(1+d)(\sigma-1/2)}e^{-(1-d^2)tL^2})$ and $O(T^{1-2\sigma+\nu})$. Symmetry covers $0\le\sigma\le1/2-\delta$, and de Bruijn's theorem confines every zero to $0\le\sigma\le1$. In the central strip both estimates (2) apply, giving
+\[
+ \Xi_t(s)=P_t(s)+P_t(1-s)+o(|P_t(s)|+|P_t(1-s)|).                  \tag{5}
+\]
+The error is uniform. Along the central line define a continuous phase $\alpha_t(T)=\arg P_t(1/2+\ii T)$ at each fixed $t$. In a fixed complex neighborhood of this line, decreasing $\delta$ if necessary,
+\[
+ P_t'(s)/P_t(s)=\log(CT)+\ii\pi/2+O_{a,t_0}(1)
+\]
+at positive height, by Stirling, the bounded logarithmic derivative of $A$ on $\Rea(s+2t\ell(s))>1+\eta$, and $\ell'(s)=1/s$. At negative height take the conjugate. In particular $\alpha_t'(T)=L+O(1)$.
+
+Take consecutive phase points $\alpha_t(U)=n\pi$ and $\alpha_t(V)=(n+1)\pi$. Uniformity across an interval of length $O(1/L)$ at the lower edge in (1) follows by using any slightly smaller $a'>\max(1/4,b/(1-d^2))$ throughout the estimates. Set $s=1/2+\ii(U+v)$ and $L_U=\log(CU)$. On $0\le\Rea v\le V-U$, $|\Ima v|\le\delta$, integration of the preceding logarithmic derivative gives
+\[
+ P_t(s)=P_t(1/2+\ii U)e^{(\ii L_U-\pi/2)v}
+                        (1+O_{a,t_0}(|v|)),
+\]
+and its reflected counterpart, with $\ii L_U$ replaced by $-\ii L_U$ and the starting value conjugated. The constant in $O(|v|)$ can be fixed on one initial strip, before shrinking $\delta$. Thus the sum in (5) is compared to the analytic reference
+\[
+       2(-1)^n |P_t(1/2+\ii U)|\,e^{-\pi v/2}\cos(L_U v).
+\]
+On the two vertical sides $L_U\Rea v=0$ or $\pi+O(1/L_U)$, so $|\cos(L_Uv)|$ is at least a fixed positive multiple of $\cosh(L_U\Ima v)$. The same lower bound holds on the horizontal sides as $L_U\delta\to\infty$. Choose $\delta$ small, then $U$ large. The sum of the model errors is strictly smaller than the reference modulus on the whole boundary. Rouché's theorem gives exactly one zero, counted with multiplicity, in each rectangle. The function is real on the real $z$-axis, so that zero is real and simple. On the real segment $v=O(1/L_U)$ the relative model error in (5) is $o(1)$, hence the zero lies at $U+(\pi/2+o(1))/L_U$. This proves (1) and the asserted spacing. In using the smaller comparison strip above, the outer-region argument is reapplied with the smaller fixed $\delta$.
+
+\section*{Strictness of the strip bound}
+Suppose $w>0$ and $\Lambda_{23}=w^2/2$. By applying de Bruijn's theorem starting at any $0<t<\Lambda_{23}$, the maximal imaginary part $D(t)$ of a zero must then equal $\sqrt{w^2-2t}$. Indeed its square is bounded above by $w^2-2t$ starting at zero, and a smaller width would give real zeros before $\Lambda_{23}$. On each compact subinterval of $(0,\Lambda_{23})$ the high-zero theorem places all nonreal zeros in a fixed compact set.
+
+There is an interior time where these zeros are simple. To see this, at any interior time $t_1$ enclose the finite set of possibly relevant zeros, including nearby real zeros, in disjoint disks with zero-free boundaries. The backward heat equation $\partial_t H=-\partial_z^2H$ resolves a zero of multiplicity $m$ at $z_0$ into $m$ simple zeros a short time later. In fact, writing $v=(z-z_0)/\sqrt{\tau}$, the expansion of $\tau^{-m/2}H_{t_1+\tau}(z_0+\sqrt{\tau}v)$ tends locally uniformly to a nonzero constant times $e^{-\partial_v^2}v^m$, a Hermite polynomial with simple roots. This follows by the heat equation in the joint Taylor series. Compactness excludes any other nearby nonreal zeros. Choose such a simple time and a zero $z$ with imaginary part $D(t)>0$.
+
+For each fixed $t$, the double exponential decay of $h$ gives $\log\max_{|z|\le R}|H_t(z)|=O_t(R\log(2+R))$. Its order-one Hadamard product can be paired symmetrically by evenness, with $H_t(0)>0$. The motion of a simple zero and the product give
+\[
+ \Ima z'(t)=\Ima\frac{H_t''(z)}{H_t'(z)}
+       =-2\sum_{z'\ne z}\frac{D(t)-\Ima z'}{|z-z'|^2}
+       <-\frac1{D(t)} .
+\]
+The imaginary-part sum converges absolutely since the zeros lie in a bounded strip. The conjugate zero gives $-1/D(t)$, the other terms are nonpositive, and at least one real zero gives a strict negative contribution. But $\Ima z(t)\le D(t)$ with equality at this interior time forces $\Ima z'(t)=D'(t)=-1/D(t)$. This contradiction proves strictness.
+
+For each positive time the theorem confines possible exceptions to a bounded range. As $t$ decreases, the bound (1) allows that range to grow on the scale $C^{-1}\exp(a/t)$. Neither the high-zero estimate nor the strict upper bound decides whether $\Lambda_{23}=0$.
+\end{document}

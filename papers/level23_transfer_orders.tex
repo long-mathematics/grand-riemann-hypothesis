@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in,top=.88in,bottom=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\mathrm{Gal}}
+\newcommand{\Hom}{\mathrm{Hom}}
+\newcommand{\Ind}{\mathrm{Ind}}
+\newcommand{\Frob}{\mathrm{Frob}}
+\title{What induction can detect at conductor 23}
+\author{Long Mathematics}
+\date{}
+\begin{document}
+\begin{center}{\LARGE\bfseries What induction can detect at conductor 23}\\[6pt]3 December 2026\end{center}
+Let $H$ be the splitting field of $x^3-x-1$, $K=\Q(\sqrt{-23})$ its quadratic subfield, and $\rho$ the standard representation of $\Gal(H/\Q)=S_3$. Write $\epsilon=\det\rho$ and $\chi$ for either nontrivial character of $\Gal(H/K)$. The cubic polynomial is irreducible, its discriminant is $-23$, and complex conjugation is a transposition. The target is $L(s,\rho)=L_K(s,\chi)$. The usual central-conjugation obstruction \cite{central} can be tested simultaneously over all auxiliary base fields. We give a system of nonnegative orders compatible with Artin induction, compute an exact mean-square error for estimating the good-prime traces from totally real and CM fields, and bound the conductor cost of matching local factors at a moving cutoff.
+
+\paragraph{Input from the field theorems.}
+Liu's \cite[Theorems 1.1, 1.2(a,b)]{liu} gives the critical-line conclusion for a finite-image Artin parameter over $F$ when the field it cuts out is totally real or CM as a number field. For an odd-order Hecke character over CM $F$, the corresponding criterion is invariance under complex conjugation. Here $\chi^c=\chi^{-1}\ne\chi$. In Theorem 1.4, cyclic automorphic induction from $E/F$ requires the cyclic extension cut out by the finite-order character of $E$ to be totally real or CM. Its existence assertion in every rank permits a choice of inducing character. Theorem 1.3(b) allows a norm shift of a finite parameter under its determinant and field hypotheses. Axiom's Dedekind theorem \cite{axiom} likewise concerns totally real and CM fields. We examine consequences of the stated field inputs and induction identities.
+
+\section{A system of possible orders at an off-line point}
+Fix compatible embeddings of all fields in $\overline{\Q}$. For each finite $E/\Q$ and finite-image complex representation $V$ of $G_E$, define
+\[
+         d_E(V)=\dim_{\mathbb C}\Hom_{G_E}(\rho|_{G_E},V).
+\]
+\begin{theorem}\label{th:order}
+These integers are additive on direct sums and nonnegative on every representation. For every finite tower $F/E/\Q$ and finite-image $V$ of $G_F$ they satisfy
+\[
+             d_E(\Ind_{G_F}^{G_E}V)=d_F(V).
+\]
+If the extension of $E$ cut out by $V$ is absolutely totally real or CM, then $d_E(V)=0$. For a root $\alpha$ of $x^3-x-1$, the target and the subfields of $H$ give
+\[
+ d_\Q(\rho)=1,\quad d_K(\chi)=d_K(\chi^{-1})=1,\quad
+ d_\Q(1)=d_K(1)=0,\quad d_{\Q(\alpha)}(1)=1,\quad d_H(1)=2.
+\]
+\end{theorem}
+\begin{proof}
+Frobenius reciprocity yields the induction equality, by passage to a common finite quotient. In particular $d_E(V)$ is the multiplicity of $\rho$ in $\Ind_{G_E}^{G_\Q}V$. Let $P$ be the field cut out by $V$ over $E$, and $M$ its normal closure over $\Q$. Then $G_M$ is contained in every conjugate of the kernel of $V$, so the induction factors through $\Gal(M/\Q)$. If $P$ is totally real or CM, complex conjugation is central in $\Gal(M/\Q)$. Indeed in the CM case its intrinsic involution $c_P$ satisfies $\overline{\iota(x)}=\iota(c_P x)$ under every embedding. Commutation on every conjugate of $P$ implies commutation on $M$. The totally real case is immediate. On $\rho$ conjugation fails to commute with a three-cycle. Thus $\rho$ cannot occur in the induction. The displayed orders follow by restricting the standard representation to $S_3,A_3,C_2$ and the trivial group.
+\end{proof}
+
+At any stipulated off-line point of the open critical strip this defines an assignment of orders satisfying the additive and induction laws for $L$-functions. It extends linearly to virtual characters, so negative Brauer coefficients cause no difficulty. For a stipulated point with positive imaginary part the same assignment can be made at its complex conjugate, its reflection through the critical line, and the conjugate of this reflection: $\rho$ is self-dual, giving $d_E(V^\vee)=d_E(V)$. Thus those identities, the field zero-free inputs and even nonnegativity on every genuine Artin representation are all compatible with a positive assigned order for the target. These are formal orders. Constructing meromorphic functions with prescribed Euler products would require additional analytic information.
+
+\paragraph{Unitary characters and the inducing field.}
+The same multiplicity calculation applies to actual finite-dimensional unitary Weil parameters and finite-index Weil induction, taking $\Hom_{W_E}$; reciprocity holds for finite-index induction of unitary representations. If a one-dimensional character $\eta$ of $W_E$ occurs in $\rho|_{W_E}$, it factors through the finite image of that restriction. More precisely, if $\nu_{E,t}=|\cdot|_{\mathbb A_E}^{-it}$, let $d_{E,t}(V)$ be the multiplicity pairing with $(\rho|_{W_E})\otimes\nu_{E,t}$. Distinct $t$ give disjoint sets of irreducible constituents: an isomorphism between two finite-image blocks times norm twists would, by taking determinants, make a nonzero power of the ratio of the twists finite. The norm has image $\mathbb R_{>0}$. The shifted orders may be placed at the translates by $it$ of the same quartet, in accordance with $L(s,V\otimes\nu_{E,t})=L(s-it,V)$. For fixed $V$ only finitely many shifts have nonzero multiplicity. Compatibility with induction follows since the Weil norm twist restricts to the corresponding norm twist over the extension. An arbitrary infinite-order angular Hecke character has zero such multiplicities unless it is a norm shift of a finite constituent. The statements concern exact parameter identities and the norm shifts covered by \cite{liu}; they impose no bounds on analytic periods of other unitary representations.
+
+In fact any realization of the target as a single cyclic rank-two induction over $\Q$ has the same quadratic inducing field. If $\rho=\Ind_{W_E}^{W_\Q}\eta$, tensoring by the quadratic character $\delta_E$ fixes the induction. The decomposition
+\[
+               \rho^\vee\otimes\rho=1\oplus\epsilon\oplus\rho
+\]
+shows that the only nontrivial one-dimensional self-twist is $\epsilon$. Hence $E=K$. Restricting to $W_K$ forces $\eta=\chi$ or $\chi^{-1}$. The same conclusion for a cuspidal automorphic induction identified with the target follows from the quadratic self-twist, equality of unramified traces and Chebotarev for the finite twists of $\rho$, and cyclic base change: over $K$ the two isobaric characters are uniquely $\chi,\chi^{-1}$. Twisting throughout by the same norm character translates that pair. Both untwisted characters cut out $H$, whose complex conjugation is noncentral.
+
+\section{How much of the prime trace is visible?}
+For $p\nmid23$ put $a_p=\mathrm{tr}\,\rho(\Frob_p)$. Let $M/\Q$ be a finite Galois compositum of normal closures of totally real or CM fields. For a finite group write $\mathbb E$ for its uniform average.
+\begin{theorem}
+For any complex class function $b$ on $\Gal(M/\Q)$,
+\[
+ \lim_{x\to\infty}\frac1{\pi(x)}
+   \sum_{\substack{p\le x\\p\ \mathrm{unramified\ in}\ HM}}
+       |a_p-b(\Frob_{p,M})|^2
+      =1+\mathbb E_{g\in\Gal(M/\Q)}|b(g)|^2 .
+\]
+\end{theorem}
+\begin{proof}
+Replace $M$ by $MK$ and inflate $b$. Centrality persists on the compositum. The intersection $H\cap M$ is then $K$: it is Galois over $\Q$, contains $K$, and inclusion of $H$ would make conjugation central on $H$. Thus $\Gal(HM/\Q)$ is the fiber product over $\Gal(K/\Q)$. For a fixed element $g$ of $\Gal(M/\Q)$ trivial on $K$, the three lifts above $g$ give traces $2,-1,-1$ with equal weight for each lift. If $g$ is nontrivial on $K$, the three lifts are transpositions and all three traces vanish. The conditional mean is zero in both cases; the respective second moments are 2 and 0. Half the elements are of each type. Applying Chebotarev to the class function $|a-b|^2$ proves the formula.
+\end{proof}
+Consequently the cubic trace is orthogonal even to the mean-square closure of the collection of all such prime sequences. This follows by Cauchy--Schwarz, with the seminorm given by the upper limit of the displayed prime means. The field in each application of Chebotarev is fixed. A sequence of fields chosen separately at each cutoff needs a different estimate.
+
+\section{A conductor bound for moving rank-two approximants}
+Let $\sigma$ be an irreducible two-dimensional finite-image parameter of $G_\Q$ whose splitting field is totally real or CM. Let $N_\sigma$ be its Artin conductor and $q=23N_\sigma$.
+\begin{corollary}
+Using Dirichlet RH, suppose that $\rho$ and $\sigma$ have identical Euler polynomials at every $p\le Y$ with $p\nmid q$. Then
+\[
+                       \log(2q)\gg\sqrt Y
+\]
+with an absolute constant. For the standard representations of totally real $S_3$-fields the same conclusion follows just from matching the prime traces.
+\end{corollary}
+\begin{proof}
+Schur's lemma gives $\sigma(c)=\pm I$ since $c$ is central on its splitting field. Thus $\det\sigma$ is even, whereas $\epsilon$ is odd. The ratio $\psi=(\det\sigma)/\epsilon$ is a nonprincipal Dirichlet character modulo $q$. The determinant conductor divides $N_\sigma$ by the local Artin conductor formula: for each ramification group the codimension of its invariants on the determinant is at most the codimension on the original space. The ramified primes of both parameters divide $q$. If the polynomials match, every prime $p\le Y$ prime to $q$ belongs to the proper subgroup $\ker\psi\subset(\mathbb Z/q\mathbb Z)^\times$. On Dirichlet RH a prime outside this subgroup, coprime to $q$, is $O((\log(2q))^2)$ by the least-prime-outside-a-subgroup theorem \cite[Theorem 1.1]{lls}. The finitely many moduli below its stated cutoff are absorbed in the absolute constant. For an $S_3$ standard trace the determinant is $-1$ exactly when the trace is zero, so equality of traces suffices there.
+\end{proof}
+In particular, exact matching up to $Y$ within this rank-two irreducible family is incompatible with $\log q=Y^{o(1)}$. The argument uses a determinant comparison; a general virtual parameter need not have even determinant in dimension two. The zero-order test in Theorem~\ref{th:order} applies to virtual combinations independently of this conductor estimate.
+
+\begin{thebibliography}{9}\small
+\bibitem{liu} B.~Liu, \emph{On the generalized Riemann hypothesis for totally real and CM fields}, \href{https://arxiv.org/html/2612.00545v1#S1}{Theorems 1.1--1.4} and \href{https://arxiv.org/html/2612.00545v1#S28}{Section 28}, arXiv:2612.00545v1.
+\bibitem{axiom} Axiom Math, \href{https://hexagonmath.org/2611.01389v1}{\emph{The Extended Riemann Hypothesis for Dedekind zeta functions of totally real fields}}, Hexagon 2611.01389v1.
+\bibitem{central} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/central_conjugation_descent.tex}{\emph{Central conjugation, Brauer descent, and a prime-trace criterion for the odd dihedral family}}.
+\bibitem{lls} Y.~Lamzouri, X.~Li and K.~Soundararajan,
+\href{https://arxiv.org/abs/1309.3595}{\emph{Conditional bounds for the least quadratic non-residue and related problems}}, Math. Comp. 84 (2015), 2391--2412. For the Dirichlet input see
+\href{https://math.mit.edu/~drew/grh/}{A.~Sutherland's statement and proof checks}.
+\end{thebibliography}
+\end{document}

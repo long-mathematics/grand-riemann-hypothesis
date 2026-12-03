@@ -1,0 +1,345 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,hmargin=.86in,top=.77in,bottom=.74in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\title{Positive runs of smooth norm counts in every power interval}
+\author{Long Mathematics}
+\date{}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Positive runs of smooth norm counts in every power interval}\\[5pt]
+Long Mathematics
+\end{center}
+Let $a_n$ be half the difference of the representation numbers of $n$
+by $u^2+uv+6v^2$ and $2u^2+uv+3v^2$. Let $A(s)=\sum a_n n^{-s}$,
+put $P^+(1)=0$, and set
+\[
+ D(N)=\sum_{\substack{1\le n\le N\\P^+(n)\le 2N/27}}
+       a_n\binom{N-n+2}{2},\qquad
+ Z(N)=\frac{\log N}{N^{5/2}}D(N).
+\]
+The fixed-cutoff theorem \cite{fixed} shows that eventual nonnegativity
+of $D(N)$ is equivalent to RH for this cubic class character.
+\begin{theorem}\label{th}
+Fix $\epsilon>0$ and $0<\eta<1$. For all sufficiently large real $X$,
+the interval $[X,X^{1+\epsilon}]$ contains a block
+$Y,Y+1,\ldots,Y+\lfloor Y^{1-\eta}\rfloor$ of integers such that
+$Z(N)>0.05774$ on the whole block.
+
+Put $w=\sup_\rho(\Re\rho-1/2)$ over nontrivial zeros of $A$.
+If $w>0$, then for every $0<b<w$ there are two blocks of the same
+stated lengths in each such interval, with $Z(N)>N^b$ throughout
+one and $Z(N)<-N^b$ throughout the other.
+\end{theorem}
+All these comparisons use the single fixed threshold $2N/27$.
+The starting size may depend on the parameters. In particular there
+are arbitrarily far-out positive blocks without any zero hypothesis.
+The possible gaps between these blocks leave the eventual sign undecided.
+
+\paragraph{A continuous arithmetic function.}
+Let $C=27/2$, $k(x)=(1-x)_+^2/2$ for $x>0$ and
+$M(y)=\sum_{n\le y}a_n k(n/y)$, zero for $y<1$.
+On $1\le y\le C$ put $L(y)=M(y)$, extending by zero elsewhere.
+Since $M(1)=M(C)=0$, $L$ is continuous, piecewise polynomial in $1/y$.
+The fixed-cutoff calculation gives
+\begin{align*}
+ W(s)&=\int_1^C L(y)y^{-s-1}\,dy\\
+ &=\frac{1-2^{-s}-3^{-s}+6^{-s}+8^{-s}-13^{-s}}{s(s+1)(s+2)}
+       -\frac{2(27/2)^{-s}}{9(s+1)(s+2)} .
+\end{align*}
+This entire function is $O_C((1+|t|)^{-2})$ on any fixed vertical strip.
+Set $R(x)=\sum_p a_p L(x/p)$ and
+$f(v)=v e^{-v/2}(M(e^v)-R(e^v))$, taking $f=0$ for $v<0$.
+For $x>C^2$ each rough norm $n\le x$ has a unique prime factor $p>x/C$,
+with the coprime cofactor $m<C$. This gives precisely $R(x)$ for the
+rough contribution. Replacing $k(n/N)$ by the normalized binomial
+costs $O(\log(2N))$ before multiplying by $(\log N)/\sqrt N$, since
+$|a_n|\le d(n)$. Thus, for positive integers tending to infinity,
+\begin{equation}
+ Z(N)=f(\log N)+O(N^{-1/2}\log^2(2N)).
+ \label{eq:round}
+\end{equation}
+For each $\nu>0$, $f$ is locally absolutely continuous and almost
+everywhere satisfies
+\begin{equation}
+ |f(v)|+|f'(v)|\ll_\nu e^{(w+\nu)v}\qquad(v\ge1).
+ \label{eq:lip}
+\end{equation}
+Indeed the fixed-cutoff proof gives
+$\sum_{p\le y}a_p\ll_\nu y^{1/2+w+\nu}$ by Perron on an inner line
+for $\log A$, with the Euler powers of order at least two removed.
+Both $L(e^v)$ and its piecewise derivative have bounded variation and
+compact support, so partial summation applies to $R$ and its log derivative.
+For $M$ and its log derivative partial summation from
+$\sum_{n\le y}a_n=O(y^{1/3})$ gives $O(y^{1/3})$. Absorb the factor
+$v$ by first using a smaller $\nu$.
+
+\paragraph{Gaussian averaging of the unlogged sum.}
+For $U>0$ let $G_{a,U}$ be the normal density of mean $U$ and variance
+$2aU$, with $0<a<1/10$. Write $q(z)=z+az^2$ and $z_\rho=\rho-1/2$.
+For each fixed such $a$,
+\begin{align}
+ \int_{\R} f(v)G_{a,U}(v)\,dv
+ &=\frac{W(1/2)}2+o(1)
+    +\sum_\rho m_\rho e^{Uq(z_\rho)} I_\rho(U), \label{eq:gauss}\\
+ I_\rho(U)&=U\int_0^1 W(\rho-u)q'(z_\rho-u)
+     \exp\!\left(-U\{q'(z_\rho)u-au^2\}\right)\,du. \nonumber
+\end{align}
+Here the sum is over distinct nontrivial zeros with multiplicity $m_\rho$.
+To prove the formula, use $\int_0^1 n^{-u}du=(1-n^{-1})/\log n$
+in the log derivative coefficients $\Lambda_A(p^j)=t_{p,j}\log p$.
+At the unramified primes $t_{p,j}$ is the trace of the $j$th power of
+Frobenius; $t_{23,j}=1$. This expresses the unlogged prime sum as the
+all-power sum integrated over $u$, minus powers of degree at least two,
+plus the first-power remainder with factor $1/p$.
+After normalization by $v e^{-v/2}$ the latter tends to zero since
+$p\asymp_C e^v$ on the support. The terms of degree at least three are
+$O_C((1+v)^3e^{-v/6})$ there. The squares give a limit $W(1/2)/2$.
+Indeed their coefficients before normalization are
+$t_{p,2}(1-p^{-2})/2$, and the fixed-field prime number theorem gives
+$\sum_{p\le y}t_{p,2}\log p\sim y$. Its class mean is one.
+Partial summation on $\sqrt{e^v/C}\le p\le\sqrt{e^v}$, where
+$2\log p=v+O_C(1)$, gives the stated integral. The ramified prime
+powers do not affect this limit. These normalized arithmetic remainders
+are bounded, as is $ve^{-v/2}M(e^v)$, which tends to zero.
+Gaussian averaging preserves their limits.
+
+For the all-power term at fixed $u$, insert the Mellin integral on the
+line $\Re s=2$ with test $W(s-u)$ and factor
+$v\exp((s-u-1/2)v)$. Fubini with the Gaussian is justified from
+absolute Dirichlet convergence, $W(2-u+it)=O_C((1+|t|)^{-2})$
+uniformly for $0\le u\le1$, and finite Gaussian exponential moments.
+The exact integral of the last factor is
+$Uq'(s-u-1/2)\exp(Uq(s-u-1/2))$.
+Shift to $\Re s=-1/2$, using the functional equation for $A'/A$ and
+the usual sequence of heights with $A'/A=O(\log^2(2+|t|))$.
+On this new line $q$ has real part at most $-1+4a-a t^2$,
+uniformly in $u$. The simple trivial zero at zero contributes
+$O_a(Ue^{-c_a U})$ since $-3/2\le -u-1/2\le-1/2$.
+The nontrivial residues have positive signs in $f$, because the
+smooth count subtracts the prime sum. Gaussian decay together with
+the local zero count $O(\log(2+|t|))$ proves absolute convergence of
+the integrated residue series for each $U\ge1$. This proves
+\eqref{eq:gauss} without imposing RH.
+
+There is also an unconditional signed average at each prescribed center.
+Take $a=3\cdot10^{-8}$ and $h=0.00025$. Then
+\[
+ \int_{|v-U|\le hU} Z(\lfloor e^v\rfloor)G_{a,U}(v)\,dv
+             \longrightarrow W(1/2)/2>0.04526771 .
+\]
+Indeed the verified zeros up to 4096 have $\Re q(z_\rho)=-a\gamma^2<0$,
+and above that height $\Re q(z_\rho)\le1/2+a/4-a\cdot4096^2<-0.0033$.
+In \eqref{eq:gauss} the uniform bound for $I_\rho$ below gives convergence
+of the zero sum to zero by domination from $U=1$. We have
+$|f(v)|\ll e^{0.501v}$ for $v\ge0$ by \eqref{eq:lip}.
+Completing the square bounds the omitted tails exponentially because
+$0.501+a(0.501)^2-(h-2a(0.501))^2/(4a)<-0.019$.
+Equations \eqref{eq:lip} and \eqref{eq:round} give
+$Z(\lfloor e^v\rfloor)-f(v)=o(1)$ uniformly on the retained interval.
+This averaged result uses only the classical critical strip above 4096.
+
+\paragraph{When a displaced zero exists.}
+Following the Gaussian isolation method of \cite{gauss}, define the largest transformed exponent by
+\[
+ \lambda(a)=\max_\rho\bigl(\delta_\rho+a(\delta_\rho^2-\gamma_\rho^2)\bigr),
+ \qquad \rho=1/2+\delta_\rho+i\gamma_\rho .
+\]
+The maximum is attained, with only finitely many pairs $(\delta_\rho,|\gamma_\rho|)$
+above each fixed level. As $a\downarrow0$ it tends to $w$: the upper
+bound is $w+a/4$, and fixing one zero at a time gives the lower bound.
+Any two distinct pairs give distinct affine functions of $a$, so apart
+from countably many $a$ a unique conjugate pair achieves the maximum.
+There are no real zeros by the positive Fricke integral. A repeated
+zero contributes its positive multiplicity.
+
+For each fixed zero let $\ell$ be the finite vanishing order of $W$ there,
+allowing $\ell=0$. The endpoint expansion in \eqref{eq:gauss} is
+\[
+ I_\rho(U)=
+ \frac{(-1)^\ell W^{(\ell)}(\rho)}{(q'(z_\rho))^\ell}\,U^{-\ell}
+       +O_{\rho,a}(U^{-\ell-1}).
+\]
+In fact $\Re q'(z_\rho)\ge1-a$; after $t=Uu$ the integrand has a
+majorant decaying as $e^{-(1-2a)t}$ times a polynomial in $t$.
+Taylor expansion at zero, or splitting at $t=U^{1/3}$ and bounding
+the remainder, gives the displayed formula.
+For uniform control of all other zeros the same real-part bound directly gives
+$|I_\rho(U)|\ll_a(1+|\gamma_\rho|)^{-1}$ for $U\ge1$.
+The gap below the largest transformed exponent and absolute summability
+after multiplication by $e^{\Re q(z_\rho)}$ now show that for generic
+$a$ with $\lambda(a)>0$,
+\[
+ \int fG_{a,U}=
+  e^{\lambda(a)U}U^{-\ell}
+       \bigl(2|c|\cos(\tau U+\phi)+o(1)\bigr),
+ \quad \tau=(1+2a\delta_\rho)|\gamma_\rho|>0,\quad c\ne0 .
+\]
+A zero of the cutoff transform thus only costs a power of $U$.
+
+Fix $b<w$, and take $\kappa>0$ with $3\kappa<\eta$ and $w-2\kappa>b$.
+Given a large $X$ write $T=(1+\epsilon/2)\log X$.
+Choose $h>0$ so small that $[(1-2h)T,(1+2h)T]$ is inside
+$(\log X,(1+\epsilon)\log X)$ and $(1+h)(w-\kappa)<w$.
+Take $a$ generic and small enough that
+$\lambda(a)>(1+h)(w-\kappa)$.
+It can also be made small enough for the portion of the Gaussian integral
+with $|v-U|>hU$ to be $O(e^{-U})$: using $|f(v)|\ll e^v$ for $v\ge0$,
+completion of the square gives the upper exponent
+$1+a-(h-2a)^2/(4a)<-1$ when $2a<h$ and $a$ is sufficiently small.
+Within $O_a(1)$ of $T$ choose one positive and one negative cosine
+extremum. At each resulting center, positivity of the truncated Gaussian
+gives a point $v_0$ of the corresponding sign with
+$|f(v_0)|>\exp((w-\kappa)v_0)$; otherwise its integral of that sign
+would be at most $\exp((w-\kappa)(1+h)U)$.
+By \eqref{eq:lip} with $\nu=\kappa$ this magnitude persists up to a
+relative error $O(e^{-\kappa v_0})$ for $v_0\le v\le
+v_0+e^{-3\kappa v_0}$. The corresponding real interval has length
+at least $e^{(1-3\kappa)v_0}$. Starting at $Y=\lceil e^{v_0}\rceil$
+it eventually contains all the claimed integers. Formula \eqref{eq:round}
+proves the two assertions of opposite sign.
+
+\paragraph{When the rightmost real part is attained.}
+If $w>0$ is attained, both signs occur in every $[X,KX]$ for one fixed
+$K>1$, on blocks of at least $cY$ consecutive integers starting at $Y$.
+On these blocks respectively $Z(N)>cN^w$ and $Z(N)<-cN^w$ for a fixed $c>0$.
+Indeed the fixed-cutoff contour of \cite{fixed} uses
+$L_v(y)=L(y)/(1-\log(y)/v)$ for $v>2\log C$. Its transform
+$W_v(s)=W(s)+O_C(v^{-1}(1+|\Im s|^2)^{-1})$ uniformly on
+$-1/2\le\Re s\le2$. Shifting the all-power contour before any
+zero hypothesis gives terms $m_\rho W_v(\rho)e^{z_\rho v}$ with the
+same sign in $f$ as in \eqref{eq:gauss}. The square, higher powers and
+trivial zero cost $O(1)$ in $f$, independently of the zero locations.
+After division by $e^{wv}$ the transform error is $O(1/v)$. Absolute
+summability and dominated convergence therefore give
+\[
+ e^{-wv} f(v)=\sum_{\Re\rho=1/2+w}m_\rho W(\rho)e^{i\gamma_\rho v}+o(1).
+\]
+If $w>0$ is unattained the right side tends to zero.
+When it is attained the edge sum is nonconstant: writing $D(s)$
+for the six-term numerator of $W$, one has $|D(s)/s|\le6/4096<2/(9C)$
+at every displaced zero by the height certificate, while
+$|(2/9)C^{-s}|\ge2/(9C)$. Thus $W(\rho)\ne0$ there. The uniformly
+almost periodic edge sum has mean zero and strictly positive mean
+square. Positive and negative values of fixed magnitude consequently
+recur on positive-length intervals in every sufficiently long log
+interval. Uniformity of the $o(1)$ and \eqref{eq:round} give the asserted
+blocks after decreasing $c$.
+
+\paragraph{A logged prime product.}
+The same nonvanishing also detects displaced zeros in the
+logarithmically weighted sum $R_{\log}(x)=\sum_p a_p\log p\, L(x/p)$.
+Its Mellin transform is $W(s)(-A'(s)/A(s)+E(s))$, with $E$
+holomorphic in $\Re s>1/2$ by absolute convergence of the higher powers.
+It has a pole at every displaced zero on the right, and is regular on the
+real ray $s>1/2$. Under RH the fixed-cutoff explicit formula without
+the tilt $L_v$ gives
+$R_{\log}(x)/\sqrt x=-P(\log x)+o(1)$, where $P$ below has positive
+lower bound. Hence eventual nonpositivity, or just a one-sided
+$O(\sqrt x)$ bound of either prescribed sign, is equivalent to cubic RH.
+The same statements hold at $x=j^d$: partial summation with an extra
+$\log p$ gives
+$|(d/dv)R_{\log}(e^v)|\ll_\nu e^{(1/2+w+\nu)v}$ almost everywhere;
+interpolation over log gaps $O(x^{-1/d})$ and Landau's theorem give
+the contradiction at a pole strictly to the right of the interpolated
+power majorant, exactly as in \cite{fixed}.
+
+In particular put
+\[
+ B(N,p)=\sum_{\substack{m\in\{1,2,3,6,8,13\}\\mp\le N}}a_m(N-mp)^2,
+ \qquad G(N)=\prod_{2N/27<p\le N}p^{a_pB(N,p)} .
+\]
+These are integers $B(N,p)$ and positive rational numbers $G(N)$, with
+$\log G(N)=2N^2 R_{\log}(N)$. Thus RH is equivalent to
+$G(j^d)\le1$ at every sufficiently large $j$ for any fixed integer $d\ge1$.
+There is one internal change of sign in the cofactor weight.
+Writing $y=N/p$, on consecutive intervals separated by
+$1,2,3,6,8,13,27/2$ the polynomials $B(N,p)/p^2$ are respectively
+\[
+ (y-1)^2,\quad 2y-3,\quad -(y-2)(y-6),\quad
+ 4(6-y),\quad (y-10)^2-12,\quad 6y-81.
+\]
+They are positive for $1<y<6$ and negative for $6<y<27/2$.
+At the exact endpoint $p=2N/27$ the weight also vanishes.
+
+\paragraph{The product at every real cutoff through one million.}
+Extend $\log G(x)$ to real $x$ by the same exponent formula. It is zero
+on $[1,2]$, negative immediately above 2, and has exactly two more
+zeros through $10^6$. They lie respectively in
+$(2390.41109326,2390.41109328)$ and
+$(3032.56135828,3032.56135830)$. The product exceeds one strictly
+between them and is below one afterward through one million.
+At integer cutoffs $G(N)>1$ precisely for $2391\le N\le3032$
+in this computation.
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_six_prime_product.py}{integer and interval verifier}
+replaces each $\log p$ by $2^{-96}\lfloor2^{96}\log p\rfloor$,
+certifying the floor with Arb. Set $j=4x$ and multiply the exponent
+polynomials by 16. Their third backward differences are supported at
+$4mp+1,4mp+2$ for each onset, with the same signed coefficient at
+both. Before removal at $j=54p$, the sum over the six cofactors is
+the linear polynomial $24p(j-54p)$, so removal adds impulses at
+$54p+1,54p+2$ with coefficients $-24p,24p$. Three exact prefix
+sums now give $16\log G(j/4)$ with error at most $12j^3/2^{96}$,
+using the six weights and $|a_p|\le2$.
+All knots are half-integers. From endpoint and midpoint enclosures of the
+quadratic $Q$ on each half-unit cell the middle Bernstein coefficient is
+$2Q_{\rm mid}-(Q_{\rm left}+Q_{\rm right})/2$. Where the three
+Bernstein coefficients have the same strict sign, so does the full cell.
+Direct summation on the two crossing cells verifies strict monotonicity
+and bisection encloses their zeros. On $(2,3]$ the only nonzero
+contribution is $-(x-2)^2\log 2$.
+
+\paragraph{The branch on RH.}
+The explicit formula of \cite{fixed} gives
+$f(v)=P(v)+o(1)$ with the uniformly almost periodic real function
+\[
+ P(v)=\frac{W(1/2)}2+\sum_\gamma W(1/2+i\gamma)e^{i\gamma v}.
+\]
+Here the sum includes signed ordinates with multiplicity and converges
+absolutely. The fixed-cutoff proof bounds $P$ below by $0.01200905$.
+To obtain a larger value recurrently, take
+$\gamma_1,\gamma_2$ to be the first two positive ordinates.
+The calculation in \cite{midpoint} certifies all other differences
+$j\gamma_1+k\gamma_2$, $|j|,|k|\le8$, to be nonzero and regular,
+apart from the zero difference and the four signed single frequencies.
+At these two simple zeros the six-term formula above gives
+$|W(1/2+i\gamma_1)|>0.00327631$ and
+$|W(1/2+i\gamma_2)|>0.00328288$.
+
+Let $B=\sup_\R P$. Averaging the nonnegative function $B-P$ times
+the squared modulus of any exponential polynomial with frequencies
+$j\gamma_1+k\gamma_2$, $0\le j,k\le8$, gives a positive semidefinite
+matrix. Its diagonal is $B-W(1/2)/2$. The only off-diagonal entries
+are the horizontal and vertical nearest-neighbor coefficients of $-P$,
+whose phases can be removed by diagonal unitary conjugation.
+The path on nine vertices has largest adjacency eigenvalue
+$2\cos(\pi/10)$ with eigenvector $\sin(j\pi/10)$, $1\le j\le9$.
+Its tensor square vector therefore gives
+\[
+ B\ge W(1/2)/2+2\cos(\pi/10)
+    \bigl(|W(1/2+i\gamma_1)|+|W(1/2+i\gamma_2)|\bigr)>0.0577440 .
+\]
+Uniform continuity gives an interval of positive length where $P>0.05774$
+by a fixed margin; its almost periods reproduce such an interval in
+every sufficiently long log interval. This standard recurrence follows
+also by uniform truncation to finite trigonometric polynomials and
+compactness of their phase torus. At every large $X$ the interval in
+Theorem~\ref{th} consequently contains a multiplicative interval of
+fixed relative length with $Z(N)>0.05774$ by \eqref{eq:round}.
+This supplies the claimed block on RH and completes the unconditional
+alternative.
+
+\begin{thebibliography}{9}\small
+\bibitem{fixed} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_fixed_smooth_norms.tex}{A fixed smoothness cutoff for the cubic of discriminant $-23$}, with
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_fixed_smooth_spectrum.py}{interval computations}.
+\bibitem{midpoint} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_midpoint_mark.py}{Two-frequency regularity and first-ordinate brackets}.
+\bibitem{gauss} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_positive_heat.tex}{Gaussian isolation in a marked prime count}.
+\end{thebibliography}
+\end{document}

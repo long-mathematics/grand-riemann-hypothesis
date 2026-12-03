@@ -1,0 +1,293 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.93in,top=.82in,bottom=.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\title{Sparse point tests for the cubic character at discriminant $-23$}
+\author{Long Mathematics}\date{}
+\begin{document}\maketitle
+Let $A(s)=\sum a_n n^{-s}$ be the Hecke function of either nontrivial
+class character of $\mathbb Q(\sqrt{-23})$, and put
+$b=2\pi/\sqrt{23}$, $\theta(t)=\sum_{n\ge1}a_n e^{-nt}$.
+The unlogged sum is
+\[
+ E_0(X)=\sum_{p\ne23}a_p\theta(bp/X).
+\]
+Here $a_p$ counts the roots of $x^3-x-1$ modulo $p$, less one.
+On cubic RH this sum is strictly negative for all real $X>0$ by the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_eta_spectral_range.tex}{eta sign theorem}.
+We prove a converse at explicit, much sparser integer cutoffs.
+\begin{theorem}\label{eta}
+Fix any $h>0$ and set $n_j=\lfloor\exp(h\sqrt j)\rfloor$.
+Cubic RH is equivalent to $E_0(n_j)\le0$ for all sufficiently large
+integers $j$. The same holds without rounding. If RH fails and
+$\Theta=\sup_{A(\rho)=0,\ 0<\Re\rho<1}\Re\rho$, then for both signs
+\[
+ \limsup_{j\to\infty}
+ \frac{\log(1+[\pm E_0(n_j)]_+)}{\log n_j}=\Theta .
+\]
+\end{theorem}
+There are asymptotically $(\log X)^2/h^2$ tests up to $X$.
+For example take $h=2\pi$. The proven sign range
+$X\le e^{12750}$ already covers every $j\le\lfloor(12750/(2\pi))^2\rfloor=4{,}117{,}756$.
+Proving the sign on a tail of this particular sequence remains open.
+
+\paragraph{The Mellin singularities.}
+Write $f(u)=E_0(e^u)$ and $V(s)=\sum_{p\ne23}a_pp^{-s}$.
+In $\Re s>1$ the bilateral Laplace transform of $f$ is
+$F(s)=b^{-s}\Gamma(s)A(s)V(s)$, by absolute convergence. As $u\to-\infty$
+the function $f(u)$ decays doubly exponentially, so removing an initial
+half-line adds an entire function. The higher Euler powers for $\log A$
+are absolutely convergent in $\Re s>1/2$. On this half-plane
+$V=\log A$ plus a holomorphic function on continuation from the right,
+with the usual choice of a branch for the logarithm.
+The real ray $s>1/2$ supports a regular continuation since the completed
+$A$ is positive there by the positive eta integral. Every zero $\rho$ with $\Re\rho>1/2$ gives a nonremovable branch, even
+after multiplication by $A$. Indeed its monodromy is
+$2\pi i\,\mathrm{ord}_\rho(A)b^{-s}\Gamma(s)A(s)$ on the punctured disk.
+
+For every $\nu>0$ the good-prime prefix
+$P(y)=\sum_{p\le y,\,p\ne23}a_p$ is $O_\nu(y^{\Theta+\nu})$,
+by truncated Perron to the right of all zeros, as proved in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_integer_prime_sign.tex}{integer sign test}.
+The trivial bound suffices when $\Theta=1$. For $0<d<\pi/2$ we have
+\[
+ |f(x+iy)|+|f'(x+iy)|\ll_{d,\nu} e^{(\Theta+\nu)x}
+ \qquad (x\ge1,\ |y|\le d).
+\]
+Indeed partial summation against $\theta(bp e^{-x-iy})$ reduces the
+bound to a moment of $\theta'$ along a ray. Its derivatives decay
+exponentially at infinity by the Fourier series and at zero, up to
+fixed powers, by $\theta(t)=(b/t)\theta(b^2/t)$. These estimates
+are uniform on closed subsectors of $|\arg t|<\pi/2$. Cauchy's estimate
+on a slightly larger strip gives the bound for $f'$.
+
+\paragraph{A quadrature formula on the log scale.}
+Use $\phi(z)=z^2/h^2$, $u_j=h\sqrt j$ and the meromorphic function
+$P_\phi(z)=(1-e^{-2\pi i\phi(z)})^{-1}$.
+At $u_j$ its residue is $1/(2\pi i\phi'(u_j))$.
+Choose $x_0=h\sqrt{m+1/2}>1$ and fix $0<d<\pi/2$.
+Starting in $\Re s>\Theta$, apply residues to
+$f(z)e^{-sz}P_\phi(z)$ on the rectangle with vertical ends $x_0$
+and $R=h\sqrt{N+1/2}$ and heights $\pm d$.
+The right edge tends to zero as $R\to\infty$.
+Indeed $P_\phi$ is uniformly bounded there: for $|\Im z|\gg 1/R$
+the exponential modulus is separated from one, and for $|\Im z|\ll1/R$
+the real part of $\phi$ is $N+1/2+O(1/R^2)$.
+On the lower line $P_\phi=1+O(e^{-4\pi dx/h^2})$ and on the
+upper line $P_\phi=O(e^{-4\pi dx/h^2})$ as $x=\Re z\to\infty$.
+Move the constant term to the real line, retaining compact connecting
+integrals. It follows that
+\begin{equation}\label{difference}
+ \sum_{u_j>x_0}\frac{f(u_j)}{\phi'(u_j)}e^{-su_j}
+             -\int_{x_0}^\infty f(x)e^{-sx}\,dx
+\end{equation}
+extends holomorphically to $\Re s>\Theta-4\pi d/h^2$.
+The horizontal error integrals converge normally on compact subsets
+there, by taking $\nu$ sufficiently small. This residue argument is a
+variable-spacing form of the
+\href{https://doi.org/10.1137/130932132}{analytic trapezoidal rule of Trefethen and Weideman}.
+
+Suppose, for one sign, that $\pm f(u_j)\le e^{a u_j}$ eventually for
+some $a<\Theta$ and $\Theta>1/2$. The Dirichlet series with positive
+weights $1/\phi'(u_j)$ and coefficients $e^{a u_j}\mp f(u_j)$ on
+that tail has regular real continuation above
+$\max(a,1/2,\Theta-4\pi d/h^2)$, by \eqref{difference}.
+Landau's real-singularity theorem for a nonnegative Laplace measure
+implies convergence and holomorphy throughout that half-plane.
+But some zero of $A$ has real part above this maximum. Its nonremovable
+branch survives in \eqref{difference}, a contradiction. The growth
+estimate then gives the equality of exponents. Finally
+$f(\log n_j)-f(u_j)=O_\nu(e^{(\Theta-1+\nu)u_j})$
+by the derivative bound. This proves Theorem~\ref{eta}.
+
+\section*{A fixed positive average of the six-cofactor count}
+Take $C=27/2$, $P^+(1)=0$, and put
+\[
+ D(N)=\sum_{n\le N,\,P^+(n)\le N/C} a_n\binom{N-n+2}{2},\qquad
+ g(v)=e^{-5v/2}D(\lfloor e^v\rfloor)
+\]
+for $v\ge0$, with $g=0$ for $v<0$. This is the normalized
+half-difference of the counts on $x^2+xy+6y^2$ and $2x^2+xy+3y^2$.
+Its rough complement has the six nonzero cofactors $1,2,3,6,8,13$.
+Use the fixed probability density
+\[
+ k(v)=\frac{K_{iv/2}(1)^2}{2\pi K_0(2)}\ge0
+\]
+and define $u_j>1$ by $u_j\log u_j=j$.
+For any fixed $0<\epsilon<1$ consider the finite arithmetic average
+\[
+ B_{\epsilon,j}=\int_{(1-\epsilon)u_j}^{(1+\epsilon)u_j}
+                       k(u_j-v)g(v)\,dv .
+\]
+Each value is a finite sum of the integers $D(N)$ with explicit positive
+weights, obtained by splitting the integral at $\log N$.
+\begin{theorem}\label{bessel}
+For every fixed $0<\epsilon<1$, cubic RH is equivalent to
+$B_{\epsilon,j}\ge0$ for all sufficiently large $j$.
+The number of centers $e^{u_j}\le X$ is $\lfloor\log X\log\log X\rfloor$
+for $X\ge e$. If cubic RH fails, both signs of $B_{\epsilon,j}$
+have upper exponential growth rate $w=\Theta-1/2$ in $u_j$,
+with the positive-part convention of Theorem~\ref{eta}.
+\end{theorem}
+At $\epsilon=10^{-5}$ the samples $j=16,17$ are strictly negative
+and all other samples $1\le j\le36$ are strictly positive.
+Indeed the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_fixed_smooth_counts.py}{exact integer comparison}
+through $10^6$ has its sole negative stretch at $2420\le N\le3376$.
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_sparse_samples.py}{interval checker}
+encloses all the integer cutoffs for each center using $u_j=\exp(W_0(j))$,
+where $W_0$ denotes the real Lambert function. The two negative samples
+use only $N\in\{2422,2423\}$ and $N=3354$, respectively.
+The density $k$ is real analytic and has positive integral on any interval.
+The sample count measures centers. Each average uses cutoffs between
+$X_j^{1-\epsilon}$ and $X_j^{1+\epsilon}$, $X_j=e^{u_j}$.
+
+\paragraph{Proof.}
+Use the continuous rough count
+$R_C(X)=\sum_p a_p L_C(X/p)$ from the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_fixed_smooth_norms.tex}{fixed-cutoff theorem},
+where $L_C(y)=\mathbf1_{[1,C]}(y)\sum_m a_m(1-m/y)_+^2/2$.
+The equality $L_C(C)=0$ gives continuity and the derivative is
+piecewise smooth and bounded on this fixed interval. The complete
+ellipse sum is $O(X^{1/3})$, and the replacement of the continuous
+weight by $N^{-2}\binom{N-n+2}{2}$ costs $O(\log(2N))$.
+Rounding $X$ to $N=\lfloor X\rfloor$ in $R_C$ costs $O(1)$
+by the piecewise derivative bound and summing over at most $X$ primes.
+Consequently $g(v)=-e^{-v/2}R_C(e^v)+O(e^{-v/6})$ for $v\ge1$,
+where the change of normalizing factor costs $O(e^{-v/2})$
+by the trivial bound $R_C(X)=O(X)$.
+Partial summation using $P(y)$ yields $g(v)=O_\nu(e^{(w+\nu)v})$.
+Thus the Laplace transform $G(s)$ has a regular continuation along
+the positive real ray and a logarithmic branch at each displaced zero
+$s=\rho-1/2$, by the same Mellin calculation as above.
+The compact transform of $L_C$ is entire and nonzero as a function.
+Its finite-order zeros preserve logarithmic monodromy.
+
+First consider $B(u)=\int_{\R} k(u-v)g(v)\,dv$.
+The bilateral transform of $k$ is
+$M(s)=K_0(2\cos s)/K_0(2)$ for $|\Re s|<\pi/2$ by the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_bessel_positive_kernel.tex}{Bessel product formula}.
+There $M$ is holomorphic and positive on the real axis.
+For $w<c<\pi/2$, Fourier inversion gives the entire function
+\[
+ B(z)=\frac{1}{2\pi i}\int_{(c)}M(s)G(s)e^{sz}\,ds .
+\]
+Indeed $|G(c+it)|\ll_c1$ and the integral representation of $K_0$
+gives $|M(c+it)|\ll_c \exp(-b_c e^{|t|})$, $b_c>0$.
+In particular
+\[
+ |B(x+iy)|\le C_c\exp\{cx+|y|\log(2+|y|)+O_c(1+|y|)\}.
+\]
+To see the last bound, substitute $t=\log r$ on the positive
+half-line of the absolute integral and use the gamma integral and
+Stirling's bound. The negative half-line is identical. Along the
+negative real axis $B(x)=O(e^{d x})$ for every $w<d<\pi/2$,
+so the discarded negative-axis Laplace integral is regular for
+$\Re s<\pi/2$. On $w<\Re s<\pi/2$ the bilateral transform
+is $M(s)G(s)$. Its displaced-zero branches survive multiplication by $M$.
+
+Apply the same residues with $\phi(z)=z\log z$ on the principal
+branch and the contour $z=x\pm iD x/\log x$ for a fixed $D>0$ and
+$x\ge x_0$ sufficiently large. Its half-integer vertical ends satisfy
+$\phi(x_n)=n+1/2$. There are no other poles inside: for $z=x+iy$,
+$\Im\phi(z)=y\log|z|+x\arg z$ has the sign of $y$ for $x>1$.
+On the contour its absolute value is $Dx+o(x)$.
+The kernel is bounded on the vertical ends by modulus separation for
+$|y|\gg1/\log x$ and the half-integer phase with $o(1)$ error for
+$|y|\ll1/\log x$. The growth bound above gives
+$|B(z)|\le\exp((c+D+o(1))x)$ on these contours, including the ends.
+The factors $e^{-sz}$ cost only $e^{(-\Re s+o(1))x}$ uniformly for
+$s$ in a compact set. The closing edge therefore vanishes initially
+for $\Re s>c+D$. After subtracting the constant term from the lower
+contour, the quadrature error \eqref{difference} for $B$ extends to
+$\Re s>c-(2\pi-1)D$. Compact connectors are entire.
+Arbitrary $D$ gives an entire quadrature error by uniqueness of
+continuation, since changing the initial sample only adds entire terms.
+
+For $u>0$, $k(t)\ll_d e^{-d|t|}$ for each $0<d<\pi/2$ by the
+integral representation of $K_{it/2}(1)$ shifted by $\pm id$.
+For $w+\nu<d<\pi/2$ the difference between $B(u)$ and its
+truncation to $|u-v|\le\epsilon u$ is bounded by
+\[
+ O_{\nu,d}\left(\exp\big((w+\nu-\epsilon(d-w-\nu))u\big)\right).
+\]
+Choosing $\nu$ sufficiently small gives an exponent strictly below
+$w$. The same Landau argument applied to the two signs of $B(u_j)$
+now gives the growth assertion for its truncation if $w>0$.
+For $w=0$ the fixed-cutoff theorem gives $g(v)>0$ for all large $v$.
+Every sufficiently late truncated integral is positive.
+
+\paragraph{A prime-only test at the same centers.}
+For $l=0,1$, let
+\[
+ P_l(U)=\sum_{p\ne23}a_p(\log p)^l p^{-1/2}k(U-\log p).
+\]
+For each $l$ separately, cubic RH is equivalent to $P_l(u_j)\le0$
+at every sufficiently large integer $j$. In fact it is equivalent to
+the same inequality at every $j\ge1$. The
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_fixed_bessel_prime.tex}{fixed Bessel prime theorem}
+already supplies the sign for $1\le j\le\lfloor4096 e^{4096}\rfloor$,
+since $u_j\log u_j=j$.
+The finite range is uniform in the center and uses the cubic zero
+certificate only through height 4096.
+
+Here are details for the sparse converse. In $1/2<\Re s<\pi/2$
+the bilateral Laplace transform is $M(s)V(1/2+s)$ when $l=0$ and
+$-M(s)V'(1/2+s)$ when $l=1$. For each fixed $w<c<\pi/2$ the prime
+factor in this transform is $O_c(1+|t|)$ on $s=c+it$, by partial
+summation from the bound on $P(y)$, also with the additional $\log p$.
+The inverse integral can be moved to any such line by the
+double-exponential bound for $M$. This gives the same entire-function
+growth bound in $x+iy$ used for $B$, with at most an additional
+$O_c(\log(2+|y|))$ in the exponent. The negative real half-line
+contributes a regular function for $\Re s<\pi/2$, by the exponential
+bound for $k$ and absolute convergence of the prime sum with
+an additional weight $p^{-d}$ for $1/2<d<\pi/2$.
+Every displaced zero leaves a singularity. For $l=1$ this uses
+nonvanishing of $K_0$ on the right half-plane, proved in the linked
+paper, so that $M$ cannot cancel the logarithmic-derivative pole.
+Quadrature with $\phi(z)=z\log z$ and Landau's theorem now give
+upper exponential growth rate $w$ for both sampled signs if $w>0$.
+On RH the pointwise theorem and the initial calculation give strict negativity for every
+$j\ge1$. Thus even the unlogged test uses a single fixed
+prime weight at each of these explicit centers.
+
+\paragraph{One sparse inequality for the class-number-three family.}
+The \href{https://magma.maths.usyd.edu.au/~watkins/papers/smallcn.pdf}{classification of Watkins}
+gives sixteen imaginary quadratic fields of class number three.
+For each field $K$ write $a_{K,p}$ for the trace of its nontrivial
+cubic class character induced to $\mathbb Q$ at an unramified prime,
+and put $a_{K,p}=0$ when $p$ is ramified. The two inverse choices
+over $K$ give the same induced trace. Define
+\[
+ \bar a_p=\frac1{16}\sum_K a_{K,p},\qquad
+ k_{64}(v)=\frac{K_{iv/2}(64)^2}{2\pi K_0(128)}.
+\]
+For either $l=0$ or $l=1$, simultaneous RH for all sixteen cubic
+class functions is equivalent to the one assertion
+\[
+  \sum_p \frac{\bar a_p(\log p)^l}{\sqrt p}\, k_{64}(u_j-\log p)
+  \le 0 \quad\hbox{for every sufficiently large }j,
+  \qquad u_j\log u_j=j .
+\]
+On those hypotheses the family bound in the fixed Bessel prime paper
+gives strict eventual negativity separately for each field.
+Conversely each class completion is positive on the real axis by the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_primitive_parity.tex}{class theta comparison}.
+In $\Re s>0$ the transformed mean with $l=1$ has a pole at every
+rightward displaced zero of any member. The residues of the logarithmic
+derivatives at a common zero have the same sign before multiplication
+by the common nonvanishing moment $M_{64}(s)$.
+For $l=0$ the positive zero multiplicities similarly add in the
+logarithmic monodromy. Take $w$ to be the largest of the sixteen
+suprema. The prime prefix bound, entire growth estimate and quadrature
+argument apply to the finite mean, since the completion of each
+class-character function has the same degree and fixed conductor.
+The estimate at large $|t|$ for $M_{64}$ has the same form with a
+different positive constant inside the double exponential.
+Landau's theorem therefore excludes every displaced zero from every
+member if the sampled inequality holds. No joint distribution of
+splitting types among the sixteen cubic fields is needed.
+\end{document}

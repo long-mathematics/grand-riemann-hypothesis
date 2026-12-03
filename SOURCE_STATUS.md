@@ -157,3 +157,7 @@ The transfer uses the verified rational and quadratic Dirichlet zero theorems an
 Montgomery and Vaughan’s Hilbert inequality gives a mean-square estimate for a Dirichlet polynomial with an error controlled by its frequency gaps. Applied to the completely split prime frequencies, it gives the bound for the perturbed count averaged over $T\le t\le2T$ when $T\ge x$. The fixed interval $1\le t\le2$ requires an additional estimate. [Montgomery–Vaughan](https://doi.org/10.1112/jlms/s2-8.1.73) · [Marked-count proof](papers/level23_marked_transfer.tex)
 
 The sharp fixed-interval estimate uses the power-saving zero-density estimate for one nontrivial ideal-class character in Rezvyakova’s Lemma 2, together with the degree-two second moment. Hu’s zero-free half-plane gives the specialization of the frequency projections for scale parameter at least four. [Rezvyakova](https://arxiv.org/abs/2411.18492) · [Hu](https://hexagonmath.org/2610.00216v2)
+
+## December 3 check of the totally real and CM scope
+
+Liu's Theorems 1.1–1.4 specify a totally real or CM splitting field for the finite Artin parameter and for the finite-order character used in cyclic induction. At conductor 23, conjugation exchanges the two cubic characters and the field they cut out fails this condition. The character calculation in the linked note also rules out a deduction using virtual combinations of these induction identities alone. [Liu, arXiv:2612.00545v1](https://arxiv.org/html/2612.00545v1#S1) · [Induction and formal zero orders](papers/level23_transfer_orders.tex)
