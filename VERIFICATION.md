@@ -2,6 +2,10 @@
 
 Latest update, 3 December 2026.
 
+## Cubic fields of discriminant 69 times a square
+
+Run `make ring-class-counts-check` for the three verifiers and `make ring-class-counts-pdf` to rebuild the paper. The group enumeration checks 392 conductors and all 253 distinct pairs of good primes up to 101. Running `python3 scripts/check_level23_ring_class.py --pari` also checks eleven group decompositions and two exact cubic-field counts with PARI/GP. The other two verifiers enclose the linear and cube-root coefficients with Arb and enclose the field counts, the two signed sums, and both square-ideal averages at five centers through 100,000. Each sum includes a bound for its infinite tail. [Paper](papers/level23_ring_class_counts.tex) · [Class groups](scripts/check_level23_ring_class.py) · [Density coefficients](scripts/check_level23_conductor_constants.py) · [Smoothed sums](scripts/check_level23_conductor_sums.py)
+
 ## Collision densities and the quartic field
 
 Run `make cubic-arithmetic-check` for the five verifiers and `make cubic-arithmetic-pdfs` for the five papers. The image checker verifies the six coefficient witnesses, enumerates 384 image elements modulo four and 49,152 modulo eight, and checks the principal residue recurrence. The proof lifts the commutator directions to all depths. The inert-prime checker independently calculates the five squareclass witnesses, their rank and the field discriminants. [2-adic image and density](papers/level23_collision_densities.tex) · [Image verifier](scripts/check_level23_collision_densities.py) · [Quartic splitting proof](papers/level23_inert_quartic.tex) · [Quartic verifier](scripts/check_level23_inert_quartic.py)
