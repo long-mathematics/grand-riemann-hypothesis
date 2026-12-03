@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.91in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A fixed smoothness cutoff for the cubic of discriminant $-23$}
+\author{Long Mathematics}
+\date{}
+\begin{document}
+\maketitle
+Let $Q_0=u^2+uv+6v^2$ and $Q_1=2u^2+uv+3v^2$. Write
+$a_n=(r_{Q_0}(n)-r_{Q_1}(n))/2$, with all integral representations counted.
+These are the coefficients of the cubic class Hecke function
+$A(s)=\sum a_n n^{-s}$ of $\mathbb Q(\sqrt{-23})$.
+For an integer $N$, put $P^+(1)=0$, let $P^+(n)$ denote the largest prime
+factor for $n>1$, and set
+\[
+ D_{r,C}(N)=\sum_{\substack{1\le n\le N\\ P^+(n)\le N/C}}
+              a_n\binom{N-n+r-1}{r-1}.
+\]
+Twice this integer is the weighted difference of the two representation counts.
+\begin{theorem}\label{thm}
+For either $(r,C)=(3,27/2)$ or $(2,2388)$, and each fixed integer $d\ge1$,
+cubic RH is equivalent to $D_{r,C}(j^d)\ge0$ for every sufficiently large
+integer $j$. On cubic RH one has, respectively,
+\[
+ \liminf_{N\to\infty}\frac{(\log N)D_{r,C}(N)}{N^{r-1/2}}
+     >0.0120090,\qquad
+ \liminf_{N\to\infty}\frac{(\log N)D_{r,C}(N)}{N^{r-1/2}}
+     >0.0101284 .
+\]
+\end{theorem}
+The quadratic weight at $C=27/2$ needs only the six nonzero cofactor
+coefficients $a_1=a_6=a_8=1$ and $a_2=a_3=a_{13}=-1$ to evaluate its
+rough complement. The numerical bounds use the complete critical-line
+brackets through height 4096 in the project certificate \cite{height} and
+an upper bound for the contribution of every higher ordinate. The eventual
+arithmetic inequalities in Theorem~\ref{thm} remain open.
+
+An independent integer computation \cite{counts} checks $D_{3,27/2}(N)$ at
+every $1\le N\le10^6$. It is negative precisely for $2420\le N\le3376$
+and strictly positive at every other cutoff in that range.
+The endpoint is $D_{3,27/2}(10^6)=3{,}807{,}612{,}838{,}040$.
+The norm $1$ always qualifies because it has no prime divisor.
+
+\paragraph{The short prime sum.}
+Put $k_r(x)=(1-x)^{r-1}/(r-1)!$ for $0<x\le1$, and zero for $x>1$.
+Let $M_r(y)=\sum_n a_n k_r(n/y)$, and $L_C(y)=M_r(y)$ for $1\le y\le C$,
+zero elsewhere. The exact coefficients give $M_r(C)=0$ at both cutoffs,
+so $L_C$ is continuous. For real $X>C^2$ each $n\le X$ with
+$P^+(n)>X/C$ has a unique expression $n=pm$ with $p>X/C$, $m<C$,
+and $p\nmid m$. By multiplicativity, its total contribution with weight
+$k_r$ is
+\[
+ R_C(X)=\sum_{p} a_p L_C(X/p).
+\]
+The endpoint where $p=X/C$ adds zero. The full weight satisfies
+$M_r(X)=O_r(X^{1/3})$ by partial summation from the classical ellipse
+bound for $\sum_{n\le X}a_n$ \cite{integer}. The continuous smooth
+count is $M_r(X)-R_C(X)$. At integer $N$, replacing the continuous
+weight by $N^{1-r}\binom{N-n+r-1}{r-1}$ costs $O_r(\log(2N))$, since the
+weight error is $O_r(1/N)$ and $|a_n|\le d(n)$.
+
+\paragraph{The transform.}
+Set $K_r(s)=1/[s(s+1)\cdots(s+r-1)]$ and
+$W(s)=\int_1^C L_C(y)y^{-s-1}\,dy$. With
+$D(s)=\sum_{m\le C}a_m m^{-s}$ and
+$v_j=(-1)^j\binom{r-1}{j}\sum_{m\le C}a_m(m/C)^j/(r-1)!$,
+direct integration gives
+\[
+ W(s)=K_r(s)D(s)-C^{-s}\sum_{j=0}^{r-1}\frac{v_j}{s+j},
+ \qquad \sum_j v_j=M_r(C)=0 .
+\]
+The apparent poles are removable. At $r=3$ the signed moments
+$\sum_{m\le 13}m^j a_m$ for $j=0,1,2$ are $0,-3,-81$, giving
+\[
+ W(s)=K_3(s)(1-2^{-s}-3^{-s}+6^{-s}+8^{-s}-13^{-s})
+       -\frac{2(27/2)^{-s}}{9(s+1)(s+2)}.
+\]
+At $r=2$ the first two moments are $2,4776$, so
+$W(s)=K_2(s)(D(s)-2\cdot2388^{-s})$.
+
+\paragraph{The prime bias and the zeros.}
+Assume cubic RH in this paragraph. Write $U=\log X$ and
+$L_U(y)=L_C(y)/(1-\log(y)/U)$ on $[1,C]$, extended by zero.
+Let $W_U$ be its Mellin transform in the convention of $W$.
+For $U>2\log C$, $L_U-L_C$ and its first two derivatives on each smooth
+piece in the variable $v=\log y$ are $O_C(1/U)$.
+The functions are continuous, with finitely many jumps in their first
+derivatives. Integrating twice by parts, including those jumps, gives
+$W_U(s)-W(s)\ll_C U^{-1}(1+|\Im s|^2)^{-1}$ on $-1/2\le\Re s\le2$.
+The same bound for $W_U$ holds with the factor $U^{-1}$ omitted.
+
+Define $\Lambda_A$ by $-A'/A(s)=\sum\Lambda_A(n)n^{-s}$.
+Mellin inversion for $\sum_{n}\Lambda_A(n)L_U(X/n)$ shifts from $2$
+to $-1/2$. The simple trivial zero of $A$ at zero costs $O_C(1)$.
+On the new line the logarithmic derivative is $O(\log(2+|t|))$ by
+the functional equation and the absolutely convergent reflected series.
+The horizontal segments vanish along heights avoiding zero ordinates
+where the logarithmic derivative is $O(\log^2(2+|t|))$, by the local
+partial fraction formula and unit-interval zero count $O(\log(2+|t|))$.
+Thus the sum divided by $\sqrt X$ is
+$-\sum_\gamma W(1/2+i\gamma)e^{i\gamma U}+o(1)$.
+The sum includes both signs and multiplicities and converges absolutely.
+
+At the good prime squares the trace of squared Frobenius has values
+$2,2,-1$ at the identity, transpositions and three-cycles. Its class
+mean is one. The fixed-field prime number theorem and partial summation
+therefore give
+\[
+ \frac1{\sqrt X}\sum_{p\ne23} {\rm tr}(g_p^2)\log p\,L_U(X/p^2)
+    =\frac12\int_1^C L_C(y)y^{-3/2}\,dy+o(1).
+\]
+Here the sup norm of $L_U-L_C$ tends to zero and
+$\sum_{p\le\sqrt X}\log p\ll\sqrt X$. The powers $p^k$, $k\ge3$,
+cost $O_C(X^{1/3}\log^2 X)$ before normalization, and the ramified
+powers at 23 cost $O_C(\log X)$. For first powers,
+$(\log p)L_U(X/p)=U L_C(X/p)$ exactly. Consequently
+\begin{equation}
+ \frac{(\log X)R_C(X)}{\sqrt X}
+ =-\frac{W(1/2)}2-\sum_\gamma W(1/2+i\gamma)e^{i\gamma U}+o(1).
+ \label{eq:explicit}
+\end{equation}
+
+\paragraph{The converse.}
+In $\Re s>1$ the Mellin transform of $R_C$ is $W(s)V(s)$,
+where $V(s)=\sum_pa_p p^{-s}$. Up to a function analytic in $\Re s>1/2$,
+$V=\log A$ by the Euler product. The completion of $A$ is positive on
+the real axis by its eta-product Mellin integral. Thus $WV$ continues
+regularly on the real ray $s>1/2$. Each zero $\rho$ of $A$ of order $m$
+with $\Re\rho>1/2$ produces local monodromy $2\pi i m W(s)$.
+The entire $W$ is nonzero, for $M_r(y)=k_r(1/y)>0$ on $1<y<2$.
+
+For sparse cutoffs let $\Theta=\sup_\rho\Re\rho\ge1/2$.
+We have $\sum_{p\le t}a_p=O_\nu(t^{\Theta+\nu})$: subtract the
+absolutely convergent higher powers from $\log A$ in $\Re s>\Theta$,
+and apply truncated Perron on an inner line using the local logarithm
+bound $O_\nu(\log(2+|\Im s|))$ there, as in \cite{integer}. If
+$\Theta=1$ the trivial estimate suffices. In $u=\log X$ the function
+$R_C(e^u)$ is locally absolutely continuous. Its almost-everywhere
+derivative uses the compact piecewise polynomial-in-$e^{-v}$ test
+$dL_C(e^v)/dv$, of bounded variation. Partial summation gives
+$|dR_C(e^u)/du|\ll_{C,\nu}X^{\Theta+\nu}$.
+If the sampled smooth counts are nonnegative, then
+$R_C(j^d)\ll (j^d)^{1/3}+\log(2j^d)$ by the count comparison.
+The log gaps between successive samples are $O(X^{-1/d})$. Hence
+$R_C(X)\ll X^{1/3}+X^{\Theta-1/d+\nu}+\log(2X)$ as a one-sided bound.
+If $\Theta>1/2$, choose a power majorant with exponent strictly below
+the real part of some displaced zero and above the exponents in this
+bound. Landau's real-singularity theorem applied to the nonnegative
+difference between the majorant and $R_C$ rules out the monodromy at
+that zero. Reflection then gives RH.
+
+\paragraph{Numerical bounds with the full spectral tail.}
+The table bounds the absolute contributions on the right of
+\eqref{eq:explicit}. Every entry is rounded outward.
+\[
+\begin{array}{c|r|rrrr}\toprule
+ r&C&W(1/2)/2\text{, lower}&
+ \sum_{|\gamma|\le4096}|W|\text{, upper}&
+ \sum_{|\gamma|>4096}|W|\text{, upper}&\text{margin, lower}\\\midrule
+ 3&27/2&0.04526771&0.03300173&0.00025694&0.01200905\\
+ 2&2388&0.11601488&0.06067790&0.04520858&0.01012841\\\bottomrule
+\end{array}
+\]
+The margin uses the unrounded enclosures. These bounds prove the
+direct implication of Theorem~\ref{thm}. To reproduce them, put
+$H=4096$, $b=32$, and $\Xi(s)=(\sqrt{23}/(2\pi))^s\Gamma(s)A(s)$.
+The centered Hadamard logarithmic derivative under RH gives
+\[
+ \sum_{\gamma}\frac1{b^2+\gamma^2}
+   =\frac{\Xi'(1/2+b)}{b\Xi(1/2+b)} .
+\]
+Estimate $|A'/A(1/2+b)|$ by $2\sum_{n\ge2}(\log n)n^{-1/2-b}$
+using its first term and integral. Subtract the lower bound for the
+9188 conjugate pairs through $H$ using their upper bracket endpoints.
+Multiplying the remainder by $1+b^2/H^2$ certifies
+$\sum_{|\gamma|>H}\gamma^{-2}<0.001409740$.
+At order three, $|t^2W(1/2+it)|$ above $H$ is bounded by
+$H^{-1}\sum_{m\le C}|a_m|/\sqrt m+C^{-1/2}\sum_j j|v_j|$,
+using $\sum v_j=0$ to subtract $1/s$ in the boundary term.
+At order two it is bounded by $\sum_{m\le C}|a_m|/\sqrt m+2/\sqrt C$.
+
+The checker \cite{check} uses the published brackets, narrowing those
+below 80 by six bisections of the rigorous Fricke integral. In the order-two
+calculation the numerator is a finite sum $P(t)=\sum w_m e^{-it\log m}$.
+At a bracket of center $t$ and radius $h$, its modulus is at most
+$|P(t)|+h|P'(t)|+\tfrac12h^2\sum|w_m|(\log m)^2$.
+All finite arithmetic uses exact integers or Arb enclosures.
+
+\begin{thebibliography}{9}\small
+\bibitem{integer} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_integer_prime_sign.tex}{An integer sign test for the cubic of discriminant $-23$}.
+\bibitem{height} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_zero_height.py}{Finite-height zero verifier} and
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{height-4096 brackets}.
+\bibitem{check} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_fixed_smooth_spectrum.py}{Arb checker for the two fixed smoothness cutoffs}.
+\bibitem{counts} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_fixed_smooth_counts.py}{Integer verification of the quadratic-weight smooth norm counts}.
+\end{thebibliography}
+\end{document}

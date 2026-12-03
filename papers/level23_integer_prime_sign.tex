@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in,top=.85in,bottom=.90in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Prime and ideal-class counts at discriminant $-23$}
+\rhead{An integer sign test}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries An integer sign test for the cubic of discriminant $-23$}\\[6pt]2 December 2026\end{center}
+Let $A(s)=\sum a_n n^{-s}$ be the degree-two Artin factor of $z^3-z-1$.
+Write $Q_0(u,v)=u^2+uv+6v^2$, $Q_1(u,v)=2u^2+uv+3v^2$ and
+$r_i(m)=\#\{(u,v)\in\Z^2:Q_i(u,v)=m\}$. The class theta identity gives
+$a_m=(r_0(m)-r_1(m))/2$ for $m\ge1$. At $p\ne23$, $a_p=2,0,-1$
+according as the cubic has three, one or no roots modulo $p$.
+Thus the integers
+\[
+ c_n=\sum_{p\mid n,\ p\ne23}a_p a_{n/p},\qquad
+ D^{(r)}_N=\sum_{n\le N}c_n\binom{N-n+r-1}{r-1}\quad(r=1,2,\ldots)
+\]
+can be computed by counting lattice points and factoring integers.
+Each prime divisor occurs once, including when $p^2\mid n$.
+The binomial counts the nonnegative $r$-tuples of sum $N-n$.
+
+\paragraph{Theorem.} For each fixed integer $r\ge2$, and every
+fixed positive integer $d$, cubic RH is equivalent to
+\[
+             D^{(r)}_{n^d}\le0\quad\text{for all sufficiently large integers }n.
+                                                               \tag{1}
+\]
+Under RH, at \emph{all} integer cutoffs,
+\[
+ D^{(r)}_N\sim-\frac{A(1/2)}{2\prod_{j=0}^{r-1}(j+1/2)}
+                        \frac{N^{r-1/2}}{\log N}.                 \tag{2}
+\]
+The central value is strictly positive by the eta Mellin integral.
+For $r=4$, the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_eta_prime_sign.py}{exact integer computation}
+gives $D^{(4)}_N<0$ at every $2\le N\le10^8$; its maximum is $-1$ at 2.
+This proves unconditionally that the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_eta_prime_race.tex}{unlogged eta prime sum}
+is strictly negative for every real $0<X\le10^6$. The sign in (1)
+at arbitrarily large cutoffs remains open.
+
+There is an unconditional asymptotic even at a sharp cutoff when each
+prime has a logarithm. With $S(t)=\sum_{m\le t}a_m$ one has
+\[
+ \sum_{p\le X,\,p\ne23}a_p\log p\,S(X/p)
+ =-A(1/2)\sqrt X+O\!\left(\sqrt X\,e^{-c\sqrt{\log X}}\right)       \tag{3}
+\]
+for some $c>0$. For the unlogged sharp sum under RH we prove
+\[
+ \int_2^\infty
+ \left|\frac{(\log X)D^{(1)}_{\lfloor X\rfloor}}{\sqrt X}
+                  + A(1/2)\right|^2\frac{dX}{X}<\infty .          \tag{4}
+\]
+In particular any fixed departure from this normalized negative value
+occurs on a set of finite logarithmic measure. Formula (2) for $r=1$
+at every large cutoff does not follow from (4).
+
+\newpage
+\section*{The arithmetic effect of one prime logarithm}
+Both ellipses $Q_i\le y$ have the same area. The classical planar
+lattice bound gives $S(y)=O(y^{1/3})$. For completeness,
+sandwich the indicator of the ellipse of radius $R=\sqrt y$ between
+indicators at radii $R\pm O(\delta)$ convolved with a smooth unit-mass
+bump supported in a disk of radius $\delta$. The zero-frequency
+error is $O(R\delta+\delta^2)$. The Fourier transform of the unit
+ellipse is $O((1+|\xi|)^{-3/2})$, by linear change from the disk and
+the usual $J_1$ Bessel bound. Summing the other Poisson terms costs
+$O(R^{1/2}\delta^{-1/2})$, by rapid decay of the bump transform past
+$1/\delta$. Taking $\delta=R^{-1/3}$ proves the estimate, including
+lattice points on the boundary. In particular $\sum_m a_m/\sqrt m$
+converges to $A(1/2)$ by partial summation.
+
+The Euler identity $a*\Lambda_A(n)=a_n\log n$ includes all prime
+powers. Its sum through $X$ is $O(X^{1/3}\log(2X))$ by the ellipse
+bound. The ramified powers contribute $O(X^{1/3}\log(2X))$ before
+their removal. Cubes and higher unramified powers contribute in
+absolute value at most
+\[
+ 2X^{1/3}\sum_{k\ge3}\sum_{p^k\le X}\frac{\log p}{p^{k/3}}
+       \ll X^{1/3}\log(2X).
+\]
+Here the cube sum is $O(\log X)$ and the sums from $k=4$ converge
+together. The signed square contribution, with $b_p$ the trace of
+squared Frobenius, is $\sum_{mp^2\le X} a_m b_p\log p$.
+Its class mean is one: $b_p=2,2,-1$ on classes of sizes $1,3,2$.
+For $m\le K$ fixed-field effective Chebotarev in the $p$ sum gives
+\[
+ \sqrt X\sum_{m\le K}\frac{a_m}{\sqrt m}
+ +O\left(\sqrt X\,\sqrt K\log(2K)\,e^{-c_0\sqrt{\log(X/K)}}\right).
+\]
+A fixed exceptional real zero, if present in the field's prime ideal
+theorem, is absorbed on decreasing $c_0$ for large $X$.
+We used $|a_m|\le d(m)$ and its elementary summatory bound.
+For $m>K$ sum first in $m$: the absolute value is at most
+\[
+ O\!\left(X^{1/3}\sum_{p\le\sqrt{X/K}}\frac{\log p}{p^{2/3}}\right)
+       =O(\sqrt X K^{-1/6}).
+\]
+The same bound holds for completing the partial central value by the
+ellipse estimate. Take $K=\exp(c_1\sqrt{\log X})$ for sufficiently
+small $c_1>0$. Removing the square term proves (3).
+This also identifies the missing term at a sharp endpoint exactly:
+\[
+ (\log X)D^{(1)}_{\lfloor X\rfloor}
+ =-A(1/2)\sqrt X+
+   \sum_{p\le X,\,p\ne23} a_p S(X/p)\log(X/p)
+   +O(\sqrt X e^{-c\sqrt{\log X}}).
+\]
+For fixed $\delta>0$ the part with $p\le X^{1/4-\delta}$ is
+$o(\sqrt X)$ by $S(y)\ll y^{1/3}$ and partial summation. The remaining
+signed sum has both the prime trace and the discrepancy between the
+two ellipses.
+
+\newpage
+\section*{The boundary values under RH}
+Write $V(s)=\sum_{p\ne23}a_p p^{-s}$ initially for $\Re s>1$,
+$\epsilon=(\frac{-23}{\cdot})$, $F_2=\zeta A/L(\cdot,\epsilon)$.
+On omitting the Euler factor at 23 (superscript $*$), the power-map
+identity for squared Frobenius gives
+\[
+ V(s)=\log A^*(s)-\tfrac12\log F_2^*(2s)+E_3(s),
+ \qquad E_3\ \text{holomorphic on }\Re s>1/3 .
+\]
+Indeed the degree-one coefficients agree, the degree-two coefficients
+cancel, and the remaining prime powers and their derivatives converge
+normally there. Continue logarithms horizontally from $\Re s>1$.
+Put $B(s)=A(s)V(s)$, the series of the $c_n$. It is regular on the
+real ray $s>1/2$ because $A(s)>0$ there. At an off-line zero
+$\rho$ on the right it has nontrivial monodromy: one circuit adds
+$2\pi i m_\rho A(s)$ to $B(s)$.
+
+For $r\ge1$ define $k_r(y)=(1-y)^{r-1}/(r-1)!$ on $0<y\le1$
+and zero for $y>1$. Its Mellin transform is
+$K_r(s)=1/\prod_{j=0}^{r-1}(s+j)$. Put $z=s-1/2$,
+$a=K_r(1/2)A(1/2)/2$, and
+\[
+ H_r(z)=K_r(s)B(s)-a\log\frac{z}{1+z}.
+\]
+Near zero the pole of $F_2(2s)$ gives $V(s)=\frac12\log z+O(1)$
+with holomorphic remainder. Thus $H_r'(z)=O(1+|\log z|)$ there.
+On RH, the other boundary singularities of $B$ are of the form
+$a_1(s)(s-\rho)^m\log(s-\rho)$ plus a holomorphic function,
+with $a_1$ holomorphic. Their derivatives are locally square integrable.
+
+Here are details controlling all heights simultaneously. Let
+$\Theta=\sup\Re\rho$ over nontrivial zeros.
+For fixed $\sigma_0>\Theta$, horizontally integrating the local
+logarithmic derivative formula from 2 shows
+$\log A(\sigma+it)\ll_{\sigma_0}\log(3+|t|)$ on
+$\sigma_0\le\sigma\le2$. The local formula follows by subtracting
+the completed Hadamard logarithmic derivative at $2+it$; zeros within
+one ordinate unit give their simple fractions and the remaining difference
+is $O(\log(3+|t|))$ by Stirling and the local zero count. At $2+it$
+the Euler product bounds the chosen logarithm absolutely.
+Three lines applied to $e^{(s-it)^2}\log A(s)$ now gives
+$\log A(\sigma+it)\ll(\log(3+|t|))^{1-\eta}$ on each fixed inner line
+$\sigma>\sigma_0$, for some $\eta>0$. In particular $A,B\ll_\delta
+(3+|t|)^\delta$ to the right of any fixed line $\sigma>\Theta$.
+Under RH the functional equation gives a bound $O((3+|t|)^{2h+\delta})$
+also at $1/2-h+it$, from the bound at $1/2+h-it$.
+Interpolation and Cauchy's formula, taking $h,\delta$ sufficiently small,
+give $A,A'\ll_\nu (3+|t|)^\nu$ on $1/2\le\sigma\le1$ for every $\nu>0$.
+
+On each unit interval at height $T\ge2$, the boundary logarithm of
+$A$ and its restrictions to $1/2\le\sigma\le3/4$ have $L^2(dt)$ norm
+$O(\log(3+T))$. Horizontal integration as above bounds them by a
+constant times $\log(3+T)$ plus a sum of $O(\log(3+T))$ functions
+$|\log\min(1,|t-\gamma|)|$ from ordinates within two units of the
+interval. Each has bounded $L^2$ norm, independently of the ordinate.
+In differentiating $A\log A$ use $A'\log A+A'$. At $2s$ the factors
+of $F_2^*$ and their logarithmic derivatives cost at most a power of
+$\log(3+T)$ for $\Re(2s)\ge1$: the classical fixed-field zero-free
+region gives this for $\zeta$ and $L(\cdot,\epsilon)$ by the local
+logarithmic derivative bound, and RH gives it for $A$.
+Together these estimates give
+\[
+ \|H_r'(b+i\,\cdot)\|_{L^2[T,T+1]}\ll_{r,\nu}
+ T^{-r+\nu}+T^{-2},\qquad 0\le b\le1/4 .                         \tag{5}
+\]
+The same holds at negative heights. Boundary convergence is local in
+$L^2$ by these logarithmic majorants, including the term at zero.
+
+\newpage
+\section*{Inversion, sparse cutoffs and the integer computation}
+For $u=\log X\ge0$ write $W_r(u)=e^{-u/2}\sum_n c_n k_r(n/e^u)$,
+and put $j(u)=(e^{-u}-1)/u$. Both are set to zero for $u<0$.
+Then $H_r$ is the Laplace transform of $W_r-aj$. For clarity, on
+$\Re s>\Theta$ one has the sharp summatory bound
+$D^{(1)}_N\ll_\delta N^{\Theta+\delta}$. Apply truncated Perron at
+$N+1/2$, with height $N^3$ and starting line $1+1/\log N$.
+Since $|c_n|\le2\omega(n)d(n)\ll_\nu n^\nu$, the truncation error
+is $O_\nu(N^{1+\nu}\log(2N)/N^3)$ plus the far-tail
+$O(N(\log(2N))^3/N^3)$ from absolute convergence.
+Shift to $\Theta+\delta/2$, using the subpower vertical bound just proved
+with an arbitrarily small exponent. This proves the estimate (the
+trivial bound suffices if the shifted line exceeds 1). Partial summation
+extends the transform identity, initially on $\Re z>1/2$, to $\Re z>0$
+on RH and justifies differentiation under its integral there.
+
+By Plancherel and (5), $u(W_r-aj)$ belongs to $L^2(0,\infty)$:
+first use the transform $-H_r'(b+it)$ with an exponential tilt and then
+let $b\downarrow0$. At $r=1$, $a=A(1/2)$, which gives (4). For
+$r\ge2$, (5) also gives convergence $H_r'(b+it)\to H_r'(it)$
+in $L^1(\R,dt)$. Fourier inversion and the Riemann--Lebesgue lemma
+give $u(W_r-aj)\to0$. These means are continuous for $r\ge2$.
+Hence $\sum_n c_n k_r(n/X)\sim-a\sqrt X/\log X$. Replacing
+$(N-n)^{r-1}/(r-1)!$ by the binomial in $D^{(r)}$ costs
+$O_{r,\nu}(N^{r-1+\nu})$, using the coefficient bound, proving (2).
+The same boundary proof works with $(1-y)_+^\alpha/\Gamma(1+\alpha)$
+for every fixed real $\alpha>0$: its Mellin kernel
+$\Gamma(s)/\Gamma(s+1+\alpha)$ decays as $|t|^{-1-\alpha}$,
+with an extra inverse power on differentiation.
+
+Conversely suppose (1). Adjacent values of $D^{(r)}$ differ by the
+corresponding $D^{(r-1)}$, which is $O_\nu(N^{r-2+\Theta+\nu})$
+by the sharp estimate and repeated summation. The gaps of the $d$th
+powers are $O(N^{1-1/d})$. Interpolating from the preceding tested
+cutoff and using the same binomial error, also for real centers within
+one unit of an integer, gives
+\[
+ \sum_n c_n k_r(n/X)\ll_{r,d,\nu}X^{\Theta-1/d+\nu}+X^\nu .
+\]
+This is a one-sided upper bound. If $\Theta>1/2$, choose $\nu$ small
+enough that its exponent is strictly below $\Theta$, then a zero with
+real part exceeding that exponent and $1/2$. The Mellin transform of
+the Riesz mean is $K_r(s)B(s)$, regular on the real ray $s>1/2$ and
+having the nonzero logarithmic monodromy above at that zero.
+Subtracting the Riesz mean from a positive power majorant and applying
+Landau's real singularity theorem contradicts that singularity. This
+proves (1), equally for samples with gaps $O(N^{1-\delta})$ for fixed
+$\delta>0$.
+
+Finally set $q=\exp(-2\pi/(\sqrt{23}X))$. The eta prime sum equals
+$\sum_n c_n q^n=(1-q)^4\sum_n D^{(4)}_n q^n$ by absolute convergence.
+The integer sieve checks the eta product by Euler's pentagonal sums,
+compares its split-prime coefficients with the principal quadratic
+norm, and computes the four prefix sums. It gives
+$D^{(4)}_{10^8}=-7718023679888273794613971$.
+From $|c_n|\le8n$ one gets $|D^{(4)}_n|\le8n^5$. At $N=10^8$ and
+$X\le10^6$, the geometric majorant for the omitted tail divided by $q^2$
+is below $8.022\cdot10^{-11}$. Use the first term
+$8(N+1)^5 q^{N-1}$ and the ratio $e^{5/(N+1)}q$, both largest at
+$X=10^6$. The term at $n=2$ alone is $-q^2$. This proves the continuous
+finite sign claimed on the first page.
+\end{document}

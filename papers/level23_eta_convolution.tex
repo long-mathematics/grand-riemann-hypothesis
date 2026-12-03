@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in,top=.88in,bottom=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Eta convolutions at discriminant $-23$}\rhead{Prime sums and sign changes}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\hypersetup{pdftitle={An integral of the eta prime sum and signs of its Dirichlet convolutions}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries An integral of the eta prime sum and signs\\[3pt] of its Dirichlet convolutions}\\[6pt]2 December 2026\end{center}
+Let $A(s)=\sum a_n n^{-s}$ denote the cubic class-character $L$-function of discriminant $-23$. Set $C=\sqrt{23}/(2\pi)$. Its eta product and functional equation give
+\[
+ \theta(t)=\sum_{n\ge1}a_ne^{-nt}
+ =e^{-t}\prod_{\ell\ge1}(1-e^{-\ell t})(1-e^{-23\ell t})>0,\qquad
+ C^s\Gamma(s)A(s)=C^{1-s}\Gamma(1-s)A(1-s).
+\]
+Define $Tf(t)=\sum_{n\ge1}a_n f(nt)$. At good primes $a_p$ is the number of roots of $z^3-z-1$ minus one. The missing pointwise inequality in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_eta_prime_race.tex}{eta prime race} is eventual nonpositivity as $t\downarrow0$ of
+\[
+                   F(t)=\sum_{p\ne23}a_p\theta(pt)=E_0(1/(Ct)).
+\]
+
+\paragraph{A one-sided integral at every scale.}
+For $s\ge9/10$, put $H_s(u)=\int_u^\infty\theta(v)v^{s-1}\dd v$. At every $t>0$,
+\[
+                \int_t^\infty F(v)v^{s-1}\dd v<-2^{-s}H_s(2t).         \tag{1}
+\]
+Indeed the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_weighted_prime_sign.tex}{sharp weighted prefix bound}, using Hu's stated zero-free strip, gives
+$\sum_{p\le y,\,p\ne23}a_pp^{-s}\le-2^{-s}$ for all $y\ge2$. This follows from its log-weighted version by partial summation with $1/\log p$. The sum after omitting $p=2$ is nonpositive everywhere, and strictly negative for $3\le y<13$. Since $H_s(pt)$ decreases strictly in $p$, partial summation gives $\sum_{p\ne23}a_pp^{-s}H_s(pt)<-2^{-s}H_s(2t)$. Absolute convergence for $t>0$ and the substitution $u=pv$ prove (1). If the prime sum in $F$ is truncated at any real $3\le y\le10^8$, (1) holds for every $s\ge1/2$ by the finite part of the same prefix theorem. The coefficient $2^{-s}$ is sharp: as $t\to\infty$ the $p=2$ term dominates since $\theta(u)\sim e^{-u}$. This sign is established for a running integral of $F$; differentiating it would require control of the derivative of the difference.
+
+\paragraph{Hecke identity at a single prime.} With $\epsilon(p)=(\frac{-23}{p})$ and $\omega^{(23)}(n)$ the number of distinct good prime divisors, including the prime $2$, one has
+\[
+ F(t)=\sum_{n\ge1}a_n\omega^{(23)}(n)e^{-nt}
+                    +\sum_{p\ne23}\epsilon(p)\theta(p^2t).
+\]
+Indeed $a_p a_m=a_{pm}+\epsilon(p)a_{m/p}$, with $a_{m/p}=0$ unless $p\mid m$. Sum at $e^{-pmt}$ and then over $p$. The first term is the exact distinct-prime divisor statistic on the eta coefficients. This identity explains why positivity of $T e^{-t}=\theta(t)$ would be useful if it survived multiplicative convolution.
+
+\newpage
+\section*{Inverse moments and a dual formula}
+For each integer $j\ge2$, put $f_j(t)=T^j(e^{-t})=\sum_{n\ge1}c_j(n)e^{-nt}$, where $c_j=a^{*j}$ is the $j$-fold Dirichlet convolution. For every integer $k\ge0$ one has
+\[
+                        \int_0^\infty f_j(t)t^{-k-1}\dd t=0.          \tag{2}
+\]
+Its Mellin transform $\Gamma(s)A(s)^j$ is entire and vanishes at every nonpositive integer: the trivial zero of $A$ cancels the simple pole of $\Gamma$, with at least one zero remaining. Stirling's formula and polynomial growth of $A$ in fixed vertical strips allow inversion arbitrarily far left, giving $f_j(t)=O_{j,N}(t^N)$ near zero for every $N$. At infinity $f_j(t)=e^{-t}+O_j(e^{-2t})$, since $|c_j(n)|\le d_{2j}(n)$ by the unitary degree-two Euler factors. This proves convergence and (2). In particular $f_j$ takes both signs arbitrarily close to zero. Otherwise choose a subinterval of strict sign below the eventual sign threshold $t_0$ (the function is real analytic and nonzero). For large $k$ its contribution in (2) dominates the opposite-sign contribution from $t\ge t_0$ by an exponential factor in $k$.
+
+There is an explicit frequency for these oscillations. For a fixed $j\ge2$ set
+\[
+ d=2j-1,\quad m=j-1,\quad \vartheta=m\pi/d,\quad
+ Y=(C^{2j}t)^{-1},\quad R=Y^{1/d}.
+\]
+As $t\downarrow0$,
+\begin{align}
+ f_j(t)={}&\frac{2C^j}{\sqrt d}\,R^j e^{-dR\cos\vartheta}
+       \left[\cos\!\left(dR\sin\vartheta+m\vartheta-\tfrac{m\pi}2\right)
+                   +O_j(R^{-1})\right].                              \tag{3}
+\end{align}
+In particular for any fixed $t_0>0$ the number of distinct zeros of $f_j$ in $[t,t_0]$ is
+\[
+                      \frac{d\sin\vartheta}{\pi}(C^{2j}t)^{-1/d}
+                                 +O_{j,t_0}(1).                       \tag{4}
+\]
+All sufficiently small positive zeros are simple. For $j=2$ the bracket in (3) becomes $\sin(3\sqrt3\,R/2+\pi/3)+O(R^{-1})$. In particular $f_2$ has sign $(-1)^k$ at
+\[
+            t_k=C^{-4}\left(\frac{3\sqrt3}{2\pi(k+1/6)}\right)^3
+\]
+for every sufficiently large integer $k$.
+
+\paragraph{Dual expansion.} Inverting $\Gamma(s)A(s)^j$ on $\Re s<0$ and using the functional equation gives
+\[
+ f_j(t)=C^j\sum_{n\ge1}\frac{c_j(n)}{n}K_j(nY),\qquad
+ K_j(y)=\frac1{2\pi\ii}\int_{(\sigma)}
+ \frac{\Gamma(1-s)^j}{\Gamma(s)^{j-1}}y^s\dd s \quad (\sigma<0).
+\]
+Here $A(1-s)^j$ has an absolutely convergent Dirichlet series and the gamma ratio has exponential decay. Define
+\[
+ \mathcal F_d(z)=\frac1{2\pi\ii}\int_{(b)}\Gamma(u)^d z^{-u}\dd u,\quad
+ b>0,\quad |\arg z|<d\pi/2.
+\]
+The argument is followed continuously on the indicated sector of the logarithm surface. Reflection of $\Gamma(s)$, substitution $u=1-s$ and expansion of $\sin^m(\pi u)$ yield the exact identity
+\[
+ K_j(y)=\frac{y}{(2\pi\ii)^m}
+ \sum_{\ell=0}^m(-1)^\ell\binom m\ell
+             \mathcal F_d\!\left(y e^{-\ii(m-2\ell)\pi}\right).       \tag{5}
+\]
+Distinct arguments in (5) indicate distinct continuations even when the complex points agree. Since $m\pi<d\pi/2$, each integral converges absolutely.
+
+\newpage
+\section*{The two dominant terms}
+For $|\arg r|<\pi/2$ one has
+\[
+ \mathcal F_d(r^d)=\int_{\mathbb R^{d-1}}
+  \exp\!\left[-r\left(e^{u_1}+\cdots+e^{u_{d-1}}+
+                                      e^{-\sum u_i}\right)\right]\dd u .
+\]
+For real $r>0$ this is multiplicative convolution of $d$ copies of $e^{-x}$, after writing the first $d-1$ multiplicative variables as $re^{u_i}$. Each side is holomorphic in the displayed $r$-sector, which proves the formula there.
+
+The phase has unique minimum $d$ at $u=0$, by the arithmetic-geometric mean inequality. Its Hessian there is $I+\mathbf1\mathbf1^{\mathsf T}$ with determinant $d$. Away from a neighborhood of zero there is a fixed positive gap above $d$, and at infinity the phase grows at least exponentially in $|u|$ since $\max(u_1,\ldots,u_{d-1},-\sum u_i)\gg_d |u|$. The Laplace expansion on every closed subsector of $|\arg r|<\pi/2$ is therefore
+\[
+ \mathcal F_d(r^d)=\frac{(2\pi)^m}{\sqrt d}\,r^{-m}e^{-dr}
+                           (1+O_j(|r|^{-1})).
+\]
+For completeness, on $|u|\le |r|^{-2/5}$ expand about the quadratic term. The linear correction from the cubic Taylor polynomial is odd and integrates to zero over the centered ball. The quartic and squared cubic remainders have relative integrals $O(|r|^{-1})$ by Gaussian scaling. The complement is exponentially small relative to the leading Gaussian, by $\Re r\gg |r|$ and the phase bounds above. The normalized remainder is holomorphic and its derivative is $O_j(|r|^{-2})$ on any slightly smaller closed subsector, by Cauchy's estimate on disks of radius proportional to $|r|$.
+
+In (5) the two arguments with largest absolute angle are $\mp m\pi$; their $d$th roots have arguments $\mp\vartheta$. They have the smallest real part among the roots used in (5), and the other terms, if present, are exponentially smaller. The two endpoint terms are conjugate after including their coefficients. Their phases are opposite, with the first equal to $dR\sin\vartheta+m\vartheta-m\pi/2$ when $y=Y$. They give (3) using $Y R^{-m}=R^j$. The tail with $n\ge2$ has, after division by $R^j e^{-dR\cos\vartheta}$, exponential decay in $R$. Indeed the bounds for $K_j(nY)$ include $\exp(-dR n^{1/d}\cos\vartheta)$, and $|c_j(n)|\le d_{2j}(n)$. The same estimates allow differentiation in $R$, with only polynomial factors in $n$.
+
+Thus the normalized left side of (3), regarded as a function of $R$, differs from the displayed cosine by $O_j(1/R)$ and its derivative differs from the derivative of that cosine by $O_j(1/R)$. In disjoint phase neighborhoods of radius $\pi/4$ of each sufficiently large cosine zero, the derivative has fixed strict sign and the two endpoint values have opposite signs. Outside these neighborhoods the normalized function is separated from zero. This proves (4).
+
+\paragraph{Finite check for $j=2$.}
+At the ten scales $t_k$ for $3\le k\le12$ the signs already alternate. For example $f_2(t_3)\in(-.041897,-.041896)$, $f_2(t_6)\in(.0005047,.0005048)$, $10^6f_2(t_9)\in(-4.904,-4.903)$, and $10^8f_2(t_{12})\in(3.7975,3.7976)$. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_eta_convolution.py}{depth-two interval verifier} uses coefficients through $N=194544$ and 128-bit Arb intervals. For reproduction, sieve the local traces from the principal form $u^2+uv+6v^2$ and the quadratic character as in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_marked_transfer.py}{norm-form sieve}. Set $a_{p^0}=1$, use $a_{p^h}=a_pa_{p^{h-1}}-\epsilon(p)a_{p^{h-2}}$ for $h\ge2$, and take $a_{23^h}=1$. Multiply the local coefficients $c_2(p^h)=\sum_{r=0}^h a_{p^r}a_{p^{h-r}}$ to obtain $c_2(n)$. For $n=N,\ldots,1$ update $S\gets e^{-t_k}(S+c_2(n))$ from $S=0$. Since $d_4(n)\le n^3$, an enclosing error radius is $e^{-Nt_k/2}u(1+4u+u^2)/(1-u)^4$ with $u=e^{-t_k/2}$. Each resulting interval has the sign assigned by $(-1)^k$.
+
+The sign changes concern an eta kernel on the multiplicative scale. They rule out iterating the map $T$ as a sign-preserving operator on a cone containing $e^{-t}$ and all its iterates. Formula (1) applies directly to the prime-only sum; its pointwise sign as $t\downarrow0$ remains open.
+\end{document}

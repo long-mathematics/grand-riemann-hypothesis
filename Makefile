@@ -316,3 +316,25 @@ compact-pair-check:
 	uv run scripts/check_level23_threefold_prime_window.py
 	uv run scripts/check_level23_compact_pair.py
 	uv run scripts/check_level23_semiprime_counts.py
+
+ETA_PRIME_RESEARCH := level23_integer_prime_sign level23_additive_norm_counts level23_eta_spectral_range level23_eta_convolution level23_fixed_smooth_norms
+.PHONY: eta-prime-research-pdfs eta-prime-research-check
+eta-prime-research-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(ETA_PRIME_RESEARCH); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(ETA_PRIME_RESEARCH))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(ETA_PRIME_RESEARCH))) output/
+
+eta-prime-research-check:
+	uv run scripts/check_level23_eta_prime_sign.py
+	uv run scripts/check_level23_eta_prime_sign.py --omega-only
+	uv run scripts/check_level23_smooth_norms.py
+	uv run scripts/check_level23_fixed_smooth_counts.py
+	uv run scripts/check_level23_fixed_smooth_spectrum.py
+	uv run scripts/check_level23_eta_power_bridge.py
+	uv run scripts/check_level23_eta_spectral_range.py
+	uv run scripts/check_level23_midpoint_mark.py
+	uv run scripts/check_level23_eta_convolution.py
