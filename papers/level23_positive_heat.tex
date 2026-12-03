@@ -1,0 +1,202 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.94in,top=.83in,bottom=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!60!black,linkcolor=teal!60!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{Positive excursions of a marked count}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newcommand{\Pp}{\mathcal P}
+\title{Positive excursions of the cubic marked count at discriminant $-23$}
+\author{}\date{2 December 2026}
+\begin{document}
+\maketitle\thispagestyle{plain}
+Let $A$ be the Hecke function of either nontrivial ideal class character of $\mathbb Q(\sqrt{-23})$. Let $\Pp$ be the rational primes splitting completely in the splitting field of $X^3-X-1$. For squarefree products of these primes put $u(n)=6^{\omega(n)}$, with $u(1)=1$, and put $u(n)=0$ otherwise. Let $F(s)=\sum_n u(n)n^{-s}$, $\kappa=\mathop{\rm Res}_{s=1}F(s)$, and $b=1/100$. The marked count and its centered excess are
+\[
+ M(x)=\sum_{n\le x}u(n)\sum_{p\mid n}
+   \big(\log p+b[\sin(2\log p)-\sin(\log p)]\big),\qquad J(x)=M(x)-C(x).
+\]
+The center is $C(x)=\kappa x(\log x-1+b\overline B)+bxg(\log x)$.
+Here $g(v)=\Re\int_1^2F(1+it)e^{itv}/(1+it)\,dt$ and $\overline B$ is the integral from 1 to 2 of the Abel limit of $\Re\sum_{p\in\Pp}6(\log p)p^{it}/(p+6)$. The finite computation below specifies a convergent evaluation.
+
+Put $U=\log x$ and smooth the positive part of $e^{-U/2}J(e^U)$ with a Gaussian of variance $2aU$ for any fixed $a>0$. If a cubic zero is off the critical line, the smoothed positive part grows exponentially at every sufficiently large center. We determine the rate, including when no zero attains the supremum of the real parts. Thus a subexponential bound along even one arbitrarily sparse sequence of centers would suffice for RH. The conclusion applies separately to the negative part. Its analytic input is the \href{https://math.mit.edu/~drew/grh/}{Dirichlet zero theorem} and the previously established sharp marked-count estimates.
+
+At $x=10^7$ we certify an instance of the positive-part bound. At $a=3\times10^{-8}$ its value lies below $4.78\times10^{-519}$. This follows from the sign of $J$ on an entire interval of length one million and an estimate of both infinite Gaussian tails. The unbounded sequence is still to be proved.
+\newpage
+\section{The positive part at every large center}
+Use the sharp frequency interval $[1,2]$ in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_marked_transfer.tex}{marked prime-count theorem, Section 7}. Write $J(x)$ for its centered discrepancy, $f(v)=e^{-v/2}J(e^v)$ on $v\ge0$, and $f(v)=0$ on $v<0$. Put
+\[
+ K_T(v)=(4\pi T)^{-1/2}e^{-v^2/(4T)},\qquad
+ H_\eta(U)=(K_{\eta U}*f)(U),\qquad
+ P_{a,\pm}(U)=(K_{aU}*(\pm f)_+)(U).
+\]
+Let $w=\sup_\rho(\Re\rho-1/2)$ for the nontrivial zeros of the cubic $L$-function $A$. With the abelian zero input of the marked theorem, for every fixed $a>0$ and either sign,
+\[
+       \lim_{U\to\infty}\frac{\log(1+P_{a,\pm}(U))}{U}=w+a w^2.       \tag{R}
+\]
+In particular a single upper bound $P_{a,+}(U_j)=e^{o(U_j)}$ in the sense $\log(1+P_{a,+}(U_j))=o(U_j)$, along \emph{any} sequence $U_j\to\infty$, is equivalent to RH. No density or spacing condition on the centers is required.
+
+\paragraph{Which singularities survive the signed average?}
+Write $E(y)=\int_0^\infty f(v)e^{-yv}\,dv$ initially for $\Re y>1/2$. In $\Re y>0$ its only possible nonremovable singularities are the logarithmic terms from the four shifts in the bounded mark. Indeed the jump series for this part, at $s=1/2+y$, is the squarefree Dirichlet series $F(s)$ times
+\[
+ \frac{b_0}{2i}\{\log F(s-2i)-\log F(s+2i)-\log F(s-i)+\log F(s+i)\}
+\]
+up to a holomorphic correction times $F(s)$, where $b_0=1/100$. The jump series is divided by $s$ in $E(y)$. The central pole and the shifted principal contributions cancel against the integrated centering before continuing through $s=1,1\pm it$, $1\le t\le2$. This removal holds throughout a neighborhood of this set because the low-zero verification leaves the translated functions zero-free to the right of the line there. All off-line zeros in the positive half of the critical strip have ordinates above $4096$ or below $-4096$.
+
+On each vertical line of zeros to the right of the critical line, let $d>0$ be the displacement and let $\gamma_d$ be its least positive ordinate. At $y_d=d+i(\gamma_d-2)$ only $\log F(s+2i)$ meets a zero. Its multiplicity is twice that of the cubic zero, and $F(1/2+y_d)\ne0$ by minimality of $\gamma_d$. Thus $E(y)$ has a term $c(y)\log(y-y_d)$ there, with $c$ holomorphic and $c(y_d)\ne0$. The conjugate point gives the conjugate coefficient. Every possible shifted branch on the same vertical line has imaginary part of absolute value at least $\gamma_d-2$, with equality only at this pair.
+
+Define $q_\eta(y)=y+\eta y^2$. For $\eta>0$ consider the candidates
+\[
+             d+\eta d^2-\eta(\gamma_d-2)^2 .
+\]
+Whenever one candidate is positive let $\lambda_\eta$ be their positive maximum. It is attained. For any fixed positive lower bound on these values, the ordinates are bounded since $0<d\le1/2$, and the displacements are bounded away from zero. Only finitely many zeros occur in the resulting compact rectangle. If $w>0$, such a maximum exists for all sufficiently small $\eta$, and $\lambda_\eta\to w$ as $\eta\downarrow0$. The upper bound is $w+\eta w^2$ and the lower bound comes from any fixed displaced zero on letting $\eta\downarrow0$, then taking the supremum over displacements. This uses no extremal zero at $\Re s=1/2+w$.
+
+\newpage
+\subsection*{Leading logarithmic terms}
+For each fixed $\eta$ with $\lambda_\eta>0$ the signed average has the uniform asymptotic, as $U\to\infty$,
+\[
+ H_\eta(U)=\frac{e^{\lambda_\eta U}}{U}
+       \{B_\eta(U)+O_\eta(U^{-1})\},
+ \tag{L}
+\]
+where $B_\eta$ is a nonzero real trigonometric polynomial of mean zero. To prove this, the Gaussian integral gives the Laplace transform
+\[
+ D_\eta(z)=\int_0^\infty H_\eta(U)e^{-zU}\,dU
+       =\frac{E(y)}{\sqrt{1+4\eta z}},\qquad
+       y=\frac{\sqrt{1+4\eta z}-1}{2\eta}.
+\]
+Take the branch positive on the positive real axis. The formula follows first far to the right by absolute integration, using $|f(v)|\ll(1+v)e^{v/2}$ for $v\ge0$. For $\Re z>0$ the inverse $y$ has $\Re y>0$, and $q_\eta$ is injective there. The largest real part of a singularity of $D_\eta$ in this half-plane is $\lambda_\eta$. Each edge point $z_j=\lambda_\eta+i\nu_j$ comes from a distinguished $y_d$ or its conjugate, since all other shifts on that vertical line have strictly larger absolute imaginary part. Its local form is $c_j(z)\log(z-z_j)+h_j(z)$, with $c_j,h_j$ holomorphic and $c_j(z_j)\ne0$. The nonzero frequencies $\nu_j$ are distinct: $\Im q_\eta(y)=(1+2\eta\Re y)\Im y$, and the edge points cannot coincide under this injective map.
+
+Choose $a_0\in(0,\lambda_\eta)$ so close to $\lambda_\eta$ that no other singularity has real part at least $a_0$. In $\Re z\ge a_0$, possible singularities occur in a fixed compact set: for large $|\Im z|$ on bounded vertical strips, $\Re y\asymp_\eta \sqrt{|\Im z|}$ and the defining Laplace integral for $E$ converges absolutely. Use short horizontal cuts from the edge points to $\Re z=a_0$, shortening them if necessary so each lies inside its local expansion disk. The removed centering at low height and the explicit logarithms give a single branch elsewhere in this slit strip by continuation from the right.
+
+Invert $-D_\eta'(z)$, the transform of $U H_\eta(U)$. The large-height bounds $E(y)=O(1/\Re y)$ and $E'(y)=O(1/(\Re y)^2)$ there follow from the defining integral and the growth estimate on $f$. Hence $D_\eta'(z)=O_\eta((1+|\Im z|)^{-2})$ at large heights on every fixed strip considered. These integrable bounds justify Fourier inversion on an initial right line and displacement to $\Re z=a_0$. At $z_j$ the pole of $D_\eta'$ has residue $c_j(z_j)$. After removing this pole the only nonholomorphic term is $c'_j(z)\log(z-z_j)$, whose jump along the short cut is bounded. The two banks therefore contribute $O_\eta(e^{\lambda_\eta U}/U)$ in the inversion of $U H_\eta(U)$, using $\int_0^{\lambda_\eta-a_0}e^{-rU}dr\le1/U$; the small circles of the remaining logarithms vanish. The integral along the shifted line is $O_\eta(e^{a_0 U})$, with its bounded one-sided values at the cut endpoints. Thus $B_\eta(U)=-\sum_j c_j(z_j)e^{i\nu_j U}$ in (L). Conjugation gives reality. Distinct frequencies and nonzero residues give a nonconstant polynomial with zero mean. On the compact closure of the phase orbit it takes both signs. For some $L,c>0$ each interval of length $L$ has a point where $B_\eta>c$ and another where $B_\eta<-c$, by relative denseness of translations of a finite trigonometric polynomial (equivalently, use compactness and the dense real orbit).
+
+\newpage
+\subsection*{Every center and either sign}
+The upper bound in (R) follows from $|f(v)|\ll_\delta e^{(w+\delta)v}$. For $w<1/2$ use the marked sharp-inversion argument on $\Re s=1/2+w+\delta$ uniformly in $1\le t\le2$. The fixed positive distance from every cubic zero bounds the logarithmic derivatives there by a power of $\log(2+|\Im s|)$ by local zero counting and partial fractions. The degree-two mean value and the abelian estimates apply as in the marked theorem. For $w=1/2$ the elementary growth bound suffices. Integrating the exponential majorant against $K_{aU}$ gives rate at most $w+\delta+a(w+\delta)^2$. If $w=0$ this already proves (R).
+
+Let $w>0$ and $a>0$. Fix $t=1+2aw$ and choose a sufficiently small $\eta>0$ with $\eta t<a$ and $\lambda_\eta>0$. For either sign choose $V=tU+O_\eta(1)$ on which (L) gives $(\pm H_\eta(V))_+\gg_\eta e^{\lambda_\eta V}/V$. Completing the square in the quotient of two positive Gaussian kernels gives
+\[
+ P_{a,\pm}(U)\ \ge\
+ \sqrt{\frac{\eta V}{aU}}\,
+ \exp\left(-\frac{(V-U)^2}{4(aU-\eta V)}\right)
+       (\pm H_\eta(V))_+,\qquad aU>\eta V.
+\]
+Indeed the prefactor and exponential are the minimum of $K_{aU}(U-v)/K_{\eta V}(V-v)$ over real $v$. Taking the lower limit of logarithms divided by $U$ gives at least $t\lambda_\eta-(t-1)^2/[4(a-\eta t)]$. Letting $\eta\downarrow0$ gives $tw-(t-1)^2/(4a)=w+aw^2$. The proof uses a fixed $\eta$ before taking $U\to\infty$ and supplies no effective rate of convergence uniform in an unknown displaced zero.
+
+\paragraph{Signed samples with growing gaps.}
+For $U_n=n^{3/2}$, the single-sided inequalities
+$H_{1/j}(U_n)\le C_{j,\varepsilon}\exp(\varepsilon U_n)$ for all $n$ and every $\varepsilon>0$, for $j$ in any unbounded sequence of positive integers, already imply RH. Conversely RH implies these bounds by Gaussian integration. For the nontrivial implication, (L) applies for large $j$ if $w>0$. For every fixed real $\xi\ne0$, the second derivative estimate for exponential sums gives $\sum_{N<n\le2N}e^{i\xi n^{3/2}}=O_\xi(N^{3/4}+N^{1/4})$, since $|(\xi x^{3/2})''|\asymp_\xi N^{-1/2}$. Thus the sampled phases equidistribute on the closure of the continuous orbit: every nonconstant character on this closure has a nonzero real frequency. Both signs of $B_\eta$ recur at these samples, so each signed positive part has upper exponential growth rate $\lambda_\eta$ there. No linear-independence assumption on zero ordinates is used.
+\newpage
+\section*{A finite interval with small positive heat}
+At $u=\log 10^7$, $\eta=3\cdot10^{-8}$, the positive part itself satisfies
+\[
+ 0\le P_{\eta,+}(u)<4.78\cdot10^{-519}.
+\]
+
+The arithmetic certificate is $-22563<J(10^7)<-20817$ and
+$J(x)<0$ throughout $9\,500\,000\le x\le10\,500\,000$.
+We give the quadrature and tail details so that the sign between
+integers and the unbounded range of the Gaussian can both be checked.
+
+For $v=\log x$ the integrated center from the marked-count formula is
+\[
+ C(x)=\kappa x(v-1+b\overline B)+b xg(v),\qquad
+ g(v)=\Re\int_1^2\frac{F(1+it)}{1+it}e^{itv}\,dt .
+\]
+Write $a=6/p$ and $L=\log p$. Integration of the local correction
+$E_t(1)$ gives a sum over $p\in\Pp$ of
+\[
+ \frac{a}{1+a}(\sin(2L)-\sin L)
+  -\arg(1+ae^{2iL})+\arg(1+ae^{iL}).
+\]
+Indeed the integrated geometric series is the logarithm series and
+$a<1$. For $p>P=5000$ the linear terms cancel. The absolute local
+error is at most $2a^2+a^2/(1-a)<110/p^2$, hence the sum of the
+omitted terms has modulus at most $110/P$. To obtain $\overline B$,
+subtract $\arg F(1+2i)-\arg F(1+i)$. The verified positive real part
+below fixes this branch throughout the interval.
+
+The checker evaluates $F$ using its factorization from the marked-count proof at real nodes by the Fricke integral
+for the level-$23$ character, the two Dirichlet factors and
+the product $V$ through $P$. The Fricke expression is
+$(\sqrt{23}/(2\pi))^{-s}/\Gamma(s)$ times
+$\sum a_n\int_1^\infty (y^{s-1}+y^{-s})e^{-cny}dy$,
+$c=2\pi/\sqrt{23}$. After $n=35$ the omitted integral has modulus
+at most $10 e^{-36c}/(c(1-e^{-c}))$ on $\Re s=1$, using $|a_n|\le n$.
+At $p>P$ the logarithm of a principal local factor of $V$ has modulus at
+most $p^{-2}(18/(1-6/p)+3/(1-1/p))<22/p^2$. The other unramified
+factors $(1-p^{-2s})^3,(1-p^{-3s})^2$ obey the same bound there.
+The multiplicative tail differs from $1$ by at most $e^{22/P}-1$.
+
+\paragraph{Explicit complex bounds.}
+Around each midpoint of the $16$ equal panels of $[1,2]$ use the
+complex $t$-disk of radius $1/5$. For $s=1+it$ we have
+$4/5\le\sigma\le6/5$, $|s|<3$, $|s-1|\ge4/5$.
+Absolute summation of the logarithmic local terms gives $|V|<e^{15}$.
+In detail put $a_0=4/5$. The principal primes contribute at most
+$27\int_{58}^\infty y^{-2a_0}dy$, since $p\ge59$.
+The two remaining unramified classes contribute at most
+$3/((1-2^{-2a_0})(2a_0-1))+2/((1-2^{-3a_0})(3a_0-1))$.
+The ramified term contributes at most $3\log(1+23^{-a_0})$
+to $\log|V|$. These bounds sum to less than $15$.
+Partial summation gives $|\zeta(s)|\le |s|/|s-1|+|s|/\sigma<8$
+and $|L(s,\epsilon)|\le23|s|/\sigma<87$.
+\newpage
+The Fricke integral before division by its gamma factor is bounded by
+$2(1-e^{-1})^{-2}\int_1^\infty y e^{-y}dy<4$, since $c>1$.
+Euler's product gives
+$|1/\Gamma(s)|\le|s|\exp(\sigma+|s|^2\zeta(2)/2)<3e^9$.
+As $c^\sigma<2$, this gives $|A(s)|<2\cdot10^5$. On every disk
+a common bound $M=e^{60}$ therefore holds for $F(1+it)$ and for
+$F(1+it)e^{itu}/(1+it)$, also after multiplying the latter by $it$.
+Here $u=\log10^7<17$.
+
+\paragraph{Interpolation and quadrature.}
+Each panel has half-width $1/32$. At its $57$ Chebyshev--Lobatto
+nodes the checker forms the degree-$56$ interpolant by the discrete
+cosine formula with interval coefficients. Taylor truncation at the
+midpoint has error at most $D=M(5/32)^{57}/(1-5/32)$ on the panel.
+The interpolation operator has sup norm at most $2\cdot56+1$,
+since on data of modulus at most $1$ each interior cosine coefficient
+has modulus at most $2$ and both endpoint coefficients at most $1$.
+It reproduces the Taylor polynomial, so its error is at most
+$114D<10^{-7}$. Bounding from below the constant real coefficient
+minus the absolute values of the remaining real coefficients
+gives $\Re F>.63$. Summing absolute complex coefficients gives
+$|F|<1.72$. Both bounds include the interpolation error.
+Clenshaw--Curtis quadrature integrates the interpolant exactly.
+All its weights are positive and sum to the panel length, so Taylor
+exactness bounds the total quadrature error on $[1,2]$ by $2D<10^{-7}$.
+This applies separately to $g(u)$ and $g'(u)$.
+
+\paragraph{All points in the interval.}
+The factor bounds give $|\overline B|<1$ by the endpoint computation,
+$|g|<2$, $|g'|<4$ and $|g''|<8$. The checker uses the previously
+certified enclosure for $\kappa$ and encloses $g(v)$ by
+$g(u)+(v-u)g'(u)$ with radius $4(v-u)^2$.
+Here $C'(x)=\kappa(\log x+b\overline B)+b(g(v)+g'(v))>0$ throughout
+the claimed interval. The norm form enumerates the represented primes,
+and ordered recursion on increasing distinct primes enumerates all
+squarefree products through $10\,500\,000$. The resulting raw count
+is increasing because $\log p+b(\sin(2\log p)-\sin(\log p))>0$.
+On each of the $10\,000$ cells of width $100$, ball arithmetic gives
+the raw count at the right endpoint strictly below $C$ at the left
+endpoint. At $10^7$ the checker also compares the count and center
+at that same point.
+
+Finally $u(n)\le n$, since every represented prime exceeds $6$.
+The raw count through $e^v$ is therefore at most $1.01v e^{2v}$
+for $v\ge0$. The displayed center bounds then give
+$|f(v)|\le3(1+v)e^{3v/2}\le3e^{5v/2}$.
+Put $d=\log(1.05)$ and $t=\eta u$. For $|v-u|\le d$ the certified
+interval gives $f_+(v)=0$. Completing the square bounds the two
+remaining Gaussian tails by
+\[
+ \frac32e^{5u/2+25t/4}
+ \left\{\mathrm{erfc}\!\left(\frac{d-5t}{2\sqrt t}\right)
+       +\mathrm{erfc}\!\left(\frac{d+5t}{2\sqrt t}\right)\right\}
+ <4.78\cdot10^{-519}.
+\]
+The complete ball computation is in
+\texttt{scripts/check\_level23\_positive\_heat.py}.
+
+\end{document}

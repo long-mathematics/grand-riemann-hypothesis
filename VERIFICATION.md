@@ -2,6 +2,12 @@
 
 Latest update, 2 December 2026.
 
+## Positive heat and the elliptic cubic twist
+
+Run `make positive-heat-check` for the 88-bit FLINT interval calculation of the centered mark. The verifier checks the spectral interpolation over the entire frequency interval, counts squarefree marked norms, bounds the count in 10,000 adjoining size intervals, and encloses the infinite positive-part Gaussian tails. The finite certificate uses the earlier verified enclosure of the residue. The ordinary growth-rate theorem uses the Dirichlet zero input and the earlier marked-count analysis. [Numerical proof and all-center theorem](papers/level23_positive_heat.tex)
+
+Run `make cubic-twist-check` with PARI/GP installed for the independent finite calculations on the two elliptic curves. Exact computations check 300 rational-prime types, the nine local Taylor product ideals through degree 214, and the supersingular layers at degrees 841 and 3,481. The accompanying Arb check certifies the twisted central value between 0.9571325096379145726377 and 0.9571325096379145726379 and the bounds for the zero-free rectangle. The all-order valuation theorem is analytic and algebraic. For the global equivalence the square-root estimate for the index remains a hypothesis. Build both papers with `make positive-heat-pdfs`. [Proof](papers/level23_cubic_twist_jets.tex)
+
 ## Marked counts and the height-4,096 certificate
 
 Run `make marked-transfer-check` to reproduce the exact counts and the interval enclosures at $x=10^7$. Norm-form enumeration and factorization of $X^3-X-1$ modulo each unramified prime identify the completely split primes independently. Direct enumeration and an Euler-factor sieve give 1, 110,567, 16,373 and 158 squarefree products with zero, one, two and three prime factors. Weighting by $6^{\omega(n)}$ gives 1,286,959. The Arb verifier encloses $\kappa$ between 0.12883080700967 and 0.12883080700973. For the 1% cosine mark it certifies that the count minus its explicit main term lies between −21,276 and −21,263. The signed change from the unmodulated excess lies between 390 and 404. For the ordinary signed frequency interval, the sine addition contributes −295.366239810554 to the raw count, rounded to 12 decimal places. Its integrated main term is separate. The residue calculation uses the Fricke-split eta integral, the quadratic Dirichlet function, and Euler products with explicit tail bounds. [Two exact counting methods](scripts/check_level23_marked_transfer.py) · [Arb verifier](scripts/check_level23_marked_residue.py)
