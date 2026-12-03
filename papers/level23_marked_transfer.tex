@@ -1,0 +1,498 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.92in,top=.85in,bottom=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!60!black,linkcolor=teal!60!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Cubic class characters}\rhead{A transfer to marked prime factors}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newcommand{\ee}{\epsilon}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Res}{\mathop{\rm Res}}
+\hypersetup{pdftitle={A square-root estimate for products of principal primes at discriminant -23}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries A square-root estimate for products of principal primes at discriminant $-23$}\\[5pt] 2 December 2026\end{center}
+Let $H$ be the splitting field of $z^3-z-1$, $K=\mathbb Q(\sqrt{-23})$, and $A=L_K(s,\chi)$ for either nontrivial cubic class character. Let $\Pp$ be the unramified primes that split completely in $H$. Equivalently they are the primes other than $23$ represented by $u^2+uv+6v^2$. Set $u(1)=1$, and, for $n>1$, let $u(n)=6^{\omega(n)}$ if $n$ is squarefree and supported on $\Pp$, and $u(n)=0$ otherwise. Here $\omega$ counts distinct prime divisors. On squarefree norms coprime to $23$, $u(n)$ counts the ideals of $H$ of norm $n$: each prime factor must have residue degree one, and then there are six choices.
+\[
+ U(x)=\sum_{n\le x}u(n),\qquad
+ M_w(x)=\sum_{n\le x}u(n)\sum_{p\mid n}w(p).
+\]
+
+\paragraph{Results.} Using only the \href{https://math.mit.edu/~drew/grh/}{Dirichlet zero theorem} as a zero-location input, the following estimates hold for every $x\ge2$ and every $\varepsilon>0$:
+\begin{align*}
+ U(x)&=\kappa x+O_\varepsilon(x^{1/2+\varepsilon}),\\
+ M_{\log p}(x)&=\kappa x(\log x-1)+O_\varepsilon(x^{1/2+\varepsilon}),\\
+ M_{(\log p)^2}(x)&=xP_2(\log x)+O_\varepsilon(x^{1/2+\varepsilon}).
+\end{align*}
+The polynomial $P_2$ is explicit in (3). The quadratic mark is already sensitive to how each integer factors: for $n=pq$, the mark is $(\log p)^2+(\log q)^2$. These estimates hold with sharp cutoffs at every scale. In particular they give square-root error for the count with two distinct marked prime factors weighted by the product of their logarithms.
+
+For fixed $b=1/100$ put $w_b(p)=(1+b\cos(\log p))\log p$. Section 3 gives an explicit real main term $T_b(x)$ from data at $1$ and $1\pm i$. Then
+\[
+ \text{RH for } A \quad\Longleftrightarrow\quad
+ M_{w_b}(x)\le T_b(x)+O_\varepsilon(x^{1/2+\varepsilon})
+ \quad\text{for every }\varepsilon>0.                         \tag{1}
+\]
+Either one-sided bound suffices. Every summand is nonnegative. Even one multiple zero off the line contradicts the bound. Through $10^7$, independent enumeration of ideals by their local splitting choices and of the corresponding squarefree products gives $U(10^7)=1{,}286{,}959$ and $M_1(10^7)=1{,}944{,}642$, where $M_1$ marks each prime divisor with weight one.
+
+The same perturbed estimate \emph{does hold in root mean square} when the frequency of the cosine is averaged over $[T,2T]$ with $T\ge x$. Sections 6 and 7 give a signed estimate in shrinking frequency windows and show that one upper bound for the ordinary signed integral on $[1,2]$ would suffice for RH. An independent attempt via Dirichlet characters matches every local factor in an arbitrarily large finite window, including the archimedean factors. Section 4 determines the conductor cost of this comparison. An independent contour calculation certifies all 9,188 positive zeros through height 4,096. The finite count implies the all-scale signed Gaussian estimate (H). The maximum principle in Section 10 identifies a weaker smoothing which would prove the all-height assertion; that estimate remains open.
+\newpage
+\section{The positive count from the known degree-one result}
+Put $\zeta_K(s)=\zeta(s)L(s,\epsilon)$ with $\epsilon=(\frac{-23}{\cdot})$, and $Z(s)=\zeta_H(s)=\zeta_K(s)A(s)^2$. At an unramified prime the coefficient of $p^{-s}$ in $Z_p(s)$ is 6 for a completely split prime and zero otherwise. Thus
+\[
+ F(s)=\prod_{p\in\Pp}(1+6p^{-s})=V(s)\zeta_K(s)A(s)^2,\qquad
+ \kappa=\Res_{s=1} F(s)>0.                                      \tag{2}
+\]
+The correction $V$ is holomorphic, bounded and bounded away from zero on each half-plane $\Re s\ge 1/2+\delta$, and all its fixed derivatives there are bounded. Indeed local terms after division are $1+O_\delta(p^{-2\Re s})$. The elementary factors of $Z_p^{-1}$ have no zeros for $\Re s>0$. Each factor $1+6p^{-s}$ is also nonzero here for $\Re s\ge1/2$, because $\min \Pp=59>36$. To see the minimum, an odd represented prime has $v$ even: for odd $v$, $u^2+uv+6v^2$ is even. For $Q\le59$, $4Q=(2u+v)^2+23v^2$ leaves $v=0,\pm2$ among even values. At $v=\pm2$ the odd candidates are $23,27,39,59$; $23$ ramifies and $59$ is prime. The row $v=0$ contains only squares, and $2$ is not represented. Finite local factors, including the one over $23$, are thereby accounted for. The positive residue follows from the class number formula for $\zeta_H$ and the positive convergent correction at $1$.
+
+Here are the estimates used for sharp inversion. For fixed $\delta,\eta>0$ and $\sigma\in[1/2+\delta,2]$, the Dirichlet theorem gives
+\[
+ |\zeta_K(\sigma+it)|+|1/\zeta_K(\sigma+it)|\ll_{\delta,\eta}(1+|t|)^\eta
+ \quad (|t|\ge2).
+\]
+The same type of bound holds for logarithmic derivatives of fixed order by Cauchy estimates on smaller disks. For example Borel--Carath\'eodory with a fixed margin in the zero-free half-plane bounds the branch of the logarithm from the Euler product by $O_\delta(\log(2+|t|))$. Interpolation with the bounded branch at 2 improves the logarithm to $O_\delta((\log(3+|t|))^{1-c_\delta})$ for $c_\delta>0$ on the smaller strip (one may first remove the pole by a bounded rational factor away from small $t$).
+
+For $j=0,1,2$, independently of any zeros of $A$,
+\[
+ \int_T^{2T}|A^{(j)}(\sigma+it)|^2dt\ll_{\delta,\eta}T^{1+\eta}
+ \quad(T\ge2).
+\]
+For $j=0$ on the critical line this is the degree-two mean value estimate using $|a_n|\le\tau(n)$, also proved by a smoothed Dirichlet series and its functional equation in \href{https://hexagonmath.org/pdf/2612.00155v1}{Alderliefste, Lemma 8.3}. Gaussian-weighted three-lines interpolation with $\sigma=2$ extends the bound rightwards; Cauchy's formula on disks inside a slightly wider strip proves the derivative estimates. Products of any two of these functions have $L^1$ norm $O(T^{1+\eta})$ by Cauchy--Schwarz; enlarging the right endpoint a fixed amount is harmless by absolute convergence.
+
+In particular $F$ has this $L^1$ bound on every such strip away from its pole. Use truncated Perron at $x=N+1/2$ with height in $[x^3,2x^3]$. The coefficients of all the marked series on these pages are $O_\nu(n^\nu)$ for every $\nu>0$, with absolute Dirichlet majorants bounded by fixed powers of $\zeta$ and logarithms near 1. The cutoff error is $O_\nu(x^{1+\nu}\log x/x^3)$ by summing $1/|n-x|$ near $x$. Fubini and the uniform mean estimate give a height with horizontal integrals of the absolute series values in $\sigma$ bounded by $O_\eta(x^{3\eta})$ on both sides (use conjugation). On $\sigma=1/2+\delta$ the Perron integral is $O_{\delta,\eta}(x^{1/2+\delta+3\eta}\log x)$ by dyadic summation. Moving the contour gives the first estimate from the pole, then partial summation gives the logarithmic mark since $\sum_{p\mid n}\log p=\log n$ on this support. Replacing half-integers by arbitrary $x$ costs $O_\eta(x^\eta)$ for the smooth main terms.
+\newpage
+\section{A second mark for which the pole cancels}
+Write $v_p=6p^{-s}$ for $p\in\Pp$. Selecting a single factor gives the Dirichlet series for the quadratic mark:
+\[
+ F_2(s)=F(s)\sum_{p\in\Pp}(\log p)^2\,\frac{v_p}{1+v_p}
+       =F(s)\big((\log F(s))''+E_2(s)\big),\qquad
+ E_2(s)=\sum_{p\in\Pp}(\log p)^2\frac{v_p^2}{(1+v_p)^2}.
+\]
+Here and below derivatives of a logarithm mean local logarithmic derivatives, hence are single-valued. $E_2$ and its derivatives are bounded on closed half-planes to the right of $1/2$. Inserting (2) into the term involving the unknown cubic zeros gives exactly
+\[
+ 2V(s)\zeta_K(s)\big(A(s)A''(s)-A'(s)^2\big).
+\]
+Thus $F_2$ continues through every cubic zero with the dyadic $L^1$ bound used above. All other terms involve $A^2$ and only the bounded factors and known abelian functions from Section 1. The sole singularity to the right of $1/2$ is at $1$.
+
+Put $h_1=((s-1)F(s))'|_{s=1}$ and $h_2=\frac12((s-1)F(s))''|_{s=1}$. The three polar coefficients of $F_2$ in descending pole order are $\kappa,h_1,3h_2-h_1^2/\kappa+\kappa E_2(1)$. Sharp inversion gives
+\[
+ P_2(L)=\kappa(L^2/2-L+1)+h_1(L-1)
+                +3h_2-h_1^2/\kappa+\kappa E_2(1).                 \tag{3}
+\]
+The quadratic estimate is an all-scale instance of transferring square-root cancellation into a statistic that counts prime factors in the nonabelian splitting field.
+
+There is a precise limit to repeated differentiation of this argument. If $F_j$ marks by $(\log p)^j$, then for any fixed integer $j\ge1$,
+\[
+ F_j(s)=F(s)\big((-1)^j(\log F(s))^{(j)}+E_j(s)\big)
+\]
+with $E_j$ holomorphic and bounded on each $\sigma\ge1/2+\delta$. Indeed the prime-linear term agrees and the other local terms are $O_{j,\delta}((\log p)^j p^{-2\sigma})$. At a cubic zero $\rho$ of multiplicity $m$ in this half-plane, $F(s)$ has order $2m$ by (2) and Dirichlet RH. The leading singular term of $(-1)^j(\log F)^{(j)}$ is $-2m(j-1)!(s-\rho)^{-j}$. Thus the first integer logarithmic mark that produces a pole there has index $2m+1$. In particular the cubic logarithmic mark would detect a simple zero off the line, while the perturbed mark on the next page detects every multiplicity with a single test.
+
+There is also an all-scale bound with two distinct marked primes, both represented by the principal form. Since every integer in the support is squarefree, $\sum_{p<q\mid n}(\log p)(\log q)=((\log n)^2-\sum_{p\mid n}(\log p)^2)/2$, where the sum is over unordered pairs of prime divisors. Therefore
+\[
+ \sum_{n\le x}u(n)\sum_{\substack{p,q\mid n\\p<q}}\log p\log q
+ =\frac x2\{\kappa[(\log x)^2-2\log x+2]-P_2(\log x)\}
+    +O_\varepsilon(x^{1/2+\varepsilon}).
+\]
+This allows all cofactor sizes, unlike the project criterion with $pq$ in a prescribed window.
+
+\paragraph{A lattice check.} Two independent classifications of each unramified prime up to $10^7$ agree: reduction of $z^3-z-1$ over the finite field, and representation on the principal quadratic form. The counts of squarefree products through $10^7$ with respectively zero, one, two and three completely split prime factors (and no other factors) are $1$, $110{,}567$, $16{,}373$ and $158$. No such product with four factors is in range. Subset enumeration and an Euler-factor sieve give the same totals. These exact finite counts check the normalization $6^{\omega(n)}$ used in (2).
+\newpage
+\section{One percent modulation detects every off-line zero}
+Let $w_b(p)=(1+b\cos(\log p))\log p$ with any fixed $0<|b|<1$ and $b$ real. Let $D_b(s)$ be the jump series of $M_{w_b}$. In the half-plane of absolute convergence,
+\begin{align*}
+ D_b(s)&=-F'(s)-\frac b2 F(s)\left(\frac{F'}F(s+i)+\frac{F'}F(s-i)\right)
+                     +bF(s)E(s),\\
+ E(s)&=\frac12\sum_{p\in\Pp}\log p\sum_{\pm}v_p p^{\pm i}
+     \left(\frac1{1+v_p}-\frac1{1+v_p p^{\pm i}}\right).
+\end{align*}
+$E$ is holomorphic in $\Re s>1/2$ by absolute convergence of the quadratic terms. The identity gives a meromorphic continuation there, without cubic RH. Define
+\[
+ T_b(x)=\sum_{\nu\in\{1,1+i,1-i\}}\Res_{s=\nu}\frac{D_b(s)x^s}{s}.
+ \tag{4}
+\]
+Every constant in (4) involves Euler corrections, $F$ at $1\pm i$, and the germ at $1$ of the pole-removed series. The shifted constants are well defined by ordinary nonvanishing on the line $\Re s=1$. Explicitly put $B=-(F'/F)(1+i)/2-(F'/F)(1-i)/2+E(1)$. Then
+\[
+ T_b(x)=\kappa x(\log x-1)+b\kappa Bx+
+ b\,\Re\!\left(\frac{F(1+i)}{1+i}x^{1+i}\right).
+\]
+Assuming RH for $A$, the same logarithm estimate as in Section 1 bounds $F'/F$ at the shifted heights by $O_{\delta,\eta}((2+|t|)^\eta)$ on the required strips away from the three poles. The same sharp inversion gives $M_{w_b}=T_b+O_\varepsilon(x^{1/2+\varepsilon})$.
+
+For the converse suppose $A$ has a zero on $\Re s=\beta>1/2$. On that line let $\gamma$ be the least positive ordinate of a zero. There are no real zeros and $\gamma>2$ by the level-23 sign and contour certificate. Thus $F(\beta+i(\gamma-1))$ and $F(\beta+i(\gamma-2))$ are nonzero (the abelian factors are zero-free there). Set $s_0=\beta+i(\gamma-1)$. Only $F'/F(s+i)$ has a pole at $s_0$. Its residue is $2m$ for the multiplicity $m$ of the original zero. Hence
+\[
+ \Res_{s=s_0}D_b(s)=-b\,m F(s_0)\ne0.                           \tag{5}
+\]
+In particular choosing a small fixed modulation reduces this residue but cannot remove it.
+
+For either sign, the transform $\int_1^\infty (\pm(M_{w_b}(x)-T_b(x)))x^{-s}dx/x$ agrees on $\Re s>1$ with $\pm D_b(s)/s$ minus the corresponding rational polar terms. Its continuation is regular on the entire real interval $s>1/2$. At 1 this follows from (4); at the shifted arguments $\sigma\pm i$ the finite certificate excludes off-line zeros. Given any $\alpha\in(1/2,\beta)$, an upper bound $C x^\alpha$ on either signed excess would give a nonnegative Mellin integral after subtraction from $C x^\alpha$. The nonreal pole (5) forces its abscissa of convergence to be at least $\beta$; Landau's theorem would then force a real singularity there, a contradiction. This proves (1). It also gives infinite limsups in either direction after division by $x^\alpha$ for each $\alpha<\beta$ with $\alpha>1/2$. In particular ordinary positivity of the marked count and smallness of $|b|$ do not establish its needed centered error.
+\newpage
+\section{Matching the Dirichlet factors before applying positivity}
+A different transfer reproduces the prime data \emph{exactly} on each finite window. Fix $Y\ge23$. There are arbitrarily large primes $q>Y$ and primitive cubic Dirichlet characters $\xi\bmod q$ such that
+\[
+ R_\xi(s)=L(s,\xi)L(s,\bar\xi)L(s,\epsilon\xi)L(s,\epsilon\bar\xi)
+\]
+has the same local factors as $A(s)^2$ at every prime $p\le Y$. To construct $\xi$, prescribe value 1 at completely split primes, inert primes of $K$, and 23, and a primitive cube root at each three-cycle prime. Over $\mathbb Q(\zeta_3)$ the rational primes in this list are independent modulo cubes by their valuations (the valuation of 3 is 2). Kummer theory and Chebotarev in the extension adjoining their cube roots give degree-one primes above rational $q\equiv1\bmod3$ with the prescribed cubic residue symbols, up to simultaneous conjugation, which is harmless. The cubic residue character at such a prime supplies $\xi$. At a three-cycle prime the four local eigenvalues consist of two conjugate pairs of primitive cube roots. At inert primes the list is $1,1,-1,-1$; at completely split primes all are 1, and at 23 only two unramified eigenvalues 1 remain. This verifies all prime powers. Since $\xi$ is even and $\epsilon$ odd, the gamma factors also agree: both have two copies of $\Gamma_{\mathbb R}(s)\Gamma_{\mathbb R}(s+1)$.
+
+For $g\in C_c^\infty(\mathbb R)$ with support diameter at most $\log Y$, the explicit formula for the convolution of $g$ with its reflected conjugate uses only $p^j\le Y$. In the convention that the conductor contributes $(\log N)\|g\|_2^2$, the completed Weil forms therefore satisfy
+\[
+             Q_{R_\xi}(g)=2Q_A(g)+4\log q\,\|g\|_2^2 .             \tag{6}
+\]
+The ratio of conductors is $q^4$, since the four Dirichlet conductors are $q,q,23q,23q$ and $A^2$ has conductor $23^2$. Dirichlet RH makes the left side nonnegative, giving $Q_A(g)\ge -2\log q\,\|g\|_2^2$. A proof by this comparison would have to recover the conductor term in (6).
+
+The cost grows even if one can choose the number of characters. Let any direct sum of $2r$ primitive Dirichlet characters match the logarithmic prime-power traces of $r$ copies of the cubic representation at $p^j\le Y$, for large $Y$. At $2^3$ the target trace is $2r$. Equality in the triangle inequality forces each character $\psi$ to have $\psi(2)^3=1$. At $2$ the target trace is $-r$, the minimum possible real sum of these cube roots. Every $\psi(2)$ is consequently a primitive cube root. In particular $\psi^2$ and $\epsilon\psi^2$ are nonprincipal. At each inert $p\le\sqrt Y$, equality at $p^2$ forces $\psi(p)^2=1$ for every constituent. For a fixed nonnegative smooth $w$ supported on $[1/2,1]$ with positive integral and $Z=\sqrt Y$, the sum
+\[
+ \sum_p (1-\epsilon(p))\psi(p)^2(\log p) w(p/Z)
+\]
+is asymptotic to $Z\int w$ by the prime number theorem for the fixed quadratic character. In contrast, applying the smooth explicit formula separately to $\psi^2$ and $\epsilon\psi^2$ under Dirichlet RH bounds its modulus by $O_w(\sqrt Z\log(2\cdot23\,\mathrm{cond}(\psi)))$. The zero terms have this bound by the local zero count and rapid decay of the Mellin transform of $w$. Omitting Euler factors at primes dividing the moduli costs $O(\log(2\cdot23\,\mathrm{cond}(\psi)))$ for first powers; higher powers cost $O_w(\sqrt Z)$ by Chebyshev's bound. Therefore each individual conductor satisfies
+\[
+ \log\mathrm{cond}(\psi)\gg_w Y^{1/4},
+ \qquad\text{or }\gg_w\sqrt Y\text{ if full factors agree for every }p\le Y.
+\]
+Matching a fixed finite window and letting the number of positive summands grow cannot dilute this cost per constituent.
+\newpage
+\section{The perturbed estimate in mean square}
+Allow frequency $t>0$, so that $\cos(\log p)$ becomes $\cos(t\log p)$ throughout Section 3 and the shifted poles are $1\pm it$. Fix $b=1/100$ and write $\Delta(x,t)$ for this marked count minus its three residue terms. Let $\Delta_0(x)=M_{\log p}(x)-\kappa x(\log x-1)$. With only Dirichlet RH as zero input,
+\[
+ \frac1T\int_T^{2T}|\Delta(x,t)|^2dt\ll_\varepsilon x^{1+\varepsilon}
+                   \qquad(T\ge x\ge2).                           \tag{7}
+\]
+The corresponding bound on $1\le t\le2$, for every $x$, is equivalent to RH for $A$.
+
+\paragraph{Proof of the estimate.}
+For $p\in\Pp$ put $U^{(p)}(y)=\sum_{n\le y,\ p\nmid n}u(n)$, taken to be zero for $y<1$. Removing its Euler factor from (2) gives, for $0<\delta<1/2$,
+\[
+ U^{(p)}(y)=\frac{\kappa y}{1+6/p}+O_\delta(y^{1/2+\delta})\qquad(y>0).
+\]
+Indeed $U(y)-\kappa y=O_\delta(y^{1/2+\delta})$ holds also at $0<y<1$. Sum the identity at $y/p^j$ with coefficients $(-6)^j$; the errors have uniform geometric ratio at most $6/\sqrt{59}$. The oscillatory part of the exact count before subtracting main terms has frequency coefficients $6(\log p)U^{(p)}(x/p)$. Put
+\[
+ c_p(x)=6(\log p)\left[U^{(p)}(x/p)-\frac{\kappa x}{p+6}\right].
+\]
+For $p\le x$ use the last error bound, and for $p>x$ use $c_p=-6\kappa x\log p/(p+6)$. Thus, taking $\delta$ sufficiently small,
+\[
+ \sum_{p\in\Pp}c_p(x)^2\ll_\varepsilon x^{1+\varepsilon},\qquad
+ \sum_{\substack{p\in\Pp\\p\le N}}p\,c_p(x)^2
+       \ll_\delta x^2(\log(2N))^2\quad(N\ge x).
+\]
+For the second bound use $\sum_{p\le z}(\log p)^2\ll z\log(2z)$ and partial summation, keeping $0<2\delta<1$.
+
+The constant called $B$ in Section 3 at frequency $t$ is the Abel limit of $\Re\sum_{p\in\Pp}6(\log p)p^{it}/(p+6)$. Indeed in $\sigma>1$ the exact expression is $\Re\sum 6(\log p)p^{it}/(p^\sigma+6)$; replacing this regularization by multiplication of the $\sigma=1$ coefficients by $p^{1-\sigma}$ changes the limit by zero, by absolute convergence of the quadratic corrections. Let $N=\max(x,\exp((\log(3T))^3))$. On $T\le t\le2T$ truncation at $N$ has error $O(1/T)$. To see this, replacing $p+6$ by $p$ in the tail costs $O(\log(2N)/N)$. Fixed-field prime number theory gives $\sum_{p\le v,\ p\in\Pp}6\log p=v+O(v e^{-c\sqrt{\log v}})$. Partial summation of the error gives $O((1+T)(1+\log N)e^{-c'\sqrt{\log N}})$; the Abel limit of the main integral from $N$ to infinity has modulus $1/t$. The remaining shifted residue from (4) is $O_\eta(xT^{-1+\eta})$ using the classical convexity bound $F(1+it)\ll_\eta T^\eta$ at the edge of absolute convergence.
+
+It follows that $\Delta(x,t)=\Delta_0(x)+b\,\Re\sum_{p\le N,\ p\in\Pp}c_p(x)p^{it}+O_\eta(xT^{-1+\eta})$. The \href{https://doi.org/10.1112/jlms/s2-8.1.73}{Montgomery--Vaughan mean value inequality} bounds the mean square of the Dirichlet polynomial by $\sum c_p^2+O(T^{-1}\sum p\,c_p^2)$, independently of its length. For $T\ge x$ the second term is $O_\varepsilon(x^{1+\varepsilon})$ since $\log N\ll(\log(3T))^3$. Combining this with the estimate for $\Delta_0$ proves (7).
+\newpage
+\section*{Which frequencies remain}
+Suppose $\int_1^2|\Delta(x,t)|^2dt\ll_\varepsilon x^{1+\varepsilon}$ for every $x$. For every $\sigma>1/2$, Cauchy--Schwarz and integration in $x$ give
+\[
+ \int_1^2\int_2^\infty |\Delta(x,t)|x^{-1-\sigma}\,dx\,dt<\infty.
+\]
+Intersecting the full-measure sets for a countable sequence $\sigma\downarrow1/2$ gives almost every $t\in[1,2]$ a holomorphic excess transform on $\Re s>1/2$. But a displaced zero on $\Re s=\beta$ would give (5) with its least positive ordinate shifted by $t$, for \emph{every} $t\in[1,2]$: that ordinate is greater than 4. This rules out such a zero. Conversely cubic RH gives the individual sharp inversion estimates uniformly on the compact frequency interval, which stays away from 0. Estimate (7) averages at frequencies growing with $x$. Its assertion does not include this bounded interval.
+
+The same mechanism quantifies the size of the perturbation. Write $\Delta_b(x)$ for the excess at frequency 1, linear in $b$ after its baseline. For any $0\le\eta<1/2$, take the weight at cutoff $x$ with $b(x)=x^{-\eta}/100$ and use (4) with this very same value of $b$. The upper bound $\Delta_{b(x)}(x)\ll_\varepsilon x^{1/2+\varepsilon}$ for all $\varepsilon>0$ is equivalent to zero-freeness of $A$ in $\Re s>1/2+\eta$. Indeed
+\[
+       \Delta_{b(x)}(x)=\Delta_0(x)+x^{-\eta}
+                 \big(\Delta_{1/100}(x)-\Delta_0(x)\big).
+\]
+The pole and Landau argument gives necessity. For sufficiency the contour argument for the fixed mark now stays to the right of $1/2+\eta$ with a fixed margin; the logarithmic derivative is controlled there and gives error $O_\varepsilon(x^{1/2+\eta+\varepsilon})$. Even $b(x)=e^{-\sqrt{\log x}}/100$ still detects full RH, since division by this attenuation costs only $x^{o(1)}$.
+
+\paragraph{Trying a positive comparison.} For the fixed frequency and fixed $0<|b|<1$, suppose the mark is bounded pointwise on all $p\in\Pp$, $p\le x$, by $(\log p)P_x(\log p)$, with $P_x$ a real polynomial of degree $o(\log x)$. Even with coefficients depending on $x$, this loses at least $(|b|-o(1))\kappa x\log x$ in the count. The constant $P_x=1+|b|$ attains this loss asymptotically.
+
+For a proof, give each $\log p$ the mass $6(\log p)U^{(p)}(x/p)$, whose total is $M_{\log p}(x)\sim\kappa x\log x$. Every log interval of fixed length has mass $O(x)$ by $U(y)\ll y$ and Chebyshev's estimate. For any $\delta>0$, the points $\log p$ where $b\cos(\log p)>|b|-\delta$ have bounded gaps after a fixed start: apply fixed-field Chebotarev to fixed positive-width windows about successive maxima. Every component of $\{u\in[0,\log x]:P_x(u)<1+|b|-\delta\}$ therefore has bounded length, and there are at most $\deg P_x+1$ components. Their total mass is $o(x\log x)$. On that mass the majorant is still at least $1-|b|$ at all prime nodes. The true cosine mark has total $O(x)$: for $p\le x$ the approximation to $U^{(p)}(x/p)$ above costs $O_\delta(x)$ after summation against $\log p$, and $\sum_{p\le x,\ p\in\Pp}(\log p)\cos(\log p)/(p+6)=O(1)$ by the same prime number theorem and partial summation. Taking $\delta\downarrow0$ proves the stated sharp loss.
+
+\paragraph{Other cubic class characters.} The construction applies to every $S_3$ extension from the imaginary quadratic cubic class-character family. Use the completely split primes above 36 and omit the finitely many ramified primes, absorbing all finite factors in $V$. Choose a fixed sufficiently small frequency $t>0$ so there are no nonreal zeros in $0<|\Im s|\le2t$ throughout the closed critical strip; such a choice exists by discreteness. A possible real zero at $\beta$ now yields a pole at $\beta+it$, by the same calculation. In its absence on that vertical line take the least positive ordinate as before. Real regularity of the excess still holds because the shifted arguments at ordinate $\pm t$ are zero-free off the line. For fields of class number three the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_primitive_parity.tex}{theta comparison} supplies an explicit zero-free rectangle for choosing the frequency.
+\newpage
+\section{A signed average around a fixed frequency}
+Let $k$ be a nonnegative Schwartz function of integral 1 whose Fourier transform is supported on $[-1,1]$, with angular frequency convention. For example, normalize the squared absolute Fourier transform of a nonzero real smooth function supported in $(-1/2,1/2)$. Around any real center $t_0$ set $K(t)=Lk(L(t-t_0))$. For $L\ge1$ and $0<\delta<1/2$,
+\[
+ \left|\int_{\mathbb R} K(t)\Delta(x,t)\,dt\right|
+ \ll_{k,\delta} |\Delta_0(x)|+x^{1/2+\delta}e^{(1/2-\delta)L}.       \tag{8}
+\]
+Thus every $L=o(\log x)$ gives $O_\varepsilon(x^{1/2+\varepsilon})$, uniformly in the center. In particular the center may be 1 and the width may shrink as $\log\log x/\log x$. We extend $\Delta$ evenly to negative $t$; its value at a single point is immaterial.
+
+Write $E_U(y)=U(y)-\kappa y$ and $E_p(y)=U^{(p)}(y)-\kappa y/(1+6/p)$ for $y>0$. Both have size $O_\delta(y^{1/2+\delta})$, uniformly in $p$. Set $W(v)=\int K(t)e^{itv}dt$. Its support is $[-L,L]$ and $|W|\le1$. The exact identity for the signed mean of $(\Delta-\Delta_0)/b$ is
+\[
+ \Re\!\left\{
+  \sum_{p\in\Pp}6(\log p)E_p(x/p)W(\log p)
+  -\int_0^\infty E_U(x/y)W(\log y)\,dy\right\}.                       \tag{9}
+\]
+For clarity, regularize the two terms at frequency $t$ by inserting $p^{-h}$ and $y^{-h}$ respectively in front of $p^{it}$ and $y^{it}$. Take $0<h<1/2-\delta$. The first term tends, for $t\ne0$ after taking real parts, to the cosine marked sum minus $\kappa xB(t)$, by the Abel formula in Section 5. For $s=1-h+it$, the second term equals $x^s F(s)/s$. Indeed $\int_0^\infty E_U(v)v^{-s-1}dv=F(s)/s$ in this strip; splitting at 1 and continuing the polar term gives precisely the integral of $-\kappa v$ on $(0,1)$. Its limit gives the shifted main term of (4).
+
+The regularized difference can be averaged before sending $h$ to zero. Beyond $y>x$ the discrete and continuous terms have the same density $-\kappa x/y$, up to an absolutely summable correction from replacing $p+6$ by $p$. The fixed-field prime number theorem used in Section 5 and partial summation bound their combined tail by $O_x(1+|t|)$ uniformly for small $h>0$; the remaining integrals at zero converge uniformly. This bound gives dominated convergence against $K$, including across zero. With $h>0$ interchange the integrals by absolute convergence, then use the compact support of $W$ to pass to (9). Finally $\sum_{p\le e^L}(\log p)p^{-1/2-\delta}\ll_\delta e^{(1/2-\delta)L}$ by Chebyshev's estimate, and integration of $y^{-1/2-\delta}$ up to $e^L$ gives the same factor. This proves (8).
+\newpage
+\section{A sharp interval and a bounded change of prime weight}
+The mean square on $[1,2]$ is sufficient, but a much weaker signed estimate there already decides RH. Define $J(x)=\int_1^2\Delta(x,t)dt$. Then
+\[
+ \text{RH for }A \quad\Longleftrightarrow\quad
+ J(x)\le C_\varepsilon x^{1/2+\varepsilon}\quad(x\ge2,\ \text{every }\varepsilon>0).
+                                                                    \tag{10}
+\]
+The mark after averaging is simply
+\[
+   \log p+b\{\sin(2\log p)-\sin(\log p)\}.
+\]
+It differs from the mark for which Section 1 proves the estimate by at most $2|b|=0.02$ per represented prime. Center using $\int_1^2T_{b,t}(x)dt$, the integral of the explicit three terms from (4). In contrast with (8), the Fourier transform of the interval retains arbitrarily large $\log p$.
+
+Here are the details behind the one-sided conclusion. In $\Re s>1$, the jump series for the bounded addition to the mark is $bF(s)$ times
+\[
+ \frac{\log F(s-2i)-\log F(s+2i)-\log F(s-i)+\log F(s+i)}{2i}+H(s),
+\]
+where $H$ is holomorphic in $\Re s>1/2$. The linear term at every prime agrees, and the discarded local terms converge absolutely and locally uniformly there. Choose logarithms from the Euler product on the right, continuing locally along paths avoiding the shifted divisors. Suppose a zero lies on $\Re s=\beta>1/2$ and let $\gamma$ be its least positive ordinate on this line. At $s_*=\beta+i(\gamma-2)$ the factor $F(s_*)$ is nonzero and only $F(s+2i)$ in the four logarithms vanishes, with order $2m$. The nonzero logarithmic coefficient makes $s_*$ a genuine branch point of the transform; division by $s_*$ does not remove it. The Mellin transform of the centering is analytic there, since its shifted poles are integrated only at ordinates in $[1,2]$ and $[-2,-1]$ and $\gamma>4$.
+
+The centered transform is regular by continuation along the whole real interval $s>1/2$. The shifted logarithms have no divisors there by the low-zero certificate. At $s=1$ one may integrate the local pole subtraction of Section 3 uniformly for $1\le t\le2$. Consequently a nonnegative Mellin integral obtained by subtracting $J(x)$ from $Cx^\alpha$, $1/2<\alpha<\beta$, would have a nonreal singularity at $s_*$ and be regular at its real abscissa of convergence, contrary to Landau's theorem. This proves necessity of RH for the bound. The other implication follows by integrating Section 3 uniformly on $[1,2]$. The same reasoning applies to the lower bound. The remaining estimate is (10) with all prime sizes included.
+\paragraph{A smooth version.}
+One may even fix a smooth probability density $h$ supported on $[1,2]$ and positive on $(1,2)$, for instance the normalization of $\exp(-1/((t-1)(2-t)))$ there. In (10) replace $J(x)$ by $\int h(t)\Delta(x,t)dt$. The corresponding change per prime is $b(\log p)\int h(t)\cos(t\log p)dt$, which is $O_{h,N}((\log p)^{-N})$ for every $N$ by integration by parts. Here is why such a small change can still detect a zero. Near $s_*$ the integral of the jump series has a singular part proportional to
+\[
+ F(s)\int_1^2\frac{h(t)}{s+it-(\beta+i\gamma)}\,dt .
+\]
+Discreteness and the minimal choice of $\gamma$ isolate this lower endpoint from all other shifted segments in a sufficiently small disk. The Cauchy integral has unequal limits on the two sides of the segment at every interior point near the endpoint, by the Cauchy jump formula and $h>0$. Both sides are accessible from $\Re s>1$ below the segment: near the real axis all shifted zeros are absent, and in each bounded height range only finitely many vertical lines carry segments. The centering is analytic near $s_*$ and removes the real pole as above. Thus a holomorphic transform on all of $\Re s>\alpha$ would agree on both sides and contradict the jump. Landau's argument again gives (10) for this fixed smooth density.
+\newpage
+\section{Removing distant prime and cofactor scales together}
+There is a fixed smoothing of the criterion (10) for which the far prime scales cancel to arbitrary power accuracy. It uses the degree-six functional equation for the splitting field and uses no zero-free strip for the cubic character. Write $D_H=|\mathrm{disc}(H)|$, $C=\sqrt{D_H}/(2\pi)^3$, $Z=\zeta_H$, and
+\[
+ G(s)=s(s-1)C^s\Gamma(s)^3 Z(s),\qquad
+ g(y)=\frac1{2\pi i}\int_{(2)}G(s)y^s\,ds .
+\]
+The field $H$ has three complex places, so $G$ is entire and $G(s)=G(1-s)$. Set $w(u)=\int_1^2\cos(tu)dt$ and
+\[
+ R(x)=6\sum_{p\in\Pp}(\log p)\,w(\log p)g(x/p)
+               -\int_0^\infty w(\log y)g(x/y)\,dy.                       \tag{11}
+\]
+Then RH for $A$ is equivalent to $R(x)\le C_\varepsilon x^{1/2+\varepsilon}$ for every $\varepsilon>0$. In both terms of (11) one may restrict the prime or integration variable to
+\[
+        \frac{x}{(C_N\log(2x))^3}\ \le\ p, y\ \le\ x(C_N\log(2x))^3     \tag{12}
+\]
+with total error $O_N(x^{-N})$ for any fixed $N$. The fixed weight also satisfies $g(y)=yg(1/y)$. Thus (11) uses one explicitly computable weight on both sides of the center.
+
+To prove the transfer, remove the known $\log p$ baseline and the constant $b$ from the interval mark. Its jump series is $F(s)\sum_{p\in\Pp}w(\log p)(\log p)6p^{-s}/(1+6p^{-s})$. Multiply by the fixed analytic factor $s(s-1)C^s\Gamma(s)^3/V(s)$ in $\Re s>1/2$. This absorbs the squarefree cofactor correction $V$ exactly. Removing the resulting local denominators $1+6p^{-s}$ changes the result by $G(s)$ times a series absolutely convergent there. Its inverse Mellin transform is $O_\varepsilon(x^{1/2+\varepsilon})$ by gamma decay. The integral subtracted in (11) is $\Re\int_1^2G(1+it)x^{1+it}dt$. These are exactly the shifted main terms for the resulting prime series: $6\sum_{p\in\Pp}(\log p)p^{-s}=-Z'(s)/Z(s)$ up to a holomorphic correction in $\Re s>1/2$. Under cubic RH the individual frequency contours shift to $1/2+\varepsilon$, giving the stated bound. Conversely, the endpoint argument of Section 7 gives a logarithmic branch at $s_*=\beta+i(\gamma-2)$, since $G(s_*)\ne0$. The finite zero check and the density subtraction give real-axis regularity as before. Landau's theorem gives the converse.
+
+Finally one may shift the contour for $g$ to any real $c\ge2$. On that line $|Z|$ is bounded, $|s(s-1)\Gamma(s)|\le\Gamma(c+2)+2\Gamma(c+1)$, and Mellin Plancherel gives $\int_{\mathbb R}|\Gamma(c+it)|^2dt=2\pi 2^{-2c}\Gamma(2c)$. Thus $|g(y)|\ll (1+c)^3(Cy)^c\Gamma(c)^3$. Stirling's bound with $c$ a sufficiently small positive multiple of $y^{-1/3}$ gives $g(y)\ll e^{-a y^{-1/3}}$ for $y\le1$ and some $a>0$. The functional equation gives the stated reciprocity by changing $s$ to $1-s$, hence $g(y)\ll y e^{-a y^{1/3}}$ for $y\ge1$. Summing or integrating these bounds outside (12), with $|w|\le1$ and Chebyshev's estimate, proves the truncation. Estimating the signed discrepancy inside (12) remains necessary.
+\newpage
+\section{What lies at frequency $\log x$}
+A direct projection of the original marked error explains why reaching frequencies of order $\log x$ in (8) matters. Take a real even smooth $f$ supported in $[-d,d]$, fix $a>d$, $\lambda\ge1$, and set $Y=e^a x^\lambda$. Normalize its inverse Fourier transform $k_f$ by $\int k_f(t)e^{itv}dt=f(v)$. Define
+\[
+ P_\lambda(x)=\int_{\mathbb R}2\cos(t\log Y)k_f(t)
+                    \frac{\Delta(x,t)-\Delta_0(x)}{b}\,dt .
+\]
+The proof of (9) applies to signed Schwartz tests as well. Now $W(v)=f(v-\log Y)+f(v+\log Y)$. The positive band contains only $p,y>x$, so $U^{(p)}(x/p)=U(x/y)=0$ exactly. The negative band has $y\asymp 1/Y$, contains no primes, and its integral is $O_\delta(x^{1/2+\delta}Y^{-1/2+\delta})$. Replacing $p+6$ by $p$ on the positive band costs $O_f(x/Y)$. Consequently
+\[
+ P_\lambda(x)=-\kappa x\left\{6\sum_{p\in\Pp}\frac{\log p}{p}
+       f(\log(p/Y))-\int_{\mathbb R} f(v)dv\right\}
+       +O_{f,a,\lambda,\varepsilon}(x^\varepsilon).                     \tag{13}
+\]
+There is no error from estimating individual unknown ideal cofactors on the positive band. Their entire centered contribution here is the prime sum displayed in (13).
+
+For a concrete family of tests, choose $f$ to be the convolution of probability densities uniform on $[-c_j,c_j]$, where $c_j>0$, $c_j\asymp j^{-2}$ and $\sum c_j=d$. The transform $\int f(v)e^{zv}dv=\prod_j\sinh(c_jz)/(c_jz)$ has no zeros for $\Re z\ne0$: its factors are nonzero there and the product converges locally by $\sum c_j^2<\infty$. Bounding any fixed number of factors on vertical lines gives rapid decay and smoothness of $f$.
+
+For this fixed $f$, a square-root upper bound for (13) for every $x$ is equivalent to
+\[
+ A(s)\ne0\quad\text{for }\Re s>1-\frac1{2\lambda}.                    \tag{14}
+\]
+Indeed (13) turns the required estimate into a one-sided error $O_\varepsilon(Y^{-1/(2\lambda)+\varepsilon})$ for the centered prime window. Its Mellin transform in $Y$ is, up to the polar density subtraction and an entire small-$Y$ correction, the above transform of $f$ at $z$ times $-Z'(1+z)/Z(1+z)$ with holomorphic prime-power corrections for $\Re z>-1/2$. Every displaced zero to the right of the boundary therefore supplies a nonzero pole. The centered transform is regular on the real interval $z>-1/2$ by the existing real nonvanishing and the abelian input. Landau's theorem gives necessity and a direct contour shift with the rapidly decaying transform gives sufficiency. In particular $\lambda=1$ is the full cubic RH test. With \href{https://hexagonmath.org/2610.00216v2}{Hu's $7/8$ theorem} the entire range $\lambda\ge4$ already has the square-root bound. The interval $1\le\lambda<4$ cannot be obtained from that exponent alone; any sequence of valid bounds with $\lambda\downarrow1$ would suffice.
+\newpage
+\section*{Cancellation of the signed frequency integral}
+The criterion (11) itself gains a logarithm at the exponent of the rightmost zero. Smoothing the endpoints gives a larger saving. Put $\Theta=\max(1/2,\sup_{A(\rho)=0}\Re\rho)$, taking nontrivial zeros. If $h$ is a probability density on $[1,2]$, write $R_h$ for (11) with $w(u)=\int h(t)\cos(tu)dt$. For $x\ge3$ and every fixed $\delta>0$,
+\begin{align*}
+ |R(x)|&\ll_\delta x^{1/2+\delta}+\frac{x^\Theta}{\log x},\\
+ |R_h(x)|&\ll_\delta x^{1/2+\delta}
+  +x^\Theta\exp\!\left(-\frac{c\log x}{(\log(2+\log x))^2}\right) .       \tag{15}
+\end{align*}
+The second line uses a single explicit smooth $h$ independent of $x$ and $\delta$. Translate the convolution of uniform probabilities on $[-a_j,a_j]$ to center $3/2$, where $a_j=c_0/(j\log^2(2j))$ and $\sum a_j=1/2$. This density is smooth and positive on $(1,2)$: its transform decays faster than any power by retaining any fixed number of factors, and sufficiently long finite convolutions are positive on a neighborhood of each interior point even after all remaining shifts. The Cauchy jump argument of Section 7, now with the nonzero factor $G(s_*)$, shows that its square-root bound would still prove RH.
+
+To see the cancellation, choose $\sigma_*$ in $(1/2+\delta/4,1/2+\delta/2)$ for $0<\delta<1/4$, staying at least $c_\delta(2+|\Im\rho|)^{-3}$ from each real part of a nontrivial zero of $Z$. The zero count $O(T\log T)$ allows this choice by excluding intervals of total length less than $\delta/4$. The local partial fraction formula then bounds $Z'/Z$ polynomially on this vertical line. Moving the Mellin contour of (11) for each $t$ yields the vertical and prime-power errors $O_\delta(x^{1/2+\delta})$, uniformly in $1\le t\le2$. The pole at 1 is exactly the integral main term. The remaining expression is
+\[
+ -\Re\sum_{\substack{Z(\rho)=0\\\Re\rho>\sigma_*}}
+    m_\rho x^\rho\int_1^2 h(t)e^{it\log x}G(\rho+it)\,dt .
+\]
+The zeros here have real parts at most $\Theta$ by Dirichlet RH. Stirling's estimate and the polynomial strip bounds for $Z$ give $|G(\rho+it)|\ll e^{-c_1|\Im\rho|}$ on a fixed complex neighborhood of $[1,2]$. This is summable with multiplicity. Cauchy's formula gives the same bound times $C^k k!$ for the $k$th derivative. One integration by parts, including both endpoints, proves the first line of (15).
+
+For the stated $h$, differentiating $k$ distinct box factors gives
+$\|h^{(k)}\|_1\le\prod_{j\le k}a_j^{-1}\le(Ck\log^2(2k))^k$ by the total variations of their distributional derivatives. The product rule gives the same bound, times $e^{-c_1|\Im\rho|}$ and a fixed prefactor, for the $L^1$ norm of the derivative of $h(t)G(\rho+it)$. Integrate by parts $k$ times with vanishing boundary values, and take $k=\lfloor c_2\log x/(\log(2+\log x))^2\rfloor$ with $c_2$ small. This proves the second line of (15). The saving grows faster than every power of $\log x$, but its exponent as a power of $x$ tends to zero. It therefore allows a fixed $\Theta>1/2$.
+\newpage
+\section*{The same savings for the sharp count}
+Both bounds in (15) hold for the original sharp counts $J(x)$ and
+$J_h(x)=\int_1^2h(t)\Delta(x,t)\,dt$, respectively. The density $h$ is
+the same convolution of boxes as in (15); the constant $c$ in the sharp estimate may depend on $\delta$. No smoothing in $x$ is needed
+in the statement. Moreover, if $\Theta>1/2$ and a zero attains $\Theta$,
+then $J(x)=\Omega_\pm(x^\Theta/\log x)$. If $\Theta>1/2$ and no zero
+attains it, then $J(x)=o(x^\Theta/\log x)$.
+
+\paragraph{A weighted zero-density estimate.}
+Write $\rho=\beta+i\gamma$ for a distinct nontrivial zero of $A$ and
+$m_\rho$ for its multiplicity. Fix $0<d<1/24$ and take $B_\rho$ to be
+the closed $d/4$-neighborhood of $\{\rho+it:|t|\le2\}$. We claim
+\[
+ \sum_{\beta\ge1/2+2d}
+ \frac{m_\rho}{1+|\gamma|}\sup_{z\in B_\rho}|F(z)| <\infty .       \tag{16}
+\]
+The finite height certificate keeps these neighborhoods away from the
+pole of $F$. In $U\le|\gamma|\le2U$, the number of zeros with
+$\beta\ge1/2+2d$ is $O_d(U^{1-a})$ for some $a=a(d)>0$ by
+\href{https://arxiv.org/pdf/2411.18492#page=9}{Rezvyakova, Lemma~2}.
+Enlarge the neighborhoods by another $d/4$ and let $S$ be their union.
+Its area is $O_d(U^{1-a})$ and its overlap, counting multiplicities,
+is $O(\log U)$ by the local zero count.
+
+For $R=U^r$, $0<r<a/4$, put
+$S_R(s)=\sum a_n n^{-s}e^{-n/R}$, where $A(s)=\sum a_n n^{-s}$
+on $\Re s>1$. On the enlarged strip $1/2+d\le\sigma\le1+d$,
+$|S_R|\ll R\log(2R)$ since $|a_n|\le\tau(n)$. Uniformly there,
+\[
+ \int_{U-4}^{2U+4}|A(\sigma+iv)-S_R(\sigma+iv)|^2\,dv
+       \ll_{d,\eta}U^{1+\eta} R^{1-2\sigma}.
+\]
+Indeed in Mellin inversion for $S_R$ move the $w$-line to
+$\Re w=1/2-\sigma$. The residue of $\Gamma(w)$ gives $A(s)$.
+Minkowski's inequality and the critical-line second moment from
+Section 1 give the display, using gamma decay for imaginary shifts
+of size $>U/2$. The negative-height estimate follows by conjugation.
+Consequently
+\[
+ \int_S |A(z)|^2\,d\mathrm{area}(z)
+ \ll_{d,\eta} U^{1-a+2r+\eta}+U^{1+\eta-2dr}
+ \ll_d U^{1-a'}
+\]
+for suitable $a'>0$ and sufficiently small $\eta$. The disk submean
+inequality bounds each $\sup_{B_\rho}|A|^2$ by a constant times the
+integral on its enlargement. Summing and using (2), the overlap bound,
+and $|\zeta_K|\ll_{d,\eta}U^\eta$ gives
+$\sum m_\rho\sup_{B_\rho}|F|\ll_d U^{1-a'/2}$ on the dyadic block.
+Division by $U$ and dyadic summation prove (16).
+
+\paragraph{Sharp inversion.}
+At a half-integer $x$ take $T=x^4$ and $K_T(s)=e^{s^2/T^2}/s$.
+Its Perron step at $n$ is
+$(1+\mathrm{erf}(\tfrac T2\log(x/n)))/2$. The Gaussian tail and the
+coefficient bound of Section 1 give error $O_M(x^{-M})$ for every
+fixed $M$, uniformly for $1\le t\le2$. At $1,1\pm it$ replacing
+$1/s$ by $K_T$ in the residues costs $O(x\log(2x)/T^2)$.
+\newpage
+\paragraph{Averaging the contour.}
+Remove the baseline $-F'$ of Section 3 and average the shifted
+contour over $\sigma\in I=[1/2+2d,1/2+3d]$ with uniform probability.
+The resulting vertical integral is $O_{d,\eta}(x^{1/2+3d}T^{\eta})$,
+uniformly for $1\le t\le2$. To verify this, on each unit height slab
+at $|v|\asymp U$ integrate the local partial fractions of
+$A'/A(s\pm it)$ in the two real variables $(\sigma,v)$.
+Their absolute integral is $O_d(\log U)$, since each
+$|s-(\rho\mp it)|^{-1}$ is locally integrable and there are
+$O(\log U)$ nearby zeros. The other logarithmic derivatives and Euler
+corrections obey Section 1. Multiplying each slab bound by its
+supremum of $|F|$ is legitimate. The sum of these suprema is
+$O_{d,\eta}(U^{1+\eta})$ by the disk submean inequality, bounded
+overlap on enlarged slabs, (2), and the interior second moment of $A$.
+Now $|K_T|\ll e^{-cU^2/T^2}/U$ and dyadic summation gives the
+asserted integral after reducing $\eta$. Bounded heights are harmless
+since $I$ excludes $1$. For each $t$ shift first through finite
+rectangles whose horizontal sides avoid the shifted zero ordinates
+by $\gg1/\log U$ along a sequence $U\to\infty$. Polynomial strip
+bounds and the Gaussian make these sides vanish. Almost every
+$\sigma\in I$ misses all shifted zeros and has a finite vertical
+integral by the area estimate.
+
+Let $\lambda(\beta)=|\{\sigma\in I:\sigma<\beta\}|/|I|$.
+After subtracting (4), the zero contribution for $J_h$ is
+\[
+ -b\sum_\rho m_\rho\lambda(\beta)x^\rho
+  \sum_{\pm}\int_1^2 h(t)e^{\pm it\log x}
+       F(\rho\pm it)K_T(\rho\pm it)\,dt .
+\]
+The same formula with $h=1$ applies to $J$. The baseline has the
+error of Section 1. On $B_\rho$ we have $|K_T|\ll(1+|\gamma|)^{-1}$
+uniformly in $T$. Hence (16) justifies every interchange in the
+residue sum. Cauchy's formula bounds its $k$th amplitude derivatives
+in $t$ by summable majorants times $k!(C/d)^k$, before multiplication
+by $x^\rho$. Integration by parts once for $h=1$, or $k$ times
+using the derivative bound for $h$ proved after (15), gives the two
+claimed savings. Given $\delta>0$ choose $d,\eta$ with
+$3d+4\eta<\delta$. For general $x$, changing to the half-integer
+with the same integer part changes the centering by $O(\log(2x))$.
+
+\paragraph{The boundary exponent.}
+If $\Theta>1/2$, choose $1/2+3d+4\eta<\Theta$. For $h=1$ integrate
+twice by parts. After multiplication by $(\log x)/x^\Theta$ the
+second-order error tends to zero by (16). Dominated convergence
+discards all endpoint coefficients with $\beta<\Theta$ and replaces
+$K_T(s)$ by $1/s$ in those with $\beta=\Theta$. The surviving endpoints
+form an absolutely convergent real trigonometric series in $\log x$
+with frequencies $\gamma\pm1,\gamma\pm2$. It is empty if $\Theta$ is
+unattained. Otherwise let $\gamma_0$ be the least positive ordinate
+on that line. Only the endpoint $\gamma_0-2$ from this zero contributes
+to that frequency and $F(\Theta+i(\gamma_0-2))\ne0$ by Section 7.
+All frequencies are nonzero. The resulting nonzero uniformly almost
+periodic function has mean zero, takes both signs, and returns
+arbitrarily close to each signed value at unbounded arguments.
+This proves the asserted two-sided oscillation.
+\newpage
+\section{How much averaging in the size variable is enough?}
+Write $u=\log x$, $f(u)=e^{-u/2}J(e^u)$ for $u\ge0$, and $f(u)=0$ for $u<0$, with the centering in (10). Let
+\[
+ \mathcal H(t,u)=\frac1{\sqrt{4\pi t}}\int_{\mathbb R}
+      e^{-(v-u)^2/(4t)}f(v)\,dv,\qquad
+ E(w)=\int_0^\infty f(v)e^{-wv}\,dv .
+\]
+Here $t$ denotes heat time in the size variable. The bound $U(x)\ll x$ and the explicit main terms give $f(v)\ll(1+v)e^{v/2}$ for $v\ge0$. In particular $E$ is absolutely convergent for $\Re w>1/2$. It is the centered Mellin transform in Section 7 at $s=1/2+w$. Under the same abelian zero input as there, the certified height $4096$ gives
+\[
+  |\mathcal H(\eta u,u)|\ll_{\eta,\varepsilon} e^{\varepsilon u}
+  \quad(u\ge1),\qquad
+  \eta\ge\frac{1/2}{4094^2-1/4}
+       \simeq 2.9831448\,10^{-8}.                                      \tag{H}
+\]
+At the endpoint this is a Gaussian standard deviation of approximately $0.00024426\sqrt{\log x}$ in $\log x$.
+
+Indeed $E(w)$ extends holomorphically to a neighborhood of every compact rectangle in $\Re w>0$, $|\Im w|\le H=4094$. At frequencies $1\le a\le2$ the translated arguments $1/2+w\pm ia$ have imaginary parts bounded by $4096$. Their cubic and abelian factors have no zeros to the right of the line there. The poles at $s=1,1\pm ia$ cancel against the three explicit main terms before integrating in $a$. These local removals are uniform on this compact frequency interval by the analytic pole expansions; boundedness on each compact rectangle follows. Gaussian inversion on any line $\Re w=c>1/2$, by absolute Fubini, gives
+\[
+ \mathcal H(\eta u,u)=\frac1{2\pi i}\int_{(c)} E(w)e^{u(w+\eta w^2)}\,dw .
+\]
+Keep $|\Im w|\ge H$ on this line and move the middle segment to $\Re w=d>0$. The tails are $O_{c,\eta,H}(\exp(u[c+\eta(c^2-H^2)]))$ for $u\ge1$ because $E$ is bounded on the original line. The two horizontal connectors satisfy the same bound with a rectangle-dependent constant since $v+\eta v^2$ increases for $v\ge0$. The middle segment costs $O(\exp(u[d+\eta d^2]))$. In (H) the exponent on the tails at $c=1/2$ is nonpositive. Choose $c>1/2$ sufficiently close to $1/2$ and $d>0$ sufficiently small for both exponents to be below $\varepsilon$. This includes equality in (H).
+
+\paragraph{The scale of an off-line zero.}
+For $\Re z$ sufficiently large, direct Laplace transformation in $u$ gives
+\[
+ \int_0^\infty e^{-zu}\mathcal H(\eta u,u)\,du
+ =\frac{E(w)}{\sqrt{1+4\eta z}},\qquad
+ w=\frac{\sqrt{1+4\eta z}-1}{2\eta},\qquad z=w+\eta w^2.
+\]
+The square root is positive on the positive real axis. To check the identity, expand $-(v-u)^2/(4\eta u)$, factor out $e^{v/(2\eta)}$, and use
+$\int_0^\infty u^{-1/2}e^{-a u-b/u}\,du=\sqrt{\pi/a}\,e^{-2\sqrt{ab}}$ with $b=v^2/(4\eta)$ and $v\ge0$. Exponential growth of $f$ justifies absolute interchange for large real $z$, then holomorphy gives the complex identity.
+
+\newpage
+\subsection*{From a heat bound to a zero-free region}
+Suppose $\mathcal H(\eta u,u)\ll_\varepsilon e^{\varepsilon u}$ one-sided from above for every $\varepsilon>0$. The Laplace transform on the left is then holomorphic throughout $\Re z>0$: apply Landau's theorem to $Ce^{\varepsilon u}-\mathcal H(\eta u,u)$, nonnegative after enlarging $C$, and use the displayed formula and the real regularity of $E(w)$ for $w>0$ from Section 7 to exclude a real singularity at any abscissa greater than $\varepsilon$. Now let $\beta+i\gamma$ be the least positive displaced ordinate on its vertical line and put $b=\beta-1/2$. The logarithmic branch point of (10) is at $w_*=b+i(\gamma-2)$. If $\Re(w_*+\eta w_*^2)>0$, then
+$(1+2\eta w)\int_0^\infty e^{-(w+\eta w^2)u}\mathcal H(\eta u,u)\,du$ would be holomorphic near $w_*$ and continue $E$ there. Indeed from $w_*$ move horizontally to the right, keeping $\Re(w+\eta w^2)>0$, until the original Laplace identities apply. Any intervening isolated singularities may be bypassed inside this open region. At this height the centering terms have no cuts, and the nonzero logarithmic coefficient found in Section 7 persists on every branch. This contradiction gives the necessary inequality
+\[
+             b+\eta b^2\le\eta(\gamma-2)^2 .                           \tag{P}
+\]
+It holds also for every higher ordinate on that line. In particular, if the one-sided estimate holds for a sequence of positive $\eta$ tending to zero, RH follows. Conversely RH gives $|f(v)|\ll_\varepsilon e^{\varepsilon v}$ for $v\ge0$, so conjugating the Gaussian by $e^{\varepsilon v}$ gives every such bound.
+
+\paragraph{One sublinear time already suffices.}
+Let $h:[0,\infty)\to[0,\infty)$ be continuous, increasing, positive for $u>0$, with $h(0)=0$, $h(u)\to\infty$ and $h(u)=o(u)$. Even just the one-sided estimate
+\[
+        \mathcal H(h(u),u)\le C_\varepsilon e^{\varepsilon u}
+          \qquad(u\ge1,\ \text{every }\varepsilon>0)                  \tag{S}
+\]
+is equivalent to RH. One choice is $h(u)=u/\log(2+u)$. For the nontrivial direction, extend $h$ by zero to $u<0$. The solution $C e^{\varepsilon u+\varepsilon^2t}$ of the heat equation dominates $\mathcal H(t,u)$ on $t=h(u)$ after enlarging $C$. At $u=0,t=0$ the upper limit is bounded by local boundedness of $f$; at $u<0,t=0$ its initial value is zero. Fix any finite time horizon $T$. The positive spatial part of $\{h(u)\le t\le T\}$ is bounded. On its negative edge $u=-R$, $|\mathcal H(t,-R)|\ll_T e^{-R^2/(8T)}$ uniformly for $0<t\le T$, by the growth bound for $f$ and its one-sided support. Thus the same comparison holds on that edge for all sufficiently large $R$. The parabolic maximum principle on the part $u\ge-R$, followed by $R\to\infty$, gives $\mathcal H(t,u)\le C e^{\varepsilon u+\varepsilon^2t}$ everywhere above the graph. Each line $t=\eta u$, $\eta>0$, is eventually above this graph, so (P) for arbitrarily small $\eta$ excludes every displaced zero. Under RH direct Gaussian integration gives $|\mathcal H(h(u),u)|\ll_\varepsilon e^{\varepsilon u+\varepsilon^2h(u)}$, which implies (S) on reducing $\varepsilon$. The estimate proved from finite height in (H) and the remaining estimate (S) concern different smoothing scales.
+
+\paragraph{A positive-part criterion.} For any single $\eta>0$, the same upper bound for the heat average of $f_+=\max(f,0)$ also suffices. Tonelli's theorem and the Laplace identity above give $\int f_+(v)e^{-wv}dv<\infty$ for every $w>0$. Thus the transform of $f_+$ is holomorphic on $\Re w>0$. The transform of the nonnegative $f_-=f_+-f$ continues along the positive real axis by the regularity of $E$. Landau's theorem makes it holomorphic on the same half-plane. Their difference would then be holomorphic there, excluding every displaced branch. The signed heat estimate (H) leaves the positive part uncontrolled.
+\newpage
+\section{Finite arithmetic and zero certificates}
+At $x=10^7$ interval arithmetic gives
+\begin{align*}
+ 0.12883080700967&<\kappa<0.12883080700973,\\
+ -1349.0700973&< U(x)-\kappa x < -1349.0700967,\\
+ 19385930.02774356928&< M_{w_b}(x)<19385930.02774356930,\\
+ -6.7280&<\big(M_{w_b}(x)-T_b(x)\big)/\sqrt{x}<-6.7240 .
+\end{align*}
+The cosine changes the centered count by between 390 and 404 relative to the ordinary logarithmic mark. For the separate interval mark in (10), the sine addition contributes $-295.366239810554$ to the raw count, rounded to 12 decimal places. Its marked total before subtracting the integrated main term is $19454802.707509276$, rounded to 9 decimal places. The constants $F(1+i)$ and $B$ in (4) are evaluated with complex ball arithmetic, using the theta functional equation for $A$ and its derivative and explicit bounds on the Euler product tails. The independent squarefree and cubic-factor enumerations and these enclosures can be reproduced with \texttt{make marked-transfer-check}.
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_cm_jets_and_zeros.tex}{contour and critical-line algorithm} also gives a larger finite theorem, independent of the Dirichlet input. Every nontrivial zero of $A$ with $|\Im s|\le4096$ is simple and has real part $1/2$. The following are counts in the upper half-plane, with multiplicity.
+\[
+\begin{array}{r r r}
+\toprule
+\text{height}&\text{contour count}&\text{critical-line sign changes}\\
+\midrule
+2048&4143&4143\\
+2560&5360&5360\\
+4096&9188&9188\\
+\bottomrule
+\end{array}
+\]
+The final run uses 10,432-bit arithmetic, Fourier period parameter 16,384, 26,076 positive quadrature nodes and a degree-1,736 Taylor polynomial on 13 top-edge panels. The contour interval isolates the integer 9,188 within $10^{-23}$. Each critical-line bracket has width $1/64$, and the last is $(262116/64,262117/64)$. The brackets at the two lower heights agree with the corresponding initial segments of the larger run. The real axis is zero-free by the positive theta integral. Reflection across the real axis accounts for the 9,188 negative ordinates.
+
+There is an all-orders consequence for the normalized even completion. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_high_ordinates.tex}{Jensen sector bound} now gives only real negative roots for all its Jensen polynomials of degree at most 16,777,216 at every derivative shift. In the formula $\lfloor (T^2+W^2)^2/(4T^2W^2)\rfloor$ take $T=4096$ and the classical strip width $W=1/2$. This uses the new zero count and includes the contribution of all higher ordinates.
+
+Run \texttt{make zero-height-4096-check} to regenerate all brackets and compare them against the published record. This adds 5,045 positive zeros above the earlier height of 2,048. The estimate in (10) still concerns arbitrarily large $x$, equivalently all zero heights.
+\end{document}
