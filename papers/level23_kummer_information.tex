@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.83in,top=.74in,bottom=.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Gal}{\mathop{\rm Gal}}
+\newcommand{\Ind}{\mathbf1}
+\linespread{.97}
+\begin{document}
+\begin{center}{\LARGE\bfseries Higher Pell powers and the two-prime sum}\\[4pt]Long Mathematics\end{center}
+Let $H$ be the splitting field of $x^3-x-1$, $K=\Q(\sqrt{-23})$,
+$k=\Q(\sqrt{69})$, $D=k(\mu_3)$ and $E=(25+3\sqrt{69})/2$.
+At a rational prime $q\nmid138$ write $a_q$ for the number of roots of the cubic modulo $q$ minus one, $\eta=(69/q)$, and $T_q$ for the norm-one subgroup of $(\mathcal O_k/q)^\times$.
+This group is cyclic of size $N_q=q-\eta$. Put $j_q=[T_q:\langle E\rangle]$.
+The Pell calculation \cite{pell} gives $HD=D(E^{1/3})$ and
+\[
+ a_q=0\ (q\text{ inert in }K),\qquad
+ a_q=3\Ind_{3\mid j_q}-1\ (q\text{ split in }K).
+\]
+On the split half, $\eta=(-3/q)$ and $3\mid N_q$.
+We use natural densities among \emph{all} rational primes. Finite sets of ramified primes do not affect these densities.
+
+\paragraph{What the higher powers distinguish.}
+In addition to knowing whether $q$ splits in $K$, allow finite Frobenius data in a field $B$ built as follows. Start with a finite Galois compositum $B_0$ of normal closures of totally real or CM fields, containing $D$ and the roots of unity needed for the tests. Adjoin $n$th roots of elements of $B_0$ and their conjugates for any $n$ prime to $3$, to obtain a Galois extension $B/\Q$. Multiple finite levels of prime-to-$3$ degree over $B_0$ are also allowed. The following are the sharp unconditional errors. The column $u$ is the mean of the least pointwise upper bound minus $a_q$, and $l$ is the mean of $a_q$ minus the greatest pointwise lower bound.
+\begin{center}\begin{tabular}{lrrrr}\toprule
+Additional data & ambiguous $a_q=-1$ & ambiguous $a_q=2$ & $u$ & $l$\\\midrule
+None & $1/3$ & $1/6$ & $1$ & $1/2$\\
+$3^r\mid j_q$ for $r\ge2$ & $1/3$ & $4/27$ & $1$ & $4/9$\\
+$E\in T_q^{3^r}$ for $r\ge2$ & $1/9$ & $1/27$ & $1/3$ & $1/9$\\\bottomrule\end{tabular}\end{center}
+The table allows knowledge of $q\bmod9$ and all prime-to-$3$ power tests in addition to the data displayed. The last row is unchanged if the index tests in the preceding row are also used. More generally a power test of degree $3^r m$, $r\ge2$, $(m,3)=1$, is the intersection of its two coprime component tests.
+
+To prove the table, complex conjugation is central on $B_0$. For a CM field its intrinsic conjugation commutes with every embedding in the sense $\overline{\iota(x)}=\iota(\bar x)$; applying this to each conjugate field proves centrality on the normal closure. For a totally real field conjugation is trivial. These properties persist under finite composita. In $\Gal(H/\Q)=S_3$, conjugation is a transposition and is noncentral, so $H\not\subset B_0$. Since $K\subset B_0$, $[HB_0:B_0]=3$. The Kummer kernels over $B_0$ have order prime to $3$, so $H\not\subset B$ and $E$ is no cube in $B$. This is the degree calculation behind the Kummer distribution here; for general Kummer reduction problems see \cite{kum}. For tests through $r=m$ include $\mu_{3^m}$ in $B_0$. Then $B(E^{1/3^m})/B$ has degree $3^m$: its Kummer group is a subgroup of $\mu_{3^m}$, and a proper subgroup would fix a cube root of $E$.
+
+For each fixed Frobenius element in $B$, write $u=E^{1/3^m}$ and $\zeta$ for a primitive $3^m$th root. Its lifts send $u\mapsto\zeta^t u^\eta$ with all $t\bmod3^m$ equally represented. Chebotarev applies to the resulting conjugation-invariant counts. If $q\equiv\eta\pmod{3^s}$, $s\le m$, a $3^s$th root of $E$ reduces into $T_q$ exactly when $t\equiv0\pmod{3^s}$. Indeed its $(q-\eta)$th power reduces to $\zeta^{t3^{m-s}}$, unchanged upon changing the root. For $\eta=-1$ the condition puts the root in the norm-one subgroup of $\mathbb F_{q^2}^\times$; for $\eta=1$ it puts it in $\mathbb F_q^\times$ and the other component is its inverse.
+
+\paragraph{Counting the ambiguity.}
+Put $k_q=v_3(N_q)$ on the split half. The index test $3^r\mid j_q$ requires both $k_q\ge r$ and $3^r\mid t$. Power membership $E\in T_q^{3^r}$ instead requires $3^{\min(k_q,r)}\mid t$, by cyclicity. Given splitting in $K$, the probability of $k_q\ge r$ is $3^{1-r}$: the cyclotomic part $q\bmod 3^r$ is uniform as $K\cap\Q(\mu_{3^r})=\Q$, and its two admissible residues are $\pm1$. Thus $3^r\mid j_q$ on the split half has absolute density $1/(2\cdot3^{2r-1})$.
+
+If the index test at $9$ succeeds the trace is $2$. Otherwise two lifts $t=1,3$ give traces $-1,2$ and the same negative answers to every index test of depth at least two. The unrecognized positive density is $1/6-1/54=4/27$. For the membership tests the trace is determined on $k_q=1$, or when the ninth-power test succeeds. The remaining cell has $k_q\ge2$ and $9\nmid t$. Of its nine ambient lift classes, six have trace $-1$ and two have trace $2$. Since $k_q\ge2$ on the split half has absolute density $1/6$, the ambiguous densities are $1/9$ and $1/27$. On this cell all deeper tests are negative. Taking extrema on the two-valued cells costs three times the indicated opposite-trace density. The best mean absolute error for an arbitrary signed estimate is $l$, since the conditional median in every ambiguous cell is $-1$.
+
+These assertions hold for every finite selection of tests (with the indicated ninth-power or ninth-index test included for sharpness), and for the full information they generate with the projective Haar distribution: both competing sets of $3$-adic lifts have positive conditional Haar measure. They do not restrict arbitrary decoders of the exact prime from infinitely many of its rational congruences. For example, in a coefficientwise nonnegative expansion of $1+a_q$ by finite observable functions, every partial sum is a minorant; its remainder has lower logarithmic prime mean at least $l$, even if finitely many ramified values per term are exceptional. Equivalently its Dirichlet sum weighted by $(s-1)(\log q)q^{-s}$ has lower limit at least $l$ as $s\downarrow1$. Thus this positive mass cannot disappear by adding any finite number of such terms.
+
+\paragraph{A one-sided test of mixed degree.}
+Let $P$ be a squarefree product of auxiliary primes $\ell\ge5$, $\ell\ne23$. On the split half, call a prime detected if $E\in T_q^{3\ell}$ for at least one $\ell\mid P$. Define $\widetilde a_q(P)$ to be $2$ if detected and $-1$ otherwise, and give it value zero on the inert half. Then
+\[
+ 0\le a_q-\widetilde a_q(P)\le3\Ind_{q\equiv\pm1\pmod P},
+ \qquad
+ \mathrm{dens}\{q:a_q-\widetilde a_q(P)=3\}=\frac1{6P}.\tag{1}
+\]
+A cube is missed precisely when $q$ splits in $K$, $3\mid j_q$ and, for \emph{every} $\ell\mid P$, $q\equiv\eta\pmod\ell$ and $\ell\nmid j_q$. This proves the inequality, since the same $\eta$ occurs at all $\ell$. It also distinguishes the two meanings of higher powers. A literal list of \emph{all integer degrees at least nine} detects every cube: choose $3\ell$ with $\ell>N_q$. In the reverse direction $q>p+1$ implies $T_p^q=T_p$, so a $q$th-power test on the small cofactor torus gives no restriction.
+
+For the density in (1), take the abelian base $D(\mu_{3P})$. For $\ell\mid P$, $E$ is no $\ell$th power in $k$. Otherwise its positive real $\ell$th root would be a totally positive norm-one integral unit greater than $1$, with integer trace at least $3$. Its $\ell$th power is at least $((3+\sqrt5)/2)^5>E$. If $y=E^{1/\ell}$, its degree over $k$ is $\ell$ since a smaller degree $d$ would give $N(y)^\ell=E^d$ and hence an $\ell$th root in $k$ by B\'ezout. The real field $k(y)$ lacks its nonreal conjugates, so it cannot be contained in an abelian extension of $\Q$. The degree-$3$ extension over the same base was proved above. Consequently over this base the Kummer extensions of the distinct prime degrees $3$ and $\ell\mid P$ are independent, by coprimality. On the split half the probability of $q\equiv\eta\pmod P$ is $1/\varphi(P)$ since $(P,69)=1$. Conditional on this event the cubic lift parameter must vanish and each auxiliary lift parameter must be nonzero. Their probability is $(1/3)\prod_{\ell\mid P}(1-1/\ell)$. Including the split density $1/2$ proves (1).
+
+\paragraph{Quantitative bounds for the original two-prime sum.}
+Write, with the nonnegative compact windows of \cite{two},
+\[
+ B_M(x)=\sum_{p,q\ne23}\frac{a_pa_q\log q}{\sqrt{pq}}\,\psi(p/M)g(\log(pq/x)),
+ \qquad Q=x/M,\quad M=(\log x)^k D_1,\ k>2,\ D_1>0.
+\]
+Here $M/2\le p\le M$ and $q\asymp Q$. For a single cofactor $p$ take $P=p$ in (1). The absolute sum of the errors in replacing $a_q$ by $\widetilde a_q(p)$ is $O(\sqrt{x}/(M\log M))$. More generally, for a common $P\le Q^{1-\delta}$, fixed $\delta>0$, the absolute sum of these errors is
+\[
+  \ll_{g,\psi,\delta}\frac{\sqrt x}{\varphi(P)\log M}.\tag{2}
+\]
+Indeed Brun--Titchmarsh in the two progressions $\pm1\bmod P$ bounds the inner sum of $\log q/\sqrt q$ by $O_\delta(\sqrt Q/\varphi(P))$. The cofactor sum of $p^{-1/2}$ is $O(\sqrt M/\log M)$. For $P=p$ use $\varphi(p)\asymp M$ uniformly. One obtains upper and lower comparisons by adding $3\Ind_{q\equiv\pm1\bmod P}$ to the minorant in (1) on the cofactor signs that require it.
+
+Choose distinct primes in $[M/2,M]$ until their product first exceeds $\sqrt x$. The prime number theorem supplies enough primes, $\sqrt x<P\le M\sqrt x$, and $\varphi(P)/P=1-o(1)$ since the number chosen is $(1/2+o(1))\log x/\log M=o(M)$. Thus (2) is $O(1/\log M)=o(1)$ at the critical scale. Stopping instead just above $x^{1/2+\epsilon}$ gives $O(x^{-\epsilon}/\log M)$ for each fixed $0<\epsilon<1/2$. If their product exceeds the largest possible $q+1$ the union test is exact. In that case inspecting $q-\eta$ permits a single adaptive choice $\ell\nmid q-\eta$ from the list; the cyclic power-membership calculation then uses precisely $E^{N_q/3}$. These mixed-degree radicals already contain a cube root of $E$ by raising a chosen $3\ell$th root to the $\ell$th power. The reduction leaves a signed sum whose uniform bound is open.
+
+By contrast the sharp upper and lower pointwise comparisons from the three rows of the table, allowing the true cofactor trace $a_p$, both cost
+\[
+ \left(\frac{u+l}{3}G(1/2)\Psi(0)+o(1)\right)\frac{\sqrt x}{\log M},
+ \quad G(s)=\int g(v)e^{sv}dv,\quad \Psi(0)=\int\psi(t)\,dt/t.
+\]
+The three coefficients $(u+l)/3$ are $1/2,13/27,4/27$. For the upper comparison the mean loss at $a_p=2,-1,0$ is $2u,l,0$; the lower loss exchanges $u,l$. The cofactor trace classes have densities $1/6,1/3,1/2$. Fixed-field Chebotarev and partial summation on $q\asymp x/p$, then $p\asymp M$, give the formula, with the extremizers determined by the level-nine fields alone. The conclusion also bounds empirical pointwise upper or lower fits at a moving cutoff if the full Galois observation field $F$ (including the tested radicals and $H$) satisfies $|D_F|[F:\Q]^{[F:\Q]}=Q^{o(1)}$. Indeed every conjugacy class then occurs in every fixed proportional subinterval of $q\asymp Q$, with $Q^{1-o(1)}$ representatives, by \href{https://arxiv.org/abs/1803.02823}{Thorner--Zaman, Theorem 1.1 and (1.7)}. Even for an exceptional zero $\beta$, the positive main term $\mathrm{Li}(y)-\mathrm{Li}(y^\beta)\asymp y(1-y^{\beta-1})/\log y$ retains a fixed fraction on such an interval by its derivative. Thus a function of the observations alone on that interval must accommodate both possible traces in every ambiguous cell. The single-prime densities and sharp comparison costs persist if split and irreducible primes of full cubic-algebra unit order $\le q^{2/3-\epsilon}$ are discarded for fixed $\epsilon>0$: the discarded logarithmic mass through $Y$ is $O(Y^{1-3\epsilon/2})$ for $0<\epsilon<2/3$ by \cite{orders}. This last density statement does not assert square-root savings for that entire deletion.
+
+\paragraph{Finite check.}
+Among $78{,}495$ good primes through $10^6$, the two ambiguous ninth-power membership cells contain $8{,}748$ and $2{,}901$ primes of trace $-1$ and $2$. The false-negative counts for the individual mixed tests with $\ell=5,7,11,13$ are $2613,1851,1219,1019$. The unions of the first two, three and four tests miss $371,33,2$ cubes respectively. The verifier checks the traces independently by polynomial Frobenius and the principal norm form, and computes the powers in $E^2-25E+1=0$ \cite{check}.
+\begin{thebibliography}{9}\footnotesize\setlength\itemsep{0pt}
+\bibitem{pell} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_pell_ranks.tex}{Pell orders and the common denominator at discriminant $-23$}.
+\bibitem{two} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_two_prime.tex}{Two-prime cancellation at discriminant $-23$}.
+\bibitem{orders} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_cubic_unit_orders.tex}{Cubic unit orders at discriminant $-23$}.
+\bibitem{kum} A. Perucca and P. Sgobba, \href{https://orbilu.uni.lu/handle/10993/35969}{Kummer theory for number fields and the reductions of algebraic numbers}, Int. J. Number Theory (2019).
+\bibitem{check} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_kummer_information.py}{Exact Kummer test calculation at discriminant $-23$}.
+\end{thebibliography}
+\end{document}

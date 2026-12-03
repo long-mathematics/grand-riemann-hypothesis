@@ -1,0 +1,269 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\sinc}{\mathop{\rm sinc}}
+\newcommand{\link}[2]{\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/#1}{#2}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Removing real zeros from the level-23 Fricke kernel}\\[5pt]
+Long Mathematics
+\end{center}
+For the Artin factor $A$ of $x^3-x-1$, put $C=\sqrt{23}/(2\pi)$ and
+\[
+ H(z)=C^{1/2+\ii z}\Gamma(1/2+\ii z)A(1/2+\ii z)
+     =\int_{\mathbb R}\Phi(v)e^{\ii zv}\dd v,\quad
+ \Phi(v)=e^{v/2}\eta(\ii e^v/\sqrt{23})\eta(\ii\sqrt{23}e^v).
+\]
+The Fricke transformation makes $\Phi$ even. Its eta product is positive and
+strictly log-concave. Indeed, each factor $\log(1-e^{-y})$, $y=ae^v$, has
+strictly decreasing derivative $y/(e^y-1)$, and the leading term is
+$v/2-e^v/C$. Thus $\Phi'(v)<0$ for $v>0$. All derivatives decrease doubly
+exponentially at either end in absolute value.
+\begin{theorem}\label{thm:eta}
+For every positive real zero $\gamma$ of $H$, the quotient
+$H(z)/(1-z^2/\gamma^2)$ is the Fourier transform of an even, strictly positive
+density strictly decreasing on $(0,\infty)$. Division by any two real zero
+pairs still gives an even, strictly positive density. Zeros can be used up to
+their multiplicities. The assertions hold at arbitrary heights unconditionally.
+\end{theorem}
+\begin{proof}
+For $v\ge0$ write $T_\gamma f(v)=\gamma\int_0^\infty
+ f(v+t)\sin(\gamma t)\dd t$ and extend $k=T_\gamma\Phi$ evenly.
+Pairing successive sine half-periods proves strict positivity when $f$ is
+positive, strictly decreasing and tends to zero. Integration by parts gives
+$k'(0)=-\gamma^2 H(\gamma)/2=0$, $k''+\gamma^2 k=\gamma^2\Phi$ and the
+claimed transform. The even extension is smooth by the differential equation.
+This first positivity argument also appears in the
+\link{papers/level23_companion_windows.tex}{companion-window calculation}.
+On $v\ge1$ we have $\Phi''>0$ by the estimates below, so the same half-period
+argument applied to $-\Phi'$ gives $k'<0$ there.
+
+For $j=1,2$ the differential equation and one further integration by parts
+give on $0\le v\le1$
+\[
+ |k^{(j)}(v)-\Phi^{(j)}(v)|
+ \le \frac{|\Phi^{(j+2)}(v)|+\int_v^\infty|\Phi^{(j+3)}(t)|\dd t}{\gamma^2}.
+\]
+The \link{scripts/check_level23_fricke_deconvolution.py}{interval calculation}
+bounds the two numerators by $3.715$ and $12.040$, respectively, and gives
+\[
+ \Phi''<-.35\quad(0\le v\le1/5),\qquad
+ \Phi'<-.08\quad(1/5\le v\le1),\qquad
+ \Phi''>0\quad(1\le v\le2).
+\]
+For $\gamma\ge7$ this proves $k''<0$ in the first interval and $k'<0$ in the
+second. The \link{output/level23_zeros_4096.json}{zero count and brackets}
+leave one exceptional root, $327/64<\gamma_1<328/64$. Here the calculation gives
+$k''(0)<-.6$ and $k'<-.1$ on $[1/2,1]$. For $0<v\le1/2$ the initial-value
+formula
+\[
+ k'(v)=\frac{k''(0)}{\gamma_1}\sin(\gamma_1v)+\gamma_1
+       \int_0^v\Phi'(t)\sin(\gamma_1(v-t))\dd t
+\]
+is strictly negative since $\gamma_1/2<\pi$. This proves strict decrease for
+every single division. Apply the half-period argument to $k$ at the second
+zero. Its cosine integral at that root vanishes, so the resulting even
+function has the asserted transform.
+\end{proof}
+
+For reproducibility, set $X=e^v/C$ and $P_0=1$,
+$P_{j+1}=(1/2-X)P_j+XP_j'$. The calculation encloses
+$\Phi^{(j)}=e^{v/2}\sum a_ne^{-nX}P_j(nX)$ on panels of width $1/2000$
+up to $v=4$, using 80 coefficients from the eta product. With
+$B=2^5\cdot5!\max_{0\le j\le5}\|P_j\|_{\ell^1}$ (sum of absolute
+coefficients), $|P_j(y)|\le Be^{y/2}$ for $y\ge1$. The estimate $|a_n|\le n$
+bounds the omitted series uniformly by $e^2 B\sum_{n>80}n e^{-n/(2C)}$.
+Writing $X_4=e^4/C$ and using $e^{v/2}\le X$, the omitted derivative
+integrals from 4 to infinity are at most
+$2Be^{-X_4/2}/(1-e^{-X_4/2})^2$. For $v\ge2$, $X>8$ and $P_2(X)>X^2/2$,
+whereas the remaining terms after division by $e^{-X}$ have absolute sum at
+most $2X^2\sum_{n\ge2}n^3 e^{-(n-1)X}<X^2/2$. This gives convexity on the
+entire remaining tail. The exceptional-root check integrates the sine formula
+on exactly the same panels, retaining the interval for $\gamma_1$ throughout.
+
+\section*{Removing arbitrarily many real pairs}
+For each fixed $m\ge2$ there is a threshold $Y_m$ such that deleting
+\emph{any} $m$ real pairs, at most one of them below $Y_m$, leaves a positive
+even kernel with $f'(v)<0$ for every $v>0$ and $f''(0)<0$. In particular
+all but finitely many triples of real pairs give a positive density: first
+delete a pair of ordinates containing the largest one, then apply the sine
+half-period argument at the remaining zero.
+
+To prove this, put $Jg(v)=\int_0^\infty g(v+t)\dd t$ and
+$C_\gamma g(v)=\int_0^\infty\cos(\gamma t)g(v+t)\dd t$. We have
+$T_\gamma=I+C_\gamma\partial_v$ and
+$T_\gamma-I=-\gamma^{-2}T_\gamma\partial_v^2$. All the right-sided
+operators commute. Expanding the product gives
+\[
+ |(T_{\gamma_1}\cdots T_{\gamma_r}\Phi)^{(j)}(v)|
+ \le\sum_{k=0}^r\binom{r}{k}J^k|\Phi^{(j+k)}|(v).
+\]
+Its supremum on $v\ge0$ is finite independently of the ordinates, by the
+doubly exponential tails. Telescoping therefore bounds the uniform distance
+in each fixed derivative $j$ between the $m$-fold kernel and
+$T_{\gamma_1}\Phi$ by $C_{m,j}\sum_{h=2}^m\gamma_h^{-2}$.
+
+The leading Fourier coefficient gives $\Phi^{(j)}(v)\sim(-X)^j e^{v/2-X}$
+for each fixed $j$. Choose $R$ such that $(-1)^j\Phi^{(j)}>0$ on
+$[R,\infty)$ for $1\le j\le m+1$. One application of $T_\gamma$ preserves
+these signs for $1\le j\le m$ by half-period pairing, and iteration
+preserves $f'<0$ on that tail for all ordinates. On $[0,R]$ the single-root
+kernels form a compact family in $C^2$ after adjoining $\Phi$ as the limit
+when $\gamma_1\to\infty$, by the same estimates. All have strictly negative
+center curvature and strictly negative derivative on $(0,R]$ by
+Theorem~\ref{thm:eta} and its proof. Compactness gives a common $e>0$
+with a uniform strict margin for the second derivative on $[0,e]$, and
+another strict margin for the first derivative on $[e,R]$.
+The telescoping estimate preserves both when $\gamma_h\ge Y_m$ for
+$h\ge2$. Each intermediate even extension is smooth since a zero is
+removed, giving $f'(0)=0$. Finally $f(v)\to0$ makes $f>0$.
+
+Starting with any real pair, one can also choose an infinite subsequence
+of real pairs with strict decrease after \emph{every} finite stage.
+Indeed, for a fixed list of $r$ pairs its kernel satisfies
+\[
+ f^{(j)}(v)\sim (-X)^j e^{v/2-X} X^{-2r}\prod_{i=1}^r\gamma_i^2 .
+\]
+Substitute $t_i=s_i/X$ into the iterated sine integrals. With
+$s=\sum s_i$, the normalized integrand tends to $e^{-s}\prod s_i$ and is
+dominated by a constant times $e^{-s/2}\prod s_i$, since
+$X(e^{s/X}-1)\ge s$. In particular $f''>0$ eventually. If $f'(v)<0$ for
+$v>0$ and $f''(0)<0$, half-period pairing on this tail and compact
+derivative estimates as above retain both conditions at every sufficiently
+large subsequent real root. There are arbitrarily large such roots by
+\href{https://arxiv.org/abs/1212.2948}{Rezvyakova's critical-line theorem}.
+
+\section*{A necessary density of off-line zeros under repeated positivity}
+Suppose, additionally, that after each finite ascending prefix of the real zero
+pairs is deleted, the inverse transform remains a positive measure. Theorem
+\ref{thm:eta} verifies the first two steps. Let $N_o(T)$ count the remaining
+nonreal zeros $\lambda$ with $\Re\lambda>0$, $|\lambda|\le T$, including
+multiplicity, and let $D=\limsup N_o(T)/T$.
+\begin{theorem}\label{thm:rigid}
+Under this additional assumption, a displaced zero $a+\ii b$ with $a>0$,
+$b\ne0$ forces $D\ge1/a$. In particular, $N_o(T)=o(T)$ would imply RH.
+\end{theorem}
+\begin{proof}
+The order-one even Hadamard product groups zeros into opposite pairs, with
+$\sum |\lambda|^{-2}<\infty$. There are no imaginary-axis zeros since
+$H(\ii y)>0$. Divide the prefix quotients by $H(0)$. Their locally uniform
+limit is the remaining canonical product $Q(z)=\prod_{\Re\lambda>0,\ \Im\lambda\ne0}
+(1-z^2/\lambda^2)$, equal to 1 at zero. On the real axis Lévy's continuity
+theorem gives a symmetric probability measure $\nu$ with this characteristic
+function. For each $y$, the finite sine integrals above have doubly exponential tails. Therefore the exponential moments at $\pm 2y$ of the prefix
+measures are bounded by local uniform convergence of their transforms there
+(at imaginary argument). Uniform integrability gives $Q(\ii y)=\int e^{yx}\dd\nu(x)$,
+and analytic continuation gives the full Fourier integral.
+
+Take $D<\infty$. Integration by parts yields
+\[
+ \log Q(\ii y)\le 2y^2\int_0^\infty\frac{N_o(t)}{t(t^2+y^2)}\dd t
+ \le \pi(D+\varepsilon)y+O_\varepsilon(\log(2+y)),\qquad y\ge1.
+\]
+Hence the support of $\nu$ lies in $[-\pi D,\pi D]$. If $\pi D<\pi/a$ then
+$\sin(ax)\sinh(bx)$ has a fixed strict sign on the positive support, and by
+evenness its integral is nonzero unless $\nu$ is concentrated at 0. This
+contradicts $\Im Q(a+\ii b)=0$; the point mass at zero also has no zero.
+\end{proof}
+
+The constant is sharp for a general symmetric remaining measure. The function
+$Q(z)=(\cosh(\pi b/a)+\cos(\pi z/a))/(1+\cosh(\pi b/a))$ comes from masses
+at $0,\pm\pi/a$ and has zeros $(2j+1)a\pm\ii b$, giving $D=1/a$.
+
+\section*{A model with all real pairs removable and displaced zeros}
+\begin{theorem}\label{thm:model}
+Given a height $H_0\ge1$ and $0<\delta\le1/2$, there is a normalized even
+entire Fourier transform of order one satisfying all the following properties.
+Its real zeros are simple, with positive count $(T/\pi)\log T+O(T)$. Its
+nonreal zeros have $|\Re z|>H_0$, $0<|\Im z|<\delta$,
+and $|\Im z|=O(1/|z|)$ at infinity. There are infinitely many such
+zeros. After any ascending prefix of real zeros is deleted, including the
+empty prefix, the normalized inverse transform still has a positive,
+symmetric, log-concave density. For each such density $p$ there are $c,C'>0$
+such that for all sufficiently large $x$,
+\[
+ e^{-C'e^x}\le\int_x^\infty p(v)\dd v\le e^{-c e^x}.
+\]
+The original transform satisfies $\log M(y)=y\log y+O(y)$, where $M(y)$
+is its maximum modulus on the circle of radius $y$.
+\end{theorem}
+\begin{proof}
+Let $l_j=1/(j+\sqrt2)$, $j\ge1$. The transform
+$F(z)=\prod_{j\ge1}\sinc(l_jz)$, $\sinc(t)=\sin(t)/t$, converges locally
+uniformly by $\sum l_j^2<\infty$. It is the characteristic function of
+$S=\sum_j U_j$ for independent uniform variables on $[-l_j,l_j]$; the
+centered series converges in $L^2$ and almost surely. All real zeros are
+simple since $l_i/l_j$ is irrational for distinct indices. Counting them gives
+$\sum_{j+\sqrt2\le T/\pi}\lfloor T/(\pi(j+\sqrt2))\rfloor
+=(T/\pi)\log T+O(T)$. An ascending global prefix removes a finite initial
+segment from each of finitely many factors. For one factor the quotient is
+the normalized transform of
+\[
+ \cos^{2m}(\pi v/(2l_j))\,\mathbf1_{|v|\le l_j}
+\]
+after the first $m$ pairs have been removed. Indeed $f=\cos^{2m}(\omega v)$
+satisfies $f''+(2m\omega)^2 f=2m(2m-1)\omega^2\cos^{2m-2}(\omega v)$
+on the support, and $f,f'$ vanish at both ends for $m\ge1$. Integration
+by parts gives the factor identity by induction from $m=0$. Every density
+in this construction is log-concave. Convolution and weak limits preserve
+log-concavity, by the integral inequality of
+\href{https://acta.bibl.u-szeged.hu/14411/1/math_034_335-343.pdf}{Prékopa}.
+The resulting measures have full support since the $l_j$ have divergent sum
+and square-summable tails. They have continuous densities, for example by
+convolving two surviving uniform factors, and these densities are positive
+everywhere by log-concavity.
+
+Now insert the autocorrelation of an independent compact variable. Set
+$L=1/(2H_0)$, $b_0=L\delta$, $\epsilon=b_0/16$. On $[-1,1]$ put
+$r(y)=1+\epsilon h(y)$, $h(y)=(1-y^2)(1+y/4)$, and set $r=0$ outside.
+This is positive and concave on its support since $h''=-2-3y/2<0$.
+Write $R(t)=\int_{-1}^1r(y)e^{\ii ty}\dd y$. The extra factor is
+$R(Lz)R(-Lz)/R(0)^2$, the transform of the difference of two independent
+copies of a variable with scaled density $r(v/L)/(LR(0))$.
+This preserves log-concavity throughout the prefix construction.
+
+For real $t\ne0$ the real and imaginary parts of $R(t)$ are
+$2\sinc t+\epsilon P(t)$ and $-\epsilon P'(t)/4$, where
+$P(t)=4(\sin t-t\cos t)/t^3$. Simultaneous vanishing requires
+$(t^2+2\epsilon)\sin t=2\epsilon t\cos t$ and
+$(t^2-3)\sin t=-3t\cos t$. Eliminating $t\cos t$ forces
+$(3+2\epsilon)t^2\sin t=0$, an impossibility in the first equation.
+For complex $t=a+\ii b$, $\Re R(t)>0$ if $|a|\le1$ by positivity of
+$\cos(ay)$. Since $h(\pm1)=0$ and $\|h'\|_1<6$, integration by parts gives
+$|tR(t)-2\sin t|\le 6\epsilon e^{|b|}$. For $|b|\ge b_0$,
+$2|\sin t|\ge (1-e^{-2b_0})e^{|b|}>6\epsilon e^{|b|}$
+as $b_0\le1/4$. Thus every zero of $R(Lz)$ has $|\Re z|>H_0$ and
+$0<|\Im z|<\delta$. A second integration by parts gives
+$|tR(t)-2\sin t|\ll\epsilon e^{|b|}/|t|$.
+Consequently $|\Im t|=O(1/|t|)$ at the zeros. Rouché's theorem on
+circles of radius $1/4$ about large integer multiples of $\pi$ gives one
+zero per circle. These estimates dispose also of the factor $R(-Lz)$.
+
+Finally the maximum modulus is attained at $\ii y$ by positivity and symmetry.
+For $j+\sqrt2\le y$, use
+$\log(\sinh u/u)=u-\log(2u)+O(1)$ at $u=yl_j\ge1$. Summation gives
+$y\log y+O(y)$ since $\sum_{j\le y}\log(y/j)=O(y)$. The remaining
+terms contribute $O(y^2\sum_{j>y-\sqrt2}l_j^2)=O(y)$. The compact
+autocorrelation contributes $O(y)$, as do finitely many changed factors.
+Chernoff's inequality with $y$ a sufficiently small constant times $e^x$
+gives the upper probability bound. For the lower bound impose, on unchanged
+coordinates $j\le N$, the condition
+$U_j\ge l_j(1-j/N)$. Their sum is at least $\log N-O(1)$ while the event
+has probability at least $N!/(2N)^N\ge e^{-O(N)}$. Require the compact
+variable, the sum of changed coordinates and the tail to be nonnegative,
+each with probability at least $1/2$ by symmetry and independence
+(take $N$ beyond all changed indices). Choosing $N$ a sufficiently large
+constant times $e^x$ gives the lower bound.
+\end{proof}
+The example has only finitely many zeros at each fixed positive distance
+from the real axis, a stronger sparsity property at each fixed displacement
+than the bound in \href{https://doi.org/10.4213/im9664e}{Rezvyakova's density estimate,
+Lemma~2}, for the cubic character. The density bound in Theorem~\ref{thm:rigid} counts
+even arbitrarily small displacements. Establishing the arithmetic control
+needed to exclude those displacements for the cubic character remains open.
+\end{document}

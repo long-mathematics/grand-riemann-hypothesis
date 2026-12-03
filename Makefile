@@ -396,3 +396,21 @@ cubic-local-check:
 	uv run scripts/check_level23_hermite_biehler.py
 	uv run scripts/check_level23_positive_average.py
 	uv run scripts/check_level23_sparse_curvature.py
+
+CUBIC_ARITHMETIC_NOTES := level23_collision_densities level23_inert_quartic level23_curvature_range level23_kummer_information level23_fricke_deconvolution
+.PHONY: cubic-arithmetic-pdfs cubic-arithmetic-check
+cubic-arithmetic-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(CUBIC_ARITHMETIC_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(CUBIC_ARITHMETIC_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(CUBIC_ARITHMETIC_NOTES))) output/
+
+cubic-arithmetic-check:
+	python3 scripts/check_level23_collision_densities.py
+	python3 scripts/check_level23_inert_quartic.py
+	uv run scripts/check_level23_curvature_range.py
+	python3 scripts/check_level23_kummer_information.py
+	uv run scripts/check_level23_fricke_deconvolution.py
