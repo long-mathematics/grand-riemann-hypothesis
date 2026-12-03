@@ -1,0 +1,396 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}\newcommand{\F}{\mathbb F}\newcommand{\Q}{\mathbb Q}
+\newcommand{\tr}{\mathrm{tr}}\newcommand{\Gal}{\mathrm{Gal}}
+\begin{document}
+\begin{center}{\LARGE\bfseries The 2-adic image and the exact collision factor of $J_0(23)$}\\[5pt]Long Mathematics\end{center}
+Put $\phi=(1+\sqrt5)/2$, $O=\Z_2[\phi]$ and $k=O/2O=\F_4$.
+Let $t_p=u_p+v_p\phi$ be the Hecke eigenvalue of the normalized weight-two
+level-23 eigenform in the convention of Vilela Jato \cite{vj}. Write
+$\lambda(a+b\phi)=b$, also on the residue field. For $p\nmid46$, call a prime
+principal, inert, or nonprincipal according as its Frobenius in the splitting field
+$H$ of $X^3-X-1$ is the identity, a transposition, or a three-cycle.
+For a fixed finite Frobenius condition, $\Pr$ denotes natural prime density,
+conditional where indicated.
+
+\begin{theorem}
+The 2-adic image on $T_2J_0(23)$ contains every matrix congruent to $I$
+modulo $4$ with determinant in $\Z_2^\times$. Its reduction modulo $4$ has
+order $384$; the explicit description up to conjugacy is given below.
+For every $k_0\ge2$,
+\[
+ F_2^{(k_0)}=2^{k_0}\Pr(2^{k_0}\mid v_p)
+     =\frac{23}{9}-\frac{2}{9}\,4^{-(k_0-2)},\qquad F_2=\lim_{k_0\to\infty}F_2^{(k_0)}=\frac{23}{9}.
+\]
+At inert primes $v_p/2$ is equidistributed in $\Z_2$, meaning every residue
+modulo $2^j$ has density $2^{-j}$. At nonprincipal primes with a prescribed
+$p\bmod4$, $v_p$ is equidistributed in its forced class $(p-1)+4\Z_2$.
+These two equidistributions survive any compatible fixed abelian Frobenius
+condition (including an arbitrary reduced progression), retaining the
+prescribed determinant modulo $4$ in the nonprincipal conclusion.
+\end{theorem}
+In particular $F_2^{(1)}=2$, and the next four values are $7/3,5/2,61/24,245/96$.
+Conditional on $p\equiv1$ and $3\pmod4$, respectively, the densities for
+$4\mid v_p$ are $3/4$ and $5/12$. Vilela Jato reported the two conditional
+frequencies and used $2.554$ as an empirical exceptional factor in a
+Lang--Trotter constant \cite[Sections 3, 4.3]{vj}. The theorem computes
+this local factor unconditionally. The asymptotic number of actual
+collision primes ($v_p=0$ as an integer) is a separate question.
+
+\section*{The residual representation and four tangent directions}
+The weight-two Eichler--Shimura representation on the rank-two $O$-module
+$T_2J_0(23)$ has trace $t_p$ and determinant $p$ at good primes, and
+cyclotomic determinant \cite{deligne,vj}. Let $G$ be its compact image.
+The residual field is $H$, with group $S_3$ \cite[Lemma 3.1]{vj}.
+Indeed, completing the square in the genus-two model yields two cubic
+factors of discriminant $-23$ whose common splitting field is $H$.
+The six roots are the Weierstrass points, and their permutation action on
+$J[2]$ is faithful. An order-three matrix has eigenvalues $\phi,\phi^2$
+in $k$, and an involution conjugating it to its inverse interchanges the
+eigenlines. Scale the eigenvectors so the involution interchanges them
+without scalars. The resulting representation is conjugate to the usual
+$\mathrm{GL}_2(\F_2)$ in $\mathrm{GL}_2(k)$, since its order-three and
+order-two generators have exactly this description in an eigenbasis of
+the usual representation. Lift this choice of basis to $O$.
+
+The proven mod-four congruence \cite{modfour} gives for split primes
+\begin{equation}
+ \lambda(t_p)\equiv0\pmod4\quad(\text{principal}),\qquad
+ \lambda(t_p)\equiv p-1\pmod4\quad(\text{nonprincipal}).             \tag{1}
+\end{equation}
+Chebotarev transfers these conjugacy-invariant assertions to every
+matrix in the corresponding classes of the mod-four image. In particular
+$\lambda(\tr g)$ is even for every $g\in G$ by the residual traces.
+For the inert classes we need only the following prime certificates.
+\[
+\begin{array}{c|rrrrrr}
+ p&3&7&11&13&19&43\\ \hline
+ u_p&1&0&-2&3&-2&0\\
+ v_p&-2&2&-2&0&0&0
+\end{array}
+\]
+They follow by direct multiplication of $V=f^2$, $U'=f\theta_1$, where
+$f=\eta(z)\eta(23z)$ and $\theta_1$ is the theta series of $2x^2+xy+3y^2$:
+$v_p=[q^p]V$, $u_p=[q^p]U'$ by \cite[Proposition 2.1]{vj}. The verifier
+\cite{check} uses only integer arithmetic. At $7,11,19,43$ the residual
+Frobenius is a transposition, all four determinants are $3\pmod4$, and
+the four traces $t_p/2$ exhaust $k$ modulo $2$.
+
+Fix any residual transposition $A$. Conjugate Frobenius lifts inside the
+absolute Galois group so they all have residual image $A$. With $g_0$
+the lift for $43$, the quotients $g_0^{-1}g_p$ have image $I+2X\pmod4$,
+$\tr X=0$ in $k$, and $\tr(AX)$ runs through all $c\in k$ by the table.
+For clarity the matrices and chosen Galois lifts are denoted by the same
+letters when forming commutators. In a Jordan basis for $A$, write
+\[
+ A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad X=\begin{pmatrix}a&b\\c&a\end{pmatrix}.
+\]
+Then $X+AXA^{-1}=cA$. Thus the Galois commutators
+$[g_0^{-1}g_p,g_0]$ give elements $h_{c,A}\equiv I+2cA\pmod4$ for
+every $c\in k$ and every $A$. They have determinant exactly one and act
+trivially in every abelian extension of $\Q$.
+
+For $1+2^r X$ call $X\bmod2$ its direction at level $r$.
+Multiplication adds directions, and squares preserve a direction from
+level $r$ to $r+1$ when $r\ge2$. At $r=1$ the square changes $X$ to
+$X+X^2$. In particular $h_{c,A}^2$ has direction $cA+c^2I$ at level two.
+For distinct transpositions $A,B$, $AB,BA$ are inverse three-cycles,
+so $AB+BA=I$. The commutator $[h_{c,A},h_{e,B}]$ therefore has direction
+$ce I$ at level two. It follows that the determinant-one commutator
+image at level two contains the span of all $cA$ and $cI$. This is the
+entire three-dimensional $k$-space $\mathfrak{sl}_2(k)$: in the rational
+basis the three transpositions sum to zero, two are independent, and
+$I$ lies outside their span (pair with a three-cycle by matrix trace).
+Squaring realizes all these directions at each higher level. To obtain
+any $M\equiv I\pmod4$ of determinant one, correct its residue modulo
+$8$, then $16$, and successively each higher power inside this group;
+the next correction is always traceless by the determinant. Compactness
+gives the required element in the image of the closed Galois commutator
+subgroup.
+
+To recover all rational determinants at these levels, take Frobenius $g$
+at $13$, with $t_{13}=3$ and determinant $13$. Cayley--Hamilton gives
+$g^3=-4g-39I\equiv I\pmod4$. Its determinant $13^3\equiv5\pmod8$
+topologically generates $1+4\Z_2$ (successive squaring raises the
+valuation of the difference from one by exactly one). Match an arbitrary
+determinant in $1+4\Z_2$ by an element of this closed procyclic group
+and multiply by a determinant-one correction. This proves the claimed
+inclusion.
+
+\section*{The finite image and the two nonscalar traces}
+Fix $C=\bigl(\begin{smallmatrix}0&1\\1&1\end{smallmatrix}\bigr)$ in the
+residual group. The image of the kernel of reduction modulo two,
+written $I+2X\pmod4$, is precisely
+\[
+ \tr X\in\F_2,\qquad \lambda(\tr(CX))=\tr X.                     \tag{2}
+\]
+The first condition follows from the determinant. To see the second,
+compare (1) at a lift of $C$ and its product with $I+2X$; the trace
+changes by $2\tr(CX)$ and the determinant by $2\tr X$ modulo four.
+At $\tr X=0$ the two independent equations $\tr X=0$ in $k$ and
+$\lambda(\tr(CX))=0$ allow $2^5$ possibilities. The span of all the
+$cA$ contributes $2^4$, and one gets $I$ as a further independent
+direction: for an inert Frobenius $g$ at $5$ its square modulo four is
+$\tr(g)g-5I=I+2[(\tr(g)/2)A+I]\pmod4$.
+The other term is already in the span. Finally the quadratic cyclotomic
+field $\Q(i)$ is disjoint from $H$, whose only quadratic subfield is
+$\Q(\sqrt{-23})$. A principal Frobenius with determinant $3\pmod4$
+therefore exists. The kernel size doubles to $64$, which exhausts (2).
+There are six residual matrices and hence $384$ matrices modulo four.
+
+Here is a representative up to conjugacy. The integer matrices
+\[
+ C_0=\begin{pmatrix}0&-1\\1&-1\end{pmatrix},\qquad
+ A_0=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+generate an $S_3$ section of residual reduction. For arbitrary matrices
+in the ambient rational-determinant preimage modulo four, write
+$g=s(I+2X)$ with $s$ in that section. Write $L(X)=\lambda(\tr(CX))+\tr X$.
+On the ambient kernel $L$ is invariant under residual conjugation since
+$C^{-1}=C+I$ and $\tr X\in\F_2$. The representative is $L(X)=0$.
+Indeed (2) fixes an index-two subgroup of the ambient group up to the
+choice of a homomorphism $S_3\to\F_2$, giving $L(X)=0$ or $L(X)$ equal
+to the parity of $s$. Conjugation by $I+2Y$ with $\lambda(\tr Y)=1$
+interchanges the two choices: the change of direction is
+$Y+s^{-1}Ys$, on which $L$ is one exactly for transpositions.
+Together with the level-four inclusion this specifies the 2-adic image
+up to $\mathrm{GL}_2(O)$ conjugacy.
+
+For a transposition $B$ choose $A\ne B$ and $c\in k$ with $\lambda(c)=1$.
+The direction $cA$ changes the $2$-bit of $\lambda(\tr g)$, as $\tr(BA)=1$.
+At level two the direction $cA+c^2I$ has the same effect on the $4$-bit
+since $\tr B=0$. Its successive squares toggle every higher bit while
+fixing all bits below. For a three-cycle $C'$ use $\tr(C'A)=0$ and
+$\tr C'=1$: at level two the same direction toggles the $4$-bit since
+$\lambda(c^2)=1$. Thus all bits above (1) split equally. More explicitly,
+in each finite Galois quotient with a specified residual matrix and any
+compatible abelian condition, right multiplication by the appropriate
+commutator power is a bijection fixing the lower bits and reversing
+the next one. Summing the equal fiber sizes over conjugacy classes and
+applying Chebotarev proves the two conditional equidistributions.
+For the mod-four statement in the theorem, the six residual elements are
+uniform independently of determinant modulo four by disjointness.
+
+\section*{The principal contribution}
+Normalize Haar measure on the principal residue class and write
+\[
+ g=I+2B,\quad B=\begin{pmatrix}a+\phi b&c+\phi d\\ e+\phi f&j+\phi h\end{pmatrix},
+ \qquad a,b,c,d,e,f,j,h\in\Z_2.
+\]
+Since $\phi^2=\phi+1$, the condition $\lambda(\det g)=0$ is
+$b+h+2[ah+bj+bh-cf-de-df]=0$. It uniquely specifies $h$ because
+$D=1+2(a+b)$ is odd. Consequently
+\[
+ \lambda(\tr g)=4Q/D,\qquad Q=b u+r f+d e,\quad u=a+b-j,\quad r=c+d.
+\]
+Condition (2) reduces to $h\equiv b$ and $u\equiv d+f\pmod2$.
+The seven coordinates $a,b,u,r,f,d,e$ are uniform subject to this last
+parity constraint. To verify the measure assertion, reduce $B$ modulo
+$2^l$. Every choice of the seven coordinates gives a unique solution for
+$h\bmod2^l$ by the unit $D$. Such a solution lifts to $O$ by the same
+formula, and every matrix so obtained belongs to the image by (2) and the
+level-four inclusion. Conversely the coordinates are recoverable from the
+matrix. All matrix residues in this fiber have equal Haar measure.
+
+There are $32$ allowed parities of $(b,u,r,f,d,e)$. Modulo two,
+$Q=d(e+b)+f(r+b)$. Thus $20$ have $Q$ even and one of those, the zero
+vector, is singular for the unrestricted lifts of $Q$. On the other $19$
+at least one partial derivative is odd. After fixing the other five
+coordinates, the corresponding variable ranges uniformly in its parity
+class, so $Q$ is uniform in $2\Z_2$. In the singular class all variables
+are even and $Q/4$ is the dot product of two unrestricted independent
+triples over $\Z_2$. For this dot product the probability $P_l$ of
+being divisible by $2^l$, $l\ge0$, is
+\[
+ P_l=8^{-l}+\frac78\,2^{-l}\sum_{t=0}^{l-1}4^{-t}
+       =\frac76\,2^{-l}-\frac16\,8^{-l}.
+\]
+Indeed the minimum valuation of the first triple equals $t$ with
+probability $(7/8)8^{-t}$. After removing this power of two, the dot
+product with the second triple is uniform in $\Z_2$.
+
+For $m\ge2$, the probability $\Pr(2^m\mid Q)$ on the original hyperplane
+of parities is $(19/32)2^{-(m-1)}+(1/32)P_{m-2}$. The cases $m=0,1$
+are $1,5/8$ directly. In all cases this gives
+\[
+ 2^m\Pr(v_p\equiv0\bmod 2^{m+2}\mid p\text{ principal})
+       =\frac43-\frac{1}{3\cdot4^m}.
+\]
+At level $k_0=m+2$, the inert primes contribute
+$1$ to $F_2^{(k_0)}$. The nonprincipal primes contribute $2/3$, since
+their proportion with determinant $1\pmod4$ is $1/6$. Finally the
+principal primes contribute $(4/6)[4/3-1/(3\cdot4^m)]$, giving the
+formula in the theorem. The finite verifier enumerates the entire
+representative image at levels four and eight ($384$ and $49{,}152$
+matrices) and checks the first principal counts directly \cite{check}.
+
+\paragraph{What the congruence measures in the cubic prime sum.}
+Set $m=k_0-2$, $W_{k_0}(p)=2^{k_0}\mathbf1_{2^{k_0}\mid v_p}$, and
+write $a_p$ for the weight-one trace. The conditional mean of $W_{k_0}$
+given the residual Frobenius is $2$ on transpositions and three-cycles,
+and $4(4/3-4^{-m}/3)$ on the identity. Thus its projection onto residual
+class functions is $2+(10/3-4\cdot4^{-m}/3)\mathbf1_{\rm identity}$.
+Since the cubic trace has values $2,0,-1$ and mean zero, respectively,
+its exact correlation is
+\[
+ \lim_{x\to\infty}\frac1{\pi(x)}\sum_{p\le x,\ p\nmid46}W_{k_0}(p)a_p
+       =\frac{10}{9}-\frac49\,4^{-m}.
+\]
+First taking $x\to\infty$ at fixed $k_0$ and then $k_0\to\infty$,
+the conditional proportions of principal, inert and nonprincipal primes
+among $2^{k_0}\mid v_p$ are $8/23,9/23,6/23$. The conditional mean of
+$a_p$ tends to $10/23$. These limits concern successive congruence
+conditions rather than a density or a mean on the actual collision set.
+
+At the complementary split primes $p\equiv1\pmod4$, use $3p$ in
+\cite{modfour} and $a_3=-1$ for the weight-one coefficients $a_n=[q^n]f$.
+There is also an unconditional additive test at every good odd prime:
+write $B(n)=\sum_{j<n/2,\ j\ge1}(a_j\bmod2)(a_{n-j}\bmod2)$ for odd $n$.
+Then $v_n/2\equiv B(n)\pmod2$. Since $t_3=1-2\phi$, the Hecke relation
+$t_3t_p=t_{3p}+3\mathbf1_{p=3}$ gives $v_p+v_{3p}=-2u_p$.
+Thus $B(p)+B(3p)\pmod2$ is exactly the indicator of a three-cycle,
+and $a_p=1+(\frac{-23}{p})-3\mathbf1_{\mathrm{three\text{-}cycle}}$.
+For every fixed odd $m$ coprime to a split $p\equiv1\pmod4$, Hecke
+multiplication also gives $v_{mp}\equiv v_m u_p\pmod4$ since $4\mid v_p$.
+All such multipliers extract the same residual bit, possibly with zero
+coefficient. The local density and the additive test do not bound the
+centered prime discrepancy at the scale required for cubic RH.
+
+\section*{Signed prime sums at a growing congruence depth}
+For an integer $j\ge2$ put $B_j=\{p\nmid46:2^j\mid v_p\}$. In this
+section all sums run over good primes. The arithmetic signs of $a_p$
+on $B_j$ persist as $j$ grows with the interval.
+\begin{theorem}
+If $j=j(X)\to\infty$ and $j2^{6j}=o(\log X)$, then
+\[
+ \sum_{\substack{X<p\le2X\\p\in B_j}}a_p\log p
+   \sim \frac{10}{9}\frac{X}{2^j},
+ \qquad
+ \sum_{\substack{X<p\le2X\\p\notin B_j}}a_p\log p
+   \sim -\frac{10}{9}\frac{X}{2^j}.
+\]
+In the same range the proportion of principal, inert and nonprincipal
+primes in $B_j\cap(X,2X]$ tends to $8/23,9/23,6/23$, respectively.
+The integer collision count satisfies
+\[
+ \#\{p\le X:v_p=0\}\ll
+ \frac{X(\log\log X)^{1/4}}{(\log X)^{5/4}}.
+\]
+\end{theorem}
+\begin{proof}
+Let $L_j$ be the subfield of the $2^j$-division field fixed by the
+rational scalar matrices $sI$ with $s\equiv1\bmod4$. Multiplication
+by such a matrix preserves both the cubic class and $2^j\mid v_p$,
+since $\lambda(s\tr g)=s\lambda(\tr g)$. The subgroup is central of
+order $2^{j-2}$. The mod-four image has order $384$ and each further
+level contributes $2^7$: its direction $Y\in M_2(\F_4)$ has
+$\tr Y\in\F_2$ and every such direction occurs by the level-four
+inclusion (or by lifting the determinant using a unit diagonal entry).
+Thus $L_j/\Q$ is Galois of degree $n=384\cdot64^{j-2}$. The
+representation is unramified away from $2,23$. For $D=|\mathrm{disc}(L_j)|$,
+Serre's discriminant estimate \cite[Proposition 6]{serre} gives
+\[
+ \log D\le(n-1)\log46+n\log n,\qquad \log(Dn^n)\ll j2^{6j}.
+\]
+Thorner--Zaman's relative Chebotarev theorem \cite[Corollary 1.2]{tz}
+now applies uniformly to each conjugacy class and all $X\le y\le2X$.
+Its possible secondary term is at most $\mathrm{Li}(y^\beta)$ in
+absolute value before multiplication by the class density. If
+$1-\beta\ge(4\log D)^{-1}$, then $(1-\beta)\log X\to\infty$.
+Otherwise Stark's quadratic descent for normal extensions
+\cite[Lemma 8]{stark} puts $\beta$ among the zeros of $\zeta_F$ for a
+quadratic $F\subset L_j$. Its fundamental discriminant divides $184$
+in absolute value, since only $2$ and $23$ can ramify. The finitely
+many such zeta functions have a pole at one, so their real zeros are
+bounded away from one. In either case $\mathrm{Li}(y^\beta)=o(\mathrm{Li}(y))$
+uniformly. We may therefore sum the relative errors over all classes
+of any of the three cubic types in $B_j$.
+
+Writing $\delta_{t,j}$ for the density of each type $t$ inside all
+primes, restricted to $B_j$, the three values of $2^j\delta_{t,j}$ are
+\[
+ \frac89-\frac{2}{9}4^{-(j-2)},\qquad 1,\qquad\frac23 .
+\]
+Subtracting the counts at the two endpoints gives
+$(1+o(1))\delta_{t,j} X/\log X$ on $(X,2X]$ for each type.
+Multiplication by $\log p=\log X+O(1)$ and the respective traces
+$2,0,-1$ gives the first signed asymptotic. The fixed-field effective
+Chebotarev theorem for $H$ \cite[Theorem 1.1]{tz} and partial summation
+give $\sum_{X<p\le2X}a_p\log p=O(X\exp(-c\sqrt{\log X}))$ with
+$c>0$, since the cubic trace has mean zero. As $j=O(\log\log X)$,
+subtraction gives the second asymptotic.
+
+More quantitatively, if $j2^{6j}\log\log X=o(\log X)$, the first
+signed sum divided by $X/2^j$ equals
+$10/9-(4/9)4^{-(j-2)}+O_A((\log X)^{-A})$ for every fixed $A>1$.
+Indeed \cite[Corollary 1.3]{tz} applies because
+$(\log D)\log\log D+n(\log n)^2\ll j^2 2^{6j}$.
+The same extra hypothesis makes the exceptional relative term
+$O_A((\log X)^{-A})$ by the preceding dichotomy; partial summation
+of the class counts on $[X,2X]$ integrates $\log y\,d\mathrm{Li}(y)=dy$.
+
+\smallskip\noindent\textit{Upper bound for integer collisions.}
+We use the abelian subgroups in \cite[Theorem 1.4]{tz} to bound each
+conjugacy class separately. For any $g\in G_j=\Gal(L_j/\Q)$, take a
+matrix representative $M$ over $R=O/2^jO$. If $M$ is nonscalar, subtract
+its first diagonal entry times $I$ and factor out the largest common
+power of two to write $M=aI+2^tY$, where $Y\bmod2$ is nonscalar.
+If $M$ is scalar, choose any such $Y$. In both cases $M$ commutes with
+$Y$. The abelian group $V=1+4R[Y]$ has order $2^{4(j-2)}$: by
+Cayley--Hamilton $R[Y]$ is spanned by $I,Y$, and their independence
+modulo two gives a free basis over $R$. The elements of rational
+determinant form a subgroup of index at most $2^{j-2}$ by the map to
+$(1+4R)/(1+4(\Z/2^j\Z))$. These elements belong to the mod-$2^j$
+image by the level-four inclusion: lift the top row and lower-left
+entry and solve for the lower-right entry with a chosen rational
+determinant, using that the top-left entry is a unit. Quotienting by
+the $2^{j-2}$ rational scalars congruent to one modulo four and
+adjoining $g$ gives an abelian subgroup $U\subset G_j$ containing
+$g$, with $|U|\ge 2^{2(j-2)}$. Hence $K=L_j^U$ has
+$d=[K:\Q]\ll 2^{4j}$ uniformly in $g$.
+
+For each character $\chi$ of $U$, the conductor of
+$W=\mathrm{Ind}_U^{G_j}\chi$ over $\Q$ equals
+$D_K N_{K/\Q}\mathfrak f_\chi$ by conductor induction
+\cite[VII, (11.7)(iii)]{neukirch}, where $D_K$ is the absolute
+discriminant. At $p=2,23$ let $I_i$ be the lower ramification groups
+of a completion of $L_j/\Q$, $e=|I_0|$ and $d_{\rm diff}$ its
+different exponent. Since $\dim W=d$, the Artin conductor formula,
+Hilbert's different formula and the local different bound
+\cite[Proposition 1]{serre} give
+\[
+ a_p(W)=\sum_{i\ge0}\frac{|I_i|}{e}\,\mathrm{codim}\,W^{I_i}
+ \le\frac{2d}{e}\sum_{i\ge0}(|I_i|-1)
+ =\frac{2d}{e}d_{\rm diff}\le 2d(1+v_p(e)).
+\]
+Here a trivial $I_i$ contributes zero and $|I_i|\le2(|I_i|-1)$
+otherwise. The conductor is supported at $2,23$ and $e\mid n$. Thus,
+with $Q_U=\max_{\chi}N_{K/\Q}\mathfrak f_\chi$, we have
+$\log(D_K Q_U d^d)\ll d(j+\log d)\ll j2^{4j}$.
+
+It follows from \cite[Theorem 1.4]{tz} that for any class $C$ we have
+$\pi_C(X)\ll (|C|/|G_j|)\mathrm{Li}(X)$ whenever
+$\log X\ge c_1 j2^{4j}$ with an absolute $c_1$. Indeed we use the
+subgroup constructed for one $g\in C$, and the main term, including
+its possible exceptional zero, is bounded above by twice the class
+density times $\mathrm{Li}(X)$. Choose $2^j$ to be the largest power
+of two below $c_0(\log X/\log\log X)^{1/4}$ with $c_0>0$ sufficiently
+small. The range condition holds. Summing the classes in $B_j$ bounds
+the integer collision count by $O(2^{-j}\mathrm{Li}(X))$ as claimed.
+\end{proof}
+
+\begin{thebibliography}{9}\small
+\bibitem{vj} J. Vilela Jato, \href{https://hexagonmath.org/pdf/2611.00935v1}{Collision primes of $J_0(23)$}, Proposition 2.1, Lemma 3.1, Theorem 3.2 and Sections 3--4 (2026).
+\bibitem{deligne} P. Deligne, \href{https://www.numdam.org/item/SB_1968-1969__11__139_0/}{Formes modulaires et repr\'esentations $\ell$-adiques}, S\'eminaire Bourbaki, expos\'e 355 (1969). For $J_0(23)$ and its real multiplication see R. Schoof, \href{https://reneschoof.github.io/schoof_level23_latex.pdf}{On the modular curve $X_0(23)$} and \cite[Section 3, inputs (I2)--(I3)]{vj}.
+\bibitem{modfour} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_mod_four.tex}{A proof of the mod-four collision-prime conjecture at level 23}.
+\bibitem{check} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_collision_densities.py}{Exact verification of coefficient witnesses, the finite images and principal trace probabilities}.
+\bibitem{serre} J.-P. Serre, \href{https://numdam.org/articles/10.1007/BF02698692/}{Quelques applications du th\'eor\`eme de densit\'e de Chebotarev}, Publ. Math. IH\'ES \textbf{54} (1981), 123--201.
+\bibitem{stark} H. M. Stark, \href{https://doi.org/10.1007/BF01405166}{Some effective cases of the Brauer--Siegel theorem}, Invent. Math. \textbf{23} (1974), 135--152.
+\bibitem{tz} J. Thorner and A. Zaman, \href{https://arxiv.org/abs/1803.02823}{A unified and improved Chebotarev density theorem}, Algebra Number Theory \textbf{13} (2019), 1039--1068.
+\bibitem{neukirch} J. Neukirch, \href{https://doi.org/10.1007/978-3-662-03983-0}{Algebraic Number Theory}, Springer, 1999.
+\end{thebibliography}
+\end{document}

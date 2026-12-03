@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.9in,vmargin=.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\begin{center}{\LARGE\bfseries A finite curvature bound and a prime-product test\\[2pt]
+on one sequence of intervals}\\[5pt]Long Mathematics\end{center}
+Let $a_n=[q^n]\eta(z)\eta(23z)$, $I=\{1,2,3,6,8,13\}$ and $C=27/2$.
+For a real $x\ge1$ define
+\[
+ G(x)=\prod_{x/C<p\le x}p^{a_p\sum_{m\in I,\,mp\le x}a_m(x-mp)^2},
+ \qquad f(\log x)=\frac{\log G(x)}{2x^{5/2}}.
+\]
+For $x<1$ take $f(\log x)=0$. At integer $x$ the exponents are integers.
+Let $\mu$ be the fixed symmetric probability measure of \cite{average}.
+Its exponential moments satisfy $M(r)\le\exp(Vr^2/2)$ for $V=0.002116$
+and its variance is at most $V$. Write $y_+=\max(y,0)$.
+\begin{theorem}
+At every real $1\le x\le10^8$ one has
+\[
+ J_\tau(\log x)=
+ \int\left(\tau\left[f(\log x)-\tfrac12 f(\log x+h)
+                     -\tfrac12 f(\log x-h)\right]\right)_+\,d\mu(h)
+ <
+ \begin{cases}0.005077,&\tau=+1,\\ 0.005122,&\tau=-1.\end{cases}
+\]
+The estimates use only the stated moment bounds and hold for every
+symmetric probability measure satisfying them. For the specified $\mu$,
+the one-sided tail bound $\limsup J_+\le0.01$ would prove RH \cite{average}.
+\end{theorem}
+
+\begin{theorem}
+For integers $N\ge1$ put $Y=N\lceil\log_2(2N)\rceil$ and
+\[
+ H(n)=\frac{G(4n)^{64}}{G(n)^{1024}G(16n)},\qquad
+ P_\tau(N)=\prod_{\substack{j\ge1\\ N\le j^2\le Y}}\max(1,H(j^2)^\tau),\quad\tau=\pm1.
+\]
+Let $w=\sup_\rho(\Re\rho-1/2)$ over all nontrivial zeros of the cubic
+class-character function $A(s)$. For either fixed sign,
+\[
+  \lim_{N\to\infty}\frac{\log(1+Y^{-3}\log P_\tau(N))}{\log N}=w .
+\]
+On RH, $P_\tau(N)\le 2^{32Y^3}$ for every sufficiently large $N$.
+Conversely this single comparison of positive rational numbers at
+infinitely many $N$ implies RH, even if $N$ is restricted in advance to
+any prescribed sequence tending to infinity. Among all integers $1\le N\le262144$, the last failure
+for the positive sign is $151$ and the last for the negative sign is $481$.
+\end{theorem}
+
+\paragraph{An enclosure at every real cutoff.}
+Partition $u=\log x$ into bins of width $1/512$. For each prime put
+$w_p=a_p\lfloor 2^{96}\log p\rfloor$. The signed polynomial
+$2^{96}\log G(x)$ with this coefficient replacement is quadratic between
+knots. At $x=mp$ add $a_m w_p(x-mp)^2$; at $x=Cp$ subtract
+$w_p(6px-81p^2)$. The latter is the full sum since
+$\sum a_m=0$, $\sum m a_m=-3$ and $\sum m^2a_m=-81$.
+The polynomial is continuous at every knot. The prime coefficients
+come independently from the pentagonal expansion of $\eta(z)\eta(23z)$.
+The log rounding costs at most $6\sqrt{x}/2^{96}$ in normalized $f$:
+each prime contributes at most six terms, with $|a_p|\le2$.
+We include all shifted bins up to $u=\log 10^8+1/2$ with two extra
+bins for endpoint rounding.
+
+Split each bin at every internal knot, merging the seven ordered lists.
+For a quadratic $Q$ on a segment $[l,r]$ its range lies in the hull of
+\[
+       Q(l),\quad Q(l)+(r-l)Q'(l)/2,\quad Q(r).
+\]
+This is its degree-two Bernstein enclosure. Divide by the positive
+range of $2^{97}x^{5/2}$ on that segment, round outwards and add the
+log rounding error. Let $[L_i,U_i]$ denote the combined enclosure
+of $f$ on bin $i$ (or of $-f$ for the negative sign).
+For $|h|$ in shell $[j/512,(j+1)/512]$, the centered difference on
+bin $i$ is at most
+\[
+ A_{ij}=U_i-
+ \tfrac12\min(L_{i+j},L_{i+j+1})-\tfrac12\min(L_{i-j-1},L_{i-j}).
+\]
+Bins below zero have value zero. Put $E_{i,-1}=0$,
+$E_{ij}=\max(0,A_{i0},\ldots,A_{ij})$. Up to $|h|\le1/2$ an
+integrated upper bound is
+$\sum_{j=0}^{255}(E_{ij}-E_{i,j-1})\,p_j$, where $p_0=1$ and,
+with $t=j/512$,
+\[
+         p_j=\min(1,V/t^2,2e^{-t^2/(2V)})\qquad(j>0).
+\]
+The two nontrivial entries follow by Chebyshev and Chernoff. This
+summation works also for laws with atoms at shell boundaries.
+
+For the omitted tail, $|f(v)|\le24 e^{v/2}$ follows from the six
+weights and $\sum_{p\le x}\log p\le4x$ (the dyadic binomial estimate).
+Exponential tilting then bounds the tail by
+$96\sqrt{x}\exp(V/8-(1/2-V/2)^2/(2V))<10^{-19}$.
+The program \cite{check} uses Arb to enclose the polynomials and
+their denominators, then exact scaled-integer envelope sums. The
+largest upper bounds, including tails, are below $0.005076463$ and
+$0.005121361$ respectively. This verifies the first theorem across
+the continuum of centers.
+
+\paragraph{The trace size is visible after taking a second difference.}
+Set $h=\log4$ and
+$D(v)=f(v)-\tfrac12(f(v-h)+f(v+h))$. The definitions give exactly
+\[
+              \log H(n)=4096\,n^{5/2}D(\log(4n)).
+\]
+The unconditioned explicit formula in \cite{average} expresses $f(v)$
+as a constant minus $\sum_\rho W(\rho)e^{z_\rho v}$ plus $o(1)$, where
+$z_\rho=\rho-1/2$ and
+\[
+ W(s)=\frac{\sum_{m\in I}a_m m^{-s}/s-(2/9)C^{-s}}{(s+1)(s+2)}.
+\]
+The sum is absolutely convergent for each $v$, with multiplicities,
+and $f(v),D(v)=O(e^{wv})$ for $v\ge0$. Every right displaced zero is
+visible in $D$: its coefficient is multiplied by $1-\cosh(hz_\rho)$,
+whose zeros are purely imaginary. Also $W(\rho)\ne0$ by the height
+certificate, since $6/4096<2/(9C)$. In particular the oscillations
+are genuine even if the supremum $w$ is unattained.
+
+Suppose $w>0$. For any $b<w$ choose an attained displacement
+$\beta>\max(b,w-1/2,0)$ and the least positive ordinate on its line.
+The compact positive averaging argument of \cite{average},
+applied to $D$, isolates that pair and bounds the remainder by
+$O(e^{dv})$ for a fixed $0<d<\beta$. Specifically the density estimate
+of \cite{rez} makes the sum of reciprocals of the other positive
+ordinates with displacement $>d$ finite. Their two-point
+annihilating probabilities have a fixed compact convolution.
+Convolve once more with a smooth positive probability supported
+within a length smaller than $\pi/(2|\Im\rho|)$ to give it a bounded
+density without losing the selected coefficient. A phase extremum of
+either prescribed sign occurs within one period from any starting point.
+Thus for some fixed $B>0$ and $c>0$, for every sufficiently large $X$,
+\[
+    \int_{\log(4X)}^{\log(4X)+B}(\tau D(v))_+\,dv\ \ge c X^\beta .
+\]
+The constants may depend on the chosen zero.
+
+For $\nu>0$, the locally absolutely continuous $f$ obeys
+$|f'(v)|\ll_\nu e^{(w+\nu)v}$ almost everywhere: the log-weighted
+prime partial sums are $O_\nu(x^{1/2+w+\nu})$ by the inner-line
+Perron bound in \cite{runs}, and its compact piecewise derivative
+has bounded variation. Partial summation yields the displayed bound,
+and likewise for fixed translates and their positive parts.
+On this fixed interval the points $v_j=\log(4j^2)$ have gaps
+$O(X^{-1/2})$. Assigning each point of the interval to the next $v_j$
+transfers the integral to the samples with total error
+$O_\nu(X^{w+\nu-1/2})=o(X^\beta)$ for a suitable $\nu$.
+The endpoint sample remains in a slightly larger fixed-ratio interval.
+Hence
+\[
+    \sum_{X\le j^2\le e^{B+1}X}(\tau D(\log(4j^2)))_+
+           \gg X^{1/2+\beta}.
+\]
+Eventually $Y/N\ge e^{B+1}$. Multiplying the samples by $4096j^5$
+gives $\log P_\tau(N)\gg N^{3+\beta}$. The $O(e^{wv})$ upper bound
+gives $\log P_\tau(N)\ll Y^{3+w}$, since $\sum_{j\le\sqrt Y}j^5=O(Y^3)$.
+As $\log Y/\log N\to1$, these bounds give the claimed limit by taking
+$b\uparrow w$. The upper bound and nonnegativity also give it at $w=0$.
+
+\paragraph{The explicit comparison on RH and the finite test.}
+On RH, uniformly for $v$ tending to infinity,
+\[
+ |D(v)|\ \le\ \sum_{\rho}|W(\rho)|(1-\cos(h\,\Im\rho))+o(1)
+            <0.03120+o(1).
+\]
+For the $9188$ low positive ordinates and their negatives the bracket
+sum in \cite{check} is below $0.031021$. For the higher ordinates its
+upper bound is below $0.000173$ using $1-\cos\le2$ and the reciprocal-square
+estimate of \cite{average}. Now
+$4096(0.03120)/(6\log 2)<32$ and
+$\sum_{j\le\sqrt Y}j^5=(1/6+o(1))Y^3$ prove the asserted comparison.
+Off RH the growth limit proves eventual failure for either sign.
+
+For the finite rational comparisons take $v=\log j^2,\log(4j^2),\log(16j^2)$
+in the bin enclosures above. Exact prefixes of $j^5$ times the two
+positive-part bounds allow every $N$ to be tested by two subtractions.
+The program compares with $32Y^3\log2$ using rational lower and upper
+bounds for $\log 2$. Where this first enclosure overlaps the threshold,
+a separate direct prime sum at the required squares resolves the comparison.
+There are exactly 74 and 127 failures respectively through $262144$, all
+in the initial range stated above. Controlling an unbounded sequence of
+intervals remains open.
+
+\begin{thebibliography}{9}\small
+\bibitem{average} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_positive_average.tex}{A fixed positive average for six short cofactors}.
+\bibitem{runs} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_fixed_smooth_intervals.tex}{Positive runs of smooth norm counts in every power interval}.
+\bibitem{rez} I. S. Rezvyakova,
+\href{https://arxiv.org/html/2411.18492v1}{The Epstein zeta-function contains a positive proportion of non-trivial zeros on the critical line}, Lemma 2.
+\bibitem{check} Long Mathematics,
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_curvature_range.py}{Interval and integer curvature verifier}.
+\end{thebibliography}
+\end{document}

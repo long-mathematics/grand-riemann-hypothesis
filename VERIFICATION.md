@@ -2,6 +2,16 @@
 
 Latest update, 3 December 2026.
 
+## Collision densities and the quartic field
+
+Run `make cubic-arithmetic-check` for the five verifiers and `make cubic-arithmetic-pdfs` for the five papers. The image checker verifies the six coefficient witnesses, enumerates 384 image elements modulo four and 49,152 modulo eight, and checks the principal residue recurrence. The proof lifts the commutator directions to all depths. The inert-prime checker independently calculates the five squareclass witnesses, their rank and the field discriminants. [2-adic image and density](papers/level23_collision_densities.tex) · [Image verifier](scripts/check_level23_collision_densities.py) · [Quartic splitting proof](papers/level23_inert_quartic.tex) · [Quartic verifier](scripts/check_level23_inert_quartic.py)
+
+## Curvature, mixed power tests and real zero pairs
+
+The interval verifier bounds the centered second difference of the combined six-cofactor sum at every real cutoff through one hundred million. Exact prime-product comparisons exhaust every integer endpoint through 262,144. The positive sign last fails at 151 and the negative sign at 481. [Proof](papers/level23_curvature_range.tex) · [Verifier](scripts/check_level23_curvature_range.py)
+
+The Pell verifier compares the principal norm form, polynomial Frobenius and norm-one power tests at every good prime through one million. The Fricke verifier checks derivative inequalities for the original density and its first pair removal with interval arithmetic. The all-height positivity and the counterexample use the analytic arguments in their respective papers. [Pell proof](papers/level23_kummer_information.tex) · [Pell verifier](scripts/check_level23_kummer_information.py) · [Fricke proof](papers/level23_fricke_deconvolution.tex) · [Fricke verifier](scripts/check_level23_fricke_deconvolution.py)
+
 ## Fixed averaging and sparse cofactor estimates
 
 Run `make cubic-local-check` and `make cubic-local-pdfs`. The positive-average verifier uses all 9,188 certified positive ordinates through 4,096 and bounds the reciprocal-square contribution of the unknown high zeros without a critical-line assumption. It gives an upper limit below −0.01763244 for the averaged sum. Under cubic RH the positive curvature has upper limit below 0.009705. [Proof](papers/level23_positive_average.tex) · [Interval verifier](scripts/check_level23_positive_average.py)
