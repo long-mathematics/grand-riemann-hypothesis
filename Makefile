@@ -414,3 +414,18 @@ cubic-arithmetic-check:
 	uv run scripts/check_level23_curvature_range.py
 	python3 scripts/check_level23_kummer_information.py
 	uv run scripts/check_level23_fricke_deconvolution.py
+
+.PHONY: ring-class-counts-pdf ring-class-counts-check
+ring-class-counts-pdf:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	cd papers && tectonic --outdir ../build --keep-logs level23_ring_class_counts.tex
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build level23_ring_class_counts.tex
+endif
+	cp build/level23_ring_class_counts.pdf output/
+
+ring-class-counts-check:
+	python3 scripts/check_level23_ring_class.py
+	uv run scripts/check_level23_conductor_constants.py
+	uv run scripts/check_level23_conductor_sums.py

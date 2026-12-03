@@ -14,6 +14,7 @@ The December notes study the odd cubic class character at discriminant −23 and
 
 | Paper | Main contribution | What remains open |
 |---|---|---|
+| [Counting totally real cubic fields](output/level23_ring_class_counts.pdf) | The two-prime trace is a centered count of fields of discriminant $69p^2q^2$. A quarter-power bound holds after averaging over square norms of ideals. Two explicit density terms give a criterion for removing this average. | Controlling the contribution of large square divisors. |
 | [Dihedral folding](output/dihedral_folding.pdf) | Uniform bounded-support Weil positivity, exact local folding, and kernel obstructions. | Positivity for arbitrary support; RH for the target family. |
 | [ERH transfer addendum](output/erh_transfer.pdf) | One-sided Landau criterion, level-23 entropy identity, arithmetic transfer analysis, and quasi-RH audit. | The required arithmetic determinant and residual decay; an improved zero-free boundary. |
 | [Central conjugation and prime traces](output/central_conjugation_descent.pdf) | Conditional Brauer descent for all Artin representations with central conjugation, obstruction for our odd family, and an exact Laguerre prime criterion inspired by the RP comparison. | The global finite-interval prime estimate; RH or an improved quasi-RH bound for our target. |
@@ -87,6 +88,12 @@ The December notes study the odd cubic class character at discriminant −23 and
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## A conductor count for the discriminant −23 character
+
+For distinct primes $p,q$ not dividing 138, let $N(pq)$ count cubic fields of discriminant $69p^2q^2$. If both primes split in the quadratic field of discriminant −23, then $a_pa_q=3N(pq)-2$. The field count is 2, 0, or 1 when both, one, or neither of the primes splits completely in the original cubic. A single global unit gives the relation between the two local characters. [Arithmetic proof](papers/level23_ring_class_counts.tex) · [Cohen and Thorne](https://arxiv.org/abs/1301.3563)
+
+For squarefree conductors coprime to 138, the smoothed field count has a positive linear residue and a negative cube-root residue. Given RH for the two abelian factors, an upper bound after subtracting these terms, of order $X^{1/4+\varepsilon}$ for each positive $\varepsilon$, is equivalent to RH for the cubic class character. Averaging the signed discrepancy over square norms of ideals of the cubic field gives a bound for all sufficiently large $X$ below the quarter-power scale, even after excluding small prime cofactors. The square-divisor contribution through $X^{1/8}$ meets this precision classically. With Liu’s stated strip, the covered range extends through $X^{0.17938965}$. [Proof and computations](output/level23_ring_class_counts.pdf) · [Liu’s strip](https://hexagonmath.org/2611.00741v1)
 
 ## Prime divisors on two ellipses
 
