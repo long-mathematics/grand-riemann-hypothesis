@@ -1,0 +1,218 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\epsilon}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\dd}{\,d}
+\title{A finite spectral range for the unlogged level-23 eta prime sum}
+\author{Long Mathematics}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The cancellation of the completed level-23 form at its zeros also controls a small displacement of its Mellin transform. We combine this observation with the finite zero count through height 4096 and a signed subtraction of the square and cube terms. The unlogged eta prime sum is strictly negative for every real $e^{30}\le X\le e^{12750}$. A sign reversal at any larger scale would localize an off-line zero to an explicit region. A companion prime-power computation and a direct calculation cover smaller $X$. The spectral estimate uses the classical critical strip and finite ordinate checks. Hu's stated zero-free half-plane increases the upper endpoint.
+\end{abstract}
+
+\section{The sign and its range}
+
+Put $b=2\pi/\sqrt{23}$, $C=1/b$, and let $A(s)=\sum a_n n^{-s}$ be the Hecke $L$-function of a nontrivial class character of $\mathbb Q(\sqrt{-23})$. It is the standard Artin factor of $x^3-x-1$.
+For an unramified prime, write $g_p$ for its Frobenius class in $S_3$ and $t_{p,j}=\tr(g_p^j)$ in the two-dimensional standard representation. Thus $a_p=t_{p,1}$. At 23 set $t_{23,j}=1$, the trace on the inertia invariants. Define
+\[
+ \theta(t)=\sum_{n\ge1}a_n e^{-nt}
+ =e^{-t}\prod_{j\ge1}(1-e^{-jt})(1-e^{-23jt}),\qquad
+ E_0(X)=\sum_{p\ne23}a_p\theta(bp/X).
+\]
+The Fricke relation gives $\theta(t)=(b/t)\theta(b^2/t)$.
+\begin{theorem}\label{thm:range}
+For $30\le U=\log X\le12000$,
+\[
+ \frac{U}{\sqrt X}E_0(X)<-0.0872.
+\]
+Using Hu's $7/8$ zero-free half-plane for the cubic class Hecke character, the same inequality holds through $U=16000$.
+\end{theorem}
+
+\begin{corollary}\label{cor:wedge}
+If $U\ge30$ and $E_0(e^U)\ge0$, then $A$ has a zero $\beta+i\gamma$ with $|\gamma|>4096$ satisfying
+\[
+ (\beta-1/2)U>\frac{\pi|\gamma|}{2}-6\log|\gamma|-5.
+\]
+In particular $E_0(e^U)<0$ through $U=12750$ for $U\ge30$, or through $U=17000$ using Hu's bound.
+\end{corollary}
+
+For the intermediate calculation, set
+\[
+ J(U)=\frac U{\sqrt X}
+ \sum_{\substack{p,\,j\ge1\\ j\ge2\ \mathrm{or}\ p=23}}
+ \frac{t_{p,j}}j(1-p^{-2j})\theta(bp^j/X),\qquad X=e^U.
+\]
+\begin{theorem}\label{thm:bridge}
+For $\log(10^6)\le U\le30$,
+$U E_0(e^U)e^{-U/2}\le 0.047784-J(U)$.
+\end{theorem}
+The companion calculation \cite{bridge} certifies $J(U)>0.11910195$ throughout $13.75\le U\le30$ by a sieve of prime powers and interval bounds for the eta product. With the direct sign calculation for $0<X\le10^6$ in \cite{direct} this proves
+\[
+                      E_0(X)<0 \qquad (0<X\le e^{12750}).
+\]
+The same combination reaches $e^{17000}$ with Hu's theorem \cite{hu}. The eventual sign of this particular sum would imply RH for $A$ by \cite{eta}.
+Combining the corollary with these smaller ranges and the converse in \cite{eta}, cubic RH is equivalent to strict negativity of $E_0(X)$ at \emph{every} $X>0$.
+Both theorems use the repository's count of all 9188 positive ordinates of $A$ through height $H=4096$, each with a sign-changing critical-line bracket \cite{count}. We use finite checks only through $H$ for $\zeta$ and for $L(s,\eps)$, $\eps=(-23/\cdot)$, from \cite{pt,platt}. There is no real zero at ordinate zero: the completed $A$ is positive
+by its eta integral, the alternating series gives $\zeta(s)<0$ on
+$0<s<1$, and the periodic partial sums of $\eps$ are nonnegative
+(check one period modulo 23), giving $L(s,\eps)>0$ for real $s>0$
+by partial summation. The numerical inequalities below are reproduced by the accompanying Arb script \cite{check}.
+
+\section{Displacing the Mellin transform}
+
+The even function $h(v)=e^{v/2}\theta(be^v)$ is positive. Write
+\[
+ \Xi(s)=C^s\Gamma(s)A(s)=\int_{\R}h(v)e^{(s-1/2)v}\dd v,
+ \qquad Z=\Xi(1/2)>0.26.
+\]
+Here the bound for $Z$ follows by splitting the Mellin integral at the fixed point and integrating the first 125 Fourier coefficients. On $y\ge1$ the error in
+$2\int_1^\infty y^{-1/2}\theta(by)\dd y$ is at most
+$2e^{-126b}/[b(1-e^{-b})]$ by $|a_n|\le n$. For every real $s$, $\Xi(s)\ge Z$ by evenness.
+Set $h_u(v)=e^{-uv}h(v)$. For $d=1$ or 2 integration of $p^{-u}$ gives the exact identity
+\begin{align}
+ UE_0(X)/\sqrt X
+ &=\int_0^d Ue^{-uU}S_u(U)\dd u+U R_d(U),\label{eq:unlog}\\
+ S_u(U)&=\sum_{p\ne23}\frac{a_p\log p}{\sqrt p}h_u(\log p-U),\qquad
+ R_d(U)=\sum_{p\ne23}\frac{a_p}{p^{1/2+d}}h(\log p-U).\nonumber
+\end{align}
+Fricke and the positive product bound $h(v)\le\exp(|v|/2-be^{|v|})$. For $d=1$, bound $h(v)e^{-0.45v}$ by $e^{-b}$ and use $\sum_p p^{-1.05}\le\log\zeta(1.05)$. For $d=2$, bound $h(v)e^{-v}$ by $(1.5/(be))^{1.5}$ and use $\log\zeta(1.5)$. This gives
+\begin{equation}
+ |R_1|\le1.7e^{-0.45U},\qquad |R_2|\le0.6e^{-U}.\label{eq:rem}
+\end{equation}
+
+\paragraph{Bounds for the test function.}
+For $|y|<\pi/2$, Fricke extends $h(-w)=h(w)$ throughout $|\Im w|<\pi/2$.
+With $q\le b\cos y$, the coefficient estimate $|a_n|\le n$ gives
+\[
+ |h(v+iy)|\le (1-e^{-q})^{-2}e^{|v|/2}\exp(-q e^{|v|}).
+\]
+Translate the integration line by $i\,\mathrm{sgn}(t)|y|$. With $a=|\sigma-1/2|$ this bounds $|\Xi(\sigma+it)|e^{|yt|}$ by
+\[
+ \frac{2}{(1-e^{-q})^2}\int_1^\infty r^{a-1/2}e^{-qr}\dd r.
+\]
+For $\Xi'$ insert $\log r+|y|$ in the integrand. For $|y|=1$, $q=0.7$, the prefactor is less than 8. For $a\le1.5$ this gives
+$|\Xi|\le14e^{-|t|}$ and $|\Xi'|\le47e^{-|t|}$, using $1+\log r\le r$.
+For $a\le2$ it gives $|\Xi'|\le201e^{-|t|}$.
+For $a\le4$ it gives $|\Xi|\le1200e^{-|t|}$. For $a\le1.75$ it gives $|\Xi|\le50e^{-|t|}$. Also, for $a\le1.5$ the real product gives
+\[
+ |\Xi(\sigma+it)|\le2e^{-b}(1/b+1/b^2)<0.73.
+\]
+For $|y|=1.5$, $q=0.09$ and $a\le2.5$, we have
+$|\Xi|\le10^6 e^{-1.5|t|}$.
+
+\section{The explicit formula and spectral tails}
+
+Use four Euler products, allowing quotients,
+\[
+ F_1=A,\quad F_2=\zeta A/L(s,\eps),\quad F_3=\zeta L(s,\eps),
+ \quad F_6=\zeta^2 .
+\]
+At a good prime their logarithmic coefficients are $t_{p,kj}\log p$ at $p^j$.
+Indeed the character values on $(1),(12),(123)$ are $(2,2,-1)$ after squaring, $(2,0,2)$ after cubing, and $(2,2,2)$ after taking a sixth power. At 23 the four logarithmic coefficients divided by $\log23$ are respectively $1,2,1,2$. Write $D_F=-F'/F=\sum\Lambda_F(n)n^{-s}$. Mellin inversion gives
+\begin{equation}
+ T_{k,u}=\sum_n\frac{\Lambda_{F_k}(n)}{n^{k/2}}h_u(k\log n-U)
+ =\frac{1}{2\pi i k}\int_{(2)}D_{F_k}(s)\Xi(s/k-u)e^{(s/k-1/2)U}\dd s .
+ \label{eq:explicit}
+\end{equation}
+Shift the line to $-3/2$ for $k=1$ and to $-1/2$ for $k=2,3,6$. Each zero $\rho$ contributes $-\Xi(\rho/k-u)e^{(\rho/k-1/2)U}/k$ times its signed order, and a pole contributes with the opposite sign. The usual contour shift can be taken along a sequence of heights: the order-one completed factors have $O(\log(2+T))$ zeros in each unit interval by their zero-counting formula, and the logarithmic derivatives are $O(\log^2(2+T))$ at suitable common heights there by the partial-fraction expansion. The exponential test bounds also give absolute convergence of the sums.
+
+For clarity, a common bound on the new lines is
+$|D_{F_k}(s)|\le100(1+|\Im s|)$. In the functional equations evaluate the reflected Dirichlet series at real part at least $3/2$, using $\sum_{n\ge2}(\log n)n^{-3/2}<5$ per degree. For the degree-one factors the archimedean terms have constant $\log(q/\pi)$, $q=1,23$, and half the sum of the two digammas at $(s+\delta)/2,(1-s+\delta)/2$, $\delta=0,1$. For $A$ use $2\log C$ and the two digammas at $s,1-s$. The series at $\Re w\ge1/4$ gives $|\psi(w)|\le1+5|w-1|$; first move each argument to that region using $\psi(w+1)=\psi(w)+1/w$. On the lines in question the negative real arguments have distances at least $1/4$ from the integers encountered by this recurrence. These bounds also apply when all three factors in $F_2$ are added in absolute value.
+Thus the integral on the new line has absolute value at most
+\[
+ 80000 e^{-2U}\quad(k=1,\ 0\le u\le2),\qquad
+ 1600(1+k)e^{-(1+1/k)U/2}\quad(k\ge2,\ 0\le u\le1),
+\]
+by integrating $(1+|t|)e^{-|t|/k}$.
+
+\paragraph{A bound for all ordinates.}
+For each entire completed factor $G=\Xi,\xi_0,\Xi_\eps$, let $M_G=\sum_\rho(1+\gamma^2)^{-1}$, $\rho=\beta+i\gamma$. Here $\xi_0(s)=s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)/2$ and $\Xi_\eps(s)=(23/\pi)^{(s+1)/2}\Gamma((s+1)/2)L(s,\eps)$.
+By the real part of the centered Hadamard product and $0\le\beta\le1$,
+\[
+ M_G\le 2\sum_\rho\Re\frac{1}{2-\rho}=2G'(2)/G(2).
+\]
+For $A$ the right side is less than 10 by $|A'(2)/A(2)|\le2\sum_{n\ge2}(\log n)n^{-2}<2$. Evaluating the degree-one completed derivatives at 2 gives
+$M_{\xi_0}<0.139$ and $M_{\xi_0}+M_{\Xi_\eps}<1.67$.
+The lower endpoints of the positive $A$-brackets, including also the reflected ordinates, certify
+\[
+ \sum_{|\gamma|\le H} e^{-|\gamma|}<0.01402,\qquad
+ \sum_{|\gamma|\le H} e^{-|\gamma|/2}<0.260.
+\]
+
+For $k=1$, each low zero has $\beta=1/2$ and $\Xi(\rho)=0$. By integration along the real displacement, $|\Xi(\rho-u)|\le47u e^{-|\gamma|}$ for $0\le u\le1$ and $\le201u e^{-|\gamma|}$ for $1\le u\le2$. Its exponent $e^{(\rho-1/2)U}$ has modulus 1. The weighted integral of the total low-zero error is therefore at most $0.66/U$ for $d=1$ in \eqref{eq:unlog}. For $d=2$ add at most $2.82(1+1/U)e^{-U}$.
+
+For $k=1$ and $|\gamma|>H$, the classical strip gives the total bound
+\[
+ 10^7(1+H^2)e^{U/2-1.5H}.
+\]
+For $U\le12000$ the last exponent is at most $-144$. Hu's $\beta\le7/8$ replaces $U/2$ by $3U/8$, yielding the same bound through $U=16000$. For $k\ge2$ one always has $\beta/k-1/2\le0$. Summing over the three signed lists for $k=2,3,6$, their combined high contribution is bounded by $14\cdot14(1+H^2)e^{-H/6}$, since the sum of their reciprocal masses divided by $k$ is below 14. In all cases we used monotonicity of $(1+t^2)e^{-\lambda t}$ above $H$. Together the indicated high terms are below $10^{-47}$.
+
+For a low zero of a degree-one factor, the finite checks imply
+$\beta=1/2$. Use
+\[
+ (1+t^2)\min(0.73,14e^{-|t|/k})\le0.73(1+9k^2).
+\]
+Indeed the constant bound suffices for $|t|\le3k$, and $(1+t^2)e^{-|t|/k}$ decreases beyond $3k$. For the low zeros of $A$ in $F_2$, the sum of absolute test values is at most $14(0.260)$. Accounting for the pole and zero signs in $F_2$ by absolute values in these estimates gives the following total errors for the low nontrivial zeros:
+\[
+ 25e^{-U/4}\ (k=2),\qquad 34e^{-U/3}\ (k=3),\qquad 12e^{-5U/12}\ (k=6).
+\]
+
+\section{The signed power subtraction}
+
+For $0\le u\le1$, $T_{1,u}-T_{2,u}-T_{3,u}+T_{6,u}$ leaves precisely the good-prime powers with exponent coprime to six, apart from the known contributions at 23. To recover $S_u$, the good exponents still to be removed are $5,7,11,13,\ldots$. Their absolute contribution is below $7e^{-U/4}$. Indeed
+\[
+ \sup_{u,v}|h_u(v)e^{-v/4}|\le(1.75/(be))^{1.75}<0.32,
+ \quad
+ \sum_{j\ge5,(j,6)=1}p^{-j/4}
+ =p^{-5/4}\frac{1+p^{-1/2}}{1-p^{-3/2}}.
+\]
+Use $|t_{p,j}|\le2$, the geometric ratio at $p=2$, and
+$\sum_p(\log p)p^{-5/4}\le-\zeta'(5/4)/\zeta(5/4)<4$.
+At 23 all four contributions together have absolute bound
+$0.32e^{-U/4}\log(23)\sum_{k=1,2,3,6} d_k/(23^{k/4}-1)<2e^{-U/4}$ with $(d_k)=(1,2,1,2)$.
+
+The pole of $F_2$ at $s=1$ enters negatively, contributing
+$-\Xi(1/2-u)/2\le-Z/2$. The pole of $F_3$ also enters negatively. The double pole of $F_6$ contributes at most $0.73e^{-U/3}/3$. The trivial zeros of $A$ at 0 and $-1$ in $T_{1,u}$ enter negatively. The simple zero of $F_2$ at 0 contributes at most $0.73e^{-U/2}/2$ after subtraction. The remaining shifted contours cross no trivial zeros. After integration with $d=1$ in \eqref{eq:unlog}, the negative main term is bounded above by $-0.13(1-e^{-U})$; all the positive errors decrease for $U\ge30$. Their sum is bounded by
+\begin{align*}
+ &0.66/U+34e^{-U/4}+(34+0.73/3)e^{-U/3}+12e^{-5U/12}
+       +0.365e^{-U/2}\\
+ &\quad +1600\!\sum_{k=2,3,6}(1+k)e^{-(1+1/k)U/2}
+       +80000e^{-2U}+1.7Ue^{-0.45U}+10^{-47}.
+\end{align*}
+At $U=30$ the difference between $0.13(1-e^{-U})$ and this upper bound exceeds $0.0872305$, proving Theorem~\ref{thm:range}.
+
+For Corollary~\ref{cor:wedge} retain the $k=1$ high zeros and omit their allowance $10^{-47}$ from the upper bound just proved (the $k\ge2$ high zeros still cost less than $10^{-47}$). All other estimates hold at every $U\ge30$ and give an upper bound below $-0.0872$ before the $k=1$ high sum is added. At each such ordinate $t=|\gamma|>H$ translate by $|y|=\pi/2-4/t$. Now $q=5/t\le b\sin(4/t)$ by $\sin z\ge z-z^3/6$ on $[0,1]$. Since $a=|\beta-u-1/2|\le1.5$ on $0\le u\le1$, use $1-e^{-q}\ge q/2$ and $\int_1^\infty r e^{-qr}\dd r\le q^{-2}$. This yields
+\[
+       |\Xi(\beta-u+i\gamma)|\le (8e^4/5^4)t^4e^{-\pi t/2}
+          <0.70t^4e^{-\pi t/2}.
+\]
+If every high zero failed the displayed inequality in the corollary, then its absolute weighted contribution would be at most $0.70e^{-5}t^{-2}$. Summing costs at most $0.70e^{-5}(1+H^{-2})M_\Xi<0.048$, inconsistent with a sign reversal. Finally $\pi t/2-6\log t-5$ is increasing for $t\ge H$ and exceeds 6375 at $H$. The classical strip, or Hu's bound, gives the stated endpoints.
+
+For Theorem~\ref{thm:bridge} keep only $T_{1,u}$ and integrate to $d=2$. Each additional prime power of exponent $j$ in the integral contributes exactly
+$(U/\sqrt X)(t_{p,j}/j)(1-p^{-2j})\theta(bp^j/X)$, giving the subtraction $-J(U)$. The new contour, low zeros and upper spectral tail give, after including \eqref{eq:rem}, the total upper bound
+\[
+ 0.66/U+2.82(1+1/U)e^{-U}+80000e^{-2U}+0.6Ue^{-U}+10^{-47}.
+\]
+This decreases from a value below $0.047784$ at $U=\log(10^6)$. A fixed height cutoff still leaves the factor $e^{(\beta-1/2)U}$ at each unchecked zero. The present estimate reaches the stated finite ranges.
+
+\begin{thebibliography}{9}\small
+\bibitem{eta} Long Mathematics, \emph{An eta-weighted prime race at discriminant $-23$},
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_eta_prime_race.tex}{companion paper}.
+\bibitem{count} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_zero_height.py}{complete zero count and bracket verifier},
+and \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{height-4096 certificate}.
+\bibitem{pt} D.~J.~Platt and T.~S.~Trudgian, \emph{The Riemann hypothesis is true up to $3\cdot10^{12}$}, Bull. London Math. Soc. 53 (2021), 792--797. \href{https://arxiv.org/abs/2004.09765}{arXiv:2004.09765}.
+\bibitem{platt} D.~J.~Platt, \emph{Numerical computations concerning the GRH}, Math. Comp. 85 (2016), 3009--3027. \href{https://arxiv.org/abs/1305.3087}{arXiv:1305.3087}.
+\bibitem{direct} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_integer_prime_sign.tex}{\emph{An integer sign test for the cubic of discriminant $-23$}}, with the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_eta_prime_sign.py}{direct finite sign verifier}.
+\bibitem{bridge} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_eta_power_bridge.py}{signed prime-power interval verifier}.
+\bibitem{hu} B.~Hu, \emph{A seven-eighths zero-free half-plane for unitary Weil $L$-functions}, \href{https://hexagonmath.org/2610.00216v2}{Hexagon 2610.00216v2}, Theorem 1.2.
+\bibitem{check} Long Mathematics, \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_eta_spectral_range.py}{Arb verifier for the numerical constants in this paper}.
+\end{thebibliography}
+\end{document}

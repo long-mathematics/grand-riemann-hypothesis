@@ -1,0 +1,387 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,top=.85in,bottom=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Additive functions on quadratic norms}
+\rhead{The cubic class character}\cfoot{\thepage}\setlength{\headheight}{14pt}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Counting prime divisors on two quadratic forms}\\[6pt]2 December 2026\end{center}
+Write $Q_0=u^2+uv+6v^2$, $Q_1=2u^2+uv+3v^2$ and $r_i(n)$ for
+the representation numbers on all integer pairs. Let
+$a_n=(r_0(n)-r_1(n))/2$ for $n\ge1$ and $A(s)=\sum a_n n^{-s}$.
+Compare the counts on the two ellipses using the arithmetic sum
+\[
+ D_r(f,N)=\sum_{n\le N}a_n f(n)\binom{N-n+r-1}{r-1}.
+\]
+Here $\omega(n)$ counts distinct prime divisors, $\Omega(n)$ counts
+them with multiplicity, $\operatorname{rad}(n)=\prod_{p\mid n}p$, and
+$f_\lambda=(1-\lambda)\omega+\lambda\Omega$ for fixed real $\lambda$.
+
+\paragraph{Results.} For every fixed integer $r\ge2$ and every
+positive integer $d$, the following unweighted lattice comparison is
+equivalent to RH for the cubic ideal class character of discriminant $-23$:
+\[
+                  D_r(\omega,j^d)\le0\quad\text{for all sufficiently large }j.
+                                                                    \tag{1}
+\]
+In the simplest case $r=2$, each vector with norm $n>0$ contributes
+$(N+1-n)\omega(n)$ up to the cutoff. The principal form must have the
+smaller total. The same equivalence holds with $\Omega$ and the inequality
+reversed. More generally, for $\lambda\ne1/2$, the eventual sign equivalent
+to RH is that of $2\lambda-1$ (weak or strict inequality).
+On RH the precise asymptotic is
+\[
+ D_r(f_\lambda,N)\sim
+  (\lambda-\tfrac12) A(1/2)K_r(1/2)
+       \frac{N^{r-1/2}}{\log N},\qquad
+ K_r(s)=\frac{1}{s(s+1)\cdots(s+r-1)}.                            \tag{2}
+\]
+The finite \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_eta_prime_sign.py}{integer verifier}, run with
+\texttt{--omega-only}, proves $D_4(\omega,N)<0$ for every
+$2\le N\le10^8$. More precisely
+\[
+ D_4(\omega,N)\le-\frac{71253}{49027896}N^3
+ \quad(2\le N\le10^8),
+\]
+with equality only at $366$. Its largest unnormalized value is $-1$ at $2$.
+Proving the sign in (1) at unbounded cutoffs remains open.
+
+Two companion comparisons have unconditional main terms even without
+averaging the endpoint. For $X\to\infty$,
+\[
+ \sum_{n\le X}a_n\log\operatorname{rad}(n)\sim-A(1/2)\sqrt X,qquad
+ \sum_{n\le X}a_n(\Omega(n)-\omega(n))
+              \sim 2A(1/2)\frac{\sqrt X}{\log X}.                  \tag{3}
+\]
+Counting a repeated prime is thus an unconditional positive contribution
+to the difference on the critical scale. At the midpoint
+$f_{1/2}=(\omega+\Omega)/2$ the leading terms cancel; we prove that the
+resulting count has both signs unconditionally, with explicit size bounds.
+
+\newpage
+\section*{Isolating repeated primes}
+The local polynomials of $A$ are
+$1-a_p z+e_p z^2$, where $e_p=\epsilon(p)$ for
+$\epsilon=(\frac{-23}{\cdot})$, including $e_{23}=0$, and $a_{23}=1$.
+Write $b_{p,k}$ for the sum of $k$th powers of the Euler roots, so that
+$|b_{p,k}|\le2$ and $b_{23,k}=1$.
+Let $B_f(s)=\sum a_nf(n)n^{-s}$ for each additive function in use.
+Its quotient by $A$ is a sum over primes of their local marked series
+divided by the unmarked series. In $\Re s>1$ this gives, writing $z=p^{-s}$
+inside each summand,
+\[
+ \frac{B_\omega}{A}=\sum_p(a_p z-e_p z^2),\qquad
+ \frac{B_\Omega}{A}=\sum_p\sum_{k\ge1}b_{p,k}z^k.
+\]
+Indeed $\omega(p^k)=1$ for $k\ge1$ whereas
+$\Omega(p^k)=k$ differentiates the local series. The difference starts
+at $k=2$ with coefficient $a_{p^2}=b_{p,2}+e_p$. For $p\ne23$ this is
+$3,1,0$ respectively at completely split, transposition, and irreducible
+primes, exactly the number of roots of $z^3-z-1$ modulo $p$.
+It is nonnegative with mean one over the three conjugacy classes.
+
+Put $S(y)=\sum_{n\le y}a_n\ll y^{1/3}$, by the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_integer_prime_sign.tex}{ellipse and prime-prefix calculation}.
+For $\omega$, the coefficients differ from $c_n=\sum_{p\mid n,\,p\ne23}a_pa_{n/p}$
+only by the corrections with Dirichlet series
+$A(s)(23^{-s}-\sum_p\epsilon(p)p^{-2s})$.
+Their sum through $X$ is $O(\sqrt X e^{-c\sqrt{\log X}})$.
+To see this, divide the square contribution $\sum_{mp^2\le X}a_m\epsilon(p)$
+at $m=K=\exp(c_1\sqrt{\log X})$. In the lower range the fixed-modulus
+prime number theorem for $\epsilon$ saves $e^{-c_0\sqrt{\log(X/K)}}$,
+absorbing $\sum_{m\le K}|a_m|/\sqrt m\ll\sqrt K\log(2K)$.
+For $m>K$ use $|S(X/p^2)-S(K)|\ll(X/p^2)^{1/3}$
+and sum over $p\le\sqrt{X/K}$. This gives $O(\sqrt X K^{-1/6})$.
+The same argument with $\log p$ inserted proves the same estimate for
+the difference between the sharp logarithmic prime sum in formula (3)
+of the linked paper and $\sum_{n\le X}a_n\log\operatorname{rad}(n)$.
+This proves the first assertion of (3), including that exponential saving
+in the error.
+
+For $B_\Omega-B_\omega$, all powers $k\ge3$ together cost
+$O(X^{1/3}\log(2X))$ by the same ellipse bound. At the squares, fix $K$.
+For each $m\le K$ the prime number theorem for the root count $a_{p^2}$
+gives $\sum_{p\le\sqrt{X/m}}a_{p^2}\sim2\sqrt{X/m}/\log X$.
+For $m>K$ the preceding absolute tail bound now saves an additional
+factor $1/\log(X/K)$ by the unweighted prime count. Thus, on dividing
+by $\sqrt X/\log X$, the upper limit of the absolute tail is
+$O(K^{-1/6})$. Letting $K\to\infty$ gives the second part of (3)
+since $\sum_m a_m/\sqrt m=A(1/2)$. Partial summation transfers the sharp
+asymptotic to the $r$th count: its coefficient becomes
+$A(1/2)K_r(1/2)$, as follows also by integrating $t^{-1/2}k_r(t)$ with
+$k_r(t)=(1-t)^{r-1}/(r-1)!$ for $0<t\le1$. Binomial lower-degree terms
+are negligible. The formula for $\omega$ from the linked paper and
+these corrections prove (2).
+
+For the converse of (1) and its versions with $\lambda\ne1/2$, the
+correction to $D^{(r)}$ made by the two arithmetic functions just studied
+is $O(N^{r-1/2})$ even without RH. The one-sided sparse interpolation
+and real-singularity proof in the linked paper therefore apply in either
+direction. Indeed this additional bound has exponent $1/2$ after division
+by $N^{r-1}$, strictly below any displaced zero on the right.
+
+\newpage
+\section*{The arithmetic average of the two markings}
+At the midpoint write $B=B_{f_{1/2}}$. The exact local factors give
+\[
+ B(s)=A(s)\left(\log A(s)-\tfrac12\log L(2s,\epsilon)+E(s)\right),
+ \qquad E\ \text{holomorphic in }\Re s>1/3.                       \tag{4}
+\]
+Indeed the coefficient at $p^{-2s}$ of $B/A-\log A$ is
+$-e_p/2$, and all higher coefficients and their fixed derivatives
+converge normally in that half-plane. At $s=1/2$ the right side is
+regular because $A(1/2)>0$ and $L(1,\epsilon)\ne0$.
+For a simple critical zero $\rho=1/2+i\gamma$, the second derivative
+of $K_r(s)B(s)$ has polar part $b_\gamma/(s-\rho)$ with
+$b_\gamma=K_r(\rho)A'(\rho)$. The remainder near the pole is
+$O(1+|\log(s-\rho)|)$ on a slit neighborhood. Multiple zeros have no
+simple-pole term, since $A'(\rho)=0$. Nonvanishing on $\Re s=1$
+of the fixed quadratic Dirichlet $L$-function gives the needed
+regularity away from the central height.
+
+Let $L=\log N$. With no RH assumption we have
+\[
+ \limsup_{N\to\infty}\frac{L^2D_r(f_{1/2},N)}{N^{r-1/2}}
+ \ \ge |b_{\gamma_1}|,\qquad
+ \liminf_{N\to\infty}\frac{L^2D_r(f_{1/2},N)}{N^{r-1/2}}
+ \ \le -|b_{\gamma_1}|                                              \tag{5}
+\]
+for the first positive zero, certified simple. The
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_midpoint_mark.py}{eta integral calculation}
+gives $|b_{\gamma_1}|>0.11621879$ at $r=2$.
+To prove (5) use $u=\log X$ and the real function
+$Y(u)=u^2e^{-u/2}\sum_n a_nf_{1/2}(n) k_r(n/e^u)$.
+Its bilateral Laplace transform is $(K_r B)''(1/2+z)$, initially on
+$\Re z>1/2$. It continues regularly along the real ray down to and
+including zero. If $Y+c\ge0$ on a tail, Landau's theorem for that
+nonnegative tail implies convergence throughout $\Re z>0$.
+Multiply its two-by-two Fourier moment matrix at frequencies $0,\gamma_1$
+by $\sigma>0$ using the exponential tilt $e^{-\sigma u}$.
+As $\sigma\downarrow0$ its diagonal tends to $c$ and the off-diagonal
+entries to $b_{\gamma_1}$ and its conjugate up to order. This uses (4)
+and the local polar part; another branch only adds a function regular
+near the tested zero. Positive semidefiniteness forces $c\ge|b_{\gamma_1}|$.
+Apply also to $c-Y$. Replacing $X$ by its integer part and the polynomial
+weight by the binomial incurs $O_{r,\nu}(X^\nu)$ in the Riesz mean
+before critical normalization, since $|a_nf_{1/2}(n)|\ll_\nu n^\nu$.
+This proves the integer bounds. For example $2\gamma_1$ lies strictly
+between the third and fourth certified ordinates, by their disjoint
+brackets. Using $0,\gamma_1,-\gamma_1$ gives the stronger limits
+$\pm\sqrt2 |b_{\gamma_1}|$, since the extra off-diagonal entries
+vanish in the limit.
+
+At $r=2$ the same verifier gives the stronger two-sided amplitude
+$0.33758361$. Use all $81$ frequencies $j\gamma_1+k\gamma_2$ with
+$0\le j,k\le8$. The two zeros are simple; the Fricke integrals give
+$|b_{\gamma_2}|>0.06125941$ in addition to the first bound.
+Apart from the nearest horizontal and vertical neighbors, every distinct
+frequency difference is regular. The checker verifies all $142$
+remaining differences up to sign by interval evaluation of the
+completion. In particular none of these differences vanishes.
+The off-diagonal part of the limiting matrix is the sum of two
+weighted path adjacency matrices acting on the two coordinates.
+Conjugation by coordinate phases makes both weights real and positive.
+The extreme eigenvalues are
+$\pm2\cos(\pi/10)(|b_{\gamma_1}|+|b_{\gamma_2}|)$, by the discrete
+sine eigenvectors for a path on nine vertices. The matrix argument
+above proves the claim without independence of the zero ordinates.
+
+Under cubic RH the entire second-order term is
+\[
+ \frac{L^2D_r(f_{1/2},N)}{N^{r-1/2}}
+   =\sum_{\gamma\ {\rm simple}}K_r(1/2+i\gamma)A'(1/2+i\gamma)
+                       e^{i\gamma L}+o(1).                            \tag{6}
+\]
+The sum runs over signed simple ordinates and converges absolutely.
+Here are details justifying the extraction even for arbitrarily close
+pairs of high zeros. On RH $A$ and any fixed number of its derivatives
+are $O_\nu((3+|t|)^\nu)$ in the closed right half of the critical strip,
+as in the linked integer-prefix paper. Subtract from $(K_r B)''(1/2+z)$
+the series
+\[
+ \sum_\gamma\frac{b_\gamma}{(z-i\gamma)(1+z-i\gamma)},
+\]
+setting $b_\gamma=0$ at multiple zeros. The remaining boundary values
+are integrable on the imaginary axis, also in the $L^1$ limit from the
+right. To check this, differentiating $A\log A$ twice leaves the
+singular term $A'A'/A$, in addition to $A''(1+\log A)$. On each unit
+interval near height $t$ insert the local partial fractions for $A'/A$.
+For a nearby $\rho$ the numerator left after subtraction is bounded by
+$|(K_r A')(s)-(K_r A')(\rho)|\ll_{r,\nu}|s-\rho|(3+|t|)^{-r+\nu}$.
+The regular piece of each subtracted kernel has the same local bound
+after multiplication by its coefficient. The number of nearby
+ordinates counted with multiplicity is $O(\log(3+|t|))$.
+The remaining logarithms have a uniform local $L^2$ majorant as in
+the linked proof. At large separation the subtracted kernels have
+integrable tails uniformly per coefficient, and $\sum|b_\gamma|<\infty$.
+These estimates justify the boundary limit by dominated convergence.
+The inverse transform of a subtracted kernel is
+$b_\gamma e^{i\gamma u}(1-e^{-u})$ for $u>0$. Fourier inversion and
+Riemann--Lebesgue for the integrable remainder prove (6).
+
+\newpage
+\section*{An equivalent count using only smooth norms}
+For $n\ge2$ write $P^+(n)$ for the largest prime divisor and set
+$P^+(1)=1$. For an integer $j$ let $H_i(j)$ count triples
+$(u,v,k)\in\Z^2\times\Z$ satisfying
+\[
+      0<Q_i(u,v)\le k\le j^2,\qquad P^+(Q_i(u,v))\le j.
+\]
+Every triple counts once. Then cubic RH is equivalent to
+\[
+               H_0(j)\ge H_1(j)\quad\text{for all sufficiently large }j.
+                                                                  \tag{7}
+\]
+On RH one has the more precise conclusion
+\[
+ H_0(j)-H_1(j)\sim \frac{4A(1/2)}3\frac{j^3}{\log(j^2)} .
+\]
+Thus (7) only compares the numbers of triples from the two ellipses after
+restricting the prime factors of the norms. In particular no prime carries
+a splitting-type weight in the triplet count.
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_smooth_norms.py}{largest-prime-factor sieve}
+verifies $H_0(j)>H_1(j)$ for every $60\le j\le10000$.
+The last strict reversal in the computed range is $H_0(59)-H_1(59)=-594$;
+at $j=10000$ the difference is $17768646404$.
+To reproduce the counts, assign each $m$ its first allowable index
+$\max(\lceil\sqrt m\rceil,P^+(m))$ and sum the two integer quantities
+$a_m,ma_m$ cumulatively over this index. The difference is twice the
+first sum times $j^2+1$, less twice the second. Direct enumeration and
+factorization of the two forms' values give the same results through $50$.
+With the fourth prefix weight $\binom{j^2+3-m}{3}$ in place of
+$j^2+1-m$, the only nonpositive cutoff in $1\le j\le10000$ is
+$j=3$, where the half-difference equals $-15$.
+
+Here is the power saving which permits the restriction. Put
+$M_r(y)=\sum_{n\le y}a_n k_r(n/y)$, and $a=r/2-3/4>0$ for $r\ge2$.
+For $y\ge1$ Poisson summation gives $M_r(y)\ll_r y^{-a}$.
+Indeed $k_r(Q_i/y)$ is a dilated polynomial weight on the unit ellipse.
+After scaling to a disk, its Fourier transform is a constant times
+$J_r(c|\xi|)/(c|\xi|)^r$, with the corresponding fixed linear change of
+the frequency variable. This follows by radial integration of
+$(1-|z|^2)_+^{r-1}$ and the Bessel derivative identity.
+The zero frequencies agree. The other terms are bounded by
+$O_r(y(\sqrt y\,|\ell|)^{-r-1/2})$, an absolutely summable bound on
+the nonzero dual lattice. Poisson summation at $r=2$ follows by smooth
+approximation, or absolute convergence of the Fourier series of the
+periodized continuous weight.
+
+Write $N=j^2$, and first use the continuous weight $k_r$ in the norm
+count. Since each $n\le N$ has at most one prime factor $p>\sqrt N$,
+and that prime occurs to the first power, multiplicativity gives
+\[
+ \sum_{n\le N,\,P^+(n)>\sqrt N}a_n k_r(n/N)
+       =\sum_{\sqrt N<p\le N}a_p M_r(N/p).
+\]
+This is the full prime-cofactor sum $\sum_n c_n k_r(n/N)$ with
+$p\le\sqrt N$ removed, for large $N$. The contribution removed is
+$O_r(N^{-a}(\sqrt N)^{1+a})$; the one prime $23$ is harmless.
+For $r=2$ the exponent is $3/8$. The sum of the smooth and rough
+counts equals $M_r(N)$, so their signed differences have opposite
+leading terms. Returning to binomial weights costs $O_{r,\nu}(N^\nu)$
+in the normalized Riesz sum. Consequently
+\[
+ \frac{H_0(j)-H_1(j)}{2N}=-\frac{D^{(2)}_N}{N}+O(N^{3/8})
+ \qquad(N=j^2).
+\]
+Formula (2) of the integer-prefix paper now proves the asserted
+asymptotic, and its sparse real-singularity argument proves (7):
+the additive error here is strictly below the critical exponent.
+
+More generally at $N$ one may test $P^+(n)\le N^\alpha$ for any fixed
+$1/2\le\alpha<(2r-1)/(2r+1)$. The removed prime contribution is
+$O_r(N^{\alpha(1+a)-a})=o(\sqrt N/\log N)$.
+Both the equivalence and the asymptotic therefore extend to the
+corresponding binomial-weighted smooth count at any fixed powers.
+The same reductions hold for each class-number-three field below.
+
+In fact (7) and the corresponding RH asymptotic hold for \emph{every}
+fixed $1/2\le\alpha<1$, already with $r=2$. Write
+$P(t)=\sum_{p\le t,\,p\ne23}a_p$. The weighted explicit formula or the
+truncated Perron estimate for $V(s)=\log A(s)+O(1)$ in the
+integer-prefix paper gives $P(t)\ll_\nu t^{\Theta+\nu}$, where
+$\Theta$ is the supremum of real parts of zeros and the inner strip
+stays to the right of $1/2$. For $y\ge1$, almost everywhere,
+$yM'_r(y)=M_{r-1}(y)-(r-1)M_r(y)$.
+Thus $M_r$ and $yM'_r$ are $O_r(y^{1/3})$ from the ellipse bound,
+including $r=2$. Partial summation up to $z$ yields
+\[
+ \sum_{p\le z,\,p\ne23}a_p M_r(N/p)
+       \ll_{r,\nu} z^{\Theta+\nu}(N/z)^{1/3}.
+\]
+For $z=N^\alpha$, the exponent before the arbitrarily small loss is
+$\alpha\Theta+(1-\alpha)/3<\Theta$. This gives a power saving on RH.
+For the reverse implication use the bound at the tested $N$, then
+interpolate the full integer sequence with the sparse-gap bound already
+proved. Both exponents stay strictly below $\Theta$ if $\Theta>1/2$,
+so the Landau argument applies. This treats cutoffs as large as
+$N^{1-\delta}$ for every fixed $\delta>0$.
+
+The forward estimate can be made more local still. On RH the classical
+truncated explicit formula for $-A'/A$ gives
+$\sum_{n\le t}\Lambda_A(n)\ll\sqrt t\log^2(2t)$: take height of order
+$t$ at distance $\gg1/\log t$ from the ordinates, and use
+$\sum_{|\gamma|\le 2t}m_\gamma/(1+|\gamma|)\ll\log^2(2t)$.
+Prime powers cost $O(\sqrt t\log(2t))$ and partial summation gives
+$P(t)\ll\sqrt t\log(2t)$. For $r\ge3$ the Bessel estimate applied to
+$r-1$ improves the bound on $M_r,yM'_r$ to $O_r(y^{-a'})$,
+$a'=(r-1)/2-3/4$. Repeating the last partial summation gives
+\[
+ \sum_{p\le N/M,\,p\ne23}a_p M_r(N/p)
+ \ll_r \sqrt N\log(2N)\,M^{-1/2-a'} .
+\]
+For $r=4$, any $M=D(\log(2N))^k$ with fixed $D>0$, $k>8/5$ therefore
+gives the same RH asymptotic at the actual moving threshold $z=N/M$.
+In the complementary count the one large prime then has cofactor
+less than $M$, including the original choice $k>2$. The converse
+proved above uses a fixed power $\alpha<1$.
+
+There is an unconditional comparison averaged over the smoothness
+threshold. Write $H(N,z)=\sum_{n\le N,\,P^+(n)\le z}a_n k_r(n/N)$.
+For each fixed $r\ge2$, the sharp logarithmic prime formula (3) of
+the integer-prefix paper, transferred by partial summation, gives
+\[
+ \tfrac12\log N\,H(N,\sqrt N)+\int_{\sqrt N}^N H(N,z)\frac{dz}{z}
+             \sim \tfrac12A(1/2)K_r(1/2)\sqrt N .
+\]
+Indeed a prime $p>\sqrt N$ contributes the total weight $\log p$ in
+the complementary rough counts on the left, and the small-prime
+remainder costs $O_r(N^{(1-a)/2}\log N)$. Therefore for each large
+$N$ some threshold $z\in[\sqrt N,N]$ gives a signed smooth count
+at least $(A(1/2)K_r(1/2)/2-o(1))\sqrt N/\log N$.
+The required endpoint in (7) is the particular threshold $z=\sqrt N$.
+
+\paragraph{Products of pairs of ideals.}
+One comparison at the same cutoffs follows exactly from class
+multiplication. Take all ordered pairs of ideals with each norm at most
+$j$. If the counts of ideals in the three classes are $h_0,h_1,h_1$,
+then the number of products in the principal class, counted with these
+factorizations, minus the number in a specified nonprincipal class
+is $(h_0-h_1)^2=S(j)^2$. This positive square is $O(j^{2/3})$.
+With the additional weight $j^2+1-\mathrm N(I)\mathrm N(J)$ the
+difference is $(j^2+1)S(j)^2-(\sum_{m\le j}ma_m)^2=O(j^{8/3})$,
+smaller than the scale $j^3/\log j$ in (7). The factorization
+restriction has arithmetic content: a product of three distinct
+good split primes in $[j^{2/3}/2,j^{2/3}]$ is a $j$-smooth norm
+at most $j^2$; for large $j$ every two of these primes multiply to
+more than $j$. Such a norm cannot be expressed as a product of two
+integers both at most $j$. Chebotarev gives such primes for large $j$.
+
+\section*{Class number three}
+For every imaginary quadratic field of class number three there are two
+nontrivial inverse characters giving the same $A$. The analogue of $a_n$
+is the difference of the principal and a nonprincipal form's representation
+numbers divided by the number of units. Both ellipses have the same area,
+and the associated dihedral representation again has the $S_3$ character
+table. The finitely many ramified primes have one Euler root of modulus
+one. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_primitive_parity.tex}{class theta comparison}
+gives positivity of the completion on the real axis in this whole family.
+Consequently (1), (2), (3), and the equivalence for $f_\lambda$ all
+carry over to each of these fields with its own $A$ and forms.
+Formula (6) holds on the corresponding RH. The numerical constants,
+the first simple zero in (5), and the finite sign certificate above are
+specific to discriminant $-23$.
+\end{document}
