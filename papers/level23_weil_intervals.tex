@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.98in,top=.88in,bottom=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor,booktabs}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Two interval indicators}\rhead{The cubic class character of discriminant $-23$}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\hypersetup{pdftitle={The exact two-interval Weil test at discriminant -23}}
+\newcommand{\one}{{\bf1}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries The exact two-interval Weil test\\[2pt] at discriminant $-23$}\\[6pt]2 December 2026\end{center}
+Let $A$ be the Hecke function of either nontrivial cubic ideal class character of $\mathbb Q(\sqrt{-23})$. Its positive real completion and the associated log derivative coefficients are
+\[
+ C=\frac{\sqrt{23}}{2\pi},\qquad \Xi(s)= C^s\Gamma(s)A(s)=\Xi(1-s),
+ \qquad -A'/A(s)=\sum_{n\ge2}\Lambda_A(n)n^{-s}.
+\]
+For $p\ne23$, $\Lambda_A(p^k)$ is $\log p$ times the trace of the $k$th power of Frobenius on the standard $S_3$ representation. Its trace at $p$ is the number of roots of $z^3-z-1\bmod p$, minus one. At $23$ the inertia-invariant line has eigenvalue $1$. Define
+\[
+ S_0=2\Xi'(1)/\Xi(1),\quad P(X)=\sum_{n\le X}\Lambda_A(n)(X/n-1),\quad
+ h_{X,c}=\one_{(0,1]}+c\,\one_{(0,1/X]},\quad X\ge1 .
+\]
+Alp\"oge's \href{https://alpo.ge/remark.pdf}{account, item 6}, singles out these two intervals and the coefficient scale $X^\eta$. In the Mellin convention $\widehat h(s)=\int h(t)t^{s-1}dt$ the Weil pairing is $W_A(h)=\sum_\rho\widehat h(\rho)\overline{\widehat h(1-\bar\rho)}$. Here and below zeros of $\Xi$ are counted with multiplicity. For these particular functions the series is absolutely convergent.
+\paragraph{One explicit inequality.} Set $0\log0=0$ and let $\gamma_E$ denote Euler's constant. Then
+\begin{align*}
+ F(X)={}&P(X)+(\gamma_E-\log C)(X-1)+(X-1)\log(X-1)-X\log X\\
+ &+\tfrac12 S_0(\sqrt X+1)^2
+       =\tfrac{\sqrt X}{2}\,W_A(h_{X,\sqrt X}).                       \tag{1}
+\end{align*}
+The following assertions are equivalent:
+\begin{enumerate}
+\item Every zero of $\Xi$ lies on the critical line.
+\item $F(X)\ge0$ for every real $X\ge1$.
+\item $F(p^k)\ge0$ for every sufficiently large prime power $p^k$ for which $\Lambda_A(p^k)>0$.
+\item $F(X)\ge -O(\sqrt X)$ for all sufficiently large $X$.
+ \item $F(p)\ge-O(\sqrt p)$ at all sufficiently large completely split primes $p$.
+\item The centered first-power sum $G(p)$ defined below is nonnegative at all sufficiently large completely split primes $p$.
+\end{enumerate}
+Apart from the single bad prime, the first-power tests in assertion~3 occur only at completely split primes. The negative values of the cubic trace still enter $P$ at those test points. For this character the zero-free strip $\Re\rho\le1-\eta$ is equivalent to positivity for the coefficient $X^\eta$ at every $X\ge1$ ($0\le\eta\le1/2$). In particular Hu's theorem gives positivity at exponent $1/8$.
+
+\newpage
+\section{The scale of the second interval}
+Put $d_\rho=\rho(1-\rho)$ and
+\[
+ K(U)=\sum_\rho\frac{\exp((\rho-1/2)U)}{d_\rho}.
+\]
+The local zero count $O(\log(2+|t|))$ in a unit interval makes the sum absolutely and locally uniformly convergent. Conjugation and reflection give a real even function. Subtracting the two Hadamard log derivatives at $1$ and $0$ shows $\sum_\rho1/d_\rho=2\Xi'(1)/\Xi(1)=S_0$. In fact $\Xi(s)=\int_1^\infty \vartheta(y)(y^s+y^{1-s})dy/y$ with $\vartheta(y)=\eta(iy/\sqrt{23})\eta(i\sqrt{23}\,y)>0$. This proves $\Xi(s)>0$ for every real $s$ and $S_0>0$ by differentiation at $1$.
+
+For real $c$, $\widehat h_{X,c}(s)=(1+cX^{-s})/s$ in the open strip. Multiplying out and reflecting the zeros gives the exact identity
+\[
+ W_A(h_{X,c})=(1+c^2/X)S_0+2cX^{-1/2}K(\log X).                  \tag{2}
+\]
+Under RH, $d_\rho=1/4+(\Im\rho)^2>0$ and hence $|K(U)|\le S_0$. For the converse, if $K(U)\ge-B e^{aU}$ eventually with $a\ge0$, the Laplace transform can have no pole with real part $>a$. Indeed on $\Re z>1/2$ it equals
+\[
+ \sum_\rho \frac{1}{d_\rho(z-\rho+1/2)} .
+\]
+This sum continues meromorphically by normal convergence off the indicated poles. At a zero of multiplicity $m$ the residue is $m/d_\rho\ne0$. None of these poles is real. Adding $Be^{aU}$ on a tail gives a nonnegative Laplace integral with no real singularity to the right of $a$. Landau's theorem for Laplace transforms of positive measures forces its abscissa of convergence to be at most $a$. Thus $\Re\rho\le1/2+a$. With $c=X^\eta$, (2) and positivity give $a=1/2-\eta$; with $c=\sqrt X$, any constant lower bound on $K$ suffices. In particular a fixed coefficient $2$ alone only forces the boundary $1$ by this estimate.
+
+\newpage
+\section{Positivity at the boundary of a known strip}
+Let $H=4096$. Write $S_{\rm low}$ for the sum of $1/d_\rho$ over all $|\Im\rho|\le H$, which are on the line by the project certificate, and put
+\[
+ B=(1+H^{-2})(S_0-S_{\rm low}).
+\]
+Then $0\le B<S_0$. The strict inequality follows already from the first certified pair $5<|\Im\rho|<6$, whose contribution exceeds $2/(36+1/4)$, and the enclosure of $S_0$ below. If $|\Re\rho-1/2|\le b$ for all zeros, then for both choices of sign,
+\[
+ W_A(h_{X,\pm X^{1/2-b}})\ \ge\ (S_0-B)(1-X^{-b})^2,\qquad X\ge1.      \tag{3}
+\]
+Consequently the converse to the preceding Landau implication holds for this character, including equality at the edge of the strip. In particular \href{https://hexagonmath.org/2610.00216v2}{Hu's seven-eighths theorem} gives (3) unconditionally for $b=3/8$, i.e.\ a growing coefficient $X^{1/8}$. Using \href{https://hexagonmath.org/2611.00741v1}{Liu's stated Theorem~7.21 and its optimized boundary} similarly permits $\eta=0.12666736$. The implied sign assertion at $b=0$ is the conjectured one.
+
+To prove (3), write $1/d_\rho=w+i v$, $\rho=1/2+\delta+i\gamma$. We have $w>0$ and $|v|/w=2|\delta\gamma|/(\gamma^2+1/4-\delta^2)$. For a high zero this ratio is at most $H^{-1}$. By averaging the summands over reflection in the critical line and complex conjugation, the contribution per zero to $K(U)$ becomes
+\[
+ w\cosh(\delta U)\cos(\gamma U)-v\sinh(\delta U)\sin(\gamma U).
+\]
+This includes pairs on the line. The Cauchy--Schwarz bound for the displayed expression is
+\[
+ w\sqrt{1+(1+(v/w)^2)\sinh^2(\delta U)} .
+\]
+For $c,D\ge1$, squaring proves
+\[
+ \sqrt{1+D(c^2-1)}\le1+D(c-1).
+\]
+Applying this with $c=\cosh(\delta U)$ and $D=1+(v/w)^2$ bounds each high contribution by $w[1+(1+H^{-2})(\cosh(bU)-1)]$. Low zeros contribute at most their weights $w$. Since $\sum w=S_0$, this proves
+\[
+ |K(U)|\le S_0+B(\cosh(bU)-1).
+\]
+Substitution in (2) proves (3). Thus a strip theorem supplies a sign for the genuine two-interval pairing, uniformly in the cutoff, without constructing a determinant. Raising the coefficient exponent past the strip supplied by the input requires additional arithmetic.
+
+\section{Exact arithmetic evaluation}
+For $X>1$, Mellin inversion expresses $P(X)$ as the integral of $(-A'/A)(s)X^s/[s(s-1)]$ on $\Re s=2$ with measure $ds/(2\pi i)$. At $s=1$ its residue is $-(A'/A)(1)X$ and the nontrivial zeros give $\sqrt X K(\log X)$. The simple trivial zeros at $-j$, $j\ge1$, give $-X^{-j}/[j(j+1)]$. At $0$ write $-A'/A=-1/s+b+O(s)$. The residue is $\log X+1-b$ and the functional equation gives $b=S_0-(A'/A)(1)$. To justify the shifts, at fixed left edge take heights separated by $\gg1/\log T$ from zero ordinates. The local partial fraction expansion gives $O_N(\log^2 T)$ on the horizontal segments in any fixed strip $-N-1/2\le\Re s\le2$. On the left edge the functional equation, the digamma reflection formula and Stirling's bound give $O(\log(2+N+|t|))$ uniformly for $N\ge1$. The left-edge integral vanishes as $N\to\infty$. The quadratic denominator ensures absolute convergence of all zero sums.
+
+\newpage
+The elementary sum of the trivial residues is $-1-(X-1)\log(1-1/X)$. Using $(A'/A)(1)=S_0/2-\log C+\gamma_E$ gives (1). Continuity extends the formula to $X=1$.
+Between prime powers $P$ is affine. At $n=p^k$ its slope jumps by $\Lambda_A(n)/n$. The smooth part of (1) has second derivative
+\[
+ \frac{1}{X(X-1)}-\frac{S_0}{4X^{3/2}} .
+\]
+Hence on the tail $S_0(X-1)>4\sqrt X$, the function $F$ is concave between successive positive jumps, including across every nonpositive jump. Positive jumps occur arbitrarily far out, for instance at powers $p^{6j}$ of any fixed good prime. The values at their endpoints give a lower bound throughout each such interval. This proves the implication from assertion~3 to assertion~4. Formula (2) and Landau give the equivalence of the first four assertions. On the same tail a relaxed lower bound $F(p^k)\ge-B\sqrt{p^k}$ at the positive jumps also suffices: $F(X)+B\sqrt X$ is concave there for $B\ge0$.
+
+\paragraph{Only completely split first powers are needed.}
+Let $\mathcal D$ contain $23$ and all prime powers with exponent at least two. The sum $d=\sum_{n\in\mathcal D}\Lambda_A(n)/n$ converges absolutely. Define the piecewise affine function
+\[
+ G(X)=\sum_{\substack{p\le X\\p\ne23}} a_p\log p\,(X/p-1)
+               +\big((A'/A)(1)+d\big)X .
+\]
+Then $F(X)-G(X)=O(\sqrt X)$ uniformly for $X\ge2$. In fact $|\Lambda_A(p^j)|\le2\log p$, and Chebyshev's estimate gives $\sum_{n\in\mathcal D,n\le X}|\Lambda_A(n)|=O(\sqrt X)$, handling $j\ge3$ by $O(X^{1/3}\log X)$. Partial summation gives $X\sum_{n\in\mathcal D,n>X}|\Lambda_A(n)|/n=O(\sqrt X)$ as well. The elementary terms in (1) after subtraction of $(A'/A)(1)X$ also cost $O(\sqrt X)$. Now the slope of $G$ increases only at completely split primes. There are infinitely many, by Chebotarev. Between consecutive such primes $G+B\sqrt X$ is concave for any $B\ge0$. A lower bound at the split primes extends throughout their intervening intervals, proving assertion~5 implies assertion~4. The equivalence holds also with $G$ itself in assertion~5. This reduces the testing points and the summand to first powers while retaining the original signs.
+
+\paragraph{The sign of the first-power sum.}
+In fact the square terms give a precise bias:
+\[
+ \frac{G(X)}{\sqrt X}
+    =2+K(\log X)+O_\varepsilon\big(X^{-1/16+\varepsilon}\big).        \tag{4}
+\]
+For good primes, $\mathrm{tr}\,\rho(g_p^2)=1-\epsilon(p)+a_p$, with $\epsilon=(\frac{-23}{\,\cdot\,})$, as one checks on the three conjugacy classes. Hence
+\[
+ B_2(y)=\sum_{p\le y,\,p\ne23}\mathrm{tr}\,\rho(g_p^2)\log p
+        =y+O_\varepsilon(y^{7/8+\varepsilon}).
+\]
+Here one may use the effective prime ideal theorem from Hu's strip, or shift the classical truncated explicit formulas for $\zeta,L(s,\epsilon),A$ and discard higher prime powers. The degree is fixed and the log factors are absorbed in $\varepsilon$. With $y=\sqrt X$ the squares in $P(X)-dX$ contribute
+\[
+ -B_2(y)-y^2\int_{(y,\infty)}t^{-2}\,dB_2(t)
+       =-2y+O_\varepsilon(y^{7/8+\varepsilon}).
+\]
+The bad prime contributes $O(\log(2X))$ after centering and all powers of exponent at least three cost $O(X^{1/3}\log(2X))$, by the same Chebyshev and tail argument. This proves (4). Under RH, $|K(U)|\le S_0<0.34$, so $G(X)/\sqrt X$ lies between $2-S_0-o(1)$ and $2+S_0+o(1)$. In particular it is eventually positive. Conversely eventual positivity of $G$ at the completely split primes gives assertion~5 by the estimate for $F-G$. Thus it suffices to prove an eventual sign at those primes. The constant $2$ comes from the prime squares and the tail of their linear centering in equal parts. The first-power term still requires cancellation across the splitting classes.
+
+\newpage
+\section{A quadratic period estimate for the prime sum}
+Write $g=(\eta(z)\eta(23z))^3$ and let $h$ be the harmonic theta series
+\[
+ h(z)=\frac14\sum_{\substack{u,v\in\mathbb Z\\u,v\ {\rm odd}}}
+       (u^2-23v^2)\,e^{2\pi i z(u^2+23v^2)/8}.
+\]
+Both are holomorphic cusp forms of weight three on $\Gamma=\Gamma_1(184)$ with cusp width one at infinity. Their normalized squared Fourier coefficients detect the irreducible class exactly, by the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_harmonic_prime_trace.tex}{companion harmonic theta identity}. At odd good completely split and transposition primes both coefficients vanish; at an irreducible prime the positive odd solution of $u^2+23v^2=8p$ is unique, and $(h_p,g_p)=(u^2-23v^2,\pm uv)$.
+
+Use the Petersson inner product linear in its first argument, with measure $y^3\,dx\,dy/y^2$ on $\Gamma\backslash\mathbb H$. For $P_p=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}(e^{2\pi i pz}|_3\gamma)$ let $v_p=(4\pi)^2pP_p$. Since $3>2$ this holomorphic Poincar\'e series converges absolutely. Unfolding and integrating $y\,e^{-4\pi py}$ gives $\langle f,v_p\rangle=f_p/p$ for $f\in S_3(\Gamma)$. Take the positive finite-rank operator
+\[
+ {\cal T}_X f=\sum_{\substack{p\le X\\p\nmid46}}\log p\,(X/p-1)
+                          \langle f,v_p\rangle v_p,\qquad
+ B(X)=\sum_{\substack{p\le X\\p\nmid46}}(1+\epsilon(p))\log p\,(X/p-1).
+\]
+With $\lambda=(A'/A)(1)+d$ as in $G$, for $X\ge2$ we obtain
+\[
+ G(X)=B(X)+\lambda X-(X/2-1)\log2
+ -\frac3{64}\big(\langle{\cal T}_X h,h\rangle+
+                          92\langle{\cal T}_X g,g\rangle\big).         \tag{5}
+\]
+This also uses $a_2=-1$. At each sufficiently large completely split prime $\ell$, assertion~6 is exactly the upper bound
+\[
+ \frac3{64}\big(\langle{\cal T}_\ell h,h\rangle+
+                         92\langle{\cal T}_\ell g,g\rangle\big)
+      \le B(\ell)+\lambda\ell-(\ell/2-1)\log 2 .
+\]
+Thus there is a fixed modular space and an explicit pair of square norms for the negative term, with its exact constant. The two forms are orthogonal to $v_\ell$ at each of these test primes. Bounding the operator on them with the stated main term and error is still open. In particular its positive semidefiniteness yields the reverse comparison for the subtracted term in (5).
+
+\newpage
+\section{What a positive cutoff trace measures}
+Alderliefste's \href{https://hexagonmath.org/2612.00155v2}{2 December preprint} gives a cutoff trace measured by harmonic measures of zeros. For the first interval the distinction from the Weil expression can be computed term by term. Write $\rho=1/2+\delta+i\gamma$, $a=|\delta|$, $u=1/2+a$, $v=1/2-a$. Associate to this zero its Poisson measure $\mu_\rho$ of scale $a$, centered at $\gamma$ on the real ordinate axis. For $a=0$ take a point mass. Define
+\[
+ H_0=\sum_\rho\int_{\mathbb R}\frac{d\mu_\rho(t)}{1/4+t^2},\qquad
+ w_\rho=\Re\frac{1}{\rho(1-\rho)}
+       =\frac{u}{u^2+\gamma^2}+\frac{v}{v^2+\gamma^2}.
+\]
+The Poisson convolution law gives $2u/(u^2+\gamma^2)$ for the integral. Subtracting $w_\rho$ yields the absolutely convergent identity
+\[
+ H_0-S_0=\sum_\rho w_\rho\,2a\,\frac{\gamma^2-uv}{\gamma^2+uv}.       \tag{6}
+\]
+All summands are nonnegative. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/level23_zeros_4096.json}{height certificate} puts every possible off-line zero above $4096$ in absolute ordinate, while $uv\le1/4$. Each off-line zero makes a strictly positive contribution. Thus even the single upper bound $H_0\le S_0$ would prove RH for this character. The identity is a direct comparison of two zero sums and makes no assertion about extending a cutoff trace theorem from smooth tests to this indicator. Its right side gives the opposite inequality unconditionally. The unproved upper bound would identify an arithmetic quantity of known size with a sum over positive measures.
+
+There is also a local version. In the certified gap around ordinate zero the off-line part of $\mu=\sum_\rho\mu_\rho$ has continuous density, since its Poisson kernels converge there normally by $O(\sum_\rho(1+\gamma^2)^{-1})$. There are no on-line atoms in this gap. Consequently
+\[
+ \lim_{r\downarrow0}\frac{\mu([-r,r])}{2r}
+   =\frac1\pi\sum_{\rho:\,\delta\ne0}\frac{|\delta|}{\delta^2+\gamma^2}.
+\]
+Every displaced zero contributes strictly positively even though it would have ordinate beyond $4096$. Local vanishing of this density would already suffice. No local upper bound tending to zero for the mass divided by $2r$ has been established.
+
+\paragraph{Other discriminants.} For an imaginary quadratic field of class number three, replace $C$ by $\sqrt{|D|}/(2\pi)$ and use the theta difference of its principal and either nonprincipal class. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_primitive_parity.tex}{project's comparison of these two theta kernels} proves strict positivity on the positive axis and hence of the completion on the entire real axis. The class field is dihedral of order six over $\mathbb Q$. Its finite ramified set replaces the single prime $23$. The derivations of (1), (2), the Landau converse, the split-prime criterion with $G(p)\ge-O(\sqrt p)$, and (4) are unchanged with these substitutions. The numerical constants, the quantitative strip-to-sign estimate (3), and the stronger conclusion from a zero threshold for $G$ use the level-$23$ data above.
+
+\newpage
+\section{Finite arithmetic checks}
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_weil_intervals.py}{Arb verifier} encloses the Fricke ratio $S_0$ between $0.3394382046199314968393416372951052$ and $0.3394382046199314968393416372951054$. It integrates the Fourier polynomial for $\vartheta$ on $1\le y\le80$. For both Fricke integrals the real weight is at most $2y$. With $c=1/C$, $r=e^{-c}$ and terms through $N=125$, the coefficient tail is at most $4r^{N+1}/[c(1-r)]$, by integrating $2ny e^{-cny}$ and using $|a_n|\le n$. The omitted range $y>80$ contributes at most $2(80/c+1/c^2)r^{80}/(1-r)^2$. Summing the two endpoint weights in each of the $9188$ certified brackets gives
+\[
+ 0.00104084<S_0-S_{\rm low}<0.002028764,\qquad
+ B<0.002028765,\qquad 0\le H_0-S_0<0.002028764 .
+\]
+In particular the coefficient $S_0-B$ in (3) exceeds $0.33740943$.
+
+At the critical coefficient $\sqrt X$ the same verifier proves
+\[
+ \min_{1\le X\le 10^8}W_A(h_{X,\sqrt X})
+ =W_A(h_{23,\sqrt {23}}).
+\]
+This value lies within $4\times10^{-21}$ of $0.39567728982360868255$. The minimizer is unique over the full real interval. At that point $P(23)=-(191/16)\log2-(74/9)\log3-(10/13)\log13$. Set $t=W_A(h_{23,\sqrt {23}})$ and subtract $t\sqrt X/2$ from (1). The resulting function has strictly negative second derivative between jumps for $X\ge1024$, since $(S_0-t/2)(X-1)>4\sqrt X$ there. It suffices to check the endpoints and upward slope jumps on this range. The verifier streams the prime-power events in increasing order, maintaining the two sums for the affine prime contribution. It checks $960{,}754$ such endpoints or positive jumps. Before $1024$, it bounds each affine contribution at the endpoints and uses the monotonicity of the logarithmic and $S_0$ terms, subdividing as necessary. On $[22,23]$ and $[23,24]$ direct derivative bounds give strict descent and ascent, respectively, of the function after subtraction. There are $227$ certified early panels in total. The critical-line criterion concerns arbitrarily large cutoffs; this certificate settles the indicated finite interval.
+
+\end{document}

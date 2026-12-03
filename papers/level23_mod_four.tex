@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.98in,top=.86in,bottom=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor,booktabs}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{A mod-four congruence at level 23}\rhead{Split Fourier indices}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\Z}{\mathbb Z}
+\hypersetup{pdftitle={A proof of the mod-four collision-prime conjecture at level 23}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries A proof of the mod-four collision-prime\\[2pt] conjecture at level 23}\\[6pt]2 December 2026\end{center}
+Let $q=e^{2\pi iz}$, $f=\eta(z)\eta(23z)=\sum_{n\ge1}a_nq^n$ and
+\[
+ \theta_0=\sum_{x,y\in\Z}q^{x^2+xy+6y^2},\qquad U=f\theta_0,\quad V=f^2.
+\]
+Write $v_n=[q^n]V$. In the normalization of \href{https://hexagonmath.org/pdf/2611.00935v1}{Vilela Jato, Proposition 2.1}, $v_n$ is the coefficient of $\phi=(1+\sqrt5)/2$ in the $n$th Fourier coefficient of the weight-two level-$23$ eigenform. In fact that eigenform is $U+(\phi-2)V$. The first coefficients of $U,V$ are respectively $q+q^2-3q^3-2q^4$ and $q^2-2q^3-q^4$. They span the two-dimensional $S_2(\Gamma_0(23))$ and give $T_2 U=U-V$, $T_2V=U-2V$, verifying the normalization. The weight and character follow from the two weight-one forms $f,\theta_0$ of character $\epsilon=(\frac{-23}{\cdot})$.
+
+\paragraph{Theorem.} For every positive odd integer $n$ prime to $23$ with $\epsilon(n)=1$,
+\[
+                    v_n\equiv (n-1)a_n\pmod4.                   \tag{1}
+\]
+In particular, if an odd prime $p\ne23$ is represented by $2x^2+xy+3y^2$, then
+\[
+                              v_p\equiv p-1\pmod4.              \tag{2}
+\]
+This proves \href{https://hexagonmath.org/pdf/2611.00935v1#page=3}{Vilela Jato, Conjecture 3.5}. The hypothesis in (2) concerns all primes represented by the indicated form, independently of whether the conjugate weight-two eigenvalues coincide.
+
+\paragraph{Proof of (2) from (1).}
+The three reduced proper binary classes of discriminant $-23$ are $[1,1,6]$, $[2,1,3]$, and $[2,-1,3]$. The two nonprincipal classes are inverse and represent the same rational primes. The weight-one identity $f=(\theta_0-\theta_{[2,1,3]})/2$ identifies $a_p$ as the sum of the values of either nontrivial cubic class character on the two prime ideals over a split prime $p$. Thus $a_p=-1$ for the nonprincipal primes in (2) and $a_p=2$ for the principal split primes. Equivalently for (2) the difference of the two theta counts at $p$ is $-2$. Since $p-1$ is even, $-(p-1)\equiv p-1\pmod4$. For the principal split primes (1) gives $4\mid v_p$.
+
+For $p\equiv3\pmod4$ with $\epsilon(p)=1$, the residue $v_p\pmod4$ thus distinguishes the two splitting types. It is $0$ for the identity and $2$ for a three-cycle in the splitting field of $X^3-X-1$. In the latter case the two real eigenvalues differ in absolute value by $\sqrt5\,|v_p|\ge2\sqrt5$, which excludes a collision at such a prime. An additive splitting test follows because $v_p=2\sum_{1\le h<p/2}a_h a_{p-h}$. Thus $X^3-X-1$ is irreducible modulo $p$ exactly when the number of unordered decompositions $p=h+(p-h)$ for which both eta coefficients are odd is odd. The discrepancy in the counts of the two splitting types up to a varying endpoint remains a separate problem.
+
+\newpage
+\section*{Projecting the split coefficients}
+Set $M=92$, let $w(n)$ be the indicator of $\gcd(n,M)=1$ and $(\frac n{23})=1$, and write $\chi(n)=(\frac{-4}{n})$. Both $w$ and $w(1-\chi)$ are $M$-periodic and invariant under multiplication of their argument by any unit square modulo $M$. For such a function $t$, define the coefficient projection
+\[
+ P_t B(z)=\sum_{n\ge1}t(n)b_nq^n
+        =\sum_{h\bmod M}\widehat t(h)B(z+h/M),
+ \qquad \widehat t(h)=\frac1M\sum_{r\bmod M}t(r)e^{-2\pi ihr/M},
+\]
+when $B=\sum b_nq^n$. This projection takes $S_2(\Gamma_0(23))$ to $S_2(\Gamma_0(M^2))$ with trivial character. For a direct proof let $T_h=\left(\begin{smallmatrix}1&h/M\\0&1\end{smallmatrix}\right)$ and $\gamma=\left(\begin{smallmatrix}a&b\\ c&d\end{smallmatrix}\right)\in\Gamma_0(M^2)$. Choose $h'\equiv a^{-1}dh\equiv d^2h\pmod M$. Then
+\[
+ T_h\gamma T_{h'}^{-1}=
+ \begin{pmatrix}
+ a+hc/M & b+(hd-ah')/M-hh'c/M^2\\
+ c & d-h'c/M
+ \end{pmatrix}\in\Gamma_0(23).
+\]
+Its determinant is one and $23\mid c$. The weight-two slash by $\gamma$ permutes the translates by $h\mapsto h'$. Square invariance of $t$ gives the same invariance of $\widehat t$, proving automorphy. For any cusp representative $\sigma\in\mathrm{SL}_2(\Z)$, choose $\delta\in\mathrm{SL}_2(\Z)$ taking infinity to $T_h\sigma\infty$. Then $T_h\sigma=\delta D$ for an upper triangular rational matrix $D$ of determinant one. Since $B|\delta$ decays exponentially at infinity and $D$ scales the imaginary part by a positive constant, every $B|T_h\sigma$ decays there. The projected modular form vanishes at all cusps.
+
+Apply this to $W=P_w V-P_{w(1-\chi)}U$. The Fourier coefficients of $W$ are rational integers by their definition. The weight-two \href{https://doi.org/10.1007/BFb0072985}{Sturm bound} is
+\[
+ \frac2{12}[\mathrm{SL}_2(\Z):\Gamma_0(92^2)]
+      =\frac{8464}6(1+1/2)(1+1/23)=2208.
+\]
+If the coefficients through this bound vanish modulo $4$, the mod-$2$ Sturm theorem first gives evenness for all coefficients. Then $W/2$ is a cusp form in the same complex space with integral Fourier coefficients and its first $2208$ coefficients are even. A second application proves $W\equiv0\pmod4$.
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_mod_four.py}{exact integer verifier} checks those $2208$ coefficients. Exactly $528$ have $w(n)=1$. For these it computes $v_n=\sum_{j=1}^{n-1}a_j a_{n-j}$ from Euler's pentagonal expansions of the two eta factors. Direct multiplication of $q\prod_{r\ge1}(1-q^r)(1-q^{23r})$ modulo $4$ checks the input independently. Pairing each nonzero lattice vector with its negative gives $\theta_0\equiv1\pmod2$, hence $[q^n]U\equiv a_n\pmod2$. As $1-\chi(n)$ is even on the support, using $a_n$ in the finite check gives exactly the required mod-four difference. All $528$ differences vanish modulo four and all other coefficients being checked are zero by construction. Finally $1-\chi(n)\equiv n-1\pmod4$ for odd $n$, and $\epsilon(n)=(\frac n{23})$ on this support by reciprocity. This proves (1). The excluded primes have $v_2=1$ and $v_{23}=0$ directly from the eta product.
+\end{document}

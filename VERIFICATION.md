@@ -2,6 +2,18 @@
 
 Latest update, 2 December 2026.
 
+## Two-interval Weil pairing
+
+Run `uv run scripts/check_level23_weil_intervals.py --limit 100000000` to reproduce the continuous minimum. The 176-bit Arb calculation integrates the Fricke-split eta product, encloses the Fourier and integration tails, and uses all 9,188 certified positive zero brackets when bounding the high-zero mass. It checks 227 early subintervals and 960,754 later positive jumps or endpoints. At the unique minimizer $X=23$ it encloses the pairing at $0.3956772898236086825468437732307212$ with radius below $5.3\times10^{-35}$. [Proof and normalization](papers/level23_weil_intervals.tex)
+
+## Split-index congruence modulo four
+
+Run `python3 scripts/check_level23_mod_four.py`. Two independent eta expansions give the same input modulo four through the full Sturm bound 2,208. The projection at level 8,464 leaves exactly 528 coefficients to compare. The argument applies Sturm’s theorem twice, so the finite calculation proves the stated congruence at all indices in its scope. [Checker](scripts/check_level23_mod_four.py) · [Proof](papers/level23_mod_four.tex)
+
+## Theta coefficients, quaternion ideals and Frobenius graphs
+
+Run `make theta-determinant-check` for the complete package, including both checks above, and `make theta-determinant-pdfs` to build its nine papers. The harmonic trace check compares a direct count of cubic roots with the two weight-three Fourier coefficients at all 428 good odd primes through 3,000. Integer enumerations compare all nine ideal-class pairings through 25,000, signed four-dimensional Gram counts through 128, and the quaternion local factors with 630 small prime-power comparisons. At 2 and 3 the separate checker enumerates every orientation through rank 12. A displayed rank-six frame at each of 13 and 59 gives a witness of the opposite orientation to the direct sum of binary frames. The Frobenius graph identity is proved by intersections of explicit divisors on a product of elliptic curves. [Enumeration](scripts/check_level23_oriented_theta.py) · [Prime-power verifier](scripts/check_level23_quaternion_prime_powers.py) · [Graph construction](papers/level23_frobenius_graphs.tex)
+
 ## Large primes in the short-cofactor sum
 
 Run `make rough-prime-check` for three exact integer calculations. They verify the marked Euler factors and finite differences, compare all 1,024 prime-parity masks through 31 at $x=100000$, and compare the Pell order with cubic factorization at 149,203 primes. The first checker includes simultaneous tests of completely split and irreducible primes and includes square divisors. The asymptotic prime-factor bounds use the analytic inputs stated separately in each paper. Build the five papers using `make rough-prime-pdfs`. [Large-prime theorem](papers/level23_rough_prime_factors.tex) · [Two-class variant](papers/level23_two_class_windows.tex) · [Pell orders](papers/level23_pell_ranks.tex)

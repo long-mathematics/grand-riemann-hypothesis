@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={A Frobenius graph pairing for the discriminant -23 cubic twist}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}\newcommand{\cO}{\mathcal O}
+\newcommand{\NS}{\operatorname{NS}}\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\CH}{\operatorname{CH}}\newcommand{\Gal}{\operatorname{Gal}}
+\title{A Frobenius graph pairing for the discriminant $-23$ cubic twist}
+\author{}\date{2 December 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Three graphs on a product of elliptic curves over $\Q(\sqrt{69})$ give a
+rational algebraic projector onto the standard Artin representation of the
+splitting field of $X^3-X-1$, restricted to this real quadratic field. The
+normalized intersection of the projector with a finite-field Frobenius graph
+equals the local cubic trace, including its negative value at a three-cycle.
+The negative intersection pairing on the two-dimensional image has determinant
+three at both archimedean embeddings. We compute its mixed terms and realize
+$m$ copies in a polarized quadratic space of signature $(2,2m)$. Equivariant
+mixing of these copies multiplies every Frobenius trace by the same scalar.
+A period estimate introducing independent divisibility through a growing
+sequence of lifts remains open.
+\end{abstract}
+
+\section{Three graphs over the cubic splitting field}
+Let $H$ be the splitting field of $X^3-X-1$, $k=\Q(\sqrt{69})$,
+$K_0=\Q(\omega)$ with $\omega=e^{2\pi i/3}$, and
+$a=(27+3\sqrt{69})/2$. Write $u^3=a$ with $u>0$ in the chosen real
+embedding and set $v=3/u$. On $k$ consider the polarized elliptic curves
+and their product
+\[
+ E:y^2=x^3+1,\qquad E_a:y^2=x^3+a^2,\qquad X=E\times E_a.
+\]
+The cubic is irreducible by the rational root test and has discriminant
+$-23$. Thus $\Gal(H/\Q)=S_3$ and its sole quadratic subfield is
+$\Q(\sqrt{-23})$. The roots $(u\omega^j+v\omega^{-j})/3$,
+$0\le j<3$, follow from $uv=3$, $u^3+v^3=27$. Fourier inversion
+recovers $u$ and $v$ from these roots and $\omega$.
+Since $k(\omega)=k(\sqrt{-23})$, it follows that
+$M=Hk=k(\omega,u)$. The restriction map identifies $\Gal(M/k)$ with
+$\Gal(H/\Q)$.
+
+The isomorphism $\phi:E_M\to E_{a,M}$ sends $(x,y)$ to $(u^2x,ay)$.
+Use the CM automorphism $[\omega]:(x,y)\mapsto(\omega x,y)$ on $E$ and let
+$\phi_j=\phi\circ[\omega^j]$. The $k$-Galois group permutes these three
+isomorphisms through its faithful action on three letters. Indeed
+$u\mapsto\omega u$ acts cyclically and complex conjugation interchanges
+$\phi_1$ and $\phi_2$. This permutation action identifies its augmentation
+representation with the restriction of the rational two-dimensional
+standard representation $\rho$ of $\Gal(H/\Q)$.
+
+Let $A=E\times\{0\}$ and $B=\{0\}\times E_a$. Define the symmetric
+divisor classes $D_j=\Gamma_{\phi_j}-A-B$ on $X_M$.
+Here and below $\boxtimes$ denotes the external product of cycles.
+\begin{theorem}\label{project}
+The classes $D_j$ span a copy $D$ of $\rho|_{G_k}$ in $\NS(X_{\bar k})_\Q$.
+They sum to zero in $\CH^1(X_{\bar k})_\Q$, and satisfy
+\[
+ D_i\cdot A=D_i\cdot B=0,\qquad
+ D_i\cdot D_j=1-3\,\mathbf1_{i=j}.
+\]
+The cycle
+\[
+            \Pi=-\frac13\sum_{j=0}^2 D_j\boxtimes D_j
+                      \quad\text{on }X\times_kX
+\]
+descends to $k$ and is idempotent for composition of rational Chow
+correspondences. It projects onto $D$ in degree two, and its
+self-intersection number on $X\times X$ is $2$.
+\end{theorem}
+\begin{proof}
+The axes have self-intersection zero, intersect once, and meet each graph
+with intersection number one. Each graph has self-intersection zero by
+adjunction. Distinct graphs intersect in degree
+$\deg([\omega^i]-[\omega^j])=N_{K_0/\Q}(\omega^i-\omega^j)=3$.
+This gives all the displayed intersections. The class $\sum_j D_j$ is
+orthogonal to the ample divisor $L=A+B$ and has square zero. The Hodge
+index theorem therefore makes it algebraically trivial in
+$\NS(X_{\bar k})_\Q$. It is symmetric under inversion on the abelian
+surface. Inversion acts as minus one on $\operatorname{Pic}^0$, so a
+symmetric algebraically trivial rational divisor class vanishes in
+$\CH^1_\Q$. The negative intersection matrix on $D_0,D_1$ is
+$\left(\begin{smallmatrix}2&-1\\-1&2\end{smallmatrix}\right)$, of determinant
+three. This proves the representation assertion.
+
+The displayed sum is a Galois orbit sum of cycles, so it descends before
+passing to cohomology (expand the graphs and the $k$-rational axes).
+For an external product of divisors the action on degree two is
+$x\mapsto (x\cdot D_i)D_j$ for the term $D_i\boxtimes D_j$.
+Consequently $\Pi$ is the identity on every $D_j$, vanishes on their
+orthogonal complement and acts as zero in other degrees. At the cycle
+level composition of two such products contracts the middle intersection
+number. The same relations $\sum_jD_j=0$ and $D_iD_j=1-3\mathbf1_{i=j}$
+give $\Pi\circ\Pi=\Pi$. The calculation over $M$ descends to rational
+Chow groups by restriction and corestriction. Finally
+$\deg(\Pi\cdot\Pi)=(3\cdot4+6\cdot1)/9=2$.
+\end{proof}
+
+This construction first produces a scalar mixed correspondence on $X^2$.
+On $X$ the mixed divisor space is $D$, and $D^{G_k}=0$. Indeed the
+geometric mixed N\'eron--Severi group of a product of elliptic curves is
+$\operatorname{Hom}(E,E_a)$ using the principal polarization: after
+removing the restrictions to the axes, a line bundle defines the map
+$P\mapsto [\mathcal L|_{\{P\}\times E_a}]$ to $\operatorname{Pic}^0(E_a)$.
+The Poincar\'e bundle gives the inverse up to algebraic equivalence.
+Over $\bar k$ this homomorphism space is $\phi\,\Z[\omega]$, of rank
+two. Thus the axes and $D$ account for the full N\'eron--Severi space.
+The lattice generated by $D_0,D_1$ has a perfect intersection pairing
+over $\Z[1/3]$. The denominator of the projector in the displayed cycle
+is at most $3$.
+
+\section{Normalized Frobenius and rational primes}
+Let $\mathfrak p$ be a prime of $k$ over $p\nmid138$, $q=N\mathfrak p$.
+The integral isomorphisms and their graphs extend after unramified base
+change since $a$ and $u$ are units, the curves have good reduction and
+the Kummer equation has unit derivative. Write $g$ for the permutation of
+the three graphs induced by residue-field arithmetic Frobenius and
+$\Phi_q:X_{\F_q}\to X_{\F_q}$ for the $q$-power Frobenius morphism.
+\begin{theorem}\label{local}
+In the special fiber one has
+\[
+ \frac{1}{q}\deg\big(\Gamma_{\Phi_q}\cdot\Pi\big)
+    =-\frac13\sum_j D_j\cdot D_{g^{-1}j}
+    =\#\mathrm{Fix}(g)-1 .
+\]
+This equals the Frobenius trace on the image of $\Pi$ in
+$H^2_{\mathrm{\acute et}}(X_{\bar{\F}_q},\Q_\ell)(1)$ for $\ell\ne p$.
+It has values $2,0,-1$ at the identity, a transposition and a three-cycle,
+respectively.
+\end{theorem}
+\begin{proof}
+Pullback of a geometric graph divisor by $\Phi_q$ is $q$ times its inverse
+Frobenius conjugate. In local equations it is the $q$th power of an equation
+with coefficients conjugated by inverse Frobenius. This also holds for the
+two axes, giving $\Phi_q^*D_j=qD_{g^{-1}j}$. Intersect an external product
+with the graph and apply Theorem~\ref{project}. If $g$ fixes $f$ labels,
+the intersection sum before multiplication by $-1/3$ is
+$-2f+(3-f)$. The division by $q$ removes the weight of the divisor class.
+The arithmetic and geometric permutations are inverses and have the
+same trace in this real representation.
+\end{proof}
+
+No ordinarity condition occurs in this graph identity. At the supersingular
+primes $p\equiv2\pmod3$ extra algebraic classes can occur on the product
+after reduction; the projector retains its specified two-dimensional image.
+At $p=2,3$ these Weierstrass models or the division by $3$ require separate
+treatment. We omit $p=23$ from the rational comparison because the original
+cubic extension ramifies there. The calculation in Theorem~\ref{local}
+still works over a place of $k$ above $23$: $a$ is a unit, $E,E_a$ have
+good reduction, and adjoining $\mu_3$ and a cube root of $a$ is locally
+unramified. All unramified displayed identities hold with rational
+$\ell$-adic coefficients; an integral cohomological projector is obtained
+for $\ell\ne3,p$.
+
+Let $g_p$ be a Frobenius in $\Gal(H/\Q)$, $t_p=\tr\rho(g_p)$, and
+$f=[\cO_k/\mathfrak p:\F_p]$. The trace in Theorem~\ref{local} is
+$\tr\rho(g_p^f)$. If $p$ splits in $k$, both places give $t_p$ at
+norm $p$. If $p$ is inert in $k$, the single place gives
+$t_p^2-2\chi_{-23}(p)$ at norm $p^2$, using the determinant of the
+standard representation. Thus the sum of the norm-$p$ traces is
+$(1+\chi_{69}(p))t_p$. Artin formalism gives the rational factorization
+\[
+  L_k(s,D)=L_\Q(s,\rho)L_\Q(s,\rho\otimes\chi_{69})
+          =L_\Q(s,\rho)L_\Q(s,\rho\otimes\chi_{-3}).
+\]
+Here $\chi_{69}\chi_{-3}=\chi_{-23}$ and
+$\rho\otimes\chi_{-23}\simeq\rho$ since the standard character is
+unchanged on twisting by the sign. This is the same product that occurs in
+the two-curve jet criterion \cite{Jet}.
+
+\section{Mixed determinants and growing rank}
+Fix $s,t\in\Z$ and put $C_j=sD_j+tD_{j+1}$ with cyclic subscripts.
+Let $Q(s,t)=s^2-st+t^2$. Both real embeddings of $k$ give the same
+positive metric $h(D,D')=-D\cdot D'$ on the algebraic plane. One obtains
+\begin{align*}
+ h(C_i,C_j)&=Q(s,t)(3\mathbf1_{i=j}-1),\\
+ \sum_j C_j\boxtimes C_j&=Q(s,t)\sum_j D_j\boxtimes D_j .
+\end{align*}
+Indeed the two mixed sums together run through all $D_i\boxtimes D_j$
+with $i\ne j$, whose sum is $-\sum_iD_i\boxtimes D_i$ since
+$\sum_j D_j=0$. The metric statement follows from the same cyclic
+three-label Gram matrix. The positive Gram determinant on $C_0,C_1$ is
+$3Q(s,t)^2$. For $(s,t)=(1,2)$ it is $27$; the resulting Frobenius
+graph pairing with coefficient $-1/3$ is $3(\#\mathrm{Fix}(g)-1)$.
+This computes the cross term in this particular geometric pairing.
+
+The associated Frobenius displacement has a positive expression at each
+good place. In fact $h(D_j-D_{gj},D_j-D_{gj})$ is zero for a fixed label
+and six for a moved one. Hence
+\[
+ \frac16\sum_{j=0}^2 h(D_j-D_{gj},D_j-D_{gj})
+        =3-\#\mathrm{Fix}(g)=2-\tr\rho(g).
+\]
+Separating the constant term in a sum of these displacements recovers the
+signed cubic trace. Pointwise positivity alone gives no bound on its
+fluctuations after centering.
+
+There is an orthogonal realization at arbitrary rank. In rational Betti
+cohomology let $U=\langle A,B\rangle^\perp\subset H^2(X,\Q)$.
+The axes are a hyperbolic plane, and the intersection pairing on an
+abelian surface has signature $(3,3)$, so $U$ has signature $(2,2)$.
+Its negative algebraic plane is $D$, and its orthogonal complement in
+$U$ is the positive real plane of types $(2,0)$ and $(0,2)$.
+For $m\ge1$ pull back $U$ from the first factor of $X^m$ and $D$ from
+each of the other $m-1$ factors. Their direct sum has signature $(2,2m)$
+for the normalized product polarization
+\[
+  (\alpha,\beta)_m=\frac{1}{(2m-2)!}
+   \int_{X^m}\alpha\,\beta\,
+             \left(\sum_{i=1}^m\mathrm{pr}_i^*L\right)^{2m-2}.
+\]
+In fact cross terms vanish since each class in $U$ or $D$ is orthogonal
+to $L$. A self-pairing receives the factor
+$\prod_{j\ne i}(L^2/2!)=1$. Thus on the displayed direct sum this
+normalization recovers integral copies of the original forms. It yields
+a negative algebraic lattice of determinant $3^m$ with $m$ mutually
+orthogonal copies of the same representation. Its normalized Frobenius
+trace is $m(\#\mathrm{Fix}(g)-1)$.
+
+More generally every $k$-Galois-equivariant rational endomorphism of
+$D^{\oplus m}$ is $I_D\otimes B_m$ on $D\otimes\Q^m$ for some rational
+matrix $B_m$: the standard representation of $S_3$ is absolutely irreducible.
+Consequently
+\[
+ \tr\big((I_D\otimes B_m)(\rho(g)\otimes I_m)\big)
+                          =\tr(B_m)\,\tr\rho(g).
+\]
+This remains true if the entries or size of $B_m$ vary with a height parameter,
+provided the same endomorphism is used across the primes under comparison.
+It describes arbitrary equivariant mixing within these copies. It supplies no
+prime-dependent weight besides the original trace.
+
+In his account of the Dirichlet proof, Alp\"oge distinguishes determinant
+positivity for an interval indicator, the two-scale test in item 6,
+multiplicity two for an orthogonal-group period, and multiplicity gained
+through a sequence of unitary theta lifts of length comparable to $\sqrt X$.
+The seesaw and the relative trace formula enter separately
+\cite[pp.~3--4, items 4, 6--8, 12 and 16]{Alpoge}.
+Our mixed graph computation gives an exact lower witness for the determinant
+of a two-dimensional geometric lattice. It does not identify this
+intersection product with the Weil functional of a two-interval test.
+The projectors and their direct sums have bounded denominators away from $3$.
+A transfer to the cubic jet-index bound still needs a period map into a
+common integral lattice whose local divisibility varies with the prime and
+the lift order, together with archimedean control at that order. The graph
+pairing and its growing-rank realization do not prove the critical-line
+statement for $L_\Q(s,\rho)$.
+
+\begin{thebibliography}{9}
+\bibitem{Alpoge} L. Alp\"oge, \href{https://alpo.ge/remark.pdf}{Announcement
+and technical timeline}, 20 November 2026, pp.~3--4.
+\bibitem{Jet} \emph{Two cubic twists of the equianharmonic elliptic curve
+and the discriminant $-23$ index},
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_cubic_twist_jets.tex}{project paper},
+sections 1--4.
+\end{thebibliography}
+\end{document}

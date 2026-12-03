@@ -1,0 +1,61 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.98in,top=.86in,bottom=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{A harmonic formula for the cubic prime trace}\rhead{Discriminant $-23$}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\hypersetup{pdftitle={The discriminant -23 cubic prime trace as a sum of two harmonic squares}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries The discriminant $-23$ cubic prime trace\\[2pt] as a sum of two harmonic squares}\\[6pt]2 December 2026\end{center}
+Write $q=e^{2\pi iz}$, $f(z)=\eta(z)\eta(23z)=\sum_{n\ge1}a_nq^n$, and $\epsilon=(\frac{-23}{\cdot})$. For every odd prime $p\ne23$, the cubic trace satisfies $a_p=\#\{r\bmod p:r^3-r-1=0\}-1$. The splitting field is the Hilbert class field of $K=\Q(\sqrt{-23})$. See \href{https://www.math.mcgill.ca/goren/SeminarOnCohomology/Serre.pdf}{Serre, \emph{On a theorem of Jordan}, Section 5.3}. Define
+\[
+ g=f^3=\sum g_nq^n,\qquad
+ h=\frac14\sum_{\substack{x,y\in\Z\\x,y\text{ odd}}}
+              (x^2-23y^2)q^{(x^2+23y^2)/8}=\sum h_n q^n.
+\]
+Both $g$ and $h$ are weight-three holomorphic cusp forms on a common congruence subgroup. At every odd prime $p\ne23$ we have
+\[
+ \frac{h_p^2+92g_p^2}{64p^2}
+    =\mathbf1_{X^3-X-1\ {\rm irreducible}\bmod p},\qquad
+ a_p=1+\epsilon(p)-3\frac{h_p^2+92g_p^2}{64p^2}.                \tag{1}
+\]
+Each nonzero normalized squared length is exactly one, independently of the angle of the representing lattice vector.
+
+\section*{A unique representation at the three-cycle primes}
+Put $\omega=(1+\sqrt{-23})/2$. There are three reduced proper binary classes of discriminant $-23$, namely $[1,1,6],[2,1,3],[2,-1,3]$. The first is the principal form. Both primes above $2$ are nonprincipal, since $2$ splits ($-23\equiv1\bmod8$) and $x^2+xy+6y^2$ does not represent $2$. Their classes are the two nontrivial elements in the cyclic class group of order three.
+
+For odd $n$, positive odd pairs with $x^2+23y^2=8n$ correspond to conjugate pairs of principal ideals of norm $2n$. Indeed $\alpha=(x+y\sqrt{-23})/2$ has norm $2n$. Conversely, any generator of such an ideal has odd trace since its two components at $2$ in $\Z_2\times\Z_2$ have valuations zero and one. Its two numerator coordinates are therefore odd. Up to the units $\pm1$ and conjugation exactly one generator has both coordinates positive. Neither coordinate can vanish with odd numerator coordinates.
+
+If $p$ splits into principal primes, adjoining a prime ideal above $2$ never gives a principal ideal of norm $2p$. If $p$ is inert there are no ideals of norm $2p$. If $p$ splits into nonprincipal primes precisely two of the four products of a prime above $2$ and a prime above $p$ are principal; they are conjugate. These cases correspond respectively to the identity, a transposition and a three-cycle in the cubic splitting field. It follows that $x^2+23y^2=8p$ has exactly one positive odd solution at a three-cycle prime and none at the other good odd primes.
+
+\newpage
+\section*{The two coefficients}
+Jacobi's triple product, differentiated in its elliptic variable, gives
+\[
+ \eta(z)^3=\sum_{u>0,\ u\ {\rm odd}}(-1)^{(u-1)/2}u\,q^{u^2/8}.
+\]
+Consequently $g_p$ vanishes when the shell is empty and otherwise equals $(-1)^{(x+y-2)/2}xy$ for its unique positive pair. In the latter case $h_p=x^2-23y^2$, since its defining sum includes all four sign choices. Thus
+\[
+                    h_p^2+92g_p^2=(x^2+23y^2)^2=(8p)^2.
+\]
+The values $(\epsilon(p),a_p)$ at the three splitting types are $(1,2),(-1,0),(1,-1)$, proving (1). For example $(h_p,g_p)=(-22,1),(58,9),(-182,-15)$ at $p=3,13,29$. The formulas in (1) exclude the auxiliary prime $2$ and the ramified prime $23$.
+
+For modularity of $h$, use the quadratic space with $Q(x,y)=(x^2+23y^2)/8$ and the lattice $\Lambda=4\Z^2$. Its even Gram matrix on that basis is $\mathrm{diag}(4,92)$. The four classes $(x,y)\bmod4$ with both coordinates odd belong to $\Lambda^\vee/\Lambda$, since their pairings with $(4,0),(0,4)$ are $x,23y$. In the Euclidean coordinates proportional to $(x,\sqrt{23}y)$ the polynomial $P=x^2-23y^2$ is homogeneous harmonic of degree two. The weighted theta series of the cosets of $\Lambda$ form a vector-valued modular form of weight $1+2=3$ for the lattice Weil representation. At any cusp each component is a linear combination of coset series with zero constant term, since $P(0)=0$ and the lattice is positive definite. The even-signature Weil representation factors through $\mathrm{SL}_2(\Z/N\Z)$ for the lattice level $N=184$, the least positive $N$ for which $N\,\mathrm{diag}(4,92)^{-1}$ is even integral. Thus $h\in S_3(\Gamma(184))$. Its exponents are integers because odd squares equal one modulo eight. It is invariant under $T:z\mapsto z+1$, and $T$ generates $\Gamma_1(184)/\Gamma(184)$. Since $f^3$ is cuspidal of weight three and character $\epsilon$ on $\Gamma_0(23)$, both forms belong to $S_3(\Gamma_1(184))$, with cusp width one at infinity. See \href{https://mkhmueller.de/thesis_mmueller.pdf#page=37}{M. K. M\"uller, Theorem 1.6.2}, and \href{https://fbim.fh-regensburg.de/~sto39575/Publikationen/bru_st_hecke_op.pdf#page=2}{Bruinier--Stein, Section 2}.
+
+\paragraph{An additive splitting test at every good odd prime.}
+Modulo two, $f(z)^3\equiv f(z)f(2z)$. Hence $X^3-X-1$ is irreducible modulo $p$ precisely when the number of solutions
+\[
+                 p=j+2k,\qquad j,k\ge1,\qquad
+                 a_j\ \text{and}\ a_k\ \text{both odd}
+\]
+is odd. At every odd integer $n$ we have more generally
+\[
+             [q^n]\big(f(z)f(2z)\big)
+               \equiv a_n+\mathbf1_{n=\square\ {\rm or}\ 23\square}\pmod2 .
+\]
+Indeed let $b_0(n)$ count principal ideals of norm $n$, and $b_1(n)$ those in one nonprincipal class; conjugation gives the same count for the other. Then $a_n=b_0(n)-b_1(n)$. For odd $n$ the two primes above $2$ identify principal ideals of norm $2n$ with the union of the two nonprincipal classes at norm $n$, so their conjugate pairs number $b_1(n)$. The parity of $g_n$ counts these pairs. Finally a conjugation-invariant ideal is an integer ideal times either $1$ or the ramified prime $(\sqrt{-23})$. Such ideals are principal, with exactly one at each norm which is a square or $23$ times a square. Hence $b_0(n)$ has the asserted parity.
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_harmonic_prime_trace.py}{exact verifier} compares a direct root count, both harmonic coefficients, and the eta convolution at every odd good prime through $3000$, including $144$ three-cycle primes. It also checks the parity formula at all $1500$ odd integers in that range.
+\end{document}

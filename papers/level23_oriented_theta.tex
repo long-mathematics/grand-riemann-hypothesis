@@ -1,0 +1,169 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.95in,top=.86in,bottom=.87in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor,booktabs}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Oriented theta series}\rhead{Cubic class character of discriminant $-23$}\cfoot{\thepage}
+\setlength{\headheight}{14pt}\hypersetup{pdftitle={A nonvanishing determinant-weighted theta coefficient in every even genus}}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries A nonvanishing determinant-weighted theta coefficient in every even genus}\\[6pt]2 December 2026\end{center}
+For the nonprincipal binary lattice of discriminant $-23$ put
+\[
+ G=\begin{pmatrix}4&1\\1&6\end{pmatrix},\qquad
+ G_m=G^{\oplus m},\qquad L_m=(\Z^{2m},G_m).
+\]
+Our norm convention is $Q(v)=v^tG_mv/2$. On the Siegel upper half-space of degree $2m$ use the oriented theta series
+\[
+ \Theta_m(Z)=\frac1{2^m m!}\sum_{M\in\Z^{2m\times2m}}\det M\,
+       \exp\!\big(\pi i\,\mathrm{tr}(M^tG_m M Z)\big).
+\]
+Write $[S]\Theta_m$ for the coefficient of $\exp(\pi i\,\mathrm{tr}(SZ))$, with the full Gram matrix $S$ in the index. The determinant insertion is pluriharmonic. After an invertible real change of row coordinates taking the metric to the identity it is a constant times the ordinary determinant. Every mixed Laplacian $\sum_i\partial_{ij}\partial_{ik}$ annihilates it because each determinant monomial is linear in each row. Right multiplication by $U$ on the columns multiplies the determinant by $\det U$. This is the classical holomorphic theta construction with a harmonic factor, of scalar weight $m+1$ on an appropriate congruence group. The coefficient arguments below also follow directly from the convergent series. See \href{https://www.impan.pl/shop/en/publication/transaction/download/product/83951}{Andrianov, Section 2}.
+
+Write $A(s)=\sum a_n n^{-s}$ for the Hecke function of either nontrivial cubic class character of $\mathbb Q(\sqrt{-23})$. The following assertions hold for every $m\ge1$:
+\begin{align*}
+ [G_m]\Theta_m&=1,\\
+ [\mathrm{diag}(nG,G,\ldots,G)]\Theta_m&=n a_n \quad(n\ge1),             \tag{1}\\
+ [nG_m]\Theta_m&=n^m b_m(n), \quad b_m(n)\in\Z,
+ \qquad b_m(n)\equiv a_n\pmod2 \quad(n\ \text{odd}).                   \tag{2}
+\end{align*}
+In particular, for any squarefree odd product $n$ of unramified primes at which $X^3-X-1$ is irreducible, the \emph{same nonzero integer} in (2) is divisible by $p^m$ for every $p\mid n$ and has odd quotient after division by $n^m$. The argument permits $m$ to grow without restriction. It does not assert that this quotient is coprime to $n$.
+
+\href{https://alpo.ge/remark.pdf}{Alpöge's account, pp.~1, 3--4}, identifies a chain of roughly $\sqrt X$ theta lifts as a source of multiplicity for a prime sum of length $X$. Here growing the degree of an oriented theta series gives simultaneous divisibility with a nonzero Fourier coefficient. A size comparison at the original scale $X$ is a separate requirement. The last section quantifies this distinction for these theta coefficients.
+
+\newpage
+\section{A signed representation number}
+For a binary form $Q$ write $R_Q(n)=\#\{(a,b)\in\Z^2:Q(a,b)=n\}$. Let $Q_+(a,b)=2a^2+ab+3b^2$ and $Q_0(a,b)=a^2+ab+6b^2$. Then
+\[
+ 2a_n=R_{Q_0}(n)-R_{Q_+}(n).
+\]
+Indeed the three reduced proper classes are $[1,1,6],[2,1,3],[2,-1,3]$. This list follows from the binary reduction bound for the leading coefficient $a\le\sqrt{23/3}$ and the usual boundary sign convention. Each ideal is counted twice by representations in its class, and conjugation exchanges the latter two classes and preserves the norm. The two nontrivial character values there sum to $-1$. Equivalently this is the coefficient identity for $\eta(z)\eta(23z)$.
+
+We compute the two signed multiplicities for $[nG]\Theta_1$. If the first column is $(a,b)^t$, it must satisfy $Q_+(a,b)=2n$. The cross pairing with the second column $(c,d)^t$ is $n$, and $ad-bc=\pm n$. These two linear equations determine the second column uniquely. Its norm then follows from the determinant of the Gram matrix. At positive orientation the solution is
+\[
+ (c,d)=(-3b/2,\ a+b/2),
+\]
+and at negative orientation it is $((a+3b)/2,-a)$. The positive solution is integral precisely when $b$ is even. Substitution $b=2v$ identifies this count with $R_{Q_0}(n)$. In the negative case $a+b=2u$ must be even, and $Q_+(2u-b,b)/2=Q_+(b-u,u)$. This integral substitution is bijective on the indicated parity class. Thus the negative count is $R_{Q_+}(n)$ and their difference is $2a_n$. Multiplying by $n/2$ proves (1) at $m=1$.
+
+In $L_m$ the norm-two vectors are precisely $\pm e_i$ and the norm-three vectors precisely $\pm f_i$, with $e_i,f_i$ the respective standard vectors in the $i$th binary summand. This follows by completing the square $Q_+(a,b)=2(a+b/4)^2+23b^2/8$ and checking $|b|\le1$; a vector in more than one summand has norm at least four. The pairing $\langle e_i,f_j\rangle$ is $1$ for $i=j$ and zero otherwise. Thus an isometry permutes the blocks and changes both signs simultaneously within a block. All isometries preserve orientation, and their number is $2^m m!$.
+
+At the index $\mathrm{diag}(nG,G,\ldots,G)$ the last $m-1$ pairs of columns are consequently forced onto distinct coordinate blocks, with $2^{m-1}m!$ choices. The first pair lies in the one remaining block by orthogonality. Permutation of binary blocks and simultaneous sign changes preserve orientation. The binary computation proves (1). It also gives the coefficient $1$ at $G_m$ in every degree. More generally the normalization has integral coefficients: left multiplication by the isometry group acts freely on the nonsingular matrices at each index, with equal determinants, and singular matrices contribute zero.
+
+\newpage
+\section{An odd quotient at the fully scaled index}
+Let $\mathcal S_m(n)$ be the set of images $S=M\Z^{2m}\subseteq L_m$ for $M^tG_mM=nG_m$. Such a sublattice has index $n^m$. For fixed image $S$ the matrices realizing it differ on the right by an isometry of $L_m$, and there are $2^m m!$ such matrices. Their common sign defines $s(S)\in\{1,-1\}$. Therefore
+\[
+ b_m(n)=\sum_{S\in\mathcal S_m(n)}s(S).
+\]
+For $n$ odd, let the $2$-group of sign changes of the individual binary blocks act on these sublattices. Nonfixed orbits have even size. The signs are constant on each orbit because these sign changes preserve orientation.
+
+An image invariant under every sign change is exactly a direct sum $S_1\oplus\cdots\oplus S_m$ of sublattices in the binary blocks. Indeed if $v\in S$ and $v_i$ is its projection to one block, the corresponding sign change gives $2v_i\in S$. The finite quotient $L_m/S$ has odd order, so $v_i\in S$. Write $h_i=[L_1:S_i]$. The scaled form $G_m/n$ on $S$ is even integral and isometric to $L_m$. Its restriction to $S_i$ has integral determinant $23h_i^2/n^2$. Squarefreeness of $23$ implies $n\mid h_i$ at every prime, including $23$. Since $\prod_i h_i=n^m$, each $h_i=n$. Each scaled binary summand therefore has determinant $23$. The list of reduced binary forms gives exactly two unoriented possibilities, $Q_0$ and $Q_+$. A principal summand would give a norm-one vector in a lattice isometric to $L_m$, which has minimum norm two. All summands are thus isometric to $Q_+$. Conversely, any ordered list of $m$ such binary images gives an invariant image in $\mathcal S_m(n)$. Their orientation signs multiply. The total signed contribution from fixed images is
+\[
+ \left(\sum_{S\in\mathcal S_1(n)}s(S)\right)^m=a_n^m.
+\]
+The other orbits disappear modulo two, which proves (2). For the claimed squarefree $n$, multiplicativity and $a_p=-1$ give $a_n=(-1)^{\omega(n)}$.
+
+\paragraph{Direct computation in degree four.}
+Here $N_+,N_-$ count embedding matrices of the two orientations at index $nG_2$, before dividing by eight. Thus $b_2(n)=(N_+-N_-)/8$. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_oriented_theta.py}{integer verifier} searches for compatible lattice columns with the prescribed inner products, independently of (2).
+\[
+\begin{array}{r|rrrrrrrr}
+n&3&9&13&15&25&29&39&49\\\hline
+N_+&24&96&120&160&232&168&504&488\\
+N_-&0&16&0&64&64&0&96&64\\
+b_2(n)&3&10&15&12&21&21&51&53
+\end{array}
+\]
+At $n=39=3\cdot13$, for instance, both primes are irreducible for the cubic. The coefficient at $39G_2$ is $39^2\cdot51$. The quotient is odd and also divisible by $3$.
+
+\newpage
+\section{Recovering a signed trace by increasing the degree}
+For odd $n$ let $d_h(n)$ be the signed sum over images in $\mathcal S_h(n)$ which do not split over any proper nonempty set of the $h$ coordinate blocks. Then
+\[
+ d_1(n)=a_n,\qquad 2^{h-1}\mid d_h(n).
+\]
+Indeed a block sign change preserving an image $S$ implies that $S$ splits across the partition into its plus and minus blocks, by the same division by two in $L_h/S$. An indecomposable image therefore has stabilizer of size two in the group of $2^h$ sign changes. All its orbit signs coincide.
+
+For a general image the coordinate projections preserving it are closed under intersections and complements. They give a unique finest partition into independent groups of blocks. If a part has $h$ binary coordinate blocks, its scaled image is isometric to $L_h$. To see this, take an isometry from $L_m$ to the scaled whole image. The images of its norm-two and norm-three basis vectors belong to single parts: any nonzero projection belonging to the image has norm at least two in the scaled metric. The two members of each original basis pair have nonzero pairing, hence land in the same part. They form an integral basis after grouping, with exactly $h$ complete pairs in that part by the rank. Conversely any such partition and ordered-by-label choice of indecomposable images on the parts gives an image in $\mathcal S_m(n)$, with orientation signs multiplying since permutations of two-dimensional blocks preserve orientation.
+
+Put $b_0(n)=1$ in the following recurrence only. Sorting by the part containing one distinguished block gives
+\[
+ b_{M+1}(n)=\sum_{j=0}^M\binom Mj d_{j+1}(n)b_{M-j}(n).
+\]
+For $1\le j\le M$, $j\binom Mj=M\binom{M-1}{j-1}$ and $j-v_2(j)\ge1$. Since $2^j\mid d_{j+1}(n)$ the recurrence yields
+\[
+ b_{M+1}(n)\equiv a_n b_M(n)\pmod{2^{\,1+v_2(M)}}\qquad(M\ge1).
+\]
+If $a_n$ is odd then every $b_M(n)$ is odd by (2). Thus in $\mathbb Z_2$ the ratios $b_{2^k+1}(n)/b_{2^k}(n)$ converge to the signed Hecke coefficient $a_n$, with error in $2^{k+1}\mathbb Z_2$. In the ordinary real ordering these higher coefficients can change sign. Direct integer enumeration at $n=3$ gives $b_1=-1$, $b_2=3$, $b_3=-7$, and $b_4=33$. The definite sign in degree four at primes proved next has no such extension to all degrees.
+
+\newpage
+\section{The prime coefficient in degree four}
+At every prime $p$ all matrices with Gram $pG_2$ have positive determinant. More precisely, with $R_{F\oplus H}(p)$ counting all integral representations by the indicated four-variable form,
+\[
+ b_2(p)=\tfrac14 R_{Q_0\oplus Q_0}(p)
+        +\tfrac12 R_{Q_0\oplus Q_+}(p)-{\bf1}_{p=23}.
+\]
+In particular $b_2(2)=2$ and $b_2(23)=1$. This expresses the unramified coefficients as coefficients of an ordinary weight-two theta series.
+
+\paragraph{The two orders.}
+Put $K=\mathbb Q(\sqrt{-23})$, $\omega=(1+\sqrt{-23})/2$, $I=(2,\omega)$, and form the definite quaternion algebra
+$D=K+Kj$ with $j^2=-1$ and $jz=\bar z j$ for $z\in K$. Its reduced norm is $N(u+vj)=N_K(u)+N_K(v)$. On $I$, $N_K(2x+\omega y)/2=Q_+(x,y)$. Thus $L_2$ is the lattice $L=I+Ij$ with quadratic form $N/2$. Its right and left orders, respectively, are
+\[
+ O_R=\mathcal O_K+\mathcal O_Kj,\qquad
+ O_L=\mathcal O_K+(I/\bar I)j.
+\]
+Indeed these follow by multiplying $I+Ij$ from either side. Locally $I_\ell=t_\ell\mathcal O_{K,\ell}$, so $L_\ell=t_\ell O_{R,\ell}$ and $O_{L,\ell}=t_\ell O_{R,\ell}t_\ell^{-1}$. The reduced discriminant of $O_R$ is $23$: the reduced trace pairing with conjugation on its basis $1,\omega,j,\omega j$ has two blocks each of determinant $23$. At $23$ the quaternion algebra is division since $-1$ is not the norm of a local unit of the ramified quadratic extension (unit norms reduce to squares). The reduced discriminant criterion makes both orders maximal and $D$ split at all other finite places. The local order facts used here are also in \href{https://jvoight.github.io/quat-book.pdf}{Voight, \emph{Quaternion algebras}, Chs.~13, 15 and 18}.
+
+The order $O_R$ has four units $\pm1,\pm j$. The ideal $I/\bar I$ has norm one and nontrivial class $[I]^2$. Every nonzero $v$ in it has integral norm $N((v)(I/\bar I)^{-1})\ge2$, since norm one would make the ideal principal. Hence $O_L$ has just the two units $\pm1$. Its norm form is $Q_0\oplus Q_+$: the norm on $I/\bar I$ is the binary form of a nonprincipal class and both such forms are integrally equivalent without orientation.
+
+\paragraph{The local images and their signs.}
+Write $S=f(L)\subset L$ for a rational similarity of multiplier $p$. Then $[L:S]=p^2$, so $S_\ell=L_\ell$ away from $p$. For $p\ne23$, $pL_p\subset S_p$: if $M$ represents $f$, then $pM^{-1}=G_2^{-1}M^tG_2$ is integral at $p$. Identify $L_p=t_p O_{R,p}$ with $M_2(\mathbb Z_p)$ by dividing on the left by $t_p$. Its integral quadratic form is a unit times determinant, since $N(t_p)/2$ is a $p$-adic unit. This includes $p=2$. The plane $S_p/pL_p$ consists of singular matrices in $M_2(\mathbb F_p)$. Two independent rank-one matrices in it must share an image line or a kernel line: otherwise their sum has rank two. They cannot share both. A plane with fixed image is stable under right multiplication, while one with fixed kernel is stable under left multiplication. Maximality and equality away from $p$ now imply, respectively,
+$O_R(S)=O_R$ or $O_L(S)=O_L$. These are disjoint alternatives, since a proper nonzero matrix plane cannot be a two-sided ideal.
+
+A rational similarity has the form $f(x)=a x b$ in positive orientation and $f(x)=a\bar x b$ in negative orientation. For example, divide on the left by $f(1)$ to obtain a norm isometry fixing $1$. On trace-zero vectors the product is determined by the scalar product and oriented cross product. The normalized map, composed with conjugation in negative orientation, is therefore an algebra automorphism and is inner by Skolem--Noether. In negative orientation the left and right orders of the image are conjugate to the opposite-side orders of $L$; these orders are stable under quaternion conjugation. Retention of either side would then equate orders with different unit counts. This proves positivity for $p\ne23$.
+
+\newpage
+\paragraph{Counting both families.}
+Let $\pi=\sqrt{-23}$. It normalizes $O_R$ and $O_L$, and $\pi L=L\pi$. For either order $O$ each rational normalizer element is $q\pi^e u$ for $q\in\mathbb Q^\times$, $e\in\{0,1\}$, $u\in O^\times$. In fact its principal ideal is two-sided. In the split matrix orders the two-sided fractional ideals are scalar powers of the local prime (apply matrix units to their entries). In the division order at $23$ they are powers of its maximal ideal, generated by $\pi$ since $N(\pi)=23$. As $\pi^2=-23$, scalar rational factors remove all local powers except possibly one at $23$. The remaining principal ideal is $O$ locally everywhere, so its generator is a unit.
+
+If $O_R(S)=O_R$ and $f(x)=a x b$, then $b$ normalizes $O_R$. The normalizer description and $\pi L=L\pi$ absorb all its nonunit factors on the left, giving $S=\alpha L$ with $\alpha\in O_L$ and $N(\alpha)=p$. Here the lattice index gives the norm and definiteness fixes its sign. Conversely every such $\alpha$ gives an image, and two yield the same image precisely if they differ on the right by a unit of $O_L$. Analogously the other family consists of $L\beta$ for $\beta\in O_R$ of norm $p$, modulo multiplication on the left by $O_R^\times$. Dividing their norm counts by two and four proves the formula at all $p\ne23$.
+
+At $p=23$, $I_{23}=\mathcal O_{K,23}$ and $L_{23}$ is the maximal division order. In this algebra the image $a L_{23}b$ or $a\bar L_{23}b$ equals the unique maximal ideal when $v_{23}(N(a)N(b))=1$, by the division valuation. Thus every global image is the same lattice $\pi L=L\pi$; both its orders are unchanged, so the unit argument again excludes negative orientation. This single image occurs in both norm counts. At $2$ and $23$ the two ordered norm counts are $R_{Q_0\oplus Q_0}=4$ and $R_{Q_0\oplus Q_+}=2$, consistent with the stated endpoints. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_oriented_theta.py}{exact verifier} compares the two norm counts with independent four-column Gram embeddings at every prime through $79$.
+
+\paragraph{Recovering the signed prime trace.}
+Write $b_0(n)=R_{Q_0}(n)/2$ and $t_n=\sum_{d\mid n}\epsilon(d)$ for $n\ge1$, with $\epsilon=(\frac{-23}{\,\cdot\,})$. The theta combination in the formula factors as $\Theta_{Q_0}(\Theta_{Q_0}+2\Theta_{Q_+})/4$, where $\Theta_F=\sum_{n\ge0}R_F(n)q^n$. Counting all ideal classes gives $R_{Q_0}(n)+2R_{Q_+}(n)=2t_n$ for $n>0$. The constant terms of the two factors before division by four are $1$ and $3$. Since $3b_0(n)=t_n+2a_n$, comparison of prime coefficients gives, for every $p\ne23$,
+\[
+ a_p=b_2(p)-(1+\epsilon(p))-\sum_{h=1}^{p-1}b_0(h)t_{p-h}.
+\]
+This expresses the required cubic trace linearly using a positive quaternion representation number and an additive norm/divisor convolution. Positivity alone bounds neither their difference on primes nor its weighted sum at the desired precision.
+
+In fact the positive count satisfies an explicit estimate for every $p\ne23$:
+\[
+                        |11b_2(p)-9(p+1)|\le26\sqrt p .
+\]
+To see this, both binary theta series are of weight one, level $23$, and character $\epsilon$. Subtract $\tfrac34(23E_2(23z)-E_2(z))/22$ from their quaternary combination, where $E_2=1-24\sum_{n\ge1}\sigma_1(n)q^n$. The difference is a weight-two cusp form, since the Eisenstein space has dimension one and the constants match. The modular curve $X_0(23)$ has genus two (index $24$, two cusps, no elliptic points). For $f=\eta(z)\eta(23z)$ a basis of cusp forms is
+$U=f\Theta_{Q_0}=q+q^2-3q^3-2q^4+\cdots$ and $V=f^2=q^2-2q^3-q^4+\cdots$.
+The first two coefficients give $T_2U=U-V$, $T_2V=U-2V$. Hence $U+(\lambda_\pm-1)V$, $\lambda_\pm=(-1\pm\sqrt5)/2$, are normalized eigenforms, as the Hecke operators commute and the $T_2$ eigenlines are distinct. The cusp difference has first coefficients $13/11,-5/11$, so the two eigenforms occur with positive coefficients $(13\sqrt5\pm3)/(22\sqrt5)$, of sum $13/11$. Their prime coefficients have modulus at most $2\sqrt p$ by the \href{https://doi.org/10.1007/BF02684373}{Ramanujan--Petersson bound, Deligne, Theorem~8.2}. The Eisenstein prime coefficient is $9(p+1)/11$, proving the estimate. Its lower bound is positive for $p\ge7$. The direct counts at $2,3,5,23$ therefore imply $b_2(p)>0$ at every prime, independently of the cubic splitting type.
+
+For $p\ge179$ the same bound gives $0<b_2(p)<p$. Indeed $(2p-9)^2-26^2p$ equals $797$ at $179$ and increases thereafter. Direct norm enumeration at the primes below $179$ gives $p\mid b_2(p)$ exactly for $p=2,3,71,73$, at each of which $b_2(p)=p$. As $[pG_2]\Theta_2=p^2b_2(p)$, its $p$-adic valuation is exactly three at these four primes and exactly two at every other prime, including $23$.
+
+\section{What a determinant would still have to control}
+For illustration use the binomial index $C_N=\binom{2N}N$. Every prime $N<p\le2N$ has exactly one carry. Let $n_N$ be the product of primes in this interval at which the cubic is irreducible and $p\equiv1\pmod3$. For large $N$ all are good ordinary primes in the two-elliptic-curve index. Their Chebotarev density is $1/6$: the cubic splitting field has group $S_3$ with unique quadratic subfield of discriminant $-23$, disjoint from $\mathbb Q(\sqrt{-3})$, and three-cycles have density $1/3$. In particular
+\[
+ \log n_N=(1/6+o(1))N.
+\]
+Equations (1)--(2) prove a lower witness independently of any Hecke zero hypothesis:
+\[
+ \log\big|[n_N G_m]\Theta_m\big|\ge m\log n_N.
+\]
+The Fourier index here already contains the product of primes being bounded. Applying an estimate merely in terms of the size of this index leaves its size on both sides. An upper estimate with matching main term in terms of the original binomial or a related arithmetic lattice remains open.
+
+There is a size obstruction to changing this into a single coefficient of a polynomially bounded Gram matrix. Suppose all diagonal entries of a positive definite Gram index $S$ are at most $N^C$, where $C$ is fixed, and $m\le N$. The smallest eigenvalue of $G_m$ is that of $G$ and exceeds one. Every entry of a representing matrix is consequently at most $N^{C/2}$ in absolute value. There are at most $(1+2N^{C/2})^{4m^2}$ such matrices. Hadamard's inequality on its columns also bounds each $|\det M|$ by $N^{Cm}$. Hence uniformly in these indices
+\[
+ \log(1+|[S]\Theta_m|)\ll_C m^2\log(2N).
+\]
+For $m\asymp\sqrt N$ this is $o(mN)$. A single nonzero such coefficient cannot be divisible by $n_N^m$ for all large $N$. More generally, consider an $h$-by-$h$ determinant whose entries are these normalized coefficients, with $h\le N^{C'}$. Hadamard now bounds its log absolute value, when nonzero, by $O_{C,C'}(h m^2\log(2N))$. Divisibility by $n_N^m$ forces
+\[
+ h\gg_{C,C'} \frac{N}{m\log(2N)} .
+\]
+This necessary condition concerns this concrete coefficient construction. It neither gives a matrix with the required divisibility nor identifies its archimedean determinant with a Weil self-pairing. The class character is present in an actual theta coefficient, with a nonzero witness at variable degree. The missing estimate must use additional relations between the period columns.
+\end{document}

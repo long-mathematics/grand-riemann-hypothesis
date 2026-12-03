@@ -1,0 +1,122 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.94in,top=.84in,bottom=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,fancyhdr,xcolor,booktabs}
+\usepackage[colorlinks=true,urlcolor=teal!65!black,linkcolor=teal!65!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\lhead{Quaternion coefficients at prime powers}\rhead{Discriminant $-23$}\cfoot{\thepage}
+\setlength{\headheight}{14pt}
+\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}\newcommand{\Nm}{\mathrm N}
+\hypersetup{pdftitle={Positivity and a summatory estimate for the full level-23 quaternion coefficient sequence}}
+\begin{document}\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries Positivity and a summatory estimate for the full level-23 quaternion coefficient sequence}\\[6pt]2 December 2026\end{center}
+Let $G=\left(\begin{smallmatrix}4&1\\1&6\end{smallmatrix}\right)$ and $H=G\oplus G$. Write $b(n)$ for one eighth of the number of positive-determinant integral matrices $M$ with $M^tHM=nH$ minus one eighth of the number with negative determinant. We extend the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_squarefree_quaternion.tex}{squarefree quaternion formula} to every positive integer. In particular competing orientations leave a strictly positive count, including at every prime power.
+
+\paragraph{Theorem.} Write $m=n/23^{v_{23}(n)}$. Then
+\[
+ b(n)=b(m)\ \ge\ \frac5{11}\left(\frac25\right)^{\omega(m)}m.
+ \tag{1}
+\]
+There is an explicit $C>0$ for which
+\[
+ \sum_{n\le x} b(n)= Cx^2+O_\varepsilon(x^{3/2+\varepsilon}).
+ \tag{2}
+\]
+Here the underlying coefficient of the determinant-weighted theta series at Gram index $nH$ is $n^2b(n)$.
+
+\paragraph{Exact formula.} Let $f=\eta(z)\eta(23z)$, $U=f\sum_{a,b\in\Z}q^{a^2+ab+6b^2}$ and $V=f^2$. For $p\ne23$ put $c_0=p+1$ and $c_\pm=[q^p](U+((-3\pm\sqrt5)/2)V)$. The dependence on $p$ is understood. These are the good-prime Brandt eigenvalues in discriminant $23$; the last two are the eigenvalues of normalized weight-two cusp forms $f_\pm$. Define
+\[
+ F_{rs}(p,k)=[z^k]\frac{1-z^2}{(1-c_rz+pz^2)(1-c_sz+pz^2)}.
+ \tag{3}
+\]
+For $r,s$ in the order $0,+,-$ use
+\[
+ w_{0,\pm}=\frac9{22}\pm\frac3{22\sqrt5},\qquad
+ w_{+,-}=\frac2{11}.
+\]
+We will show
+\[
+ b(n)=\sum_{r<s}w_{rs}\prod_{p^k\parallel m} F_{rs}(p,k).
+ \tag{4}
+\]
+
+\section*{Local multiplicities}
+We recall the arithmetic input from the squarefree formula. In $D=\Q(\sqrt{-23})+\Q(\sqrt{-23})j$, with $j^2=-1$ and $jz=\bar z j$, write $O=\Z[\omega]+\Z[\omega]j$, $\omega=(1+\sqrt{-23})/2$, and $L=(2,\omega)O$. The norm on $L$ divided by two has Gram matrix $H$. Proper similarity classes of lattices $X(J,K)=JK^{-1}$ for invertible right $O$-ideals are labeled by their ordered pairs of ideal classes. Indeed the ambiguity is simultaneous multiplication by a two-sided ideal, which acts trivially on the three classes in discriminant $23$. Quaternion conjugation reverses the two labels. The initial pair for $L=X(L,O)$ has distinct entries and every image of either orientation has eight representing matrices. The signed return coefficient on the exterior square of the three-dimensional Brandt module therefore counts positive returns minus reversed returns. These facts and the three weights of the initial vector are proved in the squarefree paper. The Brandt eigenbasis itself is given in \href{https://jvoight.github.io/quat-book.pdf#page=769}{Voight, Examples 41.1.2, 41.1.11 and 41.1.12}.
+
+\newpage
+Fix a prime $p\ne23$. Local generators identify $X(J,K)_p$ with the split maximal order $R=M_2(\Z_p)$. Locally a similarity image of $R$ has the form $aRb$ with $a,b\in\mathrm{GL}_2(\Q_p)$, since the standard quaternion involution preserves $R$. Its integral sublattices of this form have unique descriptions
+\[
+                   p^d A R B,\qquad d,i,j\ge0,\quad
+        v_p(\det A)=i,\quad v_p(\det B)=j,
+\]
+where the two factors $A,B$ are integral and primitive (at least one unit entry), modulo right and left multiplication, respectively, by $\mathrm{GL}_2(\Z_p)$. To see this, extract the scalar content from $a,b$. The matrix units show that $ARB$ has some element with a unit entry. Integrality gives $d\ge0$, and $d$ is the content of the resulting lattice. If $ARB=A'RB'$, then $(A')^{-1}A R=R B'B^{-1}$ is a bilateral fractional ideal of $R$, necessarily $p^hR$. Primitivity gives $h=0$, proving uniqueness. Its index in $R$ is $p^{2(2d+i+j)}$, by left and right determinants. Thus a local norm multiplier of valuation $k$ requires
+\[
+                             2d+i+j=k.                       \tag{5}
+\]
+
+The matrices $A$ describe all cyclic-index-$p^i$ column sublattices of $\Z_p^2$: their elementary divisors are $(1,p^i)$. They are equivalently the vertices at distance $i$ on the $(p+1)$-regular tree of rank-two lattice homothety classes, using the unique representative contained primitively in the root. Let $H_i$ be this exact-distance sum on the ideal classes. The other factor $B$ describes the same construction on the second ideal: with $h=p^jB^{-1}$ primitive integral of determinant valuation $j$, changing $K_p$ by the subideal generated in its coordinates by $h$ changes $K_p^{-1}$ by the factor $p^{-j}B$. Multiplication by the central $p^j$ recovers $B$ and leaves its ideal class unchanged. The scalar $p^d$ also leaves the class unchanged. Thus for each triple (5) the choices of exact-distance ideals in the two coordinates are independent and every local sublattice is counted once. A chosen collection at all primes determines a unique global lattice by intersection. Its ideal-pair class gives a similarity of the required orientation exactly for a return to one of the two ordered initial pairs. The multiplier of the global map then has to be $n$ by its index and positivity.
+
+At $23$ any local similarity image is the unique valuation ideal with the specified norm valuation. Multiplication by $\pi=\sqrt{-23}$ on the left changes that valuation by one, preserves orientation, and maps $L_p$ onto itself at every other prime. Thus multiplication by $\pi^{v_{23}(n)}$ bijects the corresponding global images at $m$ and $n$, with their signs.
+
+In the tree, $H_0=1$, $H_1=B_p$, and $H_1^2=H_2+(p+1)H_0$. For $i\ge2$, $H_1H_i=H_{i+1}+pH_{i-1}$ by removing the unique edge back towards the root. These identities persist on the quotient of the tree by ideal class, with multiplicities. Hence on a Brandt eigenvector of eigenvalue $c$ the distance operators have generating function
+\[
+             \sum_{i\ge0} H_i(c)z^i=\frac{1-z^2}{1-cz+pz^2}.
+\]
+The sum over $d$ in (5) contributes $(1-z^2)^{-1}$. The products of the two distance series then give (3) on ordered tensor eigenvectors. Symmetry between the factors gives the same eigenvalue on the wedge. For distinct primes the independent local choices multiply, so the three spectral projections of the initial wedge vector give (4).
+
+\newpage
+\section*{Uniform control of the two orientations}
+Write $A_j(c)=[z^j](1-cz+pz^2)^{-1}$ for either cusp eigenvalue $c$. The roots in its Hecke factor have modulus $\sqrt p$ by \href{https://doi.org/10.1007/BF02684373}{Deligne's theorem}, whence $|A_j(c)|\le(j+1)p^{j/2}$. Write $t=p^{-1/2}$. For each mixed factor the $1-z$ term of the Eisenstein polynomial cancels and gives
+\[
+ F_{0,c}(p,k)=[z^k]\frac{1+z}{(1-pz)(1-cz+pz^2)},\qquad
+ \frac{F_{0,c}(p,k)}{p^k}=
+ \sum_{j=0}^k\frac{A_j(c)}{p^j}+
+ \frac1p\sum_{j=0}^{k-1}\frac{A_j(c)}{p^j}.                    \tag{6}
+\]
+For the remaining pair, convolving the two coefficient bounds and using the numerator in (3) gives
+\[
+ \frac{|F_{+,-}(p,k)|}{p^k}\le(1+1/p)\binom{k+3}{3}t^k.
+ \tag{7}
+\]
+At $p\ge37$, $t\le1/6$. For $k\ge1$ each sum in (6) starts at $1$ and is bounded below by $2-(1-t)^{-2}\ge14/25$. For $k\ge2$ the right side of (7) is at most $(1+1/36)10/36<14/25$, since $\binom{k+3}{3}t^k$ decreases from $k=2$. At $k=1$ directly $|c_++c_-|\le4\sqrt p\le(\sqrt p-1)^2\le\min(c_0+c_+,c_0+c_-)$. In particular the mixed factors are at least $2p^k/5$ and each dominates the absolute value of the cusp pair throughout this range.
+
+For small primes and large $k$, completing both sums in (6) gives the positive limit
+\[
+                  \ell_{p,c}=\frac{p+1}{p+1-c}>\frac12.
+\]
+The omitted tails have total absolute value at most $(1+1/p)(k+1)t^k/(1-t)^2$, by summing $(j+1)t^j$ from $j=k$. As $t\le1/\sqrt2<5/7$, this is at most $19(k+1)2^{-k/2}$. At $k\ge64$ the tail bound and $\tfrac32\binom{k+3}{3}2^{-k/2}$ from (7) are both below $1/100$, by their decreasing ratios and substitution at $64$. The same lower bound and domination follow.
+
+The remaining primes are $2,3,5,7,11,13,17,19,29,31$, with $1\le k\le63$. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_quaternion_prime_powers.py}{exact verifier} checks all $630$ cases in $\Z[\tau]$, $\tau=(1+\sqrt5)/2$, using the following recurrence. Set $A_{-1}=0,A_0=1$, $A_k=cA_{k-1}-pA_{k-2}$. Then $F_{0,c}(p,k)=pF_{0,c}(p,k-1)+A_k+A_{k-1}$ by (6). The cusp-pair denominator is
+\[
+ 1-Tz+(D+2p)z^2-pTz^3+p^2z^4,\qquad
+ T=2u-3v,\quad D=u^2-3uv+v^2,
+\]
+where $u=[q^p]U$, $v=[q^p]V$. Reciprocation with numerator $1-z^2$ uses only integers. A quantity $x+y\tau$ is nonnegative in both real embeddings exactly when $2x+y\ge0$ and $(2x+y)^2\ge5y^2$. All mixed values are at least $2p^k/5$; the only failure of the ordinary domination is $(p,k)=(2,2)$, with mixed values $4\pm\sqrt5$ and cusp-pair value $-3$. Its absolute value is less than twice either mixed value. Since this exception occurs at most once in any product, the cusp-pair product has absolute value at most twice the smaller of the two positive mixed products. In (4) the latter have combined weight $9/11$ and the former weight $2/11$. This proves (1).
+
+\newpage
+\section*{The Dirichlet series and its main term}
+Use a superscript $(23)$ to omit the Euler factor at $23$, and write $L_\pm(s)=L^{(23)}(s,f_\pm)$. The local factors (3) give, for $\Re s>2$,
+\begin{align*}
+ \sum_{n\ge1}\frac{b(n)}{n^s}
+ &=\zeta^{(23)}(s-1)H(s)+J(s),\\
+ H(s)&=\frac{\zeta^{(23)}(s)\big(w_{0,+}L_+(s)+w_{0,-}L_-(s)\big)}
+ {(1-23^{-s})\zeta^{(23)}(2s)},\\
+ J(s)&=\frac{w_{+,-} L_+(s)L_-(s)}
+ {(1-23^{-s})\zeta^{(23)}(2s)}.
+\end{align*}
+Indeed the denominator of (3) is a product of two Hecke polynomials and its numerator gives $1/\zeta^{(23)}(2s)$. The repeated coefficients at the ramified prime give the common factor $(1-23^{-s})^{-1}$. Both $H$ and $J$ converge as absolutely convergent Dirichlet series for $\Re s>3/2$ by the cusp coefficient bound above. The mixed Euler factors at $s=2$ are positive, so $H(2)>0$.
+
+Writing $H(s)=\sum h_r r^{-s}$, the contribution of $\zeta^{(23)}(s-1)H(s)$ to the summatory function is
+\[
+ \sum_{r\le x}h_r\sum_{\substack{d\le x/r\\23\nmid d}}d.
+\]
+The inner sum is $(1-1/23)(x/r)^2/2+O(x/r)$. Absolute convergence of $\sum |h_r|r^{-3/2-\varepsilon}$ bounds both the accumulated error and the tail added when extending the main term to $r=\infty$ by $O_\varepsilon(x^{3/2+\varepsilon})$ (take $0<\varepsilon<1/2$). The contribution from $J$ has the same bound by absolute convergence. This proves (2) with $C=(1-1/23)H(2)/2$.
+
+\paragraph{The cubic prime trace.} Put $a_p=[q^p]f$ and $\epsilon(p)=(\frac{-23}{p})$ for odd good primes. The squarefree parity identity gives $a_p\equiv b(p)\pmod2$. It is also immediate at primes from (4): $11 b(p)=9(p+1)+13[q^p]U-18[q^p]V$, while the binary theta factor of $U$ is $1$ modulo $2$. The identity, transposition and three-cycle splitting types have $a_p=2,0,-1$ respectively, with $\epsilon(p)=1,-1,1$. Hence
+\[
+ a_p=1+\epsilon(p)-3\,\mathbf 1_{b(p)\ {\rm odd}}
+    =\epsilon(p)-\tfrac12+\tfrac32(-1)^{b(p)}.
+\]
+This transfers the signed prime sum exactly to the parity of a positive lattice count. Both parities occur among positive prime counts, and (2) estimates the counts themselves over all integers. A square-root-scale discrepancy bound for their parity on primes remains open here.
+
+\paragraph{Independent enumeration.} In addition to the finite local inequalities, the verifier compares the complete formula (4) with the signed determinant count for each $1\le n\le128$, using all four-column Gram embeddings enumerated by lattice shells and Pl\"ucker coordinates. These include $b(9)=10$, $b(25)=21$ and $b(49)=53$ with embeddings of both orientations.
+\end{document}
