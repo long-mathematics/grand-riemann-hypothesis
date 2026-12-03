@@ -429,3 +429,19 @@ ring-class-counts-check:
 	python3 scripts/check_level23_ring_class.py
 	uv run scripts/check_level23_conductor_constants.py
 	uv run scripts/check_level23_conductor_sums.py
+
+SQUARE_COFACTOR_NOTES := level23_norm_square_cutoff level23_prime_square_cofactors
+.PHONY: square-cofactor-pdfs square-cofactor-check
+square-cofactor-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(SQUARE_COFACTOR_NOTES); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(SQUARE_COFACTOR_NOTES))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(SQUARE_COFACTOR_NOTES))) output/
+
+square-cofactor-check:
+	python3 scripts/check_level23_norm_square_cutoff.py
+	uv run scripts/check_level23_ideal_cutoff_profile.py
+	uv run scripts/check_level23_prime_square_cofactors.py

@@ -1,0 +1,561 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.88in,vmargin=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\begin{center}{\LARGE\bfseries Which square cofactors preserve the cubic trace?}\\[6pt]Long Mathematics\end{center}
+
+Put $F=\mathbb Q(\alpha)$ with $\alpha^3-\alpha-1=0$,
+$A=\zeta_F/\zeta$, and $S=\{2,3,23\}$. A superscript $S$ omits
+the local factors at those primes. Let $a_p$ be the number of roots of $x^3-x-1$ modulo $p$, less one.
+Write $V_X=\sum_f\mu^2(f)a(f)e^{-f/X}$, where $a(f)=\prod_{p\mid f}a_p$
+on squarefree $f$ and $(f,138)=1$. The
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/4a0cf410c814e9ecef9970454db9099233a64465/papers/level23_ring_class_counts.tex}{conductor-count paper}
+relates $V_X$ to a positive count of totally real cubic fields and
+proves a bound below the quarter-power scale after averaging over square
+norms of ideals. We study how restricting those cofactors affects
+cancellation. For one completely split prime cofactor there is an
+eventual negative bias of order $\sqrt X/(\log X)^2$. Introducing the
+cubic trace on that prime gives an exact criterion for the rightmost
+cubic zero, valid in all sixteen class-number-three fields. Inverting the
+ideal average on a single fixed outer interval already detects the
+rightmost Dedekind zero.
+\section*{The effect of damping the square ideal cofactors}
+Write $d=\mathrm NI$ for integral ideals of $F=\mathbb Q(\alpha)$ prime
+to $138$, $Z_0=\zeta_F^S$, $R=\mathrm{Res}_{s=1} Z_0(s)>0$, and
+$N(s)=Z_0(2s)V(s)=A^S(s)A^S(3s)H_4(s)$. In particular $N(1/2)>0$ by
+the positive Fricke integral and the real Euler factors. For $u\ge0$ put
+$J_u(X)=\sum_I d^{-u}V_{X/d^2}$ and $s_u=(1-u)/2$. There are constants
+$c_1,c_2>0$ such that uniformly for $0\le u\le c_1/\log\log X$,
+\[
+ J_u(X)=\frac R2\Gamma(s_u)V(s_u)X^{s_u}
+       +O\!\left(\sqrt X\exp\{-c_2\log X/\log\log X\}\right).
+\]
+The coefficient at $u=0$ is zero. For every fixed $\tau>0$ this gives
+\[
+ J_{\tau/\log X}(X)\sim
+  -\frac{\sqrt\pi}2N(1/2)\,\tau e^{-\tau/2}\frac{\sqrt X}{\log X}.
+\]
+Thus even this vanishing exponent produces a negative term larger than
+the quarter-power bound for the undamped sum.
+
+To verify the uniform estimate start on $\Re s=2$ with the Mellin
+integrand $\Gamma(s)N(s) Z_0(2s+u) X^s/Z_0(2s)$.
+Use $T=4\log X$ and put the left edge at $1/2-b/\log(3+T)$
+with a fixed sufficiently small $b>0$. The classical fixed-field
+zero-free region and the reciprocal bound for $Z_0$ in the conductor-count paper
+give $1/Z_0(2s)\ll T^{O(1)}$ in the rectangle, with a removable zero at
+$2s=1$. On its horizontal and left edges $Z_0(2s+u)\ll T^{O(1)}$
+uniformly: on the left take $u\le b/\log(3+T)$ so that the distance to
+its pole is at least $b/\log(3+T)$. Likewise $N$ has polynomial growth
+there by its factorization. The gamma factor bounds the horizontal and
+discarded tails by $O(X^2 T^{O(1)}e^{-\pi T/2})$. The left edge gives
+the stated error; the only crossed pole is $s_u$, removable at $u=0$.
+Finally $V(s_u)=-uN(1/2)/R+O(u^2)$ follows from the simple pole of $Z_0$.
+
+\paragraph{General weights and the size of the separate signs.}
+For $W\in C^2([0,\infty))$ with bounded first and second derivatives,
+\[
+ \sum_I W\!\left(\frac{\log d}{\log X}\right)V_{X/d^2}
+ =\frac{\sqrt\pi}2N(1/2)W'(1/2)\frac{\sqrt X}{\log X}
+  +O_W\!\left(\frac{\sqrt X}{(\log X)^2}\right).
+\]
+Indeed the contour at $u=0$ with numerator $-Z'_0(2s)$ in place of
+$Z_0(2s)$ evaluates $\sum_I(\log d)V_{X/d^2}$. Its logarithmic derivative
+$-Z'_0(2s)/Z_0(2s)$ has residue $1/2$ at $s=1/2$, so the main term
+is $(\sqrt\pi/2)N(1/2)\sqrt X$ with the same error. Derivative growth
+on the contour follows by Cauchy's estimate, staying a fixed fraction of
+the distance to the pole.
+
+For the Taylor remainder use the cubic ideal count
+$\#\{I:d\le y\}=Ry+O_\varepsilon(y^{43/96+\varepsilon})$
+from \href{https://doi.org/10.1007/BF01318682}{Wolfgang M\"uller,
+\emph{On the distribution of ideals in cubic number fields}}.
+Inclusion--exclusion at the finitely many omitted prime ideals preserves
+the exponent and changes the residue to $R$. In particular there are $O(y)$
+ideals up to $y\ge1$. On shells $d/\sqrt X\asymp 2^j$, $j<0$, the
+fixed-field contour for $V$ gives
+$|V_{X/d^2}|\ll 2^{-j}\exp(-c|j|/\log(3+|j|))$; for $j\ge0$ the defining
+series gives $O(\exp(-c4^j))$. It follows that
+\[
+ \sum_I |V_{X/d^2}|(1+|\log(d/\sqrt X)|^2)\ll\sqrt X .
+\]
+Taylor expansion at $1/2$ now proves the profile formula using the
+undamped estimate. The same shell bounds permit truncation to a compact
+subinterval of $0<d/\sqrt X<\infty$ with uniformly small error after
+division by $\sqrt X$. The ideal count gives convergence there to
+$R\,dt$. Consequently
+\[
+ \frac{1}{\sqrt X}\sum_I (\pm V_{X/d^2})_+
+ \longrightarrow R\int_0^\infty(\pm V_{t^{-2}})_+\,dt.
+\]
+The two integrals are equal by the bound for $J_0$, and strictly positive
+by the cutoff calculation below. Estimating the two signs separately
+therefore incurs an actual square-root contribution.
+
+\paragraph{A sharp cutoff.}
+For each fixed $c>0$,
+\[
+ \sum_{I:\,d\le c\sqrt X}V_{X/d^2}
+   =-R\sqrt X\int_c^\infty V_{t^{-2}}\,dt
+    +O_{c,\varepsilon}(X^{43/192+\varepsilon})+J_0(X).
+\]
+Indeed $g(t)=V_{t^{-2}}$ is smooth on $t\ge c$ and $g,g'$ decrease
+exponentially at infinity. Partial summation for the strict complementary
+cutoff $d>c\sqrt X$ gives its main term
+$R\sqrt X\int_c^\infty g(t)dt$ with the stated error, since
+$c^{43/96+\varepsilon}|g(c)|+\int_c^\infty t^{43/96+\varepsilon}|g'(t)|dt$
+is finite. In particular the combined error is
+$O(X^{1/4}\exp(-c'\log X/\log\log X))$ by the bound for $J_0$ above.
+
+For $t\ge1$, $g(t)>0$: the first nonconstant nonzero squarefree trace
+is $v(13)=-1$, and
+$\sum_{n\ge13}n e^{-(n-1)t^2}\le
+e^{-12}(13-12e^{-1})/(1-e^{-1})^2<1$.
+The main term for each $c\ge1$ is therefore strictly negative.
+For $c=1$ its dimensionless coefficient satisfies
+\[
+ 0.13940270872160410167
+ <\int_1^\infty V_{t^{-2}}\,dt
+ <0.13940270872160410168 .
+\]
+The nonzero coefficients up to $64$ are $1,-1,-1,-1,-1,-1,2$ at
+$1,13,29,31,41,47,59$, respectively, by root counting modulo primes.
+Each contributes $v(n)\sqrt\pi\,\mathrm{erfc}(\sqrt n)/(2\sqrt n)$.
+The tail is at most $e^{-65}/(2(1-e^{-1}))$ since $t^2\ge1+2(t-1)$
+and $|v(n)|\le n$. This yields the displayed enclosure by interval
+arithmetic. Discarding all ideal norms above $\sqrt X$ thus leaves a
+negative square-root term with an explicit coefficient.
+
+\paragraph{The cutoff coefficient changes sign arbitrarily close to zero.}
+Write $T(c)=\int_c^\infty V_{t^{-2}}\,dt$. For $\Re z>1$,
+Fubini and the substitution $y=t^{-2}$ give
+\[
+ \int_0^\infty T(c)c^{z-1}\,dc
+ =\frac{\Gamma((z+1)/2)V((z+1)/2)}{2z}.
+\]
+The entire integral over $c\ge1$ can be subtracted to get the Mellin
+transform of $T(1/x)$ on $x\ge1$. The apparent pole at $z=0$ is
+removable because $Z_0(2s)$ has a simple pole at $s=1/2$.
+The right side is regular on the real ray $z\ge-1/2$: for
+$1/4\le s=(z+1)/2<1/2$ use $Z_0(2s)\ne0$, and at $s=1/4$ use the
+continuation $H_4(s)=H_5(s)/(L^S(4s,\epsilon)A^S(4s))$.
+
+Let $\rho_1=1/2+i\gamma_1$ be the first certified zero of $A$.
+There is a genuine pole at $z_1=\rho_1-1$:
+$Z_0(\rho_1)=0$, whereas $A^S(\rho_1/2)$ and $A^S(3\rho_1/2)$ are
+nonzero by the height-$4096$ certificate since they are off the line
+and below that height. The same $H_5$ continuation gives
+$H_4(\rho_1/2)\ne0$ since $4(\rho_1/2)$ has real part one.
+Consequently
+\[
+ T(c)=\Omega_+(\sqrt c),\qquad T(c)=\Omega_-(\sqrt c)
+ \qquad(c\downarrow0).
+\]
+Indeed, if $\tau T(1/x)\le Bx^{-1/2}$ eventually for a fixed sign
+$\tau$, the Mellin transform of the nonnegative tail of
+$Bx^{-1/2}-\tau T(1/x)$ is analytic on $\Re z>-1/2$ by Landau's
+theorem and regularity along the real ray. At $z=z_1+h$ its modulus
+is at most its value at $z=-1/2+h$, which is $B/h+O(1)$ for $h\downarrow0$.
+A pole of order $m$ with leading coefficient $b\ne0$ forces $B\ge|b|$
+for $m=1$, and precludes finite $B$ for $m>1$. This proves the assertions
+for both signs without a zero hypothesis. It follows that the sharp
+truncated sum has either prescribed sign of order $\sqrt X$ for arbitrarily
+small fixed choices of $c$ as $X\to\infty$; the threshold may depend on $c$.
+For a specific annular example the same finite computation gives
+$-0.09337427618802604624<T(1/8)-T(1/4)<-0.09337427618802604622$,
+using $64/c^2$ terms and tail at most
+$e^{-(64/c^2+1)c^2}/(2c(1-e^{-c^2}))$ for each endpoint.
+
+\section*{The first nonzero density term for one prime cofactor}
+Let $\mathcal P$ denote the primes splitting completely in the splitting
+field of $x^3-x-1$; the unramified density is $1/6$. Put
+\[
+ P(X)=\sum_{p\in\mathcal P,\ p\notin S} V_{X/p^2}.
+\]
+Although $V_Y$ takes both signs, the following is a strict negative
+asymptotic at unbounded $X$, using only the classical fixed-field prime
+ideal theorem:
+\[
+ P(X)=-\frac{\sqrt\pi N(1/2)}{3R}
+        \frac{\sqrt X}{(\log X)^2}
+       +O\!\left(\frac{\sqrt X}{(\log X)^3}\right).
+\]
+Here $N(s)=Z_0(2s)V(s)$ and $R=\mathrm{Res}_{s=1}Z_0(s)$.
+For any other fixed conjugacy class the first constant scales with its
+Chebotarev density. For the three classes together, the $a_p$ weights
+cancel each such density contribution to every inverse-logarithmic order.
+
+For a class of density $\delta$, restrict first to $p\ge X^{1/4}$.
+The sum below this cutoff is $O_j(\sqrt X/(\log X)^j)$ for every $j$,
+from $V_Y\ll\sqrt Y\exp(-c\log Y/\log\log Y)$ for large $Y$ and
+$\sum_{p\le x}1/p\ll \log(2x)$. The same bound holds with $YV'_Y$;
+differentiate the gamma kernel in the contour proof.
+Effective fixed-field Chebotarev and partial summation now replace the
+remaining sum by
+\[
+ \delta\sqrt X\int_{X^{-1/4}}^\infty
+       \frac{V_{1/t^2}}{(\log X)/2+\log t}\,dt
+       +O_j(\sqrt X/(\log X)^j).
+\]
+Indeed up to $p= X$ the prime-counting error $O(p e^{-c\sqrt{\log p}})$
+is integrated against a derivative bounded by
+$O((1+\sqrt X/p)/p)$; for $p>\sqrt X$ use the sharper
+$O((1+p^2/X)e^{-c p^2/X}/p)$ from the defining series, giving the
+stated error also on the infinite tail.
+All logarithmic moments of $|V_{1/t^2}|$ are finite.
+For $t\ge X^{-1/4}$ the denominator is at least $(\log X)/4$.
+A finite geometric expansion of its reciprocal gives an asymptotic
+expansion to every fixed order. In the first two coefficients the
+integrals can be extended to zero at an error smaller than any inverse
+logarithmic power. Mellin inversion at the endpoint gives
+\[
+ \int_0^\infty V_{1/t^2}\,dt=0,\qquad
+ \int_0^\infty (\log t)V_{1/t^2}\,dt
+   =\tfrac14 (\Gamma V)'(1/2)
+   =\tfrac{\sqrt\pi N(1/2)}{2R}>0 .
+\]
+For instance, the transform is $\Gamma((1+z)/2)V((1+z)/2)/2$
+when the integrand is multiplied by $t^z$. Take $z\downarrow0$ and
+differentiate using the integrable logarithmic moment. Multiplying
+the second coefficient by $-4\delta$ proves the assertion.
+
+\paragraph{Letting the cofactor weight approach zero.}
+For any $\kappa\ge0$ put $D_\kappa(X)=V_X+X^{-\kappa}P(X)$.
+RH for $Z=\zeta_F$ is equivalent to eventual negativity of
+$D_\kappa(X)$ for every $0\le\kappa<1/4$. Under the zero-free strip
+$\Re s>\theta$ this negativity already holds for
+$0\le\kappa<(1-\theta)/2$, in particular for $\kappa<0.063333681277047$
+using Liu's stated strip. Indeed $V_X=O_\varepsilon(X^{\theta/2+\varepsilon})$.
+Conversely the asserted signs for $\kappa\uparrow1/4$ supply one-sided
+bounds $V_X\le C_\varepsilon X^{1/4+\varepsilon}$. To verify the
+converse without an abelian zero hypothesis, let $\rho$ be a
+right-displaced zero of $Z$ of least positive height. The factorization
+$V(s)=A^S(s)A^S(3s)H_4(s)/Z_0(2s)$ forces a pole at $\rho/2$ unless
+$A(3\rho/2)=0$, since a zero of $A(\rho/2)$ reflects to a shorter
+displaced zero of $Z$. In the latter case $\Re\rho<2/3$ and the pole
+at $3\rho/4$ survives by the same reflection and $\Re(9\rho/4)>1$.
+The real axis is regular for $s>1/4$. Landau's theorem therefore
+excludes the one-sided estimates if RH for $Z$ fails.
+
+\section*{A prime trace that detects the rightmost cubic zero}
+For $n$ prime to $S$ set
+$b(n)=\prod_{v_p(n)\ {\rm odd}}a_p$, including $b(1)=1$, and put
+$E_b(Y)=\sum_n b(n)e^{-n/Y}$. The two prime sums in this paper have
+different coefficients. The previous sum $P(X)$ uses the squarefree
+count $V_Y$ and completely split primes. Here use all good primes and
+their signed cubic trace:
+\[
+ Q(X)=\sum_{p\notin S}a_p E_b(X/p^2),\qquad
+ \Theta_A=\sup_{A(\rho)=0,\,0<\Re\rho<1}\Re\rho .
+\]
+For each fixed sign $\tau$, the infimum of $u$ such that
+$\tau Q(X)\le C_\varepsilon X^{u+\varepsilon}$ for all
+$\varepsilon>0$ is exactly $\Theta_A/2$. This assertion is independent
+of RH for the Riemann zeta function. In addition
+\[
+ Q(X)=\Omega_+(X^{1/4}\log\log X),\qquad
+ Q(X)=\Omega_-(X^{1/4}\log\log X)
+\]
+without a zero hypothesis. In particular the critical exponent in a
+one-sided power bound cannot simply be replaced by a constant multiple
+of $X^{1/4}$.
+
+Write $\epsilon=(\frac{-23}{\,\cdot\,})$ for the quadratic character. The Mellin transform before the entire small-$X$ subtraction is
+$\Gamma(s)B(s)P_A(2s)$, where
+\[
+ B(s)=\frac{A^S(s)A^S(3s)H_4(s)}{A^S(2s)},\qquad
+ P_A(w)=\sum_{p\notin S}a_p p^{-w}.
+\]
+For $\Re w>1/2$, $P_A(w)-\log A^S(w)$ continues by an absolutely
+convergent higher-power series, with a local choice of logarithm.
+Throughout $\Re s>\Theta_A/2$ take the Euler branch of $\log A^S(2s)$.
+It has polynomial vertical growth on closed sub-half-planes by
+Borel--Carath\'eodory on the zero-free logarithm. Shifting the gamma
+integral gives the upper bound. Suppose a one-sided bound held at an
+exponent $u<\Theta_A/2$ and $\Theta_A>1/2$. Choose a zero $\rho$ with
+$\Re\rho>\max(2u,1/2)$. Real nonvanishing of $A$ and the local factors
+gives real-axis regularity for $s>1/4$. The Mellin argument of Landau
+then forces a single-valued holomorphic continuation to the right of
+$\max(u,1/4)$ (increase $u$ infinitesimally for the epsilon allowance).
+A circuit around $\rho/2$ changes the continuation by
+$2\pi i\,\mathrm{mult}(\rho)\Gamma(s)B(s)$, which is not identically
+zero in any punctured neighborhood. This proves the lower bound in
+the displaced case even when a numerator zero cancels a denominator
+zero in $B$.
+
+At the boundary we need the prime-square term. The identity
+$\mathrm{tr}(g^2)=1-\epsilon(g)+\mathrm{tr}(g)$ on the three
+classes gives, with local choices of logarithms,
+\[
+ P_A(w)=\log A^S(w)-\tfrac12\log\zeta^S(2w)
+       +\tfrac12\log L^S(2w,\epsilon)-\tfrac12\log A^S(2w)+G(w).
+\]
+Here $G$ is holomorphic for $\Re w>1/3$ by absolute convergence of the
+remaining prime powers. Consequently the real transform at $s=1/4+h$
+is $O(1+|\log h|)$ as $h\downarrow0$: $A(1/2)>0$ and $H_4$ is
+regular at this point. Let $\rho_1=1/2+i\gamma_1$ be the first certified
+positive zero of $A$. At $s_0=\rho_1/2$ the two numerator values of $A$
+are nonzero by the finite height certificate, and $H_4(s_0)\ne0$.
+The latter follows from the fourth-order Euler factor extraction of the
+conductor-count paper and zero-freeness on $\Re w=1$.
+Thus $B$ has a pole there of order $m=\mathrm{mult}(\rho_1)$, whereas
+$P_A(2s_0+2h)=m\log h+O(1)$. The continued Mellin transform at $s_0+h$
+has magnitude $(c+o(1))h^{-m}\log(1/h)$ for some $c>0$.
+Continuation to this neighborhood may be taken at the certified
+heights, so no assumption about high zeros enters this calculation.
+
+If $\tau Q(X)\le C X^{1/4}\log\log X$ eventually, apply the
+Mellin triangle inequality to this nonnegative difference on a tail.
+Landau's theorem and real regularity give convergence throughout
+$\Re s>1/4$. At $s=1/4+h$ the transform of the majorant is
+$(C+o(1))h^{-1}\log(1/h)$. At $s_0+h$ it stays bounded as $h\downarrow0$:
+after $v=\log X$ integrate $e^{-(h+i\gamma_1/2)v}\log v$ by parts
+and use the bounded oscillatory integral of $e^{-(h+i\gamma_1/2)v}/v$.
+Comparison forces $C\ge c$ for $m=1$ and precludes every finite $C$ for
+$m>1$. Applying this to each sign proves the two omega statements and
+settles $\Theta_A=1/2$ for the exponent assertion.
+
+\paragraph{All sixteen class-number-three discriminants.}
+The trace table is identical for each imaginary quadratic field of
+class number three and its unramified cubic class character. Omit
+the ramified primes and also all primes $p\le16$ when applying this
+construction uniformly, so $1+2p^{-s}$ cannot vanish in $\Re s\ge1/4$.
+The real nonvanishing used above follows from the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_primitive_parity.tex}{class theta comparison}.
+Across these sixteen tables the first positive bracket ends at or below
+$5.125$. Thus the first certified central-line zero and its two scaled
+heights lie in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/class_three_zeros.json}{verified rectangle}.
+The Euler calculations and boundary comparison therefore give the
+same exponent and both oscillation estimates for each individual
+cubic character. This is a signed square-cofactor criterion. Proving the one-sided
+$O_\varepsilon(X^{1/4+\varepsilon})$ bound for every $\varepsilon>0$
+for even one of the sixteen functions is the all-height step.
+
+\section*{Sharp inversion in the ideal norm}
+Write $S=\{2,3,23\}$, $F=\mathbb Q(\alpha)$ with
+$\alpha^3-\alpha-1=0$, $Z=\zeta_F$, and $A=Z/\zeta$.
+All ideals below are integral and coprime to $138\mathcal O_F$.
+Write $n_I=\mathrm N I$, $\mu_F(I)$ for ideal M\"obius, and $Z^S$
+for the zeta function with $S$ omitted. For the squarefree transform
+$V_X=\sum_{f\ {\rm squarefree},\,(f,138)=1} a(f)e^{-f/X}$, put
+\[
+ W(y)=\sum_I V_{y/n_I^2},\qquad
+ P_D(X)=\sum_{n_I\le D}\mu_F(I)W(X/n_I^2).
+\]
+Ideal convolution gives $V_X=\sum_I\mu_F(I)W(X/n_I^2)$ for every $X>0$.
+All rearrangements at fixed $X$ are absolutely convergent by exponential
+decay at small arguments. Set
+$\Theta=\sup_{\zeta_F(\rho)=0,\ 0<\Re\rho<1}\Re\rho$.
+No RH assumption on a Dirichlet function is used below.
+
+\paragraph{Bounds on both sides of the cutoff.}
+Suppose $|(y\partial_y)^jW(y)|\ll_\varepsilon y^{a+\varepsilon}$
+for $y\ge1$, $j=0,1$. For $1\le D\le\sqrt X$ one has
+\[
+ |P_D(X)|\ll_\varepsilon X^{a+\varepsilon}
+                 D^{\max(0,\Theta-2a)}.                         \tag{I}
+\]
+For $D\ge\sqrt X$, without any large-$y$ bound on $W$, one has
+\[
+ |V_X-P_D(X)|\ll_\varepsilon D^{\Theta+\varepsilon}e^{-D^2/X}.   \tag{II}
+\]
+In particular $D=\sqrt{cX\log X}$ makes the absolute remainder
+$O(X^{1/4})$ for every fixed $c>\Theta/2-1/4$ with $c>0$.
+Using just the classical bound $\Theta\le1$ permits any $c>1/4$.
+
+Indeed, for $M(y)=\sum_{n_I\le y}\mu_F(I)$,
+$M(y)\ll_\varepsilon y^{\Theta+\varepsilon}$.
+For $\Theta=1$ use the ideal count $O(y)$. Otherwise the Dirichlet
+series is $1/Z^S(z)$ and the coefficients grouped by norm are bounded
+in absolute value by $d_3(n)\ll_\eta n^\eta$. In every half-plane
+$\Re z\ge\Theta+\delta$ one has $1/Z^S(z)\ll_{\delta,h}(2+|\Im z|)^h$
+for all $h>0$. For large $|t|$, Borel--Carath\'eodory bounds
+$|\log Z|=O_\delta(\log |t|)$ on the disk about $2+it$ of radius
+$2-\Theta-\delta/2$, using a slightly larger zero-free disk and
+polynomial growth there. The Euler branch is $O(1)$ on the disk of
+radius $1/2$. The three-circles theorem gives
+$|\log Z|\ll_\delta(\log |t|)^\nu$, $\nu<1$, on the disk of radius
+$2-\Theta-\delta$ for small $\delta$. Exponentiating proves the bound;
+the reciprocal is regular at $1$. Applying truncated Perron at the
+half-integer $x=\lfloor y\rfloor+1/2$, on $\Re z=2$ up to $T=x^4$,
+costs $O_h((x^2+x^{1+h}\log(2x))/T)$ by separating
+$x/2<n<2x$. Shifting to $\Theta+\delta$ costs
+$O_{\delta,h}(x^2T^{-1+h}+x^{\Theta+\delta}T^h\log(2T))$.
+Take $\delta,h$ small in terms of $\varepsilon$. For the general number-field
+Mertens function see
+\href{https://arxiv.org/abs/2109.06665}{Hu, Kaneko, Martin and Schildkraut}.
+
+Partial summation against $W(X/y^2)$ gives (I), absorbing a possible
+logarithm and the arbitrarily small powers using $D\le\sqrt X$.
+For $y\ge D\ge\sqrt X$, put $v=y^2/X$. The expansion at zero below gives
+$|W(1/v)|\ll e^{-v}$ and $|(\,y\partial_y\,)W(X/y^2)|\ll v e^{-v}$.
+Partial summation and
+$\int_h^\infty v^k e^{-v}dv\ll_k h^k e^{-h}$ for $h\ge1$ prove (II).
+
+The Mellin product for $W$ from the ideal average gives $a=1/4$
+classically and, for $j=0,1$, even a bound
+$y^{1/4}\exp(-c'\log y/\log\log y)$ for large $y$. Differentiating the
+Mellin integral only inserts $s$. For some $c_0>0$ absolute summation
+therefore gives $|P_D(X)|=O(X^{1/4})$ throughout
+$D\le\exp(c_0\log X/\log\log X)$: here $\log(X/D^2)\sim\log X$ uniformly
+and $\sum_{n_I\le D} n_I^{-1/2}\ll\sqrt D$ by the ideal count.
+Using the uniform Hecke strip in
+\href{https://hexagonmath.org/pdf/2611.00741v1}{Liu's stated Theorem 7.33}
+instead gives $\Theta\le\theta=0.873332637445906$ and $a=\theta/4$.
+Indeed the Mellin numerator for $W$ has remaining reciprocal factors
+$1/(A^S(4s)L^S(4s,(\frac{-23}{\,\cdot\,})))$ and a bounded Euler
+product for $\Re s>1/5$; shift to $\theta/4+\varepsilon$.
+Then (I) covers $D\le X^{(1-\theta)/(2\theta)}$ at
+$O_\varepsilon(X^{1/4+\varepsilon})$, with exponent greater than
+$0.07251954016314$. Absolute summation over the ideals in place of (I)
+would give exponent $(1-\theta)/(4-2\theta)>0.05621329185703$.
+In (II) the same input permits $c>0.186666318722953$.
+
+\paragraph{Every fixed outer norm shell measures the zero exponent.}
+For $1\le b<c\le\infty$ define the original-scale sum
+\[
+ T_{b,c}(X)=
+  \sum_{b\sqrt X<n_I\le c\sqrt X}\mu_F(I)\,W(X/n_I^2).
+\]
+In particular $T_{1,\infty}(X)=V_X-P_{\sqrt X}(X)$.
+For each fixed $\tau=1,-1$, the infimum of $u$ for which
+$\tau T_{b,c}(X)\le C_\varepsilon X^{u+\varepsilon}$ for every
+$\varepsilon>0$ is exactly $\Theta/2$. Thus an upper estimate of
+quarter-power size on \emph{one} such shell, of either sign, is
+equivalent to RH for $\zeta_F$. The parameter $c/b$ may be arbitrarily
+close to one. For either sign the shell is also
+$\Omega_\tau(X^{\Theta/2})$ when the supremum is attained.
+
+To check the small-argument kernel explicitly, expand
+$W(y)=\sum_{k\ge1}w_k e^{-k/y}$. We have $w_1=1$, and $w_k=0$ for
+$2\le k\le12$: only $5,7,11$ survive the omitted rational primes in
+this range, and the cubic has one root at each, respectively $2,5,6$.
+Every nonunit allowed ideal has norm at least $5$. Moreover
+$|w_k|\le k^2$. Indeed the number of ideals of norm $d$ is at most
+$d_3(d)\le d^2$, while $|a(m)|\le2^{\omega(m)}\le m$ for a squarefree
+$m$. Thus each $d^2m=k$ contributes in absolute value at most $k$ and
+there are at most $\sqrt k$ such $d$. Since
+\[
+ \sum_{k\ge13}k^3 e^{1-k}<1/32
+\]
+(the ratio is at most $(14/13)^3/e<1/2$), for $0<y\le1$ and
+$0\le\sigma\le1/2$ both $W(y)$ and
+$yW'(y)-\sigma W(y)$ are strictly positive. For the second inequality
+the term $k=1$ is $(v-\sigma)e^{-v}\ge v e^{-v}/2$, $v=1/y$.
+All others together have absolute value at most $v e^{-v}/32$.
+
+The shell corresponds to the kernel
+$W(y)\mathbf1_{c^{-2}\le y<b^{-2}}$, taking $c^{-2}=0$ at infinity.
+Its entire Mellin transform in the $y^{-s}dy/y$ convention is
+\[
+ L_{b,c}(s)=b^{2s}\int_0^{2\log(c/b)}
+                    W(b^{-2}e^{-v})e^{sv}\,dv .
+\]
+It has no zero on $0\le\Re s\le1/2$. For $s=\sigma+it$, the amplitude
+$W(b^{-2}e^{-v})e^{\sigma v}$ is positive and strictly decreasing
+on the displayed interval, by the preceding derivative estimate.
+Extend it by zero after the endpoint. For $t>0$ its sine transform is
+strictly positive by pairing successive half periods; conjugation
+handles $t<0$ and positivity handles $t=0$.
+On $\Re s>1/2$, the full Mellin transform of $T_{b,c}$ is therefore
+$L_{b,c}(s)/Z^S(2s)$ by absolute convergence, and hence has a pole
+at \emph{every} $\rho/2$ for a nontrivial zero $\rho$ of $Z$. It is
+regular on the positive real axis: $Z=\zeta A$, with $\zeta(s)<0$
+for $0<s<1$ and $A(s)>0$ for real $s>0$ by the positive eta Mellin integral.
+The omitted $X\le1$ part is entire (finite shells vanish near zero,
+and the infinite shell decays exponentially there). Landau's theorem
+for an eventually nonnegative integrand applied to
+$C X^u-\tau T_{b,c}(X)$ now rules out every $u<\Theta/2$.
+The upper bound follows from (II) twice for finite $c$, or once for
+$c=\infty$. If the supremum is attained, let $s_0=\rho/2$. An eventual
+bound $\tau T_{b,c}\le C X^{\Theta/2}$ makes the modulus of the Mellin
+transform of this nonnegative difference at $s_0+h$ at most its value
+at $\Theta/2+h$, after omitting a bounded initial segment. As
+$h\downarrow0$, the latter is $C/h+O(1)$ and the former has the pole
+of $L_{b,c}/Z^S(2\,\cdot\,)$: $C$ must exceed or equal the absolute
+residue at a simple pole, and no finite $C$ suffices at a multiple pole.
+
+There are also fixed nonnegative $C^\infty$ cutoffs supported strictly
+inside any prescribed finite shell $1\le b<c$ with the same exact
+exponent. Start with a narrower shell and convolve its kernel in
+$\log y$ with the law of $\sum_{j\ge1}U_j$, where the independent
+$U_j$ are uniform on $[-h2^{-j},h2^{-j}]$. Choose $h>0$ small enough
+to preserve the support. This law has a smooth compactly supported
+density: the first $k$ characteristic factors give $O_k(|t|^{-k})$
+for every $k$, with the others bounded by one. The extra Mellin factor
+$\prod_{j\ge1}\sinh(h2^{-j}s)/(h2^{-j}s)$ has no zeros for $\Re s>0$
+by locally uniform absolute convergence away from its imaginary-axis
+zeros. The convolved kernel is nonnegative, and dividing it by
+$W(y)>0$ on its support expresses it as an ordinary smooth weight on
+$n_I/\sqrt X$. Partial summation again gives the upper bound, and the
+same poles prove sharpness.
+
+For comparison the \emph{unweighted} ideal interval
+$M(2y)-M(y)$ has Mellin multiplier $(2^s-1)/(sZ^S(s))$ in $y$.
+There is no cancellation at a nontrivial zero, since $2^s\ne1$
+for $\Re s>0$. Even a one-sided square-root estimate for this interval
+can be summed over the halves of $y$ to give the same one-sided estimate
+for $M(y)$ itself. The weaker asymptotic $M(2y)-M(y)=o(y)$, which
+follows from the fixed-field prime ideal theorem for M\"obius sums,
+provides no such exponent.
+
+\paragraph{The unweighted vertical supremum.}
+Let $B_D(z)=\sum_{n_I\le D}\mu_F(I)n_I^{-z}$. For every fixed
+$0\le\sigma<1$ one has, with no zero hypothesis,
+\[
+ \sup_{t\in\mathbb R}|B_D(\sigma+it)|\asymp_\sigma D^{1-\sigma}.
+\]
+The ideal count proves the upper bound. For the reverse inequality
+group coefficients \emph{by rational norm}, writing
+$m(n)=\sum_{n_I=n}\mu_F(I)$ and $\lambda(n)=(-1)^{\Omega(n)}$.
+Kronecker approximation for the independent logarithms of the
+rational primes $p\le D$ lets $p^{-it}$ approach $-1$ simultaneously.
+The corresponding value tends to
+$\sum_{n\le D}m(n)\lambda(n)n^{-\sigma}$.
+To evaluate it, let $g_p$ act on the three roots of the cubic and write
+$J_p(t)=\det(1-g_pt)$. The series for $m(n)\lambda(n)$ has Euler
+factor $J_p(-p^{-s})$. Thus its series equals $Z^S(s)H(s)$, where
+\[
+ H(s)=\prod_{p\notin S}
+     J_p(p^{-s})J_p(-p^{-s})
+     =\prod_{p\notin S}\det(1-g_p^2p^{-2s}).
+\]
+The product is absolutely convergent for $\Re s>1/2$ and $H(1)>0$.
+Convolving its absolutely summable coefficients at one with the ideal
+count $\sum_{n_I\le y}1\sim y\,\mathrm{Res}_{s=1} Z^S(s)$ gives
+$\sum_{n\le D}m(n)\lambda(n)\sim c_FD$ with
+$c_F=H(1)\mathrm{Res}_{s=1}Z^S(s)>0$ (dominated convergence).
+Partial summation gives the positive lower bound
+$(c_F/(1-\sigma)+o(1))D^{1-\sigma}$. This argument does not require
+independent phases for prime ideals of the same rational norm.
+It also works with a fixed nonnegative, nonzero, smooth weight of
+compact support in $n/D\in(0,\infty)$, with the constant replaced by
+$c_F\int w(v)v^{-\sigma}dv$. Thus a vertical supremum has full
+absolute-order size even on RH; (I) controls the sum at the specified
+original $X$, where the Mellin transform also contains its smoothing.
+
+
+\paragraph{One certified crossing.}
+For the completely split prime sum $P$, the two values at
+$48{,}227{,}426$ and $48{,}227{,}427$ are respectively
+$5.569700561\cdot10^{-8}$ and $-9.680418888\cdot10^{-8}$, each within
+$8\cdot10^{-18}$. There is exactly one zero between them. To check
+uniqueness, each term with $z=p^2f/X$ has second derivative bounded by
+$3|a(f)|e^{-z/2}/X^2$, since
+$|z^2-2z|e^{-z/2}\le\max(16/e^2,4/e)<3$. For $a>0$,
+$\sum d_2(f)e^{-f/a}\le a(3+\log^+a)$ by integrating the elementary
+divisor bound. Summing $p^{-2}$ over $p\ge59$ gives
+$|P''(X)|\le6(3+\log(2X))/(58X)$ on this interval. The entire variation
+of $P'$ is smaller than the absolute secant slope. This establishes
+one crossing, without deciding whether earlier crossings occur.
+The Arb verifier includes every $p^2f\le59^2+80X$ and bounds the
+infinite remaining tail by $\sum n e^{-n/X}$ beyond that cutoff.
+A nonzero coefficient allows only one such representation with $f$
+squarefree. The sum is positive at each tested power of ten from $10$
+through $10^7$ and is between $-8.177724$ and $-8.177723$ at $10^8$.
+
+\end{document}

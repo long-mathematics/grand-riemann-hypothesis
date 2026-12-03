@@ -1,0 +1,579 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.88in,vmargin=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.2em}
+\begin{document}
+\begin{center}{\LARGE\bfseries Squarefree norms and sharp counts at discriminant $-23$}\\[6pt]Long Mathematics\end{center}
+
+Let $F$ be the cubic field of discriminant $-23$. Put $S=\{2,3,23\}$
+and $A=\zeta_F/\zeta$. A superscript $S$ means that the local factors at
+$S$ have been deleted. We use $V(s)=\prod_{p\notin S}(1+a(p)p^{-s})$
+for the squarefree trace series. At squarefree conductors
+$f>1$ prime to $138$, the number of cubic fields of discriminant $69f^2$
+equals one quarter of the number of representations of $f$ by the
+principal norm form of $\mathbb Q(\sqrt{-23})$. This gives a geometric
+way to impose squarefreeness in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/4a0cf410c814e9ecef9970454db9099233a64465/papers/level23_ring_class_counts.tex}{one-sided conductor criterion}.
+For the original divisor condition $d^2\mid n$ we show that all terms
+through $d=X^{3/8}\exp(b\sqrt{\log X})$ together contribute
+$O(X^{1/4})$ to the centered sum, for a fixed $b>0$ and every
+sufficiently large $X$. With Liu's stated strip the quarter-power
+precision holds through $X^{0.38477372}$ for a sharp cutoff, and
+$X^{0.39312988}$ for a smooth cutoff, allowing $X^\varepsilon$ in each
+error. We also obtain a visible negative square-root secondary term for
+the ideal-averaged field count even with a sharp conductor cutoff.
+\section*{A sharp sieve for square divisors of the quadratic norm}
+Let $K=\mathbb Q(\sqrt{-23})$, let $\psi$ be either cubic ideal class
+character of $K$, and omit all norms divisible by $2$, $3$, or $23$.
+Write $a(n)=\sum_{\mathrm N I=n}\psi(I)$, $r(p)=1+a(p)$, and for
+squarefree $v,e$ put $r(v)=\prod_{p\mid v}r(p)$ and
+$a(e)=\prod_{p\mid e}a(p)$. Let $C(X)=\sum_f N(f)e^{-f/X}$ be the
+actual field count, $N(1)=0$. If $U_X$ counts all integral ideals of
+squarefree norm with the same exponential weight, put
+\[
+ V_X=\sum_n a(n)\mu^2(n)e^{-n/X}
+    =3C(X)-\tfrac12 U_X+\tfrac32e^{-1/X}.
+\]
+In particular the abelian term being subtracted is explicit at every
+$X$. The equality follows by projecting the ideals of squarefree norm
+onto the principal class. Indeed, for $f>1$ squarefree,
+\[
+ 4N(f)=\#\{(x,y)\in\mathbb Z^2:Q(x,y)=f\},\qquad Q=x^2+xy+6y^2 .
+\]
+If $f$ has an inert prime divisor, both sides vanish. Otherwise the
+$2^{\omega(f)}$ ideals of norm $f$ have principal-class count
+$(2^{\omega(f)}+2a(f))/3=2N(f)$ by the two cubic characters and the
+primitive conductor formula. Each principal ideal has two generators.
+
+For the \emph{original} norm-square sieve divisor $d$ define
+\[
+ V_{\le D}(X)=\sum_{d\le D}\mu(d)\sum_{d^2\mid n}a(n)e^{-n/X}.
+\]
+Here and below all variables are coprime to $138$. For every
+$\varepsilon>0$ uniformly for $X\ge2$, there is $c>0$ such that
+\[
+ |V_{\le D}(X)|\ll_\varepsilon
+ \begin{cases}
+ X^{1/6+\varepsilon}\exp(-c X/D^3),&1\le D\le X^{1/3},\\
+ X^{-1/2+\varepsilon}D^2,&X^{1/3}\le D\le X^{1/2}.
+ \end{cases}                                                    \tag{1}
+\]
+Thus the remaining portion $d>X^{3/8}$ alone agrees with the full
+signed discrepancy $V_X$ up to $O_\varepsilon(X^{1/4+\varepsilon})$.
+The lower cutoff acts on the actual divisor of the norm, including
+the primes entering through cubic powers.
+
+\paragraph{Grouping the ideal lattices.}
+At a split prime $p=\mathfrak p\bar{\mathfrak p}$ the condition
+$p^2\mid\mathrm NI$ is the union of divisibility by
+$\mathfrak p^2,(p),\bar{\mathfrak p}^2$. Inclusion--exclusion
+subtracts divisibility by $p\mathfrak p$ and $p\bar{\mathfrak p}$.
+Their common multiple $(p)^2$ cancels. At an inert prime the condition
+is divisibility by $(p)$. The three norm-$p^2$ ideals in the split
+case have total character $1+\psi(\mathfrak p)^2+
+\psi(\bar{\mathfrak p})^2=r(p)$; the norm-$p^3$ ideals have total
+character $a(p)$. The inert case gives $r(p)=1$ and $a(p)=0$.
+Writing $A_0(Y)=\sum_n a(n)e^{-n/Y}$ gives the exact finite-divisor identity
+\[
+ V_{\le D}(X)=
+ \sum_{\substack{ve\le D\\v,e\ {\rm squarefree}\\(v,e)=1}}
+   \mu(v)r(v)a(e)A_0(X/(v^2e^3)).                              \tag{2}
+\]
+Summing without the cutoff is absolutely justified by the exponential
+weight and divisor bounds.
+
+\paragraph{A sharp sum over the cubic powers.}
+For every $\eta>0$ one has, uniformly in squarefree $v$ and $u\ge1$,
+\[
+ \Big|\sum_{e\le u,(e,v)=1}\mu^2(e)a(e)\Big|
+       \ll_\eta v^\eta u^{1/2+\eta}.                            \tag{3}
+\]
+Indeed, counting lattice points in the principal and nonprincipal
+quadratic norm ellipses gives $\sum_{n\le u}a(n)=O(\sqrt u)$:
+their areas agree since their discriminants are both $-23$, their
+boundary lengths are $O(\sqrt u)$, and the two conjugate
+nonprincipal classes give equal counts. Deleting the bad Euler factors
+costs only a fixed finite convolution. Dividing the squarefree
+Dirichlet series for the left side of (3) by $A^S(s)=\sum a(n)n^{-s}$
+gives
+\[
+ \prod_{p\notin S}(1-r(p)p^{-2s}+a(p)p^{-3s})
+ \prod_{p\mid v}(1+a(p)p^{-s})^{-1}.
+\]
+The absolute sum of its Dirichlet coefficients at $1/2+\eta$ is
+$O_\eta(v^\eta)$. For the first product use
+$\sum_p p^{-1-2\eta}<\infty$; for the second use $|a(p)|\le2$,
+$p\ge5$ and absorb each sufficiently large factor into $p^\eta$.
+Convolution with the disk estimate gives (3).
+
+\paragraph{The endpoint of the partial sum.}
+The bounds on the class theta difference and its first derivative are
+\[
+ |A_0(y)|+|yA_0'(y)|\ll \exp[-c_0(y+y^{-1})]\qquad(y>0).
+\]
+For $y\le1$ use the defining series; for $y\ge1$ use Poisson
+summation on the two class lattices. Their equal areas cancel, as
+do the origins. The remaining dual lattice lengths are bounded below
+by a positive constant. Differentiation introduces polynomial factors
+absorbed by reducing $c_0$. The finite deletion at $S$ preserves the
+estimate.
+
+In (2) hold $v$ fixed and set $E=(X/v^2)^{1/3}$, $L=D/v$,
+$Y_*=(E/L)^3=Xv/D^3$, $h=(1/2+\eta)/3$. When $L\ge1$, Abel
+summation using (3) bounds the sharp $e$-sum by a constant times
+\[
+ v^\eta E^{1/2+\eta}
+ \left(Y_*^{-h}|A_0(Y_*)|
+       + \int_{Y_*}^\infty y^{-h}|A'_0(y)|\,dy\right)
+ \ll_\eta v^\eta E^{1/2+\eta}e^{-c_1Y_*}.
+\]
+The first term retains the upper endpoint. Inserting this bound and
+$r(v)\ll_\eta v^\eta$ in (2), the remaining sum is bounded by
+$X^{1/6+\eta/3}\sum_{v\ge1}v^{-1/3+2\eta}
+\exp(-c_1vX/D^3)$. For $D^3\ge X$ the sum is
+$O_\eta((D^3/X)^{2/3+2\eta})$; for $D^3\le X$ it is
+$O_\eta(\exp(-c_1 X/(2D^3)))$. Taking $\eta$ small in terms of
+$\varepsilon$ proves (1). The proof gives no estimate at quarter power
+for the remaining divisors $d>X^{3/8}$.
+
+\paragraph{The positive lattice count at smaller depths.}
+For comparison, replace $\mu^2(Q)$ in the generator count by
+$\sum_{d\le D,\,d^2\mid Q}\mu(d)$, keeping its factor $1/4$ and its
+conductor-one adjustment. For $1\le D\le X^{1/3}$ the resulting
+positive-class sieve expression equals
+\[
+ \frac{\pi X}{2\sqrt{23}}\frac{22}{207}
+      \sum_{d\le D}\mu(d)\prod_{p\mid d}\delta_p
+ -\tfrac12 e^{-1/X}+O\bigl(X e^{-cX/D^3}\bigr).
+\]
+Here $\delta_p=3/p^2-2/p^3$ at a split prime and $1/p^2$ at an
+inert prime. These are the index densities in the union above; the
+fixed coprimality density is $(1-1/2)^2(1-1/3)^2(1-1/23)=22/207$.
+Every resulting ideal lattice at $d$ has norm dividing $d^3$,
+up to a bounded factor from $S$. The finite class number gives
+finitely many similarity classes of ideal lattices, so at index $m$
+Poisson bounds the error from replacing the Gaussian sum by its area by
+$O((X/m)e^{-cX/m})$ for $m\ll X$. Summation is uniform because the
+sum of absolute reciprocal indices is bounded by a constant times
+$\prod_p(1+3/p^2+2/p^3)$. This compares a truncated sieve with its own
+density; (1) controls a portion of the centered class discrepancy itself.
+
+\paragraph{A strict classical saving at the endpoint.}
+There are absolute constants $b,c>0$ such that for all sufficiently large $X$
+and $X^{1/3}\le D\le X^{2/5}$,
+\[
+ |V_{\le D}(X)|\ll X^{-1/2}D^2\exp(-c\sqrt{\log X}).
+                                                               \tag{4}
+\]
+In particular $D=X^{3/8}\exp(b\sqrt{\log X})$ is admissible with error
+$O(X^{1/4})$. We give the details of the sharp coefficient estimate
+underlying this saving.
+
+Write $g(v)=\mu(v)r(v)$, extending it by zero off the allowed squarefree
+integers. Uniformly for $j\le y^B$ with $B$ fixed,
+\[
+ \sum_{v\le y,(v,j)=1}g(v)\ll_B y\exp(-c_B\sqrt{\log y}).
+                                                               \tag{5}
+\]
+Its series is $I(z)/Z^S(z)$ times
+$\prod_{p\mid j,\,p\notin S}(1-r(p)p^{-z})^{-1}$, where $Z$ is the
+Dedekind zeta of $\mathbb Q(\alpha)$ and
+$I_p(z)=Z_p(z)(1-r(p)p^{-z})$. The factors of $I$ are
+$1+O(p^{-2\Re z})$. On $\Re z\ge0.9$ the finite product is
+$\ll\exp(O_B((\log(2y))^{1/10}))$: the only $r(p)=3$ occur at
+$p\ge59$, and one splits $\sum_{p\mid j}p^{-0.9}$ at $\log(2y)$.
+
+For clarity, put $T=\exp(\delta\sqrt{\log y})$, $h=T^{-1/2}$.
+Replace the indicator $n\le y$ by a smooth function of $n/y$, equal to
+one up to $1$ and zero beyond $1+h$, with derivatives of order $k$
+bounded by $O_k(h^{-k})$. Its Mellin transform on $0.9\le\Re z\le 2$
+is $O_k((1+|z|)^{-1}(1+h|z|)^{-k})$, by integration by parts on the
+transition interval. On the initial line $1+1/\log y$, the series is
+$O((\log y)^3)$ by $|g|\le d_3$. Truncate there at $T$ and shift to
+$1-c_0/\log(3+T)$: the fixed-field zero-free region and the polynomial
+reciprocal bound in a slightly smaller region give
+$1/Z^S(z)\ll T^M$ in the rectangle, for a fixed $M$.
+The horizontal and discarded tails are $O(yT^{-1})$ upon taking
+$k>2M+6$ (the factor from $j$ is $T^{o(1)}$).
+The left edge costs
+$y\exp(-c_0\log y/\log(3+T))T^{M+o(1)}$, which saves
+$\exp(-c_B\sqrt{\log y})$ for sufficiently small $\delta$.
+Undoing the smoothing costs
+$O(hy\log^2(2y)+y^{2/3})$: in each factorization $n=abc\asymp y$
+order the factors as $a\le b\le c$, bound
+$a\le (2y)^{1/3}$, $b\le\sqrt{2y/a}$, and sum $1+hy/(ab)$.
+
+For the ordinary class coefficients one has
+$\sum_{n\le u}a(n)\ll u^{1/3}$ for $u\ge1$. Here is the elementary
+circle estimate used for this refinement. Enclose the indicator of
+a disk of radius $R=\sqrt u$ between the convolutions of the disks
+of radii $R\pm\Delta$ with a smooth nonnegative approximate identity
+of radius $\Delta$. In each fixed class lattice the area errors are
+$O(R\Delta)$; the nonzero dual frequencies contribute
+$O(R^{1/2}\Delta^{-1/2})$ by the disk Fourier bound
+$O(R^{1/2}|\xi|^{-3/2})$ and rapid decay of the smoothing transform.
+The disk bound follows from the formula with $J_1$ and
+$J_1(t)=O(t^{-1/2})$ for $t\ge1$. Take $\Delta=R^{-1/3}$.
+The areas cancel in the class difference, and the bad-factor deletion
+is finite.
+
+Put $M(y)=\sum_{e\le y}\mu^2(e)a(e)$ and let
+$D_0=\sqrt y\exp(-\delta_0\sqrt{\log y})$, $H=y/D_0^2$.
+The square--cube convolution before smoothing expresses $M(y)$ as
+the sum of $g(v)a(k)a(m)$ on $v^2k^3m\le y$, with $k$ squarefree
+and $(k,v)=1$. In $v\le D_0$ sum $m$ first using the disk bound weakened
+to $u^{2/5}$. Absolute summation in $k$ converges since $6/5>1$, and
+the $v$-sum gives
+$\ll y^{2/5}D_0^{1/5}\log^2(2y)$ since $|g|\le d_3$.
+For $v>D_0$ use (5) at both endpoints, with
+$k^3m\le H$ and $k\le H$. Since $\log D_0\asymp\log y$, this part is
+\[
+ \ll\sqrt y\,e^{-c_3\sqrt{\log y}}
+       \sum_{k^3m\le H}\frac{|a(k)a(m)|}{k^{3/2}\sqrt m}
+ \ll\sqrt y\,e^{-c_3\sqrt{\log y}}\sqrt H\log(2H).
+\]
+Here $|a(m)|\le d_2(m)$. Taking $\delta_0$ small gives
+$M(y)\ll\sqrt y\exp(-c_4\sqrt{\log y})$.
+
+This remains valid, with a smaller $c_4$, on requiring $(e,w)=1$
+uniformly for $w\le y^B$. Indeed let $q_w(\ell)$ be the coefficients of
+$\prod_{p\mid w,p\notin S}(1+a(p)p^{-s})^{-1}$, and set
+$L=\log y$, $\sigma=1/2-1/\log L$ for large $y$. Then
+\[
+ \sum_\ell |q_w(\ell)|\ell^{-\sigma}
+    \le \exp(O_B(\sqrt L/\log L)).
+\]
+For $p\le L$ this follows from the Chebyshev prime bound by partial
+summation; the other primes dividing $w$ number at most $BL/\log L$.
+Fixed small primes cause no singularities since $p\ge5$ and
+$\sigma\to1/2$. In $\sum_{\ell\le y}q_w(\ell)M(y/\ell)$, use the
+saving for $\ell\le\sqrt y$. For the complement use $|M(u)|\ll\sqrt u$
+and the further factor $y^{-1/(2\log L)}$ from the preceding absolute sum.
+
+Finally apply this improvement of (3) in the Abel sum above. For
+$v\le X^{1/4}$ and $t\ge X^{1/7}$ one has $v\le t^2$, so the sharp
+sum up to $t$ supplies $\exp(-c_5\sqrt{\log X})$ uniformly.
+In the omitted $t<X^{1/7}$ portion of that integration, including a
+possible endpoint, $X/(v^2t^3)\ge X^{1/14}$, and half the exponential
+decay of the theta kernel absorbs all polynomial losses. The other half
+retains $\exp(-c_6vX/D^3)$. For $v>X^{1/4}$ this last factor in the
+original proof absorbs every polynomial loss as $D^3/X\le X^{1/5}$.
+We are left with $X^{1/6}\exp(-c_7\sqrt{\log X})$ times
+\[
+ \sum_{v\ge1} d_3(v)v^{-1/3}\exp(-c_6vX/D^3)
+ \ll (D^3/X)^{2/3}\log^2(2X)
+\]
+by partial summation. Absorbing the logarithms proves (4).
+
+\section*{Keeping both divisor variables in the cutoff}
+Suppose $Z=\zeta_F$ has no zeros in $\Re w>\theta$, where $2/3\le\theta\le1$.
+For $X^{1/3}\le D\le\sqrt X$, the sharp norm-divisor sieve above satisfies
+\[
+ |V_{\le D}(X)|\ll_\varepsilon X^{1/2-\theta+\varepsilon}D^{3\theta-1}.
+ \tag{B1}
+\]
+If the sharp restriction is replaced by $g(d/D)$ for a fixed smooth
+$g$ on $[0,\infty)$ equal to one near zero and zero on $[2,\infty)$, then
+\[
+ |V_g(X,D)|\ll_{g,\varepsilon} X^{-\theta/2+\varepsilon}D^{2\theta}.\tag{B2}
+\]
+With $\theta=0.873332637445906$ from
+\href{https://hexagonmath.org/2611.00741v1}{Liu's stated Theorem 7.33},
+these bounds cover respectively $D=X^{0.38477372}$ and $D=X^{0.39312988}$
+at the precision $O_\varepsilon(X^{1/4+\varepsilon})$.
+The exact endpoints are $(\theta-1/4)/(3\theta-1)$ and $1/4+1/(8\theta)$.
+The bound for the entire sum over the complementary large divisors is
+the missing estimate.
+
+For a squarefree $d$ and complex $s$ define
+\[
+ c_d(s)=\prod_{p\mid d}(-r(p)p^{-2s}+a(p)p^{-3s}),\qquad
+ L_s(z)=\sum_d c_d(s)d^{-z}.
+\]
+All local terms at $S$ are omitted. Unfolding (2) and transforming $A_0$
+includes $\Gamma(s)A^S(s)X^s$ in the Mellin integral.
+For each finite cutoff the $s$-line can be placed at any fixed real part:
+$\Gamma(s)A^S(s)$ is entire by the Mellin transform of the class theta
+difference and decays exponentially with $|\Im s|$ on fixed vertical strips.
+Put $q=z+2s$, $w=z+3s$; the local factor of $L_s$ is
+$1-r(p)p^{-q}+a(p)p^{-w}$.
+
+\paragraph{Sharp cutoff.}
+Take $\Re s=1/2-\theta$.
+On $\Re z\ge 3\theta-1+\delta$, $\Re q\ge\theta+\delta$ and
+$\Re w\ge1/2+\delta$. There
+\[
+ L_s(z)=A^S(w)J(q,w)/Z^S(q).
+\]
+The local corrections in $J$ are $1+O(p^{-2\Re q}
++p^{-\Re q-\Re w}+p^{-2\Re w})$ by direct multiplication of
+the local polynomials and power series. Their product is uniformly bounded.
+On $\Re q\ge\theta+\delta$, the reciprocal of $Z^S(q)$ is
+$O_{\delta,h}((2+|\Im q|)^h)$ for every $h>0$. For $\theta<1$
+this is the three-circles estimate for the zero-free logarithm in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/4a0cf410c814e9ecef9970454db9099233a64465/papers/level23_ring_class_counts.tex}{conductor-count paper};
+for $\theta=1$ use the Euler product.
+
+We record the vertical estimate needed for a genuinely sharp cutoff. For
+$1/2+\delta\le b\le2$, the degree-two second-moment bound is
+$\int_{-T}^{T}|A(b+it)|^2dt\ll_{\delta,h}(2+T)^{1+h}$.
+One obtains it from the approximate functional equation of length
+$T^{1+h}$ on a dyadic height interval, the coefficient bound $|a(n)|\le d_2(n)$,
+and the Montgomery--Vaughan mean-value inequality; the same estimate on
+the critical line and the shift to $b>1/2$ are given in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_marked_transfer.tex}{marked-count proof, Sections 1 and 10}.
+For $b\ge2$ absolute convergence suffices.
+With $t=\Im s$ this gives
+\[
+ \int_{-T}^T\frac{|A^S(b+i(y+3t))|}{1+|y|}\,dy
+       \ll_{\delta,h}(2+|t|)^C(2+T)^h .
+\]
+Indeed on each dyadic $|y|\asymp U$ use Cauchy--Schwarz and the
+second moment up to $2U+3|t|+2$, enlarging $C$ for $U\le 3|t|+2$.
+
+Apply truncated Perron to $L_s$ at $x=\lfloor D\rfloor+1/2$,
+starting at $b_0=2+3(\theta-1/2)$ and using $T=(2x)^{20}$.
+The coefficient bound $|c_d(s)|\ll_h d^{3(\theta-1/2)+h}$ is uniform
+in $t$. At this half-integer the truncation error is
+$O_h(x^{b_0+h}\log(2x)/T)$ by summing $1/|d-x|$ over $d\asymp x$
+and by convergence for the remaining terms. Shift to
+$\Re z=3\theta-1+\delta$. The fixed-degree convexity bound
+$|A(b+iy)|\ll_h(2+|y|)^{1/2+h}$ for $b\ge1/2$
+makes the horizontal integrals
+$O_{\delta,h}((2+|t|)^C x^{b_0}T^{-1/2+2h})$.
+The vertical estimate above bounds the new line by
+$O_{\delta,h}((2+|t|)^C x^{3\theta-1+\delta}T^{3h})$.
+Take $\delta,h$ arbitrarily small and integrate against the
+exponentially decreasing Mellin kernel in $s$. This proves (B1).
+
+\paragraph{Smooth cutoff.}
+Take $\Re s=-\theta/2$ and $\Re z=2\theta+\delta$.
+Now $\Re q\ge\theta+\delta$ and $\Re w\ge\theta/2+\delta$.
+Use the factorization
+\[
+ L_s(z)=V(w)J_1(q,w)/Z^S(q),\qquad
+ (J_1)_p=Z_p(q)\left(1-\frac{r(p)p^{-q}}{1+a(p)p^{-w}}\right).
+\]
+At completely split primes the smallest $p$ is $59$,
+so the local inverses are uniformly bounded on this line. The local
+correction is $1+O(p^{-2\Re q}+p^{-\Re q-\Re w})$.
+Since $3\theta/2\ge1$, $J_1$ converges absolutely there.
+The identity $V(w)=A^S(w)A^S(3w)H_4(w)/Z^S(2w)$ gives
+polynomial growth in $w$ throughout these closed half-planes.
+The Mellin transform of $g$ decays faster than any power for
+$\Re z>0$ on fixed vertical lines. Start its inversion to the right
+of absolute convergence and move to $2\theta+\delta$, which stays
+to the right of the real pole of the transform at zero.
+The two Mellin integrals converge absolutely with these bounds.
+They give $O_{g,\delta}(X^{-\theta/2}D^{2\theta+\delta})$.
+
+\section*{Sharp conductor cutoffs and the square-root secondary term}
+Use the notation for the tame conductor formula at discriminant $69$.
+Thus $S=\{2,3,23\}$, $K=\mathbb Q(\sqrt{-23})$,
+$F=\mathbb Q(\alpha)$ with $\alpha^3-\alpha-1=0$, $Z=\zeta_F$,
+$Z_K=\zeta_K$, $A=Z/\zeta$, $\epsilon=(\frac{-23}{\,\cdot\,})$.
+For a series $D(s)=\sum d_n n^{-s}$ write $D^\#(Y)=\sum_{n\le Y}d_n$.
+Let $\Phi$ count the primitive cubic fields by their actual squarefree
+conductors, with $N(1)=0$, so $\Phi=(U+2V-3)/6$. Define the
+sharp ideal average $\Phi^\#_{\rm id}(Y)=\sum_I\Phi^\#(Y/(\mathrm N I)^2)$
+over ideals of $F$ prime to $138$. Put
+$c_1=\mathrm{Res}_{s=1}\Phi(s)>0$ and
+$R_F^S=\mathrm{Res}_{s=1}Z^S(s)>0$.
+
+There exists $c>0$ such that, using only classical estimates,
+\begin{align*}
+ V^\#(Y)&\ll \sqrt Y\exp(-c\sqrt{\log Y}),\\
+ \Phi^\#(Y)&=c_1Y+O(\sqrt Y\exp(-c\sqrt{\log Y})),\\
+ \Phi^\#_{\rm id}(Y)&=
+       c_1Z^S(2)Y-\tfrac12 R_F^S\sqrt Y
+            +O(\sqrt Y\exp(-c\sqrt{\log Y})).
+\end{align*}
+In particular the ideal-averaged sharp field count is strictly below its
+linear main term for every sufficiently large $Y$. The coefficient of
+$\sqrt Y$ comes from the conductor-one correction in the field formula.
+
+Taking the half-plane stated in
+\href{https://hexagonmath.org/pdf/2611.00741v1}{Liu, Theorem 7.33},
+all three errors are $O_\delta(Y^{0.484337+\delta})$.
+With only RH for the two abelian functions $\zeta,L(\cdot,\epsilon)$,
+the error in the \emph{ideal-averaged} count is
+$O_\delta(Y^{8/17+\delta})$ without a fixed cubic zero-free strip.
+These exponents concern a sharp cutoff in $f$, with no averaging in $Y$.
+
+\paragraph{The hyperbola estimate.}
+Suppose that $F_0^\#(x)=\ell x+O_\delta(x^{\nu+\delta})$,
+$\sum_{n\le x}|f_n|\ll_\delta x^{1+\delta}$,
+$G^\#(x)\ll_\delta x^{b+\delta}$ and
+$\sum_{n\le x}|g_n|\ll_\delta x^{B+\delta}$,
+with $0\le\nu<B\le1$, $0\le b<B$. Then
+\[
+ (F_0G)^\#(Y)=\ell G(1)Y+O_\delta(Y^{h(\nu,b,B)+\delta}),
+ \qquad h(\nu,b,B)=\frac{B-\nu b}{1+B-\nu-b}.
+\]
+Here $G(1)$ converges by partial summation. For $n\le J$ in the
+$g$ variable use the assumed estimate for $F_0^\#(Y/n)$. The error
+is $O_\delta(Y^{\nu+\delta}J^{B-\nu})$ after adjusting $\delta$.
+For $n>J$, first fix the other variable $m\le Y/J$ and bound
+$G^\#(Y/m)-G^\#(J)$ by the signed estimate. The resulting error and
+the tail of $\ell Y\sum_{n\le J}g_n/n$ are
+$O_\delta(Y^{1+\delta}J^{b-1})$. Equate the powers at
+$J=Y^{(1-\nu)/(1+B-\nu-b)}$.
+
+We shall also use its classical endpoint with $B=b=1/2$. If the
+coefficient absolute bounds above have fixed powers of $\log(2x)$
+in place of the arbitrary small powers, and
+$G^\#(x)\ll\sqrt x\exp(-c_0\sqrt{\log x})$, then the error is
+$O(\sqrt Y\exp(-c_1'\sqrt{\log Y}))$ with some $c_1'>0$ whenever
+$\nu<1/2$. Indeed choose $J=Y\exp(-k\sqrt{\log Y})$ with
+$0<k<c_0$. The small-$n$ error saves
+$\exp(-k(1/2-\nu)\sqrt{\log Y})$, up to logarithms. In the other
+error $Y/m\ge J$, and the cost
+$Y J^{-1/2}\exp(-c_0\sqrt{\log J})$ still saves an exponential.
+
+\paragraph{Analytic inputs for the two variables.}
+The ideal counts for $K$ in its three classes are lattice counts in
+fixed positive definite binary quadratic forms of discriminant $-23$,
+with the same area term per class. Indeed ideals in a fixed class may
+be counted by nonzero elements of a fixed representative lattice,
+dividing out by its two units and rescaling its norm. The covolume
+and the norm cutoff both scale by the ideal norm. The nontrivial
+class character giving $A$ cancels the area terms. Consequently
+\[
+ (A^S)^\#(y)\ll_\delta y^{\nu+\delta},\qquad
+ (Z_K^S)^\#(y)=R_K^S y+O_\delta(y^{\nu+\delta}),
+ \qquad R_K^S=\mathrm{Res}_{s=1}Z_K^S(s).
+\]
+The finitely many omitted Euler factors are polynomials multiplying
+the full series and preserve these estimates. Dilating the ellipse by
+$\sqrt y$, the corollary of
+\href{https://doi.org/10.1017/S0013091500019313}{Huxley,
+\emph{The mean lattice point discrepancy}} gives $\nu=1/3$, and
+\href{https://doi.org/10.1112/S0024611503014485}{Huxley,
+\emph{Exponential sums and lattice points III}} gives
+$\nu=131/416$. The absolute coefficients of either series are bounded
+by the ideal-count coefficients of $Z_K$.
+
+The three series in the square variable that we need are
+\[
+ D_1(z)=1/Z^S(z),\qquad
+ D_2(z)=1/(\zeta^S(z)Z_K^S(z)),\qquad
+ D_3(z)=A^S(z)/Z_K^S(z).
+\]
+Their absolute coefficients are bounded by $d_4(n)$, by the ideal
+Euler factors. All three are regular near $1$, with zeros there.
+The classical fixed-field zero-free regions and Perron's formula give
+\[
+ D_i^\#(x)\ll x\exp(-c_2\sqrt{\log x}) \qquad(1\le i\le3).
+\]
+Here are details to specify the uniformity used at a sharp cutoff. For
+$|\Im z|\le 2T$, $\Re z\ge1-c_3/\log(3T)$ the $D_i$ cost at most
+$(\log(3T))^{O(1)}$, with $c_3>0$ sufficiently small for these fixed
+fields. For each numerator and denominator, remove its pole at one by
+$(z-1)/(z+1)$ when necessary. On $\Re z=1+1/\log(3T)$ use the absolute
+Euler bound; on $\Re z=1/2$ use polynomial growth. Applying three-lines
+after multiplying by $\exp((z-1)^2/T^2)$ gives a polylogarithmic bound
+on the entire $O(1/\log(3T))$-wide strip about one up to height $2T$.
+At $1+1/\log(3T)+it$ the Euler logarithm is $O(\log\log(3T))$.
+Borel--Carath\'eodory on disks about this point of concentric radii
+$(1+2c_3)/\log(3T)$ and $(1+c_3)/\log(3T)$ bounds the logarithm at
+slightly negative displacements from one by $O(\log\log(3T))$:
+choose $c_3$ within the fixed-field zero-free region and first handle
+$|t|\le2$ by compactness for the reciprocals. This gives the required
+polylogarithmic bound for reciprocal factors as well.
+
+Truncate Perron at $T=\exp(\sqrt{\log x})$ on $\Re z=1+1/\log x$ and
+shift to $1-c_3/\log(3T)$. The truncation error is
+$O((x/T+x^{3/4})(\log(2x))^{O(1)})$. Indeed the elementary divisor
+hyperbola estimate
+$\sum_{n\le x}d_4(n)=xP_3(\log x)+O(x^{3/4}(\log(2x))^{O(1)})$
+bounds the sum of $d_4$ in each interval of length $H$ near $x$ by
+$O((H+x^{3/4})(\log(2x))^{O(1)})$. Apply this at
+$H=x/T,2x/T,\ldots$, with the Perron weights
+$\min(1,x/(T|n-x|))$; away from $[x/2,2x]$ use the absolutely
+convergent series at $1+1/\log x$. Integer cutoffs may be replaced by
+half-integers. The contour edges satisfy the claimed saving.
+
+If all the Hecke functions entering a given $D_i$ have no zeros on
+$\Re z>\theta$, $1/2\le\theta<1$, we instead have
+$D_i^\#(x)\ll_\delta x^{\theta+\delta}$. The Euler branch of the
+logarithm of each factor is $O_\delta((\log(2+|t|))^{\eta'})$ with
+some exponent $\eta'<1$ on any closed half-plane strictly inside the
+zero-free half-plane at large height: explicitly, on disks about $2+it$
+use the Euler bound on radius $1/2$, Borel--Carath\'eodory on radius
+$2-\theta-\delta/2$, and three-circles on radius $2-\theta-\delta$.
+Thus $D_i(z)\ll_{\delta,h}(2+|t|)^h$ for every $h>0$ there. Apply
+Perron at a half-integer on $\Re z=2$, height $x^4$, using
+$d_4(n)\ll_h n^h$, and shift to $\theta+\delta$. Each contour error
+is $\ll_\delta x^{\theta+2\delta}$ on taking $h$ sufficiently small.
+For $D_1,D_2$ it suffices to impose the hypothesis on the denominator.
+
+\paragraph{The sharp sums.}
+The tame Euler products give the following three factorizations, written
+so that the first factor is a lattice series and the second is supported
+on squares:
+\begin{align*}
+ V(s)&=A^S(s)D_1(2s)\cdot A^S(3s)H_4(s),\\
+ U(s)&=Z_K^S(s)D_2(2s)\cdot Z_K^S(3s)J(s),\\
+ Z^S(2s)U(s)&=Z_K^S(s)D_3(2s)\cdot Z_K^S(3s)J(s).
+\end{align*}
+The factors after the dot have absolutely convergent Dirichlet series
+for $\Re s>1/3$: the local corrections start in degree four.
+For $G(s)=D_i(2s)$ the absolute sum through $Y$ is
+$O(\sqrt Y(\log(2Y))^3)$, and the classical signed sum satisfies the
+endpoint estimate above. Apply the hyperbola argument to the first two
+factors of each line. Convolution with the last factor preserves the
+error estimate and multiplies the main coefficient by its value at
+one. For the exponential saving, separate its coefficient indices
+at $\sqrt Y$ and use absolute convergence at any fixed
+$1/3<\sigma<1/2$ on the tail. The other averaged term has
+\[
+ (Z^S(2s)V(s))^\#(Y)
+     =(A^S(s) A^S(3s) H_4(s))^\#(Y)\ll_\delta Y^{1/3+\delta}
+\]
+by the ellipse estimate and absolute convergence in the cube variable.
+Finally $(Z^S)^\#(y)=R_F^S y+O_\delta(y^{3/5+\delta})$ suffices
+for the conductor-one correction. This also follows from the same
+hyperbola estimate applied to $Z^S=\zeta^S A^S$, with
+$\nu=0$, $B=1$, $b=1/3$ and the elementary $O(1)$ error for
+$(\zeta^S)^\#$. Combining the terms of
+$Z^S(2s)(U+2V-3)/6$ proves the classical formulas.
+
+With $\theta=0.873332637445906$ from Liu's stated strip,
+the signed exponent in each square variable is $b=\theta/2$.
+The power bound in all three formulas follows since
+$h(131/416,\theta/2,1/2)<0.484337$; using only the classical
+ellipse exponent gives $h(1/3,\theta/2,1/2)<0.485541$.
+Under abelian RH alone $D_2$ has signed exponent $1/2$ before dilation,
+so $(U^\#(Y)-6c_1Y)\ll_\delta Y^{5/11+\delta}$ using $\nu=1/3$.
+For $D_3=A^S/Z_K^S$ the signed exponent is at most
+$h(1/3,1/2,1)=5/7$ by a first hyperbola with the ideal M\"obius
+function of $K$; this uses abelian RH for its Mertens bound.
+A second hyperbola with $b=5/14$, $B=1/2$, $\nu=1/3$ gives $8/17$
+for the ideal-averaged error.
+
+For clarity, the sharp \emph{unaveraged} residue coefficient at
+$1/3$ is $3\,\mathrm{Res}_{s=1/3}\Phi(s)
+=c_{1/3}/\Gamma(4/3)<0$, where $c_{1/3}$ denotes the exponential
+smoothing coefficient. The sign at this real point needs no zero
+hypothesis: over the period $1,\ldots,23$, the prefix sums of
+$\epsilon(n)$ are all nonnegative, as one checks from the positive
+residue classes $1,2,3,4,6,8,9,12,13,16,18$.
+Partial summation gives $L(s,\epsilon)>0$ for all real $s>0$.
+In particular $Z_K^S(1/3)$ and $Z_K^S(2/3)$ are both negative.
+In the product for $U$ the other denominator $\zeta^S(2/3)$ is
+negative, the Euler correction $J(1/3)$ is positive, and $V$ is
+regular at $1/3$ since $Z(2/3)=\zeta(2/3)A(2/3)\ne0$.
+The stated error for the unaveraged sharp count exceeds the scale of
+this cube-root residue.
+
+
+\paragraph{Checks.} The accompanying integer verifier compares the
+class-projection formula and direct lattice counts at 2,917 squarefree
+conductors through 10,000. It verifies 95,640 individual coefficient
+identities for (2), the good and bad local densities, and, with PARI/GP,
+eight field enumerations. The estimates at unbounded cutoffs use the
+proofs above.
+
+\end{document}

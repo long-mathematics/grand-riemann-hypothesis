@@ -14,6 +14,8 @@ The December notes study the odd cubic class character at discriminant −23 and
 
 | Paper | Main contribution | What remains open |
 |---|---|---|
+| [Squarefree norms and sharp conductor counts](output/level23_norm_square_cutoff.pdf) | In the centered norm sieve, all square divisors through $X^{3/8}$ together have error $O(X^{1/4})$ at large $X$. The sharp field count averaged over square ideal norms has a negative square-root secondary term. | Cancellation among the larger square divisors in the actual conductor count. |
+| [One prime square cofactor](output/level23_prime_square_cofactors.pdf) | One completely split prime cofactor gives an eventual negative bias. With a signed cofactor, the growth exponent of either sign equals half the rightmost cubic zero exponent in every class-number-three field. | Bringing the individual growth exponent down to one quarter. |
 | [Counting totally real cubic fields](output/level23_ring_class_counts.pdf) | The two-prime trace is a centered count of fields of discriminant $69p^2q^2$. A quarter-power bound holds after averaging over square norms of ideals. Two explicit density terms give a criterion for removing this average. | Controlling the contribution of large square divisors. |
 | [Dihedral folding](output/dihedral_folding.pdf) | Uniform bounded-support Weil positivity, exact local folding, and kernel obstructions. | Positivity for arbitrary support; RH for the target family. |
 | [ERH transfer addendum](output/erh_transfer.pdf) | One-sided Landau criterion, level-23 entropy identity, arithmetic transfer analysis, and quasi-RH audit. | The required arithmetic determinant and residual decay; an improved zero-free boundary. |
@@ -88,6 +90,12 @@ The December notes study the odd cubic class character at discriminant −23 and
 
 The [verification record](VERIFICATION.md) separates exact certificates,
 assistant mathematical reviews, and floating-point consistency checks.
+
+## Square divisors and one prime cofactor
+
+At squarefree conductors $f>1$ coprime to 138, four times the number of cubic fields of discriminant $69f^2$ is the number of representations of $f$ by $x^2+xy+6y^2$. In the resulting signed class discrepancy, every divisor $d$ through $X^{3/8}\exp(b\sqrt{\log X})$ can be removed from the squarefreeness sieve at total cost $O(X^{1/4})$ for some $b>0$. With Liu’s stated strip the admissible exponents are 0.38477372 for a sharp cutoff and 0.39312988 for a smooth cutoff, allowing $X^\varepsilon$ in the error. [Proof](papers/level23_norm_square_cutoff.tex) · [Lattice verifier](scripts/check_level23_norm_square_cutoff.py)
+
+Summing the squarefree trace at $X/p^2$ over completely split primes has an eventual negative main term of order $\sqrt X/(\log X)^2$. The prime-density term of order $\sqrt X/\log X$ vanishes exactly. The sum crosses zero exactly once between 48,227,426 and 48,227,427. For the corresponding signed prime sum with odd-exponent trace weights, the infimum of one-sided growth exponents is exactly half the supremum of the real parts of the cubic zeros, independently of rational RH. This holds separately for each of the sixteen discriminants. [Proof](papers/level23_prime_square_cofactors.tex) · [Crossing verifier](scripts/check_level23_prime_square_cofactors.py)
 
 ## A conductor count for the discriminant −23 character
 
