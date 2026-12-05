@@ -1,0 +1,352 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\wh}{\widehat w_R}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A one-sided cofactor sum for two cubic prime deficits}\par
+\smallskip Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+
+Let $H$ be the splitting field of $X^3-X-1$ or $X^3-2$, and take $R=4$ or $5$ respectively.
+Write $V$ for the standard representation of $S_3$, $A=L(s,V)$, and $L=L(s,\epsilon)$
+for the quadratic factor. The Artin factorization gives $\zeta_H=\zeta L A^2$.
+Put $M=(R-1)\log R$ and let
+\[
+ B_R(x)=Mx-6\sum_{p\text{ completely split, unramified}}\log p\,w_R(p/x),
+ \quad w_R(t)=
+ \begin{cases}
+ 1-1/t & 1\le t\le R,\\
+ R/t-1/R & R<t\le R^2,\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/local_cubic_prime_deficits.tex}{local deficit criterion}
+shows that $B_R(x)>0$ for all sufficiently large $x$ is equivalent to RH for $\zeta_H$.
+Here a nonnegative arithmetic weight supplies a one-sided asymptotic for the combined
+deficits at smaller arguments. All assertions below are unconditional.
+
+Let $d(n)$ be the Dirichlet coefficients of
+\[
+ Q(s)=L(s,\mathrm{End}\,V)=\zeta(s)L(s)A(s),\qquad
+ U(x)=\sum_{n\le x}d(n)\big(B_R(x/n)-M\big).
+\]
+For a fixed $c>0$ depending on the field, as $x\to\infty$ we have
+\begin{align}
+ U(x)&=C_R x+k_R\sqrt{x}
+           +O\big(\sqrt{x}\,e^{-c\sqrt{\log x}}\big),\label{first}\\
+ U(x)-13U(x/13)&=(1-\sqrt{13})k_R\sqrt{x}
+           +O\big(\sqrt{x}\,e^{-c\sqrt{\log x}}\big),\qquad
+ (1-\sqrt{13})k_R>0.\label{sec}
+\end{align}
+Writing $t_R=(R+1)/\sqrt R$, the coefficient is
+$k_R=8(t_R-2)Q(1/2)<0$.  The coefficient of $B_R(x/n)-M$ in
+\eqref{sec} has sign determined by divisibility by the single prime $13$.
+It is positive on supported $n$ prime to $13$ and negative on supported multiples of $13$.
+It equals one at $n=1$. Thus the one-sided sum includes the original deficit,
+and separating that individual term still requires control of the other cofactors.
+
+\section*{The arithmetic weight}
+The character identity $V\otimes V^*=1\oplus\epsilon\oplus V$ gives $Q$,
+including at the ramified primes. Let $z=p^{-s}$.
+At the three good Frobenius types its local factors are
+\[
+ \begin{array}{c|ccc}
+ g & 1 & \text{transposition} & \text{three-cycle}\\ \hline
+ Q_p & (1-z)^{-4}&(1-z^2)^{-2}&(1-z)^{-1}(1-z^3)^{-1}.
+ \end{array}
+\]
+At level $23$ the inertia and decomposition groups at $23$ are the same
+transposition group, so the local factor is $(1-z)^{-2}$.
+At level $108$, the cubic subfield is totally ramified at $2,3$.
+The standard representation therefore has no inertia invariants at either prime.
+The quadratic field is inert at $2$ and ramified at $3$, giving $Q_2=(1-z^2)^{-1}$
+and $Q_3=(1-z)^{-1}$. These formulas prove $d(n)\ge0$ everywhere.
+
+The polynomial $X^3-X-1$ has no root modulo $13$ by checking the thirteen residues;
+$2^{(13-1)/3}\equiv3\pmod {13}$ shows $X^3-2$ has no root there either.
+Thus $13$ is a three-cycle in both fields and $d(13^j)=1+\lfloor j/3\rfloor$.
+Writing $n=13^jm$ with $(m,13)=1$, the coefficient in \eqref{sec} equals
+$d(m)$ at $j=0$. For $j\ge1$ it equals
+\[
+ d(m)\left(1+\lfloor j/3\rfloor-13(1+\lfloor(j-1)/3\rfloor)\right),
+\]
+strictly negative whenever $d(m)>0$.
+
+\section*{The Mellin transform and its two poles}
+Let $b(y)=(B_R(y)-M)\mathbf1_{y\ge1}$.
+The first completely split primes are $59$ and $31$, respectively.
+This follows by direct evaluation of the principal form or cubic residue test through
+these cutoffs, as in the local deficit certificate. In particular both exceed $R^2$,
+so no prime weight is lost at any $y<1$. The function $b$ is continuous at $1$
+with $b(1)=0$. Let $\mathcal P$ denote the unramified completely split primes and put
+\[
+ D(s)=6\sum_{p\in\mathcal P}(\log p)p^{-s},\qquad
+ P(s)=(1-R^{s-1})(1-R^s),\qquad \wh(s)=P(s)/(s(s-1)).
+\]
+Direct integration for $\Re s>1$ gives
+\[
+ \mathcal B(s)=\int_0^\infty b(y)y^{-s-1}dy
+  =\frac{M}{s(s-1)}-\wh(s)D(s).
+\]
+Here $M/[s(s-1)]$ is the transform of $M(y-1)_+$, including the subtraction
+of $M$ at every $y\ge1$. The transform of $U$ is $Q(s)\mathcal B(s)$.
+
+Write $E(s)=-\zeta_H'(s)/\zeta_H(s)-D(s)$. At $s=1$ its absolutely
+convergent sum includes every ramified Euler term and the good prime powers
+of exponent at least two. With
+$\gamma_H=\lim_{s\to1}(\zeta_H'/\zeta_H(s)+1/(s-1))$ we have
+$D(s)=1/(s-1)-\gamma_H-E(1)+O(s-1)$. Since $P'(1)=M$,
+$\mathcal B$ is regular at $1$. Expanding $P$ to second order gives the full
+coefficient of $x$:
+\[
+ C_R=L(1)A(1)\left(M(\gamma_H+E(1))
+                         -\tfrac12(3R-1)(\log R)^2\right).             \tag{3}
+\]
+
+For $\Re s>1/3$ the correction is
+\[
+ E(s)=-4\frac{\zeta'}\zeta(2s)+2\frac{L'}L(2s)-2\frac{A'}A(2s)+J(s),
+\]
+where $J$ is holomorphic and bounded on each closed half-plane strictly to the
+right of $1/3$. Indeed the trace $6\mathbf1_{g^2=1}$ at the second powers of good
+primes has decomposition $4-2\epsilon(g)+2\operatorname{tr}V(g)$.
+All remaining good terms begin at degree three in $p^{-s}$; correcting the omitted
+ramified primes adds only finitely many local series in $\Re s>0$.
+Consequently $E$ has residue $2$ at $1/2$.
+The dangerous factors at the unscaled argument cancel identically:
+\[
+ Q(s)\frac{\zeta_H'}{\zeta_H}(s)
+  =\zeta'(s)L(s)A(s)+\zeta(s)L'(s)A(s)+2\zeta(s)L(s)A'(s).
+\]
+This polynomial expression is holomorphic away from $1$ even at multiple
+or common nontrivial zeros. It follows from $-D=\zeta_H'/\zeta_H+E$ that the residue of
+$Q\mathcal B$ at $1/2$ equals $2\wh(1/2)Q(1/2)=k_R$.
+Both quadratic factors are positive at $1/2$ by their nonnegative period prefix
+sums, and $A(1/2)>0$ from the positive Mellin integrals for
+$\eta(z)\eta(23z)$ and $\eta(6z)\eta(18z)$. The alternating series gives
+$\zeta(1/2)<0$. Thus $k_R<0$ in both cases.
+
+\section*{Shifting the contour for the sharp sum}
+On any fixed line $\sigma>1$ the Mellin inversion is absolutely convergent
+and equals $U(x)$ at every real $x>0$ by continuity and the $O((1+|t|)^{-2})$
+decay of both displayed kernels. We may shift to
+\[
+ \sigma(t)=\tfrac12-\frac{a}{\log(3+|t|)}
+\]
+for a sufficiently small fixed $a>0$. Apply the classical fixed-field
+zero-free region to the factors of $\zeta_H(2s)$.
+Any exceptional real zero below one, if present, would be avoided by decreasing
+$a$; here the real factors are nonzero on $(0,1)$. Take $a$ small enough for
+$\sigma(t)>1/3$ uniformly. In this strip the three logarithmic derivatives at $2s$
+are $O(\log^2(3+|t|))$ for $|t|\ge2$: the local partial fraction formula has
+$O_H(\log(3+|t|))$ nearby zeros and each is separated by
+$\gg_H1/\log(3+|t|)$ after shrinking $a$. Compact portions use holomorphy away from
+the residue at $2s=1$.
+
+On the shifted contour and across the horizontal segments to the initial line,
+each of $Q$ and the three derivative products above is $O((1+|t|)^{1-\kappa})$
+for some $\kappa>0$, away from the bounded heights containing poles.
+To see this, on $\Re s=1/2$ use the
+\href{https://arxiv.org/abs/2302.13444}{Weyl bound for $\zeta$},
+and fixed-conductor convexity for the degree-one $L$ and
+degree-two $A$. Their respective exponents are $1/6,1/4,1/2$, with arbitrary
+epsilon losses, totaling $11/12$. Phragm\'en--Lindel\"of extends these bounds
+to the right, and the functional equations and Stirling's formula extend
+them $O(1/\log(3+|t|))$ to the left with bounded extra cost.
+Cauchy's formula on circles of radius $1/\log(3+|t|)$ costs only an additional
+logarithm per derivative. Thus the horizontal integrals vanish.
+After reducing $\kappa$, the vertical absolute error is
+\[
+ \ll \sqrt{x}\int_0^\infty
+  \frac{\exp(-a\log x/\log(3+t))}{(1+t)^{1+\kappa}}\,dt
+ \ll \sqrt{x}\exp(-c\sqrt{\log x}),
+\]
+by splitting at $\exp(\sqrt{\log x})$. The residues give \eqref{first}.
+Replacing $x$ by $x/13$ cancels the entire term (3) in \eqref{sec}.
+
+\section*{Interval checks}
+For the central constants, the Fricke integral gives
+\[
+ A(1/2)=2\sum_{n\ge1}\frac{a_n}{\sqrt n}\,
+  \mathrm{erfc}\big(\sqrt{n/c}\big),\qquad c=\sqrt{\mathrm{cond}(A)}/(2\pi).
+\]
+At level $108$ use the pentagonal coefficients from the local deficit certificate.
+Since $|a_n|\le n$, truncation after $N$ costs at most
+$2\sqrt{c/\pi}\,e^{-(N+1)/c}/(1-e^{-1/c})$ by the Gaussian tail bound.
+The verifier combines this with ball evaluations of the two degree-one central
+values. Write $T(x)=U(x)-13U(x/13)$. The positive limits in
+\eqref{sec} and several individual values are given below, rounded to five decimals.
+\[
+ \begin{array}{crrrrr}
+ \toprule
+ \text{conductor}&\displaystyle\lim_{x\to\infty}T(x)/\sqrt x
+       &T(100)/10&T(1000)/\sqrt{1000}&T(10^4)/100&T(10^5)/\sqrt{10^5}\\
+ \midrule
+ 23&6.50389&-0.79870&12.11534&9.27201&7.54332\\
+ 108&5.40293&10.06976&6.05870&5.34822&5.88785\\
+ \bottomrule
+ \end{array}
+\]
+In fact $T(x)>0$ throughout $[4602/16,10^5]$ at level $23$ and
+$[100,10^5]$ at level $108$. At the earlier point $4567/16$ the level-$23$ sum
+is negative. To certify every real cutoff, the script starts with zero value
+and slope and inserts the slope jumps of each $b(x/n)$ at
+$n,np/R^2,np/R,np$. The jumps for each prime in the variable $x$ are
+$-6R\log p/(np),\ 6(R+1)\log p/(np),\ -6\log p/(np)$, and the first
+jump at $n$ is $M/n$. All events lie in the grid $R^{-2}\mathbb Z$ and the sum
+is affine between them. The sieve uses exact integral coefficients and Arb
+enclosures for the slopes. Prefix sums of $\log p$ and $(\log p)/p$
+independently give the displayed point values.
+\section*{Long runs for the original split-prime test}
+Let $\Theta=\sup_\rho\Re\rho$ over the nontrivial zeros of $\zeta_H$.
+There is a fixed $K>1$, depending only on the field, such that for every
+$0<\varepsilon<1$ and all sufficiently large $X$, the interval $[X,KX]$
+contains $[y,y+y^{1-\varepsilon}]$ on which
+\[
+ B_R(t)>c_R\sqrt t\quad\hbox{for every }t,
+ \qquad c_4=0.71,\quad c_5=1.16.                                      \tag{A}
+\]
+If $\Theta>1/2$, fix any $1/2\le r<\Theta$. Each such $[X,KX]$
+contains an interval of the same form with $B_R(t)>t^r$ throughout,
+and another with $B_R(t)<-t^r$ throughout. The lower threshold on $X$
+can depend on $r,\varepsilon$. If $\Theta>1/2$ is attained, each sign
+persists with magnitude $\gg_H t^\Theta$ on an interval
+$[y,(1+\delta)y]$ for some fixed $\delta>0$. If the supremum is
+unattained, every prescribed $K>1$ works.
+
+We use the unconditional
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/local_cubic_prime_deficits.tex}{local deficit formula (4)}
+with multiplicities:
+\[
+ B_R(x)=2\wh(1/2)\sqrt x+\sum_\rho\wh(\rho)x^\rho+o(\sqrt x),
+ \qquad |\wh(\rho)|\ll_R (1+|\Im\rho|)^{-2}.                        \tag{B}
+\]
+On RH, the lower margins in (5) of that note exceed $c_R$, proving
+(A) for all large $t$. Suppose henceforth that $\Theta>1/2$.
+Both fields have no real zero in $(1/2,1)$, by the positive
+quadratic character prefix sums and the positive eta integrals
+in that note. For every $d>1/2$ one has
+\[
+ S(d)=\sum_{\Re\rho>d,\ \Im\rho>0}^{*}\frac{\pi}{\Im\rho}<\infty ,
+\]
+where the star takes distinct zeros. Indeed, the fixed dihedral factor
+satisfies \href{https://doi.org/10.1017/S0305004122000445}{Beckwith--Liu--Thorner--Zaharescu, Theorem 1.1};
+the two degree-one factors satisfy
+\href{https://www.numdam.org/articles/10.5802/jtnb.1162/}{the classical fixed-modulus zero-density bound}.
+For fixed $d>1/2$ the count to height $T$ in each case is
+$O_{H,d}(T^{1-\kappa_d})$ for some $\kappa_d>0$, after absorbing logarithms.
+
+Choose $1/2<d<\beta$ with $\Re\rho=\beta$ attained, and let
+$\gamma_0$ be the least positive ordinate at that real part.
+For each other pair $\beta'\pm i\gamma'$ with $\beta'>d$, take a
+probability on $0,h$ with $h=\pi/\gamma'$ and second-to-first mass
+ratio $e^{-(\beta'-1/2)h}$. Their convolution is the law of a
+convergent sum, supported on $[0,S(d)]$. Its exponential transform kills
+all those pairs at their exponents centered at $1/2$. It retains
+$\beta-1/2+i\gamma_0$: cancellation in an individual factor requires
+both $\beta'=\beta$ and $\gamma_0/\gamma'$ an odd integer, which
+minimality excludes. The retained factors differ from one by $O_{\rho_0}(h)$,
+so their product is nonzero. Also $\wh(\beta+i\gamma_0)\ne0$ by its
+explicit numerator. Convolving $e^{-v/2}B_R(e^v)$ forward in $v$
+therefore gives
+\[
+ a e^{(\beta-1/2)v}\cos(\gamma_0v+\phi)+O(e^{(d-1/2)v}),\qquad a>0.
+\]
+Termwise convolution follows from absolute summability in (B) at each
+fixed $v$ and compact support. The surviving terms with $\Re\rho\le d$
+have the displayed uniform bound, regardless of height.
+The extrema in one period and positivity of the measure give
+anchors of each sign of magnitude $\gg_{H,d,\beta} y^\beta$ with
+$X\le y\le K_0X$, where $\log K_0=S(d)+2\pi/\gamma_0$.
+
+\paragraph{Variation between anchors.}
+For $0<u\le1/2$, $0\le h\le ux$, the zero count in each unit
+ordinate interval is $O_H(\log(2+|\Im\rho|))$. Thus (B) yields
+\[
+ |B_R(x+h)-B_R(x)|\ll_{H,R}
+ x^\Theta u\log^2(2/u)+o(\sqrt x).                                  \tag{C}
+\]
+Indeed $|(1+h/x)^\rho-1|\ll\min(1,|\rho|u)$ by integrating the
+exponential along a real segment or bounding the two values separately.
+In the absolute zero sum use the first bound up to height $1/u$ and the
+second above it. The square-root term costs $O(u\sqrt x)$ and the
+two remainders are uniformly $o(\sqrt x)$ for $x\le x+h\le 3x/2$.
+
+One can also bound the actual one-sided slopes. Write
+$\vartheta(t)=6\sum_{p\le t,\ p\in\mathcal P}\log p$.
+The integrated ideal-prime explicit formula used for (B) gives
+$\vartheta(t)=t+O_H(t^\Theta\log^2(2t))$. For details, difference
+$\int_0^t\psi_H$ forward and backward at distance $\sqrt t$ and divide
+by $\sqrt t$. Monotonicity brackets $\psi_H(t)$. The quadratic
+main term costs $O(\sqrt t)$ beyond $t$, and the $O(t\log(2t))$
+integrated remainder costs $O(\sqrt t\log(2t))$. Each zero term
+is bounded by
+$O(t^\Theta\min(|\rho|^{-1},\sqrt t/(|\rho|\,|1+\rho|)))$.
+Split at $|\Im\rho|=\sqrt t$ and use the same local count.
+Removing degree $\ge2$ terms costs $O_H(\sqrt t\log^2(2t))$.
+Between corners differentiation gives
+\[
+ B_R'(x)=M+\int_x^{Rx}\frac{d\vartheta(t)}t
+             -R\int_{Rx}^{R^2x}\frac{d\vartheta(t)}t
+       =O_{H,R}(x^{\Theta-1}\log^2(2x)).
+\]
+Partial summation cancels $M+\log R-R\log R$. The endpoint
+convention changes a slope by $O_R(\log(2x)/x)$, so both
+one-sided slopes obey the bound. Estimate (C) also controls a fixed
+relative increment without a logarithm growing with $x$.
+
+If $\Theta$ is attained, choose $\beta=\Theta$, fix $d$ and then choose
+$u>0$ so small that (C) costs less than half the anchor magnitude for
+large $x$. This gives the fixed relative intervals with $K=2K_0$.
+If $\Theta$ is unattained, dominated convergence gives $S(d)\to0$
+as $d\uparrow\Theta$; bounded-height discreteness also sends the
+least ordinate with $\Re\rho>d$ to infinity. For given $K>1$, choose
+$d>\max(1/2,r,\Theta-\varepsilon/2)$ sufficiently near $\Theta$
+that an attained $\beta>d$ has $K_0<K$. At an anchor put
+$u=y^{-\varepsilon}$. The bound (C) is $o(y^\beta)$, and
+$(1+y^{-\varepsilon})K_0<K$ eventually. This proves all the interval
+statements, including (A) since $t^\beta/\sqrt t\to\infty$.
+
+\paragraph{Counting passing and failing centers.}
+Order the unramified completely split rational primes, and call $p$
+a passing center when $B_R(p/R)>0$. For every $0<\varepsilon<1$,
+every sufficiently large $[X,KX]$ in the prime variable contains
+a run of at least $X^{1-\varepsilon}$ successive passing centers.
+If RH fails it also contains a run of at least $X^{1-\varepsilon}$
+successive failing centers. Apply the interval result with starting
+point $X/R$ and exponent $\eta=\min(\varepsilon/2,1/12)$.
+The corresponding interval for $p$ has left endpoint $P=Ry\asymp X$
+and length $Y=Ry^{1-\eta}$. For the identity conjugacy class,
+\href{https://uva.theopenscholar.com/files/ken-ono/files/062.pdf\#page=3}{Balog--Ono, Theorem 2}
+gives $(1+o(1))Y/(6\log P)$ split primes there. Its degree-six
+threshold is $Y\ge P^{5/6+\nu}$ for any fixed $\nu>0$ below
+$1/6-\eta$. Thus the run exceeds $X^{1-\varepsilon}$ for all large
+$X$. When $\Theta>1/2$ is attained, the fixed relative intervals give
+runs $\gg_H X/\log X$ of each sign instead.
+
+In particular, put $F_H(Z)=\#\{p\le Z:p\in\mathcal P,\ B_R(p/R)\le0\}$.
+On RH this count is bounded. Otherwise
+\[
+ \lim_{Z\to\infty}\frac{\log(1+F_H(Z))}{\log Z}=1                   \tag{D}
+\]
+by using $X=Z/K$ and then letting $\varepsilon\downarrow0$.
+Accordingly, $F_H(Z_j)=O(Z_j^{1-\delta})$ for even one
+$\delta>0$ along one unbounded sequence suffices for RH.
+The same contradiction follows from such a bound for failures in
+$[X_j,K_jX_j]$, measured against $X_j^{1-\delta}$, if
+$X_j,K_j\to\infty$. Under the abelian hypotheses this tests
+the individual cubic character.
+
+Writing $p_j$ for the $j$th completely split prime, it also suffices
+to test only $p_{n^k}$ for any one fixed positive integer $k$.
+Indeed, among indices $j\le KX$ the gaps between successive $k$th
+powers are $O_k((KX)^{1-1/k})$. Taking $0<\varepsilon<1/k$,
+a failing run inside $[X,KX]$ would contain such an index for every
+large $X$. Thus eventual positivity at these sampled prime centers
+is equivalent to RH for $\zeta_H$. Their number up to $Z$ is
+asymptotic to $(Z/(6\log Z))^{1/k}$ by Chebotarev.
+
+\end{document}

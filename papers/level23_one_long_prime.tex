@@ -255,4 +255,148 @@ increasing the fixed lower threshold on $X$. Consequently a zero
 $\rho$ of $A$ has multiplier $1+O_\rho(x^{-2})$ on
 $x^{\rho-1/2}$. A possible displaced zero would therefore reproduce
 its own oscillation in the leading term of this recurrence.
+\clearpage
+\section*{Positive cofactors and a comparison at three scales}
+There is a choice of cofactor weights for which the only signs in the
+identity occur at three specified dilations. Choose also a roughness
+cutoff $z\ge23$. Put
+\[
+ D(s)=\prod_{p>z}\zeta_p(s)L_p(s,\epsilon)A_p(s)=\sum_{m\ge1}d(m)m^{-s},
+ \qquad r_D=\mathop{\rm Res}_{s=1}D(s).
+\]
+Thus $D$ omits every prime through $z$. In logarithmic derivatives
+of $A_*$ we keep the original deletion through $23$.
+The coefficients $d(m)$ are nonnegative and all their prime factors
+exceed $z$ whenever $m>1$ is supported. Indeed $1+\epsilon(p)^j+a_{p,j}=a_{p,j}^2$
+is the trace of the tensor square of the standard representation at
+$\mathrm{Frob}_p^j$. The exponential of the local logarithm
+$\sum_{j\ge1}a_{p,j}^2p^{-js}/j$ has nonnegative coefficients.
+In particular $d(1)=1$. The function $D$ has just a simple pole at
+$1$, with positive residue.
+
+Fix $C$ sufficiently large in terms of the original window, and
+let $C(z+\log(2L))\le\log Y\le\sqrt L/\log L$. Uniformly over
+this range,
+\begin{align*}
+ \sum_m\frac{d(m)}{\sqrt m}\bigg\{&
+ H(m/Y)B_M(x/m)
+ -(1+\sqrt2)H(2m/Y)B_M(x/(2m))\\
+ &+\sqrt2 H(4m/Y)B_M(x/(4m))\bigg\}
+       =O(e^{-c\sqrt L}).                                      \tag{6}
+\end{align*}
+In particular one can take $z=\sqrt L/(\log L)^2$ for all large $X$.
+Only the three arguments $x,x/2,x/4$ in (6) have cofactor at most $z$.
+The sum is finite, and the middle term is the only scale with
+a negative multiplier. Every copy of $B_M$ uses the same original $M$.
+
+A more precise identity determines the entire dependence of the
+positive cofactor average on its cutoff. Define
+\[
+ Z(x,Y)=\sum_m\frac{d(m)}{\sqrt m}H(m/Y)
+                   \bigl(B_M(x/m)+D_M/2\bigr).
+\]
+Write $h=-A_*'(1)/A_*(1)$, which is finite by the fixed-field prime
+number theorem, and put
+\[
+ K(v)=\int_{-B}^{B} e^{u/2}g(u)\bigl(1-H(ve^u)\bigr)\,du .
+\]
+Here $K(v)=0$ for $v\le e^{-2B}$ and $K(v)=G(1/2)$ for $v\ge e^{2B}$.
+The following formula involves only prime powers and the moving
+outer prime:
+\begin{align*}
+ Z(x,Y)&=\sqrt{Y}\,P_{M,z}(x/Y)+O(e^{-c\sqrt L}),                    \tag{7}\\
+ P_{M,z}(u)&=r_D\sqrt u\sum_p\frac{a_p\psi(p/M)}{p}\bigg(
+ G(1/2)h-\sum_{q>23,\,\nu\ge1}
+ \frac{a_{q,\nu}\log q}{q^\nu} K\!\left(\frac{u}{pq^\nu}\right)\bigg).
+\end{align*}
+Thus the centered average at $(x,Y)$ agrees, to the stated precision,
+with $\sqrt a$ times the average at $(x/a,Y/a)$ for $1\le a\le4$
+when the cutoffs lie in the range above. The proof works without
+change for $X/4\le x\le X\log X$, with $M$ still fixed.
+
+\paragraph{Proof of the profile.}
+On the line $\Re s=-R$, $R=\lfloor L/\log(2L)\rfloor$, the original
+degree-four product at $z=23$ against the Mellin kernel used in (3)
+has integrated bound $\exp(O(L))$. This follows from the functional
+equations and Stirling: for each fixed factor the bound on this line
+is $e^{O(R+1)}(2+R+|t|)^{O(R+1)}$, and the decay in $G$ absorbs
+the power just as in (3). The additional Euler polynomials at $23<p\le z$
+cost at most $\exp(O((R+1)z))$, since their degrees are at most four
+and $\sum_{p\le z}\log p\ll z$. This cost is absorbed by the stated
+lower bound on $\log Y$, both at $y=x/p$ and at $y\ge e^{-2B}Y$. The same bound holds with $D$ replaced
+by $D(-A_*'/A_*)$: at $z=23$ this is $-\zeta^*L^* A_*'$, and the
+same Euler polynomials multiply it at larger $z$. Cauchy's estimate bounds the
+derivative by the same expression on a fixed circle. Both functions
+have at most a simple pole at $1$. Shifting left therefore gives the
+full prime-power moment at $y=x/p$ as
+$r_D h\sqrt y\,G(1/2)+O(x^{-4})$.
+
+Next subtract the contribution with cofactor weight $1-H(m/Y)$.
+For each distinguished $q^\nu$, put $y=x/(pq^\nu)$.
+The omitted kernel $g(u)(1-H((y/Y)e^u))$ vanishes identically unless
+$y\ge e^{-2B}Y$. Its uniform transform bound was proved for (5).
+The same shift, now for $D$ alone, gives this contribution before
+the outer weights as $r_D\sqrt y K(y/Y)+O(x^{-4})$.
+Summing the errors is valid since $q^\nu\ll x/(pY)$ here.
+This proves the expression on the right of (7) for the retained
+prime-power moment. For each retained $m\le e^B Y$, the squares
+give $D_M/2$ inside the cofactor average by the same prime number
+theorem used for (5). Cubes and higher powers cost $x^{-1/6+o(1)}$.
+The errors still decay as $O(e^{-c\sqrt L})$, since
+$\sum_{m\le e^B Y}d(m)\le(e^B Y)^2\zeta(2)^4=\exp(o(\sqrt L))$.
+This proves (7).
+
+For the uncentered sum use (7) at the dilations $1,2,4$ with
+multipliers $1,-(1+\sqrt2),\sqrt2$. Their weighted profile vanishes
+since $1-(1+\sqrt2)/\sqrt2+\sqrt2/2=0$.
+The $D_M/2$ term also vanishes up to $O(x^{-3})$: shifting the
+transform of $H$ gives
+\[
+ \sum_m d(m)m^{-1/2}H(m/Y)
+       =2r_D G(1/2)\sqrt Y+D(1/2)+O(x^{-4}).
+\]
+The same three multipliers sum to zero. Enlarging $C$ to cover $Y/4$
+proves (6) over its full stated range.
+
+\paragraph{A positive integral for the profile.}
+Let $B_M^{\rm pow}(y)$ have the same outer prime as $B_M(y)$, replacing
+the inner prime by all $q^\nu$, $q>23$, with coefficient
+$a_{q,\nu}\log q/q^{\nu/2}$. Then for fixed $M,y>0$,
+\[
+ P_{M,z}(y)=r_D\int_{-B}^\infty e^{-t/2}H(e^{-t})
+                         B_M^{\rm pow}(ye^t)\,dt .                 \tag{8}
+\]
+The positive measure inside the integral has total mass $2G(1/2)$.
+For a fixed $q^\nu$, put $v=y/(pq^\nu)$. Substitution in its
+integral gives $\sqrt v\,[G(1/2)-K(v)]$.
+Summing recovers (7), because
+$h=\sum_{q,\nu}a_{q,\nu}\log q/q^\nu$ with the terms ordered by
+$q^\nu$. To justify the exchange, first integrate through $t=T$.
+The boundary terms from $q^\nu\asymp ye^T/p$ tend to zero as
+$T\to\infty$ by partial summation and the fixed-field prime number
+theorem $\sum_{q^\nu\le u}a_{q,\nu}\log q\ll u e^{-c\sqrt{\log u}}$.
+The same bound makes the integral absolutely convergent at infinity
+after combining the prime terms. Uniformly on the original scales,
+$y=x/Y$ and $t\ge-B$, the square and higher-power estimates above give
+$B_M^{\rm pow}(ye^t)=B_M(ye^t)+D_M/2+O(e^{-c'\sqrt L})$:
+the smallest inner scale is $ye^{-B}/M=x^{1-o(1)}$.
+Thus (7) compares a positive arithmetic sum over smaller arguments
+with a positive integral over a continuum of arguments. The error
+after multiplication by $\sqrt Y$ retains an exponential saving.
+
+\paragraph{What a possible off-line zero contributes.}
+For a fixed zero $\rho$ of $A$ in the critical strip, replace $B_M(t)$
+in the uncentered cofactor average by the model term $t^{\rho-1/2}$.
+Mellin inversion of $H$ against $D(\rho+s)$ yields
+\[
+ \sum_m \frac{d(m)}{\sqrt m}H(m/Y)(x/m)^{\rho-1/2}
+ =\sqrt Y\,(x/Y)^{\rho-1/2}r_D\frac{G(1-\rho)}{1-\rho}
+     +O_\rho(x^{-2}).
+\]
+The residue at $s=0$ vanishes because $D(\rho)=0$.
+The error follows by the preceding shift, increasing the threshold
+on $X$ for the fixed $\rho$. This calculation shows exactly how a
+displaced zero can satisfy the three-scale comparison. To obtain a
+constant one-sided bound for the individual $B_M(x)$, the terms
+with $m>1$ in the same average still need to be controlled.
 \end{document}
