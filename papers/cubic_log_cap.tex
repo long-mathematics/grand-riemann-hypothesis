@@ -1,0 +1,290 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.86in,vmargin=.76in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Cov}{\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_prime_covariance.tex}{prime covariance paper}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Cubic prime covariance at fixed logarithmic powers}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+
+At discriminant $-23$ let $A$ be the standard two-dimensional Artin
+factor for the splitting field of $z^3-z-1$. Put
+$a_p=\#\{z\bmod p:z^3-z-1=0\}-1$ for $p\ne23$.
+All sums over primes omit ramified primes. The statements below also hold
+for the standard factor of $z^3-2$ and the other imaginary quadratic
+class-number-three examples of the \Cov. These Artin functions are the
+standard $L$-functions of unitary cuspidal dihedral representations of
+$\mathrm{GL}_2(\mathbb A_{\mathbb Q})$, obtained by induction of
+non-Galois-invariant finite-order Hecke characters. Define
+\[
+ \Theta=\sup_{A(\rho)=0}\Re\rho,\qquad
+ n_A(b,T)=\#\{\rho:\Re\rho>b,\ |\Im\rho|\le T\},
+\]
+using nontrivial zeros and counting multiplicity. For each integer $N$,
+take either a fixed positive integer $k$ or the number of binary digits
+of $\lfloor\log_2 N\rfloor$ as $k$. Set $H=\lfloor N/k\rfloor$,
+$Z=N+H$, and
+\[
+ S_L(N)=\sum_{N<p<q\le Z}\min(L,Z+1-q)a_pa_q,\qquad 1\le L\le H.
+\]
+The cap $L$ counts how many final integer cutoffs can give weight to
+the same pair of primes.
+
+\begin{theorem}\label{th:cap}
+Fix $\alpha>0$ and put $L=\lfloor N/(\log N)^\alpha\rfloor$ for large $N$.
+Suppose there is $b$ with $1/2<b<\Theta$ and
+\begin{equation}
+ \limsup_{T\to\infty}\frac{\log(1+n_A(b,T))}{\log T}
+       <\frac1{1+\alpha}.                                      \label{eq:count}
+\end{equation}
+Then at every sufficiently large integer $N$ one has $S_L(N)>0$ and
+\[
+                     S_L(N)/N^2=N^{2\Theta-1+o(1)}.
+\]
+In particular, arbitrarily large $N$ with $S_L(N)\le0$ imply
+$\Theta\le B(\alpha)$, where one may take
+\[
+ B(\alpha)=
+ \begin{cases}
+ (1+4\alpha)/(2+4\alpha),& 0<\alpha\le1/3,\\
+ 1-2/[5(1+\alpha)],&1/3\le\alpha\le1,\\
+ 2(1+\alpha)/(3+2\alpha),&1\le\alpha\le7/2,\\
+ 9/10,&7/2\le\alpha\le4,\\
+ 1-1/[2(1+\alpha)],&\alpha\ge4.
+ \end{cases}
+\]
+\end{theorem}
+
+For example, a nonpositive sign infinitely often with
+$L=\lfloor N/(\log N)^{1/10}\rfloor$ excludes every zero to the
+right of $7/12$. With $\alpha=1/3$ the boundary is $7/10$ and with
+$\alpha=1$ it is $4/5$. These are implications from infinitely many
+arithmetic signs. A computation on a bounded interval supplies finitely
+many such signs.
+
+\begin{theorem}\label{th:rh}
+Assume RH for $A$. For every $\epsilon>0$ the integers $N$ for which
+\[
+ \max_{1\le L\le H}
+ \left|\frac{\log N}{LH}S_L(N)+\frac12-\frac{L-1}{4H}\right|
+       >\epsilon
+\]
+have finite total weight $\sum 1/(N\log N)$.
+\end{theorem}
+
+\begin{corollary}
+RH for $A$ is equivalent to the following assertion. For an unbounded set
+of positive integers $j$, each fixed cap $L=\lfloor N/(\log N)^{1/j}\rfloor$
+has $S_L(N)<0$ at arbitrarily large $N$. The cutoffs may depend on $j$.
+\end{corollary}
+Theorem~\ref{th:rh} gives the signs because the total weight of all
+cutoffs diverges. The converse follows from $B(1/j)\to1/2$ and the
+functional equation. More generally, if $\Theta>1/2$ and a single fixed
+cap exponent $\alpha$ has unboundedly many nonpositive signs, then for
+\emph{every} $1/2<b<\Theta$ the left side of \eqref{eq:count} is at least
+$1/(1+\alpha)$. This applies even when $\Theta$ is an accumulation edge.
+
+\paragraph{The density input.}
+Theorem~4.2 in \href{https://arxiv.org/html/2609.27715v1}{Cossaboom,
+\emph{Zero density estimates for $\mathrm{GL}_2$ automorphic
+$L$-functions}} gives $n_A(b,T)\ll T^{\mu(b)+o(1)}$ with
+\[
+ \mu(b)=
+ \begin{cases}
+   4(1-b)/(3-2b),&1/2\le b\le7/10,\\
+   (5/2)(1-b),&7/10\le b\le4/5,\\
+   2(1-b)/b,&4/5\le b\le1.
+ \end{cases}
+\]
+Her Section~4.1 gives admissibility with fourth-moment input for the
+unitary cuspidal representations in Theorem~1.1. Here the finite-image
+Euler factors also give $|a(n)|\le\tau(n)$ directly. In particular
+Theorem~4.2 includes our weight-one forms. At $b\ge9/10$ use instead
+$\mu(b)=2(1-b)$ by
+\href{https://arxiv.org/abs/2408.00617}{Pintz, equation (1.8)};
+the degree-two Selberg class axioms hold by the Hecke continuation and
+functional equation, the divisor bound and the finite-image Euler product.
+Cossaboom's Lemma~9.1 gives the same exponent for fixed $b$.
+On each continuous branch solve $\mu(b)=1/(1+\alpha)$. The improved
+estimate available at $b=9/10$ gives the constant branch between
+$\alpha=7/2$ and $\alpha=4$. In every case $\Theta>B(\alpha)$ leaves
+a $b<\Theta$ satisfying \eqref{eq:count}. This proves the explicit
+boundary from the first part of Theorem~\ref{th:cap}.
+
+\paragraph{Support cost for isolating one zero.}
+Fix $b$ satisfying \eqref{eq:count} and a zero $\rho_0$ with
+$\beta_0=\Re\rho_0>b$. Choose $0<\mu<1/(1+\alpha)$ strictly above
+the limsup in \eqref{eq:count}. Thus $n_A(b,T)\ll T^\mu$ and partial
+summation gives
+\[
+ \sum_{\Re\rho>b,\ |\Im\rho|>T} |\Im\rho|^{-1}\ll T^{\mu-1}.
+\]
+Write $U=Z-L+1$, $w=\log(Z/U)\asymp(\log N)^{-\alpha}$.
+Choose once and for all
+\[
+      \frac1{1-\mu}<\kappa<\frac1{\alpha\mu},\qquad T=w^{-\kappa}.
+\]
+For each distinct pair of zeros $\beta\pm i\gamma$, $\beta>b$,
+$\gamma>T$, put $h'=\pi/\gamma$ and take a probability on $0,h'$ with
+mass ratio $e^{-\beta h'}$ at $h'$ relative to $0$. Its transform under
+$e^{su}$ kills that pair. The infinite convolution exists as the law of
+a sum of bounded independent variables. Its support width is
+$O(T^{\mu-1})=o(w)$ and its transform at $\rho_0$ is $1+O_{\rho_0}(w)$.
+
+List the $M\ll T^\mu$ remaining distinct zeros with $\Re\rho>b$,
+omitting $\rho_0$. Put $h=w/[16(M+1)(1+T+|\rho_0|)]$. For each listed
+$\rho_j$ use the complex measure
+\[
+       \frac{\delta_h-e^{\rho_j h}\delta_0}{e^{\rho_0 h}-e^{\rho_j h}} .
+\]
+It kills $\rho_j$ and preserves the transform at $\rho_0$. Discreteness
+of the fixed zero set gives $\inf_{\rho_j\ne\rho_0}|\rho_j-\rho_0|>0$,
+and $|h(\rho_j-\rho_0)|<1/4$ for large $N$. The total variation of its
+convolution over $j$ has logarithm at most
+\[
+  O_{\rho_0}\bigl(M\log(2/h)\bigr)
+    =O\bigl(w^{-\kappa\mu}\log(2/w)\bigr)=o(\log N).
+\]
+Its support width is at most $w/16$. Convolve the two measures with a
+smooth nonnegative unit-mass bump supported in $[w/4,w/2]$, obtained by
+rescaling a fixed bump. The resulting $g$ is supported inside $(0,w)$,
+satisfies $\|g^{(j)}\|_\infty\le N^{o(1)}$ for $j=0,1,2$ and has
+transform $G(s)=\int g(u)e^{su}du$, with $|G(\rho_0)|\ge1/2$.
+It annihilates every other distinct zero to the right of $b$. Multiplicity
+of a zero multiplies its explicit-formula term and requires only one
+annihilation.
+
+\paragraph{From a zero to the signed semiprimes.}
+Put $P(t)=\sum_{p\le t}a_p$ and $B_N(t)=P(t)-P(N)$. Let
+$Q_L=\sum_{U\le m\le Z}B_N(m)^2$ and
+$D_L=\sum_{U\le m\le Z}\sum_{N<p\le m}a_p^2$. For any cap,
+expansion of each square gives $2S_L=Q_L-D_L$.
+With $\Lambda_A$ the coefficients of $-A'/A$ the integrated explicit
+formula yields
+\[
+ \sum_n\Lambda_A(n)g(\log(n/U))
+   =-\sum_\rho U^\rho G(\rho)+O_A(N^{o(1)}).
+\]
+Indeed integrate twice against the compactly supported test in
+$\sum_{n\le t}(t-n)\Lambda_A(n)
+ =-\sum_\rho t^{1+\rho}/[\rho(1+\rho)]+O_A(t\log(2t))$,
+as in the \Cov. The $L^1$ norm of the second derivative in $t$ is
+$N^{-1+o(1)}$. Twice integrating $G$ by parts gives
+$|G(\rho)|\ll N^{o(1)}(1+|\Im\rho|)^{-2}$, and the degree-two
+zero count on unit intervals is $O_A(\log(2+|\Im\rho|))$.
+All zeros with $\Re\rho\le b$ therefore cost $O(N^{b+o(1)})$. Prime
+powers of exponent at least two and the finitely many bad primes
+contribute $O_A(N^{1/2+o(1)})$. The surviving term of multiplicity
+$m(\rho_0)$ has magnitude at least $m(\rho_0)U^{\beta_0}/2$.
+
+Take $W(t)=(\log t)g(\log(t/U))$. The absolute prime sum is thus
+$\gg_{\rho_0}N^{\beta_0}$. On integration by parts against $dB_N$,
+the endpoint terms vanish, and
+$\int_U^Z t^2|W'(t)|^2dt\ll N^{1+o(1)}$. Cauchy--Schwarz gives
+\[
+  Q_L/N^2\ \ge\ \int_U^Z B_N(t)^2\,dt/t^2
+                   \ \ge\ N^{2\beta_0-1-o(1)}.
+\]
+Here $t\ge N$ and $B_N$ is constant between consecutive integers.
+The diagonal is $O(N^2)$, so the lower bound dominates it. Let
+$\beta_0$ approach $\Theta$. Conversely $P(t)\ll_{A,\epsilon}
+t^{\Theta+\epsilon}$ by the truncated explicit formula and partial
+summation (or trivially for $\Theta=1$). This bounds
+$Q_L\ll_{A,\epsilon}N^{1+2\Theta+2\epsilon}$ and proves
+Theorem~\ref{th:cap}.
+
+\paragraph{All caps on the critical-line hypothesis.}
+For arbitrary $L$, fixed-field effective Chebotarev and the class
+mean $(4+0+2)/6=1$ give, uniformly for $N\le m\le Z$,
+\[
+ \sum_{N<p\le m}a_p^2
+ =\frac{m-N}{\log N}+O_A\left(\frac{H}{\log^2 N}
+                                  +Ne^{-c\sqrt{\log N}}\right).
+\]
+Summing the arithmetic progression yields, uniformly for $1\le L\le H$,
+\[
+ \frac{\log N}{LH}D_L=1-\frac{L-1}{2H}+o(1).
+\]
+Under RH, equation (6) of the \Cov\ proves that
+$\int_V^{2V}P(e^v)^2e^{-v}dv\ll_A1/V$.
+As $P$ is constant on each interval $[n,n+1)$, for $f(n)=P(n)^2/n$
+this implies
+\[
+   \sum_{e^V/4\le n\le 4e^{2V}} f(n)/n\ll_A1/V .
+\]
+The enlarged interval is covered by a bounded number of dyadic
+intervals in $v=\log t$.
+
+On $e^V\le N<e^{2V}$, $k\ll1+\log V$. In a block
+$X\le Z<2X$ with $X$ a power of two, $N\ge X/2$. Let $M^-f_X(Z)$
+be the one-sided discrete maximal average of
+$f_X=f\,\boldsymbol{1}_{[X/2,2X]}$ over integer intervals ending at $Z$.
+For every $L\le H$, $m\in[Z-L+1,Z]$ satisfies $N\le m\le2N$, so
+\[
+ \frac{\log N}{LH} Q_L
+ \ll V(1+\log V)\bigl(f(N)+M^-f_X(Z)\bigr).
+\]
+The discrete one-sided maximal operator satisfies
+$\#\{z:M^-g(z)>\lambda\}\ll\lambda^{-1}\sum_n|g(n)|$.
+For finite support and a bounded set of endpoints, choose an interval
+of average $>\lambda$ for each such endpoint, retain disjoint
+intervals greedily in decreasing order of length, and triple the
+retained intervals to cover the rest. This proves the stated bound
+and also suffices for the finite block here. On each interval of
+constant $k$ the map $N\mapsto Z$ is strictly increasing. There are
+$O(1)$ such intervals on $e^V\le N<e^{2V}$. Multiplying the
+maximal inequality by $O(1/X)$, summing over blocks and using bounded
+overlap of $[X/2,2X]$ gives
+\[
+ \sum_{\substack{e^V\le N<e^{2V}\\ M^-f_X(Z)>\lambda}}\frac1N
+   \ll \frac1\lambda\sum_{e^V/4\le n\le 4e^{2V}}\frac{f(n)}n
+   \ll_A\frac1{\lambda V}.
+\]
+The same estimate for $f(N)$ alone is immediate. Taking
+$\lambda$ a sufficiently small constant times
+$\epsilon/[V(1+\log V)]$ and dividing by $V$ bounds the exceptional
+$1/(N\log N)$ weight on this block by
+$O_{A,\epsilon}((1+\log V)/V)$. Summation over $V=2^j$ and the
+uniform diagonal evaluation prove Theorem~\ref{th:rh}.
+
+\paragraph{Polynomial caps with finitely many exterior zeros.}
+There is also a power-window consequence when the exterior zero set is
+finite. The loss depends on its actual size.
+\begin{proposition}
+Let $1/2\le b<\beta_0=\Re\rho_0$. Suppose precisely $M$ other
+distinct nontrivial zeros satisfy $\Re\rho>b$. If
+$0<\delta<(\beta_0-b)/(M+1)$ and $L=\lfloor N^{1-\delta}\rfloor$,
+then $S_L(N)>0$ for every sufficiently large $N$.
+\end{proposition}
+\begin{proof}
+Now $w\asymp N^{-\delta}$ and all unwanted exterior frequencies are
+fixed. Use the same $M$ finite factors with $h$ a sufficiently small
+fixed multiple of $w$, and the same rescaled bump. The total variation
+of the factors is $O(w^{-M})$, giving
+$\|g^{(j)}\|_1\ll w^{-M-j}$ and
+$\|g^{(j)}\|_\infty\ll w^{-M-j-1}$ for $j\le2$.
+Consequently $|G(\rho)|\ll w^{-M}(1+w|\Im\rho|)^{-2}$ on the strip
+and $|G(\rho_0)|\ge1/2$ for large $N$.
+By the unit-interval zero count, the interior zero sum is
+$O(N^b w^{-M-1}\log(2/w))$. The remainder of the twice-integrated
+formula costs $O(w^{-M-2}\log N)$, and the discarded prime powers
+cost $O(N^{1/2}w^{-M-1}\log^2 N)$. In fact $\delta<1/2\le b$,
+so all these errors are $o(N^{\beta_0})$.
+The derivative norm now satisfies
+$\int_U^Z t^2|W'(t)|^2dt\ll Nw^{-2M-3}\log^2 N$.
+It follows that $Q_L/N^2\gg N^{2\beta_0-1}w^{2M+3}/\log^2 N$,
+whereas $D_L/N^2\ll L/N\ll w$. Since
+$\beta_0-1/2>(M+1)\delta$, the energy dominates the diagonal.
+\end{proof}
+For example, if a single conjugate pair $\beta\pm i\gamma$ accounts
+for all zeros to the right of the critical line ($\gamma\ne0$), then
+$M=1$ at $b=1/2$. Any $\delta<(\beta-1/2)/2$ detects this possibility
+by eventual positivity at the polynomial cap. No such finiteness
+hypothesis is required in Theorem~\ref{th:cap}.
+\end{document}

@@ -1,0 +1,251 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,hmargin=.82in,vmargin=.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1.4em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A cubic RH criterion on integers with many prime factors}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+
+Let $A$ be any of the seventeen standard degree-two cubic Artin functions,
+including those attached to $x^3-x-1$ and $x^3-2$. They are entire,
+with the functional equation of a weight-one cusp form and unit-modulus
+unramified local parameters. Write $a_p$ for the trace at good primes and
+$\Theta$ for the supremum of the real parts of the nontrivial zeros.
+For integer $N$, take $k$ to be the number of binary digits of
+$\lfloor\log_2N\rfloor$, $H=\lfloor N/k\rfloor$, and $h=H/(8N)$.
+
+Fix $0<c<1/2$ and take $1<r<1/(2c)$. Choose a real nonnegative, nonzero
+smooth function $b$ supported in $[0,1]$ with Gevrey bound
+$\|b^{(j)}\|_1\le C^{j+1}(j!)^r$. Such bumps exist for every $r>1$,
+for example $\exp(-[u(1-u)]^{-1/(r-1)})$ on $(0,1)$, extended by zero.
+Set $L=\log N$ and $M=\lfloor cL/\log L\rfloor$. Delete the ramified
+Euler factors and all factors at $p\le y$ from $A$, obtaining $A_y$.
+Here $y\ge2$ may be fixed, or may grow with $y=o(\log\log N)$.
+Define
+\[
+ P_M(z)=\sum_{j=1}^M\frac{(-1)^{j-1}}{j}(z-1)^j,\qquad
+ P_M(A_y(s))=\sum_{n\ge1}d_N(n)n^{-s}\quad(\Re s>1).
+\]
+Let $\Omega(n)$ count prime factors with multiplicity, and let $\omega(n)$
+count distinct primes. For $N\le x\le N+H/2$, form the sum
+\[
+ C_N(x)=\sum_{\substack{\Omega(n)>M\\\omega(n)\ge2}}
+ d_N(n)\log n\ b\!\left(\frac{\log(n/x)}{h}\right),\qquad
+ R(N)=\sup_{N\le x\le N+H/2}|C_N(x)| .
+\]
+Every contributing integer lies in $(N,N+H)$ for large $N$ and has no prime
+factor among those removed. There are no primes or proper prime powers in
+this sum.
+
+\begin{theorem}
+On RH for $A$, $R(N)\ll_{A,b}\sqrt N\log(2/h)$ for all sufficiently large
+$N$. If $\Theta>1/2$, then $R(N)=N^{\Theta+o(1)}$.
+Consequently RH for $A$ is equivalent to
+$R(N)<\sqrt N\log^2(2/h)$ infinitely often on any prescribed unbounded
+sequence of integer cutoffs.
+\end{theorem}
+
+\paragraph{Detecting a zero in the translated windows.}
+Define the transform and prime sum by
+\[
+ \widehat b(z)=\int b(u)e^{zu}du,\qquad
+ F_N(x)=\sum_{p\ {\rm good}} a_p\log p\ b(\log(p/x)/h).
+\]
+The smoothed explicit formula before removing proper prime powers gives,
+uniformly in our $x$-range,
+\begin{equation}
+ F_N(x)=-\sum_\rho x^\rho h\widehat b(h\rho)+O_{A,b}(\sqrt N).
+ \tag{1}
+\end{equation}
+Indeed Mellin inversion of $-A'/A$ gives the zero terms, counted with
+multiplicity. Moving to $\Re s=-1/2$ costs $O_A(N^{-1/2}\log(2/h))$:
+the functional equation on that line and absolute convergence at $3/2$
+bound the logarithmic derivative by $O_A(\log(2+|t|))$. A possible term
+at zero is $O(h)$. Horizontal sides can be sent to infinity along ordinates
+separated from the zeros by $\gg_A 1/\log(2+|t|)$, using the local zero
+count and rapid transform decay. The weights at the finitely many ramified
+primes and all powers $p^j$, $j\ge2$, cost $O_A(\sqrt N)$ by
+$\sum_{p\le z}\log p\ll z$. In particular
+$\sum_\rho h|\widehat b(h\rho)|\ll_{A,b}\log(2/h)$ by integration by
+parts and the local zero count. This gives the stated square-root bound
+for $F_N$ on RH and the upper bound $N^{\Theta+o(1)}$ in general.
+
+If $\Theta>1/2$, fix a nontrivial zero $\rho_0$ with
+$\beta_0=\Re\rho_0>1/2$ and choose $1/2<b_0<\beta_0$.
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_prime_covariance.tex}{short-interval zero isolator}
+gives a complex $g_N$ supported in $(0,\log(1+H/(2N)))$ with
+$\|g_N\|_1=N^{o(1)}$. Its transform $G_N(s)=\int e^{sv}g_N(v)dv$
+has $|G_N(\rho_0)|\ge1/2$ and vanishes at every distinct zero
+$\rho\ne\rho_0$ with $\Re\rho>b_0$. The construction there takes a support
+length $\asymp1/\log\log N$, also the length used here. Integrate (1) at
+$x=Ne^v$ against $g_N(v)$. Since $\widehat b(h\rho_0)\to\int b>0$,
+the target contribution has modulus $\gg_{\rho_0,b} hN^{\beta_0}$.
+The remaining zeros contribute $O(N^{b_0+o(1)})$ in total, and the
+error in (1) contributes $O(N^{1/2+o(1)})$.
+Thus $\sup_x |F_N(x)|\ge N^{\beta_0-o(1)}$ for every large $N$.
+Let $\beta_0$ approach $\Theta$.
+
+\paragraph{A growing truncated logarithm.}
+The smoothed sum over \emph{all} coefficients of $P_M(A_y)$ satisfies
+\begin{equation}
+ \sum_n d_N(n)\log n\ b(\log(n/x)/h)=O_J(N^{-J})                 \tag{2}
+\end{equation}
+for any fixed $J>0$, uniformly in $x$. To see this, fix $B>0$ and shift
+the Mellin contour to $\Re s=-B$. The transform of the weight there is
+\[
+ x^sh\int (\log x+hu)b(u)e^{hsu}du
+ \ll_{b,B} x^{-B}h\log N\exp(-c_{b,B}|h\Im s|^{1/r}).
+\]
+Indeed the derivatives of $b(u)e^{-Bhu}$ and $ub(u)e^{-Bhu}$ satisfy a
+uniform Gevrey bound. Integrating by parts $j$ times and optimizing $j$
+gives the exponential decay. The functional equation of $A$ and absolute
+convergence at $1+B$ give
+\[
+ |A_y(-B+it)|\ll_{A,B}e^{O_B(y)}(1+|t|)^{1+2B} .
+\]
+The finite Euler inverse costs $\exp(O_B(y))$ by
+$\sum_{p\le y}\log p\ll y$. Apply $|P_M(z)|\le M(1+|z|)^M$.
+Writing $d=(1+2B)M$, substitution $u=|ht|^{1/r}$ and Stirling give
+\[
+ \log\int_{\mathbb R}(1+|t|)^d e^{-c_{b,B}|ht|^{1/r}}dt
+ \le rd\log M+O_{b,B}(M(1+\log(1/h))).
+\]
+The contour shift is valid for each $N$, since $P_M(A_y(s))$ is entire
+with polynomial growth in each fixed strip. Altogether the left side of
+(2) has modulus at most $\exp((-B+rc(1+2B)+o(1))L)$: here
+$My=o(L)$ and $\log(1/h)=o(\log M)$. The inequality $2rc<1$ permits
+choosing $B$ to give any prescribed $J$.
+
+\paragraph{The composite remainder.}
+Formal Dirichlet multiplication gives
+$[n^{-s}]P_M(A_y(s))=[n^{-s}]\log A_y(s)$ for $\Omega(n)\le M$.
+Every term of the omitted series involves at least $M+1$ factors
+greater than one. The logarithm is supported on prime powers; at each
+retained $p^j$ its coefficient is $\operatorname{tr}(\mathrm{Frob}_p^j)/j$.
+Consequently indices with $\Omega(n)\le M$ supply exactly $F_N(x)$ up to
+an $O_{A,b}(\sqrt N)$ proper-prime-power contribution.
+
+For $n=p^j$ with $j>M$ and $n\le2N$, we have
+$p\le(2N)^{1/(M+1)}$ and $j\ll L$. There are $N^{o(1)}$ such indices.
+The sum of the absolute coefficients of the ordinary polynomial $P_M$
+is $\le M2^M$. For each $i\le M$, the coefficient of $p^j$ in $A_y^i$
+is bounded in modulus by $\binom{2M+j}{2M}$, by the two local parameters.
+The log of this bound is $O(M\log(2+L/M))=o(L)$. Hence all these prime
+powers together cost $N^{o(1)}$. Removing them from (2) gives
+\[
+   \sup_{N\le x\le N+H/2}|C_N(x)+F_N(x)|\ll_{A,b}\sqrt N
+\]
+for large $N$. Applying (1) and the isolator bounds proves the theorem.
+
+The supporting integers are sparse. Their count up to $2N$ is
+$\ll N(\log N)^{3/2}(3/2)^{-M}$, by majorizing the indicator by
+$(3/2)^{\Omega(n)-M}$ and using the Euler product for
+$\sum_{n\le2N}(3/2)^{\Omega(n)}/n$. Already at an unremoved squarefree
+index having $M+1$ prime factors, the exact coefficient is
+\[
+        d_N(n)=(-1)^{M+1}M!\prod_{p\mid n}a_p .
+\]
+Indeed only the $(M+1)$-st logarithm term is missing at this index, and
+its ordered factorizations into $M+1$ factors are the prime permutations.
+In fact, on this first squarefree layer alone, the positive mass and the
+absolute negative mass in $C_N(x)$ are each at least $N^{1-o(1)}$,
+uniformly for every allowed $x$. To see this, choose $1<a<1/c$ and put
+$U=L^a$. Fixed-field Chebotarev gives $\gg_A U/\log U$ completely split
+primes in $[U/2,U]$. They all exceed $y$ for large $N$. Choose $M$
+distinct such primes with product $d$. There are at least
+\[
+ \left(\frac{c_A U}{M\log U}\right)^M=N^{c(a-1)+o(1)}
+\]
+different choices for some $c_A>0$, and $d=N^{ac+o(1)}$ uniformly.
+Fix an interval $[u_1,u_2]\subset(0,1)$ where $b\ge b_0>0$.
+For each $d$, take $p$ between $xe^{hu_1}/d$ and $xe^{hu_2}/d$.
+The left endpoint is $N^{1-ac+o(1)}$, and the interval has relative length
+$\asymp h\asymp1/\log\log N$. The fixed-field Chebotarev error
+$O_A(t\exp(-c'_A\sqrt{\log t}))$ is smaller than its main term for each
+of the identity class and the three-cycle class. Each class thus supplies
+at least $N^{1-ac-o(1)}$ such $p$ uniformly in $x,d$. The prime $p>U$
+is the unique large factor of $dp$, so all resulting indices are distinct.
+Their coefficients have magnitude at least $M!2^M=N^{c+o(1)}$.
+The two classes give opposite signs. Multiplying the three bounds yields
+the asserted mass for each sign. Any square-root estimate for $R(N)$ must
+therefore exploit signed cancellation at these scales.
+
+The cubic splitting law does give measurable cancellation on this
+particular set of indices. Keep the same $d$ and sum over every $p$ with
+$u_1\le\log(dp/x)/h\le u_2$. The transpositions contribute zero.
+For each fixed $d$ remove the common signed factor $(-1)^{M+1}M!2^M$
+and put $t=x/d$. The unsigned sum of $|a_p|\log(dp)b(\log(dp/x)/h)$
+is $\asymp_{A,b} th\log N/\log t$ by Chebotarev. The signed sum uses
+$a_p$, whose class mean $(2+2(-1))/6$ vanishes. Its modulus is
+$\ll_{A,b} t\log N\exp(-c'_A\sqrt{\log t})$ by partial summation:
+the weight, including restriction to the central interval, has total
+variation $O_b(\log N)$. Since $t=N^{1-ac+o(1)}$ uniformly, summing
+over $d$ bounds the ratio of absolute signed mass to total unsigned mass
+by $O(\exp(-c''\sqrt{\log N}))$ for some $c''>0$. If the prime trace
+prefix is $O_{A,\epsilon}(t^{\theta+\epsilon})$ for every $\epsilon>0$
+and some $\theta\le1$, the same argument bounds this ratio by
+$N^{-(1-ac)(1-\theta)+o(1)}$. It controls the specified part of the
+first squarefree layer. The theorem's uniform bound over all remaining
+indices is still needed to prove RH.
+
+\paragraph{Approaching the maximal order of the squarefree factor count.}
+The same composite sum also gives an exponent criterion for every fixed
+$0<c<1$, on choosing $1<r<1/c$ and otherwise keeping all the definitions.
+In this range we claim that
+\begin{equation}
+ \lim_{N\to\infty}\frac{\log\max(\sqrt N,R(N))}{\log N}=\Theta . \tag{3}
+\end{equation}
+Thus for any prescribed unbounded sequence of cutoffs, $R(N)\ll_\epsilon
+N^{1/2+\epsilon}$ for every $\epsilon>0$ along that sequence is equivalent
+to RH. The squarefree first layer and both of its mass estimates above
+remain available for all $c<1$, since the proof only requires $1<a<1/c$.
+
+We first establish the bound
+\[
+ |A(1/2+it)|\ll_{A,\epsilon}(2+|t|)^{\Theta-1/2+\epsilon}.       \tag{4}
+\]
+Use the branch of $\log A$ in $\Re s>\Theta$ defined by the Euler series
+on the right. For any fixed $\delta>0$ small, on $\Re s=\Theta+\delta/2$
+we have $|\log A(s)|\ll_{A,\delta}\log(2+|t|)$. Indeed apply
+Borel--Carath\'eodory on nested disks about $2+it$, with the larger disk
+reaching to $\Theta+\delta/4$ and the smaller to $\Theta+\delta/2$.
+The real part $\log|A|$ on the larger disk is bounded above by polynomial
+strip growth of $A$, after taking logarithms, and the central value of
+$\log A$ is bounded by absolute convergence. The same estimate holds
+throughout the intervening strip up to $\Re s=2$. The three-lines theorem
+between $\Theta+\delta/2$ and $2$, applied to
+$e^{(w-\Theta-\delta)^2}\log A(w+it)$, now gives
+\[
+ |\log A(\Theta+\delta+it)|\ll_{A,\delta}
+        (\log(2+|t|))^{1-\eta_\delta},\qquad \eta_\delta>0 .
+\]
+The Gaussian bounds the translated left-edge supremum by
+$O_{A,\delta}(\log(2+|t|))$. Consequently $|A|\ll_{A,\delta,\epsilon}
+(2+|t|)^\epsilon$ on $\Theta+\delta$ for every $\epsilon>0$. At
+$\Theta=1$ this also follows from absolute convergence. The gamma ratio
+in the functional equation costs $O_A((2+|t|)^{2\Theta-1+2\delta})$
+on the reflected line $1-\Theta-\delta$. Interpolating these two bounds
+at their midpoint and taking $\delta$ sufficiently small gives (4).
+
+Shift the full smoothed sum in (2) to $\Re s=1/2$. The fixed bad factors
+are bounded there, and the factors deleted up to $y$ cost $e^{O(y)}$.
+Apply the Gevrey integral estimate above with
+$d=(\Theta-1/2+\epsilon)M$ in place of $(1+2B)M$. For any $\epsilon'>0$
+choose $\epsilon$ sufficiently small in (4). We obtain, uniformly in $x$,
+\[
+ \left|\sum_n d_N(n)\log n\ b(\log(n/x)/h)\right|
+ \ll_{\epsilon'} N^{1/2+rc(\Theta-1/2)+\epsilon'} .
+\]
+On RH the prime sum from (1) and the proper powers are also
+$O_{\epsilon'}(N^{1/2+\epsilon'})$. Off RH, $rc<1$ makes the displayed
+exponent strictly below $\Theta$ for sufficiently small $\epsilon'$.
+At a translate realizing the maximal prime signal $N^{\Theta+o(1)}$,
+the full smoothed sum and proper powers are therefore lower order;
+the same estimates give a matching upper bound for all translates.
+This proves (3).
+\end{document}

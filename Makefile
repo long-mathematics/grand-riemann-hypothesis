@@ -553,3 +553,18 @@ masullo-check:
 	uv run scripts/check_cubic_masullo_shells.py
 	python3 scripts/check_cubic_masullo_trace.py
 	uv run scripts/check_cubic_prime_covariance.py
+
+CUBIC_CENTERED_PAPERS := cubic_centered_prime_pairs cubic_semiprime_companions cubic_regularized_cap cubic_log_cap cubic_many_factor_companions cubic_repeated_prime_companions
+.PHONY: cubic-centered-pdfs cubic-centered-check
+cubic-centered-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(CUBIC_CENTERED_PAPERS); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(CUBIC_CENTERED_PAPERS))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(CUBIC_CENTERED_PAPERS))) output/
+
+cubic-centered-check:
+	uv run scripts/check_cubic_centered_pairs.py
+	uv run scripts/check_cubic_semiprime_companions.py

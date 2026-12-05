@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.84in,vmargin=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A cubic RH criterion requiring a growing prime-power divisor}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+
+Let $A$ be the degree-two Artin function for $x^3-x-1$, $x^3-2$, or one
+of the sixteen imaginary quadratic class-number-three fields, with standard
+trace $a_p$ at unramified primes. Write $\Theta$ for the supremum of the
+real parts of its nontrivial zeros. For integer $N$ sufficiently large put
+\[
+ L=\log N,\quad V=\log L,\quad W=\log V,\quad h=1/W,\quad
+ M=\lfloor cL/W\rfloor.
+\]
+As in the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_prime_covariance.tex}{short-interval zero isolator},
+$k$ counts the binary digits of $\lfloor\log_2N\rfloor$ and $H=\lfloor N/k\rfloor$.
+Delete from $A$ the ramified Euler factors and, optionally, those up to
+$y=o(W)$, obtaining $A_y$. The polynomial and the coefficients are
+\[
+ P_M(z)=\sum_{j=1}^M(-1)^{j-1}(z-1)^j/j,\qquad
+ P_M(A_y(s))=\sum_{n\ge1}d_N(n)n^{-s}\quad(\Re s>1).
+\]
+Use the real, even weight
+\[
+ b(u)=\frac{1}{2\pi}\int_{\mathbb R} e^{-\cosh t}e^{-itu}\,dt.
+\]
+For $N\le x\le N+H/2$, let $C_N(x)$ be the finite sum
+\[
+ \sum_{\substack{|\log(n/x)|\le20hL\\\Omega(n)>M,\ \omega(n)\ge2}}
+ d_N(n)\log n\ b\!\left(\frac{\log(n/x)}{h}\right),
+ \qquad R(N)=\sup_{N\le x\le N+H/2}|C_N(x)| .
+\]
+Here $\Omega$ counts primes with multiplicity and $\omega$ counts distinct
+prime divisors. The centers $x$ occupy a shrinking relative interval. The
+sum at each center uses the wider range $n=N^{1+o(1)}$ uniformly.
+
+\begin{theorem}
+For $0<c<1/2$, on RH one has $R(N)\ll_A\sqrt N\log(2/h)$, and off RH
+$R(N)=N^{\Theta+o(1)}$. Thus on any prescribed unbounded sequence of
+integer cutoffs RH is equivalent to $R(N)<\sqrt N\log^2(2/h)$ infinitely
+often. For every fixed $0<c<1$, the exponent criterion
+\[
+   \lim_{N\to\infty}\frac{\log\max(\sqrt N,R(N))}{\log N}=\Theta
+\]
+also holds. Every contributing index has at least two distinct prime
+divisors, and for some prime $p$ it satisfies
+\[
+       p\ll_c(\log\log N)^{1/c},\qquad
+       v_p(n)\gg_c\frac{\log N}{(\log\log N)^{1/c}}.
+\]
+\end{theorem}
+
+\paragraph{The transform and finite truncation.}
+Shifting the defining Fourier contour for $b$ by $\pm i$ bounds
+$|b(u)|+|b'(u)|\ll e^{-|u|}$, since $\cos(1)>0$ and the horizontal
+integrals converge absolutely. The same argument works with any fixed
+shift of absolute value less than $\pi/2$. By Fourier inversion and
+analytic continuation in $|\Re z|<\pi/2$,
+\[
+     D(z):=\int_{\mathbb R}b(u)e^{zu}du=e^{-\cos z},\qquad D(0)=e^{-1}.
+\]
+For fixed $\sigma$ and all sufficiently large $N$,
+$|D(h(\sigma+it))|+|D'(h(\sigma+it))|
+\ll\exp(-\tfrac14\cosh(ht))$ by the identity
+$\Re\cos(h\sigma+iht)=\cos(h\sigma)\cosh(ht)$.
+
+On the line $2$, the absolute coefficient norm of $A_y$ is bounded by
+$\zeta(2)^2$. Hence $\sum |d_N(n)|n^{-2}\le M(1+\zeta(2)^2)^M=N^{o(1)}$.
+For $|\log(n/x)|>20hL$, the weight is
+$O(N^{-10}\exp(-|\log(n/x)|/(2h)))$.
+Uniformly for all $n\ge1$, $n^2\log(2n)\exp(-|\log(n/x)|/(2h))\ll x^3$
+for large $N$. Thus restricting any subsum with coefficients $d_N(n)$ to
+the finite range in the definition changes it by $O(N^{-6})$ in absolute
+value. To prove the prime-power assertion, put $U=e^{22/c}V^{1/c}$.
+On the surviving indices $\Omega(n)>cL/W$ and
+$\log n\le L+20L/W+O(1)$. It follows that
+\[
+ \frac{L}{W}\le \Omega(n)\log U-\log n
+       \le \max_{p\le U}v_p(n)\sum_{p\le U}\log(U/p)
+       \ll \max_{p\le U}v_p(n)\,\frac{U}{\log U}.
+\]
+The upper bound discards the nonpositive terms from $p>U$ and uses
+$\sum_{p\le U}\log(U/p)=\int_2^U\pi(t)dt/t\ll U/\log U$ by Chebyshev.
+Since $\log U\asymp_c W$, the claimed exponent follows.
+
+\paragraph{Detecting a displaced zero.}
+Write $F_N(x)=\sum_{p\ {\rm good}}a_p\log p\ b(\log(p/x)/h)$.
+The smoothed explicit formula gives
+\[
+ F_N(x)=-\sum_{\rho}x^{\rho}hD(h\rho)+O_A(\sqrt N) .             \tag{1}
+\]
+Indeed shift $-A'/A$ from $2$ to $-1/2$, where its absolute value is
+$O_A(\log(2+|t|))$ by the functional equation. The transform has the
+displayed double-exponential decay throughout the strip. A possible
+residue at zero is $O(h)$. Removing proper powers costs $O_A(\sqrt N)$:
+their absolute prime-log mass up to $Y$ is $O_A(\sqrt Y)$ by Chebyshev.
+Sum this bound on dyadic intervals about $x$, weighted by
+$e^{-|\log(n/x)|/h}$, and include the finitely many ramified prime terms.
+The local zero count gives $\sum_\rho h|D(h\rho)|\ll_A\log(2/h)$.
+Thus on RH $\sup_x|F_N(x)|\ll_A\sqrt N\log(2/h)$.
+
+Off RH, the proof using the translated windows in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_many_factor_companions.tex}{many-factor criterion}
+applies to (1). Explicitly, for any fixed zero $\rho_0$ with
+$\beta_0=\Re\rho_0>b_0>1/2$, integrate at $x=Ne^v$ against the short-interval
+isolator $g_N$ in $0<v<\log(1+H/(2N))$. Its $L^1$ norm is $N^{o(1)}$;
+its transform vanishes at every other distinct zero to the right of $b_0$,
+and has modulus at least $1/2$ at $\rho_0$. Since $D(h\rho_0)\to e^{-1}$,
+the isolated contribution has modulus $\gg_{\rho_0}hN^{\beta_0}$. All
+other terms total $O(N^{b_0+o(1)})$. Taking $\beta_0$ arbitrarily close
+to $\Theta$, and bounding the absolute zero sum for the reverse inequality,
+gives $\sup_x|F_N(x)|=N^{\Theta+o(1)}$ at all large $N$.
+
+\paragraph{The higher-degree polynomial.}
+For $d\ge1$, substitution $u=h|t|$ bounds the frequency integral by
+\[
+ \log\int_{\mathbb R}(1+|t|)^d e^{-\cosh(ht)/4}\,dt
+ \le (d+1)\log(1/h)+d\log\log(d+2)+O(d+1).                      \tag{2}
+\]
+Indeed split the $u$-integral at $2\log(d+2)$. Beyond this point the
+logarithmic derivative of $(1+u)^d e^{-\cosh u/4}$ is at most $-1$
+for all large $d$, and on the initial interval drop the exponential.
+The bounded $d$-range is absorbed into the constant.
+
+In the Mellin integral for the full weighted sum over $d_N(n)$, its weight
+has transform $x^sh((\log x)D(hs)+hD'(hs))$. On the line $-B$ for
+fixed $B>0$, $|A_y(-B+it)|\ll_{A,B}e^{O_B(y)}(1+|t|)^{1+2B}$ by the
+functional equation, absolute convergence and $\sum_{p\le y}\log p\ll y$.
+Shift there and use $|P_M(z)|\le M(1+|z|)^M$ and (2) with
+$d=(1+2B)M$. Here $My=o(L)$, $\log(1/h)=\log W=o(W)$ and
+$\log\log(d+2)=W+o(1)$. The full sum therefore has modulus at most
+$N^{-B+c(1+2B)+o(1)}$. When $2c<1$ this is $O_J(N^{-J})$ for any
+chosen $J$ by taking $B$ sufficiently large.
+
+For the exponent assertion, the bound
+$|A(1/2+it)|\ll_{A,\epsilon}(2+|t|)^{\Theta-1/2+\epsilon}$
+is proved in the many-factor criterion by applying three-lines to
+$\log A$ to the right of $\Theta$, then using the functional equation.
+On shifting instead to $1/2$, (2) with $d=(\Theta-1/2+\epsilon)M$
+shows that the full sum is $O_{\epsilon'}(N^{1/2+c(\Theta-1/2)+\epsilon'})$
+for each $\epsilon'>0$. Off RH this is lower order than the maximal
+prime signal for all $c<1$ on choosing $\epsilon'$ sufficiently small.
+
+\paragraph{Deleting the primes and all pure powers.}
+For $\Omega(n)\le M$ the coefficient $d_N(n)$ agrees with that of
+$\log A_y(s)$, since each omitted power of $A_y-1$ requires at least
+$M+1$ factors. It is zero at mixed-prime indices. The primes give $F_N$
+up to the deleted primes, which have negligible weight by exponential
+decay. The remaining proper powers of exponent at most $M$ contribute
+$O_A(\sqrt N)$ as in (1). In the finite range, a pure power $p^j$ with
+$j>M$ has $j=O(L)$ and $p\le\exp(O(W))$. The absolute coefficient of
+$p^j$ in $A_y^i$, $i\le M$, is at most $\binom{2M+j}{2M}$, and the sum
+of the absolute polynomial coefficients of $P_M$ is at most $M2^M$.
+The logarithm of their product is $O(M\log(2+L/M))=o(L)$. Hence all such
+powers together cost $N^{o(1)}$. Using the finite truncation, the full
+sum equals $C_N(x)+F_N(x)+O_A(\sqrt N)$ uniformly. Combining this identity
+with the estimates above proves both assertions of the theorem.
+
+\paragraph{Opposite signs on the first surviving layer.}
+Fix $0<a<1/c$ and put $U=V^a$. Choose $M$ small primes, allowing
+repetitions, among the $K\asymp_A U/\log U$ completely split good primes
+of $[U/2,U]$. They exceed any permitted $y$ for large $N$. Write $d$ for
+their product, with multiplicities $\nu_q$, so $d=N^{ac+o(1)}$ uniformly.
+Since $b(0)>0$, choose $0<u_1<u_2$ with $b$ bounded below by a positive
+constant on $[u_1,u_2]$. For each $d$ take primes $p$ between
+$xe^{hu_1}/d$ and $xe^{hu_2}/d$. They exceed $U$ and make each index
+$dp$ unique. On this interval fixed-field Chebotarev supplies at least
+$N^{1-ac-o(1)}$ primes of each of the identity and three-cycle classes.
+Indeed $t=x/d=N^{1-ac+o(1)}$ and the interval has relative length
+$\asymp h$, which absorbs the $O_A(t\exp(-c_A\sqrt{\log t}))$ error.
+
+The exact first omitted logarithm term gives
+\[
+ d_N(dp)=(-1)^{M+1}\frac{M!}{\prod_q\nu_q!}\,2^M a_p .
+\]
+The ordered multiplicities sum to $\sum_d M!/\prod_q\nu_q!=K^M$.
+Thus the positive mass and the absolute negative mass on this set of
+indices are each at least $N^{1-o(1)}$, since $(2K)^M=N^{ac+o(1)}$.
+Their signed sum has modulus at most $O(\exp(-c'_A\sqrt L))$ times the
+total unsigned mass, with the constant in the exponential also depending
+on $a,c$. For each $d$ this follows from partial summation against the
+mean-zero trace $a_p$, since the weight $\log(dp)b(\log(dp/x)/h)$
+on the central interval has total variation $O(\log N)$ and the
+unsigned sum is $\asymp th\log N/\log t$ after removing the common factor.
+Sum over $d$ with the positive multinomial weights. A square-root upper
+bound for the full signed composite sum on an unbounded sequence is open.
+\end{document}
