@@ -495,3 +495,26 @@ local-cubic-check:
 	uv run scripts/check_pure_cubic_local_deficit.py
 	uv run scripts/check_level23_fricke_derivative.py
 	uv run scripts/check_level23_torsion_cofactor_moments.py
+
+CUBIC_DESCENT_PAPERS := cubic_laguerre_tests cubic_shell_cofactors level23_principal_cofactor_masks level23_one_long_prime
+.PHONY: cubic-descent-pdfs cubic-descent-check
+cubic-descent-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(CUBIC_DESCENT_PAPERS); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(CUBIC_DESCENT_PAPERS))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(CUBIC_DESCENT_PAPERS))) output/
+
+cubic-descent-check:
+	uv run scripts/check_cubic_laguerre_orders.py
+	uv run scripts/check_cubic_shell_cofactors.py
+	uv run scripts/check_level23_principal_cofactor_masks.py
+	uv run scripts/check_level23_one_long_prime.py
+
+.PHONY: two-cubic-zero-check
+two-cubic-zero-check:
+	mkdir -p build
+	uv run scripts/check_two_cubic_zero_height.py --height 8192 --grid 64 --json build/two_cubic_zeros_8192.json
+	cmp build/two_cubic_zeros_8192.json output/two_cubic_zeros_8192.json
