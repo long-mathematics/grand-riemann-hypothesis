@@ -6,6 +6,7 @@
 import argparse
 from bisect import bisect_right
 from fractions import Fraction
+from math import isqrt
 
 from check_cubic_trace_windows import signed_primes
 
@@ -36,13 +37,17 @@ class PrimePrefixes:
     def sums(self, n):
         z = endpoint(n)
         i, j = bisect_right(self.primes, n), bisect_right(self.primes, z)
-        def centered(pair, single):
-            return pair[j]-pair[i] - self.trace[i]*(single[j]-single[i])
-        integer = ((z+1)*centered(self.pair, self.trace)
-                   - centered(self.weighted_pair, self.weighted_trace))
+        def centered(pair, single, end=j):
+            return pair[end]-pair[i] - self.trace[i]*(single[end]-single[i])
+        def triangular(at, end):
+            return ((at+1)*centered(self.pair, self.trace, end)
+                    - centered(self.weighted_pair, self.weighted_trace, end))
+        integer = triangular(z, j)
+        split = max(n, z-isqrt(n))
+        capped = integer - triangular(split, bisect_right(self.primes, split))
         approx = centered(self.reciprocal_pair, self.reciprocal)
         error = (j-i)*(1+abs(self.trace[i]))
-        return integer, approx-error, approx+error, centered(self.pair, self.trace)
+        return integer, approx-error, approx+error, centered(self.pair, self.trace), capped
 
 
 def check_small(d):
@@ -54,7 +59,9 @@ def check_small(d):
         exact = sum((Fraction(a*b, q) for i, (_, a) in enumerate(terms)
                      for q, b in terms[i+1:]), Fraction(0))
         triangular = sum((z+1-q)*a*b for i, (_, a) in enumerate(terms) for q, b in terms[i+1:])
-        integer, lower, upper, unweighted = prefixes.sums(n)
+        integer, lower, upper, unweighted, capped = prefixes.sums(n)
+        assert capped == sum(min(isqrt(n), z+1-q)*a*b for i, (_, a) in enumerate(terms)
+                             for q, b in terms[i+1:])
         assert unweighted == sum(a*b for i, (_, a) in enumerate(terms) for _, b in terms[i+1:])
         assert triangular == integer and lower <= exact*prefixes.scale <= upper
 
@@ -66,9 +73,10 @@ def check_interval(d, first, last):
     min_k = (first.bit_length() - 1).bit_length()
     data = PrimePrefixes(d, last + last//min_k)
     rational_counts, integer_counts = [0, 0, 0], [0, 0, 0]
-    unweighted_counts = [0, 0, 0]
+    unweighted_counts, capped_counts = [0, 0, 0], [0, 0, 0]
     for n in range(first, last+1):
-        integer, low, high, unweighted = data.sums(n)
+        integer, low, high, unweighted, capped = data.sums(n)
+        capped_counts[1+(capped>0)-(capped<0)] += 1
         unweighted_counts[1+(unweighted>0)-(unweighted<0)] += 1
         if high < 0:
             rational_counts[0] += 1
@@ -82,7 +90,7 @@ def check_interval(d, first, last):
                                   data.primes[k]) for k in range(i, j)), Fraction(0))
             rational_counts[1+(exact>0)-(exact<0)] += 1
         integer_counts[1+(integer>0)-(integer<0)] += 1
-    return tuple(rational_counts), tuple(integer_counts), tuple(unweighted_counts)
+    return tuple(rational_counts), tuple(integer_counts), tuple(unweighted_counts), tuple(capped_counts)
 
 
 def main():
@@ -93,15 +101,15 @@ def main():
     if not 2 <= args.first <= args.last:
         parser.error("require 2 <= first <= last")
     certified = {
-        23: ((858349, 0, 41652), (843845, 0, 56156), (856376, 6, 43619)),
-        108: ((782929, 0, 117072), (769240, 0, 130761), (781857, 121, 118023)),
+        23: ((858349, 0, 41652), (843845, 0, 56156), (856376, 6, 43619), (856868, 0, 43133)),
+        108: ((782929, 0, 117072), (769240, 0, 130761), (781857, 121, 118023), (779458, 0, 120543)),
     }
     for d in (23, 108):
         counts = check_interval(d, args.first, args.last)
         if (args.first, args.last) == (100_000, 1_000_000):
             assert counts == certified[d]
         print(f"conductor {d}, N in [{args.first},{args.last}]: "
-              f"negative, zero, positive counts: C={counts[0]}, S={counts[1]}, U={counts[2]}")
+              f"negative, zero, positive counts: C={counts[0]}, S={counts[1]}, U={counts[2]}, capped={counts[3]}")
 
 
 if __name__ == "__main__":

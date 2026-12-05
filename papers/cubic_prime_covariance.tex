@@ -316,6 +316,54 @@ the unweighted count. The triangular weight in (3) asks for small
 squared trace discrepancies across the intermediate cutoffs in the
 same interval; cancellation at its endpoint supplies (6a).
 
+\paragraph{How much of the triangular weight can already be retained?}
+For $1\le L\le H$ truncate the triangular weight at $L$ and write
+\[
+ S_L(N)=\sum_{N<p<q\le Z}\min\{L,Z+1-q\}\,a_pa_q .
+\]
+In particular $S_1=U$ and $S_H=S$. There is one unbounded sequence of
+square cutoffs along which $S_L(N)<0$ simultaneously for every integer
+$1\le L\le c_0\sqrt{H\log N}$, with an absolute $c_0>0$.
+For every $1\le L=L(N)=o(\sqrt{H\log N})$, even along squares,
+\[
+ \liminf\frac{\log N}{LH}S_L(N)=-\tfrac12.                       \tag{6b}
+\]
+Both conclusions are unconditional. Indeed $2S_L$ is the sum of
+$B(m)^2-\sum_{N<p\le m}a_p^2$ over the last $L$ integers
+$Z-L+1\le m\le Z$. On the sequence of square cutoffs just proved,
+$|B(Z)|=o(\sqrt{H/\log N})$. For the full indicated range of $m$,
+Brun--Titchmarsh on an interval of length $c_0\sqrt{H\log N}$
+gives $|B(m)-B(Z)|\ll c_0\sqrt{H/\log N}$ for all large $N$.
+The diagonal is uniformly $(1+o(1))H/\log N$ by (5)'s argument since
+$L=o(H)$. Choosing $c_0$ small gives the simultaneous strict signs.
+For (6b) one may take $c_0$ arbitrarily small after fixing the
+sequence, proving the upper bound for the liminf. Dropping the
+nonnegative squares proves the reverse bound at all cutoffs.
+
+At the other end of the range, for \emph{every prescribed} integer
+$L=L(N)\le H$ satisfying $\log(N/L)=o(\log\log N)$ and $L=o(H)$,
+a negative $S_L(N)$ at arbitrarily large integer $N$ is equivalent
+to RH. For example take $L=\lfloor N\exp(-\sqrt{\log\log N})\rfloor$.
+On RH, the truncated diagonal is asymptotic to $LH/\log N$.
+In the exceptional-set proof for (1) the nonnegative truncated energy
+divided by $N^2$ is still bounded by a constant times $E_N$.
+On $\mathcal I_V$ its new normalization costs
+$O(V N^2/(LH))=V^{1+o(1)}$. The exceptional $1/(N\log N)$
+weight is $V^{-1+o(1)}$, summable on dyadic $V$.
+Off RH, redo the complex isolation preceding (6a) in the interval
+$[Z-L+1,Z]$. Its log width $l_N$ has
+$\log(1/l_N)=o(\log\log N)$ and tends to zero. With
+$T=l_N^{-2/\eta}$ the cost of the finite measures remains $N^{o(1)}$,
+since $T=(\log N)^{o(1)}$ and $M\ll T\log(2T)$.
+Use $Z-L+1\asymp N$ in place of the original scale in the signed prime
+sum; in Stieltjes integration by parts keep $B(t)=P(t)-P(N)$,
+which has the same derivative regardless of its centering.
+It follows that $N^{-2}\sum_{m=Z-L+1}^Z B(m)^2\ge
+N^{2\Re\rho_0-1-o(1)}$. This dominates the diagonal divided by
+$N^2$, which is $O(1)$, establishing eventual positivity.
+Thus the missing bound can be confined to a vanishing final fraction
+of the interval. The square-root length in (6b) settles a shorter range.
+
 \section*{Unconditional removal of small prime cofactors}
 The binary quadratic forms give unconditional negative signs for two
 approximations in the same product window. Write $A(s)=\sum_n a_n n^{-s}$ and
@@ -406,6 +454,8 @@ conductor&$S<0$&$S>0$&$C<0$&$C>0$\\\midrule
 \end{center}
 The unweighted sum $U$ has respectively $856{,}376$ and $781{,}857$
 negative cutoffs and vanishes at six and 121 cutoffs in the two fields.
+With the cap $L=\lfloor\sqrt N\rfloor$, $S_L$ is negative at
+$856{,}868$ and $779{,}458$ cutoffs, respectively, with no zero values.
 For example the summand at $q$ in $C$ is $a_q(P(q-)-P(N))/q$.
 Prefix sums evaluate all the pairs without looping over the smaller prime.
 All triangular sums use integers. For the rational test floors of
