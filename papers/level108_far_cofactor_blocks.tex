@@ -1,0 +1,716 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=.86in,headheight=14pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
+\setlength{\abovedisplayskip}{.5em}\setlength{\belowdisplayskip}{.5em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small Signed sums over large cofactors}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\eps}{\varepsilon}\newcommand{\dd}{\mathrm d}
+\newcommand{\rad}{\operatorname{rad}}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries Cancellation on dyadic blocks of large cofactors}\\[3pt]
+{\large The signed conductor-108 convolution for the splitting field of $T^3-2$}
+
+Write $A(s)=L(s,\eta(6z)\eta(18z))=\sum a(n)n^{-s}$,
+$1/A(s)=\sum c(d)d^{-s}$ and $B(t)=\sum_{n\le t}a(n)\log n$.
+
+\textbf{Theorem.} Let $g=c$ or $g=\mu^2 c$. For $y\ge 2$ and any interval
+$I\subset(D,2D]$ one has
+\begin{equation}
+ \left|\sum_{d\in I} g(d)B(y/d)\right|\ll_\eps D y^\eps
+ \qquad (y^{9/13}\le D\le y).                                    \label{block}
+\end{equation}
+The same bound holds with the additional restriction $\rad(d)>\sqrt y$.
+All endpoints are sharp and the constant is uniform in $I$. Pages 5 and 6 prove $O_\eps(y^{7/12+\eps})$ pointwise through $d\le\sqrt y$
+and through $\rad(d)\le\sqrt y$, and give the intermediate block bounds. The proof
+without the Weyl bound gives \eqref{block} for $D\ge y^{3/4}$. Pages 7 and 8 give a
+square-root bound for the difference between the even and odd cofactor sums
+on every interval up to $y$.
+
+\textbf{A restricted test for RH.} In $(y^{1/4},y]$ keep only squarefree
+$d$ whose prime divisors exceed $(\log x)^2$. Choose either an even or
+an odd number of prime divisors. A lower bound $-x^{o(1)}\sqrt y$ for
+this restricted sum throughout $[x/\log x,x\log x]$ along an unbounded
+sequence is equivalent to RH for $A$. Pages 9--12 prove the exact growth exponent for every fixed logarithmic
+sieving power. The same criterion holds for an unweighted sum of the
+reciprocal coefficients on $ye^{-1/\log x}<d\le y$.
+
+For example, for $y^{9/13}\le D\le y^{1-\delta}$ the right side
+is $O_\eps(y^{1-\delta+\eps})$. The theorem bounds the original signed
+sum before taking an absolute value. For fixed $D/y>0$ its scale
+does not yield a square-root estimate.
+
+\textbf{Two analytic bounds.}
+Put $M=y/D$. The functional equation of the entire degree-two $A$ and
+Phragmén--Lindelöf on a fixed strip give
+$|A'(\eta+it)|\ll_\eta(1+|t|)^{1+O(\eta)}$ for $0<\eta<1/10$.
+Indeed the gamma quotient on $\Re s=-\eta$ is
+$O_\eta((1+|t|)^{1+2\eta})$ and $A(1+\eta-it)$ is bounded there.
+We also use the $t$-aspect Weyl estimate
+\begin{equation}
+ |A'(1/2+\eta+it)|\ll_\eta(1+|t|)^{1/3+\eta}.                     \label{weyl}
+\end{equation}
+For $A$ on the critical line this is
+\href{https://arxiv.org/abs/1810.10479}{K. Aggarwal, Theorem 1.3},
+for a holomorphic cusp form of fixed level and nebentypus.
+Interpolate to the right up to $1+\eta$ and apply Cauchy's formula
+on a circle of radius less than $\eta$ to obtain \eqref{weyl}.
+
+The following bound for the holomorphic pair will be used when one
+factor is long. Uniformly over intervals $J$ of integers and $Y\ge2$,
+\begin{equation}
+ \sum_{k\in J} a(k)B(Y/k)\ll_\eps Y^{1/2+\eps}.                    \label{pair}
+\end{equation}
+A proof with sharp endpoints is given on p.\ 4. It uses
+only the degree-two mean-square estimate. If $b=a*h$ with
+$\sum |h(v)|v^{-1/2-\eps}<\infty$ for every $\eps>0$, the same
+estimate holds with $b$ by summing \eqref{pair} at $Y/v$ on $J/v$;
+scales below $2$ contribute zero.
+
+\newpage
+{\Large\bfseries Separating short and long factors}
+
+Let $b$ denote the Dirichlet inverse of $g$. For $g=c$ it is $a$.
+For $g=\mu^2c$, the Euler factor of $\sum b(k)k^{-s}$ is
+$(1-a(p)p^{-s})^{-1}$ for $p>3$, and the factors at $2,3$ are $1$.
+Consequently $b=a*h$, where, with $z=p^{-s}$,
+\[
+ \sum_{j\ge0}h(p^j)z^j
+  =\frac{1-a(p)z+\chi_{-3}(p)z^2}{1-a(p)z}.
+\]
+The series for $h$ converges absolutely on $\Re s>1/2$ since the
+linear term is absent, $|a(p)|\le2$, and $2p^{-1/2}<1$ for $p\ge5$.
+In particular \eqref{pair} applies to $b$ in both cases.
+
+Put $g_0(d)=g(d)\mathbf1_{d\le(2D)^{1/12}}$ and let $\delta$ be the
+convolution identity. Since $\delta-b*g_0$ vanishes through
+$(2D)^{1/12}$, its thirteenth convolution power vanishes through $2D$.
+Multiply the binomial expansion by $g$ to obtain
+\[
+ g(d)=\sum_{j=1}^{13}(-1)^{j-1}\binom{13}{j}
+             (b^{*(j-1)}*g_0^{*j})(d) \qquad (d\le2D).
+\]
+Decompose each variable into dyadic intervals. Each nonempty box has
+a product of scales comparable to $D$, with absolute constants, and
+there are $O((\log(2D))^{25})$ boxes.
+
+Every grouped coefficient sequence $p_u$ supported on $u\asymp U$
+satisfies $\sum |p_u|^2\ll_\eta U^{1+\eta}$. To check this even when
+$b(p^j)=a(p)^j$, dominate each grouped sequence by a fixed convolution
+of the absolute multiplicative sequences $|g|,|b|$. Its prime-power
+coefficients are $O((j+1)^{50}2^j)$ outside $2,3$, and its degree-one
+coefficients are bounded. The squares of this majorant have an absolutely
+convergent Dirichlet series on $\Re s>1$: the prime-power tails converge
+geometrically since $4<p$ at every unramified prime. Enlarging the
+constant in the polynomial in $j$ covers all boxes. Cauchy--Schwarz
+also gives the corresponding $\ell^1$ bound $O_\eta(U^{1+\eta})$.
+
+For \eqref{block} set $W=M^{3/4}$. We have $D\ge W^3$.
+If a variable has scale $K>D/W$, it is a $b$-factor, since
+$D/W\ge D^{2/3}$. Freeze the remaining variables, of product
+$r\asymp D/K$. The interval in the free variable is sharp. By
+\eqref{pair} its sum is $O_\eta((y/r)^{1/2+\eta})\ll
+y^{O(\eta)}\sqrt{KM}$. Here $K\gg D/W\ge W^2\ge M$, so this is
+$O(K y^{O(\eta)})$. Summing the frozen coefficients proves
+\eqref{block} on this box.
+
+Otherwise the variables split into two groups of scales $U\ge V\gg W$,
+$UV\asymp D$. Indeed any individual scale from $W$ to $D/W$ can form
+one group. If every scale is below $W$, accumulate until first reaching
+$W$; the product is then at most $W^2$, leaving a complementary group
+of scale $\gg W$. Fixed endpoint factors and bounded $M$ can be
+absorbed into the constants. In particular $U\gg\sqrt D\ge M^{9/8}$.
+
+\newpage
+{\Large\bfseries Two long coefficient sums}
+
+The box now has the form $\sum_{u,v}p_u q_v\mathbf1_{uv\in I}B(y/(uv))$.
+For $d\asymp D$, smooth the indicator of $nd\le y$ in its logarithm
+by convolution with a fixed smooth probability density supported on
+$[-1/(4M),1/(4M)]$ and rescaled from a fixed bump. Only $O(1)$ integers
+$n$ of size $O(M)$ can change for each $d$. Since $|a(n)|\le\tau(n)$,
+the error after summing is $O_\eta(Dy^{O(\eta)})$ by the group
+$\ell^1$ bounds. Write the smoothed indicator as $w(nd/y)$.
+For each fixed $0<\sigma\le2$ and $j\ge1$ its Mellin transform satisfies
+\begin{equation}
+ |\widehat w(\sigma+it)|\ll_{\sigma,j}(1+|t|)^{-1}
+                   (1+|t|/M)^{-j}.                                 \label{kernel}
+\end{equation}
+Indeed it is $1/s$ times the bilateral Laplace transform of the
+rescaled bump, to which repeated integration by parts applies.
+
+The sharp factor $\mathbf1_{d\in I}$ can be separated exactly on
+integers by Fourier inversion in $\log(d/D)$. Take endpoints halfway
+between integers and convolve the corresponding logarithmic interval
+with a smooth probability bump of width $c/D$, with $c$ an absolute
+sufficiently small constant. Its transform is bounded by
+$C_j(1+|v_0|)^{-1}(1+|v_0|/D)^{-j}$ and has $L^1$ norm
+$O(\log(2D))$. It suffices to bound the resulting Mellin integral
+uniformly in $v_0$, which twists both coefficient sequences by
+$u^{iv_0}$ and $v^{iv_0}$. Denote their Dirichlet polynomials by
+$P(s),Q(s)$. On $\Re s=2$, Mellin inversion yields the integrand
+$y^s\widehat w(s)(-A'(s))P(s)Q(s)$.
+
+On every dyadic $t$-interval of length comparable to $T\ge1$,
+and also for $|t|\le1$ with $T=1$, expansion of the square gives
+\[
+ \frac1T\int |P(\sigma+it)|^2\dd t
+ \ll_\eta U^{2-2\sigma+\eta}T^{-1}(1+T/U).
+\]
+The off-diagonal row sum is $O(U\log(2U))$ before division by $T$,
+since $|\log(u/u')|\gg |u-u'|/U$. The same estimate holds for $Q,V$
+and both bounds are uniform in $v_0$. By Cauchy--Schwarz, the integral
+of $|P Q|$ on this block is
+$O_\eta(D^{1-\sigma+\eta}\sqrt{(1+T/U)(1+T/V)})$.
+
+Split the Mellin integral using $e^{s^2/V^2}$ and $1-e^{s^2/V^2}$.
+Move the first term to $\Re s=\eta$ and the second to $\Re s=1/2+\eta$.
+The kernels have no poles between these lines and $2$.
+On the first line the cost per block, divided by $Dy^{O(\eta)}$,
+is at most $\sqrt{(1+T/U)(1+T/V)}$ times rapid decay in $T/V$ and
+$T/M$. This follows from \eqref{kernel} and the bound for $A'(\eta+it)$.
+On the second line \eqref{weyl} gives, up to the same divisor and a
+rapidly decreasing factor in $T/M$, the bound
+\[
+ M^{1/2}T^{-2/3}\sqrt{(1+T/U)(1+T/V)}
+                      \min(1,(T/V)^2).
+\]
+For $T\le V$ this is $O(M^{1/2}V^{-2/3})=O(1)$.
+For $V<T\le U$ it is $O(M^{1/2}T^{-1/6}V^{-1/2})=O(1)$.
+At $T>U$ it grows at most polynomially in $T/U$, absorbed by the
+cutoff since $U\gg M$. The rapid cutoffs also absorb $T^{O(\eta)}$
+at heights above $y$. Summing the blocks and taking $\eta$ small
+relative to $\eps$ proves \eqref{block}.
+
+\newpage
+{\Large\bfseries The holomorphic pair and the square parts}
+
+Here are details for \eqref{pair}. We may restrict $J$ to $[1,Y]$.
+For the product $kn\le Y$ choose the logarithmic smoothing used in
+\eqref{kernel}, now centered at $\lfloor Y\rfloor+1/2$ with width
+$c/Y$. This indicator is exact on integers. For the interval in $k$,
+use its logarithmic indicator with half-integer endpoints and the
+same width $c/Y$. The latter transform has bound
+$O_j(\log(2Y)(1+|v|)^{-1}(1+|v|/Y)^{-j})$, also when
+the interval starts at $1$. After inversion both Dirichlet sums
+initially converge absolutely. Move the product line to
+$\sigma=1/2+\eta$ while keeping the interval's Fourier variable
+real. Apart from $O_\eta(Y^{1/2+2\eta})$, it suffices to bound
+the integral of
+\[
+ \frac{|A'(\sigma+it)A(\sigma+i(t-v))|}
+ {(1+|t|)(1+|v|)}
+ (1+|t|/Y)^{-j}(1+|v|/Y)^{-j}\,\dd t\,\dd v
+\]
+by $O_\eta(Y^{O(\eta)})$. Absolute convergence on the shifted line
+follows from the rapid cutoffs and polynomial growth.
+
+For $L=A,A'$ one has
+$\int_{-Z}^Z|L(\sigma+it)|^2\dd t\ll_\eta(1+Z)^{1+O(\eta)}$.
+For clarity, the degree-two approximate functional equation on
+$t\asymp Z$ gives two Dirichlet sums of length $O_\eta(Z^{1+\eta})$
+up to arbitrarily small error, since the analytic conductor is
+$O((1+Z)^2)$. Its smooth weights have uniformly bounded total
+variation up to $Z^{O(\eta)}$ on each dyadic index interval, by
+Stirling and differentiation of their Mellin integrals. Partial
+summation bounds each by $Z^{O(\eta)}$ times the maximal partial
+polynomial. For coefficients $a(n)n^{-1/2+O(\eta)}$, the sum of
+squares on $n\asymp N$ is $O_\eta(N^{O(\eta)})$. The row-sum
+estimate on the previous page bounds the integrated squared polynomial
+by $O_\eta((Z+N)N^{O(\eta)})$. Taking the maximum over partial intervals
+costs $O(\log^2(2N))$ by splitting each interval into dyadic pieces
+and applying Cauchy--Schwarz. This reasoning holds uniformly on a
+strip of width $O(\eta)$ about $\sigma$; the dual gamma quotient
+also costs at most $Z^{O(\eta)}$. Cauchy's formula on a small circle
+gives the stated derivative bound. See
+\href{https://doi.org/10.1090/coll/053}{Iwaniec--Kowalski,
+\emph{Analytic Number Theory}, Section 5.2} for the approximate
+functional equation.
+
+On rectangles $|t|\asymp T$, $|v|\asymp V_0$, where scale $1$
+includes the origin, first suppose $V_0\le T$. For each $v$, both
+$t$ and $t-v$ lie in $[-4T,4T]$, so Cauchy--Schwarz bounds the
+normalized rectangle mean by $O_\eta(T^{O(\eta)})$.
+For $V_0>T$, first integrate in $v$ using the mean square for $A$
+up to height $4V_0$, then in $t$ using the one for $A'$.
+This proves \eqref{pair} after dyadic summation.
+
+For the elementary range $D\ge M^3$, use $W=M$ in the two-group
+argument and only the line $\Re s=\eta$. Both lengths are $\gg M$.
+In the free case $K\gg M^2$ one can instead use
+$\sum_{k\le z}b(k)\ll_\eta z^{1/2+\eta}$: the pentagonal
+ellipse identity for $a$ gives $O(\sqrt z)$ by summing a periodic
+zero-mean character on each row, and the correction $h$ is absolutely
+summable at $1/2+\eta$. Switching the $n\ll M$ sum costs
+$O_\eta(M\sqrt K y^{O(\eta)})\ll K y^{O(\eta)}$.
+
+Finally write $d=k\ell^2$ on the cube-free support of $g$. If
+$d>D$ and $\rad(d)=k\ell\le\sqrt y$, then $\ell>D/\sqrt y=\sqrt{D/M}$.
+There are $O(D/\ell^2+1)$ possible $k$ for each $\ell\le\sqrt{2D}$.
+The row bound gives $B(y/d)\ll\sqrt M\log(2M)$ by partial summation.
+With $|g(d)|\ll_\eta d^\eta$ the discarded terms total
+$O_\eta(y^{O(\eta)}(\sqrt D\,M+\sqrt{DM}))\ll_\eps Dy^\eps$,
+since $D\ge M^{9/4}$. This proves the radical restriction.
+\newpage
+{\Large\bfseries A pointwise estimate through the square root}
+
+There is a continuous bound between the known small-cofactor estimates
+and \eqref{block}. In the following let $M=y/D>1$ and
+$r=\log D/\log M$. For $r\ge1/2$, both choices of $g$ above satisfy
+\begin{equation}
+ \left|\sum_{d\in I}g(d) B(y/d)\right|
+      \ll_\eps D M^{b(r)} y^\eps,\qquad
+ b(r)=\begin{cases}
+ (2-r)/6,&1/2\le r\le1,\\
+ (3-r)/12,&1\le r\le3/2,\\
+ (9/4-r)/6,&3/2\le r\le9/4,\\
+ 0,&r\ge9/4 .
+ \end{cases}                 \label{interpolation}
+\end{equation}
+Bounded $M$ follows directly from the divisor bound. In particular,
+for every interval $I\subset[1,\sqrt y]$,
+\begin{equation}
+ \left|\sum_{d\in I}g(d)B(y/d)\right|\ll_\eps y^{7/12+\eps}.
+                 \label{rootcut}
+\end{equation}
+Indeed the first line of \eqref{interpolation} equals $y^{1/3}\sqrt D$ before the
+$y^\eps$ factor. The smaller blocks $D\le y^{1/3}$ obey the pointwise
+square-root bound by disk sampling (the proof of the high frequencies
+in \href{level108_signed_cofactor_range.pdf}{\emph{Signed cofactor sums
+through $y^{6/17}$}}, p.\ 2, applies to either $g$).
+A block crossing a breakpoint can use either neighboring scale up to
+absolute constants.
+
+For $1/2\le r\le3/2$, write $b=b(r)$, $S=M^{1-2b}$, $P=M^{1-4b}$.
+Here $0\le b\le1/4$, $D\ge P^3$, and $D\ge M^{2-6b}$, as follows
+directly from \eqref{interpolation}. Use the same boxes. A free variable of scale
+$K>D/P$ has $K\gg M^{1-2b}$ and belongs to an unrestricted variable from the
+Dirichlet inverse on p.\ 2. The short variables cannot have this size:
+$P^3\le D$ and $D/P\ge D^{2/3}$. By \eqref{pair} its cost after the
+other variables are summed is
+$\ll_\eps Dy^\eps\sqrt{M/K}\ll_\eps DM^b y^\eps$.
+In the other boxes choose groups of lengths $U,V\gg P$ as on p.\ 2.
+
+Split the Mellin kernel at $S$ using $e^{s^2/S^2}$ and its complement.
+On $\Re s=\eta$ the cost divided by $Dy^{O(\eta)}$ for $T\le S$ is
+\[
+ \ll\sqrt{1+T/U+T/V+T^2/(UV)}\ll M^b.
+\]
+Indeed $S/P=M^{2b}$ and $S^2/D\le M^{2b}$. Beyond $S$ rapid decay
+gives the same bound after dyadic summation. On $\Re s=1/2+\eta$,
+multiply the two polynomials before applying Cauchy--Schwarz against
+$A'$. Their product has length $\asymp D$ and the same squared-coefficient
+bound by the multiplicative majorant on p.\ 2. The second moment for
+$A'$ on p.\ 4 and the polynomial mean value thus give the relative cost
+\[
+ \ll M^{1/2}T^{-1/2}(1+T/D)^{1/2}\min(1,(T/S)^2)
+                 (1+T/M)^{-j},
+\]
+up to $y^{O(\eta)}$ and harmless fixed changes to $j$. Since
+$D\ge M^{2-6b}\ge S$, this is $O(M^b)$ for all $T$. The smoothing
+error $O_\eps(Dy^\eps)$ on p.\ 3 is admissible. This proves the first
+two lines of \eqref{interpolation}.
+
+\newpage
+{\Large\bfseries The larger blocks and the radical cutoff}
+
+For $3/2\le r\le9/4$, put $b=(9/4-r)/6$, $S=M^{3/4}$, $P=M^{3/4-2b}$.
+Then $D=P^3$, $D/P\ge M^{1-2b}$, $S/P=M^{2b}$ and
+$S^2/D\le M^{2b}$. The same free-factor and low-contour estimates
+therefore work. For the high contour use \eqref{weyl} and the
+two grouped polynomials separately. The relative bound now reads
+\[
+ M^{1/2}T^{-2/3}\sqrt{(1+T/U)(1+T/V)}
+      \min(1,(T/S)^2)(1+T/M)^{-j}.
+\]
+For $T\le S$ this is bounded by its bound at $S$, where
+$M^{1/2}S^{-2/3}=1$. For $T\ge S$ the constant term and the
+terms proportional to $\sqrt{T/U},\sqrt{T/V}$ decrease. The last
+term is $O(M^{1/2}T^{1/3}/\sqrt D)$, which is
+$O(M^{5/6}/\sqrt D)\ll M^b$ with the rapid cutoff in $T/M$.
+This proves the third line. The fourth is \eqref{block}.
+
+\textbf{Uniformity in the square part.}
+The pointwise bound in \eqref{rootcut} also holds for the sharp range
+$\rad(d)\le\sqrt y$, with an arbitrary further interval in $d$.
+For $D\ge\sqrt y$, both \eqref{interpolation} and \eqref{block} hold with the additional
+restriction $\rad(d)>\sqrt y$. We detail the dependence on the
+primes in the square part.
+
+As $c$ has cube-free support, write $d=k\ell^2$, with $k,\ell$
+squarefree and coprime. Fixing $\ell$ gives the coefficients
+$g_\ell(k)=\mu^2(k)c(k)\mathbf1_{(k,\ell)=1}$, with
+$|c(\ell^2)|\le1$. Write $b_\ell$ for their Dirichlet inverse.
+It agrees with the parent squarefree-case inverse away from $\ell$, and
+its local series is $1$ at $p\mid\ell$. Thus all grouped $\ell^2$
+norm estimates for coefficients on p.\ 2 hold uniformly. In
+\eqref{pair} for $b_\ell=a*h_\ell$, the absolute norm of $h_\ell$
+on $1/2+\eta$ gains at most
+$\prod_{p\mid\ell}(1+2p^{-1/2-\eta})\ll_\eta \ell^\eta$
+from the additional inverse Euler factors $1-a(p)p^{-s}$.
+Hence \eqref{interpolation} and \eqref{rootcut} hold for $g_\ell$ with an extra factor
+$O_\eps(\ell^\eps)$. The initial disk sampling used for \eqref{rootcut}
+requires only the original divisor bound for $g_\ell$.
+
+Put $Y=y/\ell^2$. For $\rad(d)\le\sqrt y$ we have $k\le\sqrt Y$;
+apply \eqref{rootcut} at $Y$ and sum over $\ell$, using
+$\sum\ell^{-7/6+\eta}<\infty$ for small $\eta$.
+For $D\ge\sqrt y$ and $\rad(d)>\sqrt y$ the block has
+$D'=D/\ell^2$ and $k>\sqrt Y$, so $D'\ge M/4$ if nonempty.
+Its complementary scale $Y/D'$ equals $M$. Write
+$r'=\log D'/\log M$. The piecewise affine function $b$ on \eqref{interpolation}
+has Lipschitz constant $1/6$. Allowing a fixed-factor change at
+the lower endpoint, the estimate is bounded by
+\[
+ D'M^{b(r')}\ll DM^{b(r)}\ell^{-5/3}.
+\]
+Indeed $r-r'=2\log\ell/\log M$.
+The few bounded scales satisfy the same estimates directly.
+Summation over $\ell$ proves the assertion. For $g=\mu^2 c$ the
+radical restriction is just an interval restriction.
+
+Estimate \eqref{block} and these pointwise bounds leave terms
+with $d$ comparable to $y$. A power bound of size $Dy^\eps$ in that
+range does not control the signed cofactor deficit at square-root scale.
+\newpage
+{\Large\bfseries Square-root cancellation between parity classes}
+
+For any interval $I\subset[1,y]$ and real $0\le z\le (\log y)^2$, split
+the signed sum into $T_0(I;z)$ and $T_1(I;z)$ according to the parity
+of $\Omega_{>z}(d)=\sum_{p>z}v_p(d)$. Use the original $g=c$, or its
+squarefree restriction. Then uniformly in $I,z$,
+\begin{equation}
+ T_0(I;z)-T_1(I;z)\ll_\eps y^{1/2+\eps}.                  \label{parity}
+\end{equation}
+Both terms retain the original coefficient signs. In particular for
+$I=(y^{1/4},y]$, twice either parity class gives the full signed
+sum to within $O_\eps(y^{1/2+\eps})$. This holds at every point of
+every window in the question.
+
+To see this first take $z=0$ and $g=c$. The coefficients of the
+contrast are $(-1)^{\Omega(d)}c(d)$. Their Dirichlet series is $A(s)H(s)$. At every $p>3$, with $t=p^{-s}$ and $e_p=\chi_{-3}(p)$, the factor of
+$H$ is
+\[
+ (1+a(p)t+e_pt^2)(1-a(p)t+e_pt^2)
+ =1+(2e_p-a(p)^2)t^2+e_p^2t^4.
+\]
+The factors at $2,3$ equal $1$. Thus $H$ converges absolutely on
+$\Re s>1/2$. In the squarefree case delete the quadratic term in
+the first factor. The linear terms still cancel. At $p\le z$, retain
+the original coefficient signs in the first factor. For
+$\sigma=1/2+\eta$ ($0<\eta<1/4$), the absolute Dirichlet norm of the
+resulting $H_z$ is at most
+\[
+ C_\eta\exp\!\left(C\sum_{p\le z}p^{-1/2-\eta}\right)
+ \le C_\eta\exp\!\left(C_\eta(1+(\log y)^{1-2\eta})\right)
+ \ll_\eta y^\eta .
+\]
+Equation \eqref{pair} convolved with the coefficients of $H_z$ proves
+\eqref{parity}, after decreasing $\eta$. The proof also permits any choice of
+which primes $p\le z$ to exclude from the parity count.
+
+There is an exact version over $F=\mathbb Q(\sqrt{-3})$. Let $\xi$
+be either cubic character associated to $K/F$ and set it to zero
+at the conductor. Induction gives $L_F(s,\xi)=A(s)$ and conjugation
+of ideals gives $L_F(s,\xi^2)=A(s)$. Hence $c(d)$ is the sum of
+$\mu_F(\mathfrak d)\xi(\mathfrak d)$ over ideals of norm $d$.
+Separate these terms by the parity of the number of prime ideal factors.
+Their difference has coefficients obtained from
+$\mu_F^2(\mathfrak d)\xi(\mathfrak d)$, with series
+\[
+ \prod_{\mathfrak p}\left(1+\xi(\mathfrak p)N\mathfrak p^{-s}\right)
+   =\frac{A(s)}{A(2s)}.
+\]
+In the contrast, therefore, the coefficient of norm $d$ is exactly
+$\sum_{u^2\mid d}c(u)a(d/u^2)$. On any sharp $I$ apply \eqref{pair}
+at $y/u^2$ on $I/u^2$ and sum, using
+$\sum |c(u)|u^{-1-2\eta}<\infty$. This proves the same square-root
+bound for the ideal parity classes. In both settings a lower bound
+for either class at square-root scale would give the requested lower
+bound for their sum. Their common signed contribution remains to be
+bounded.
+\newpage
+{\Large\bfseries Parity with a prescribed square part}
+
+The parity bound survives restricting the sum to the outstanding
+range $\rad(d)>\sqrt y$. More generally, at each $y$ choose any
+weights $|w_\ell|\le1$ and any interval $J_\ell$ for each square part.
+Insert $w_\ell\mathbf 1_{k\in J_\ell}$ in the contrast, where
+$d=k\ell^2$ on the support and $k,\ell$ are coprime and squarefree.
+Then for both rational parity in \eqref{parity} and full prime-ideal parity the
+result is $O_\eps(y^{1/2+\eps})$, uniformly in all the choices.
+
+For rational parity at $z=0$ the coefficient at $k\ell^2$ is
+$c(\ell^2)\mu^2(k)a(k)\mathbf1_{(k,\ell)=1}$, since $c(p)=-a(p)$.
+For ideal parity the coefficient of $t$ in the local polynomial is
+$a(p)$ and that of $t^2$ is $1$ for every $p>3$. Indeed a split
+prime of $F/\mathbb Q$ gives $(1+\alpha t)(1+\bar\alpha t)$, and an
+inert prime gives $1+t^2$ since the unique ideal is $(p)$ and its
+cubic character is fixed under conjugation, hence trivial. Both bad
+primes have local factor $1$. Thus the $k$-sequence is the same and
+the square-part coefficient has absolute value at most one.
+
+Write $b_\ell(k)=\mu^2(k)a(k)\mathbf1_{(k,\ell)=1}$. Its Dirichlet
+series factors as $A(s)H_\ell(s)$. The local polynomial for
+$H_\ell$ at $p\nmid6\ell$ is
+$(1+a(p)t)(1-a(p)t+e_pt^2)$, which has zero linear term.
+At $p\mid\ell$ it becomes $1-a(p)t+e_pt^2$. For rational
+$\Omega_{>z}$ change the $+a(p)t$ to $-a(p)t$ at $p\le z$ in the
+first polynomial. The absolute norm at $1/2+\eta$ is bounded by
+\[
+ C_\eta\exp\!\left(C\sum_{p\,\mid\,\ell}p^{-1/2-\eta}
+                  +C\sum_{p\le z}p^{-1/2-\eta}\right)
+ \ll_\eta \ell^\eta y^\eta.
+\]
+For the first factor, $Cp^{-1/2-\eta}\le\eta\log p$ for all sufficiently
+large $p$. The second was estimated on the previous page. The
+squarefree rational version has only $\ell=1$. Now apply \eqref{pair}
+at $Y=y/\ell^2$ and sum the absolute bounds over all square parts.
+The resulting bound is
+\[
+ \ll_\eta y^{1/2+2\eta}\sum_{\ell\ge1}\ell^{-1-\eta}
+ \ll_\eps y^{1/2+\eps}
+\]
+on choosing $2\eta<\eps$. To select $\rad(d)>\sqrt y$ and the original
+quarter-power cutoff, take for $J_\ell$ the intersection of
+$k>\sqrt y/\ell$ and $y^{1/4}/\ell^2<k\le y/\ell^2$.
+In particular the two signed parity contributions agree at square-root
+scale even on this restricted set of cofactors.
+\newpage
+{\Large\bfseries Two criteria on rough squarefree integers}
+
+Fix $u>0$ and $j\in\{0,1\}$. For each large $x$ let
+$z=z(x)=(\log x)^{u+o(1)}$, fixed throughout $W_x=[x/\log x,x\log x]$.
+Let $\mathcal D_{x,j}$ consist of squarefree positive integers whose
+prime factors all exceed $z$ and whose number of prime factors has
+parity $j$. Set
+\[
+ T_{x,j}(y)=\sum_{\substack{y^{1/4}<d\le y\\ d\in\mathcal D_{x,j}}}c(d)B(y/d),
+ \qquad
+ S_{x,j}(y)=\sum_{\substack{ye^{-\Delta}<d\le y\\d\in\mathcal D_{x,j}}} c(d).
+\]
+Here $0<\Delta=\Delta(x)\le1$ is fixed on each window and
+$\log(1/\Delta)=o(\log x)$. For example, take $z=(\log x)^2$ and
+$\Delta=1/\log x$. Write $\Theta=\sup_\rho\Re\rho$ over the nontrivial
+zeros of $A$. For either sum $V=T$ or $S$ and either fixed $e=\pm1$,
+\begin{equation}
+ \lim_{x\to\infty}\frac{1}{\log x}
+  \log\!\left(1+\sup_{y\in W_x}
+        \frac{(e V_{x,j}(y))_+}{\sqrt y}\right)=\Theta-\tfrac12 .
+ \label{roughlimit}
+\end{equation}
+Consequently a bound $eV_{x,j}(y)\le C_\eps\sqrt y\,x^\eps$ for every
+$\eps>0$, uniformly on an unbounded sequence of these windows for one
+fixed parity and sign, is equivalent to RH for $A$. For $T$ the lower cutoff may be any number
+in $[0,y^{1/3}]$, allowed to depend on $x,y$. The estimate in absolute
+values through $d\le y^{1/3}$, proved in
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/research/conductor-108-cofactors/papers/level108_fixed_prime_windows.tex}{\emph{Prime sums in fixed multiplicative windows}, (8)--(11)},
+bounds the cost by $O_\eps(y^{1/2+\eps})$ on every subset.
+
+The second sum uses only prime factorizations. A $d$ divisible by
+$p\equiv2\pmod3$ has weight zero. For the remaining $d$, at large
+$x$ every prime factor exceeds $3$, and
+\[
+ c(d)=(-2)^{s(d)},\qquad
+ s(d)=\#\{p\mid d:2^{(p-1)/3}\equiv1\pmod p\}.
+\]
+Indeed such a $p\equiv1\pmod3$ gives three roots of $X^3-2$ in
+$\mathbb F_p$ when $2$ is a cube and none otherwise. The local
+coefficient is one minus the number of roots.
+
+\textbf{The Dirichlet series.} At every $p>3$ set $t=p^{-s}$ and
+$D_p(t)=1-a(p)t+\chi_{-3}(p)t^2$. Let $H_z$ and $J_z$ be the
+products of the following factors, with the two bad primes contributing $1$.
+\[
+\begin{array}{c|cc}
+ &3<p\le z&p>\max(3,z)\\ \hline
+ H_z & D_p(t)^{-1} &(1-a(p)t)/D_p(t)\\
+ J_z & D_p(t) &(1+a(p)t)D_p(t)
+\end{array}
+\]
+The Dirichlet series of $c(d)\mathbf1_{d\in\mathcal D_{x,j}}$ on
+$\Re s>1$ is
+$F_{z,j}(s)=(H_z(s)/A(s)+(-1)^j A(s)J_z(s))/2$.
+The coefficients for the full convolution preceding the cutoff in $T$
+therefore have series $-A'(s)F_{z,j}(s)$.
+For each $\alpha_0>1/2$ both products and their inverses are holomorphic
+on $\Re s\ge\alpha_0$. The large-prime factors have no linear term,
+the Euler parameters have modulus one, and $2/\sqrt p<1$ for $p>3$.
+
+\newpage
+{\Large\bfseries Bounding the Euler products on a vertical strip}
+
+Uniformly on $\Re s\ge\alpha_0>1/2$, power-series logarithms give
+\[
+ \log H_z(s)=\sum_{3<p\le z}a(p)p^{-s}+O_{\alpha_0}(1),\qquad
+ \log J_z(s)=-\sum_{3<p\le z}a(p)p^{-s}+O_{\alpha_0}(1).
+\]
+For $u=2$ their absolute Dirichlet norms at every $\alpha_0>1/2$
+are $x^{o(1)}$, since
+$\sum_{p\le z}p^{-\alpha_0}\ll_{\alpha_0}1+z^{1-\alpha_0}$ when
+$\alpha_0<1$. For larger fixed $u$ we retain the signs in the prime sum.
+
+\textbf{A twisted prime estimate.} If $\Theta<1$, take
+$\theta=\Theta+\eta<1$, with $\eta>0$. For $U\ge2$ and real $t$,
+\begin{equation}
+ \left|\sum_{p\le U}a(p)p^{-it}\log p\right|
+ \ll_\eta U^\theta\log(2U)\log(2U+|t|).
+ \label{twistedprime}
+\end{equation}
+The local logarithmic derivative formula gives
+$|A'/A(\alpha+iv)|\ll_\eta\log(2+|v|)$ for $\theta\le\alpha\le3$.
+Indeed the $O(\log(2+|v|))$ nearby zeros have horizontal distance at
+least $\eta$. The usual formula follows by factoring the nearby zeros
+on a fixed disk about $2+iv$, using the Euler bounds at its center,
+polynomial growth on the disk, and Borel--Carathéodory on a smaller
+disk. Bounded heights follow by compactness in the zero-free strip.
+
+Apply truncated Perron to $(-A'/A)(w+it)$ at $X=\lfloor U\rfloor+1/2$,
+with $c=1+1/\log X$ and height $X^3$. The coefficients have absolute
+value at most $2\log n$. For $X/2<n<2X$ the truncation factor costs
+$O(X/(X^3|n-X|))$. Outside this range use
+$\sum (\log n)n^{-c}\ll(\log(2X))^2$. Moving to $\Re w=\theta$ costs
+$O_\eta(X^\theta\log(2X)\log(2X+|t|))$ vertically and
+$O_\eta(X^c\log(2X+|t|)/X^3)$ horizontally.
+Removing the higher prime powers costs $O(\sqrt X\log^2(2X))$.
+This proves \eqref{twistedprime}. For $\Theta=1$ we use
+$O(U\log(2U))$ by absolute values and write $\theta=1$.
+
+If $\Theta<1$ and $\Theta<\alpha<1$, choose $\theta<\alpha$.
+For $|t|\le 2x^5$, $\alpha\le\Re s\le2$, the terms at primes up to
+$P=\log x$ in either logarithm cost $O_\alpha(P^{1-\alpha})$.
+Partial summation of \eqref{twistedprime} from $P$ through any $z>P$
+bounds the remaining sum by
+\[
+ O_{\alpha,\theta}\!\left(P^{\theta-\alpha}
+ \{\log(2P)\log(2+|t|)+\log^2(2P)\}\right)=o(\log x).
+\]
+Thus $H_z,J_z$ and their inverses are $x^{o(1)}$ on this rectangle
+for every $z$. The same convergent prime sum to infinity, plus the
+absolutely convergent higher powers, gives $\log A(s)$ by continuation
+from $\Re s>1$. Thus $A,1/A$ are $x^{o(1)}$ there. Multiplication by the logarithmic
+derivative bound gives the same for $A'$.
+
+Truncated Perron for $F_{z,j}$ and $-A'F_{z,j}$ at
+$X=\lfloor y\rfloor+1/2$ and height $X^4$ now gives
+$O_\eps(y^{\Theta+\eps})$ for both partial sums, uniformly in $z$ when
+$y\in [x/(e\log x),x\log x]$. The coefficients are bounded by
+$\tau_4(n)\log(2n)$, so the near truncation error is
+$O_\eps(X^{1+\eps}/X^4)$ and the far part is $O(X\log^5(2X)/X^4)$.
+Shift to $\Re s=\alpha$ and let $\alpha\downarrow\Theta$ in the
+exponent. If $\Theta=1$ the divisor bound suffices.
+These estimates also apply at $ye^{-\Delta}$. They prove the upper
+bound in \eqref{roughlimit}, including the entire assertion when
+$\Theta=1/2$.
+
+\newpage
+{\Large\bfseries Detecting a pole in the two arithmetic sums}
+
+Suppose $\Theta>1/2$. Choose a zero $\rho=\beta+i\gamma$ with
+$\gamma>0$ and $\beta$ sufficiently close to $\Theta$, of multiplicity
+$m\ge1$. Choose $1/2<\sigma<\beta$ with $u(\theta-\sigma)<1$,
+taking $\eta$ small when $\Theta<1$. For fixed $B>0$, on
+$\sigma\le\Re s\le2$, $|\Im s|\le 2(\log x)^B$, partial summation in
+\eqref{twistedprime} gives
+\[
+ \left|\sum_{p\le z}a(p)p^{-s}\right|
+ \ll z^{\theta-\sigma}(1+\log(2z)+\log(2+|\Im s|))^3=o(\log x).
+\]
+The absolute estimate suffices when $\Theta=1$. The two Euler products
+and their inverses are consequently $x^{o(1)}$ at these heights.
+At every height their moduli are at most
+$\exp(C_\sigma z^{1-\sigma})$ there by absolute values.
+
+\textbf{A positive weight and its transforms.} Put $c_0=\pi/(3\sqrt3)>1/2$.
+The strictly positive, even eta kernel
+\[
+ k(t)=e^{t/2}\eta(i e^t/\sqrt3)\eta(i\sqrt3 e^t)
+ \asymp e^{|t|/2}\exp(-c_0 e^{|t|})
+\]
+has bilateral transform
+$\widehat k(s-1/2)=\int k(t)e^{(s-1/2)t}\,dt
+=c_0^{-s}\Gamma(s)A(s)$. These statements follow from the eta product,
+the eta transformation, and Mellin integration. Write $h_0=k$, and for
+$1\le l\le m$ put
+\[
+ h_l(t)=e^{-(\rho-1/2)t}\int_t^\infty e^{(\rho-1/2)b}h_{l-1}(b)\,db .
+\]
+At each step the full integral vanishes due to the zero of order $m$.
+Using the opposite tail for $t<0$ yields
+$|h_l(t)|\ll_\rho k(t)e^{-l|t|}$ by induction. One integration by parts
+gives $\widehat h_l(s-1/2)=\widehat k(s-1/2)/(s-\rho)^l$.
+See \emph{Fixed prime windows}, (18)--(20), for the tail calculation.
+
+Let $v=\log x$ and $r(w)=e^{-w/2}V_{x,j}(e^w)$, with the lower cutoff
+removed for $T$. For $I_l=\int h_l(t)r(v+t)\,dt$, Perron inversion on
+$\Re s=2$ gives the common integrand
+\[
+ \frac{c_0^{-s}\Gamma(s)e^{(s-1/2)v}}{2(s-\rho)^l}\,
+       E(s)\{H_z(s)+(-1)^j A(s)^2J_z(s)\}.
+\]
+For $S$ take $E(s)=(1-e^{-s\Delta})/s$ and $l=1$, and for $T$ take
+$E(s)=-A'(s)/s$ and $l=m$. In both cases also use $l=0$.
+Endpoint values have measure zero in this inversion. For $I_0$ the
+integrand is holomorphic between $2$ and $\sigma$. For $I_l$, its only
+possible pole there is at $\rho$. In the $S$ case
+$|E(\rho)|\ge (1-e^{-\beta\Delta})/|\rho|\gg_\rho\Delta$.
+In the $T$ case $E$ has a zero of order exactly $m-1$ with leading
+coefficient $-m A^{(m)}(\rho)/(m!\rho)$. The term containing $A^2$
+contributes no residue. Thus the pole is simple in both cases.
+
+\newpage
+{\Large\bfseries Uniformity throughout each window}
+
+Write $b=\Delta$ for $S$ and $b=1$ for $T$. On $\Re s\ge\sigma$ the
+short-interval multiplier is bounded by $\Delta$, by its integral over
+$[0,\Delta]$. The $T$ multiplier grows at most polynomially on the
+strip. Shift both integrals to $\sigma$. Gamma decay and the
+$x^{o(1)}$ bounds through $(\log x)^B$ give
+$O_\rho(bx^{\sigma-1/2+o(1)})$ on that part of the new vertical line.
+Choose $B>u(1-\sigma)+2$. At larger heights Stirling's exponential
+decay absorbs $\exp(C_\sigma z^{1-\sigma})$ and any fixed power of
+$|\Im s|$. These estimates also justify the horizontal shifts for
+each $x$. The residue computation on the previous page gives
+\[
+ |I_0|\ll_\rho b x^{\sigma-1/2+o(1)},\qquad
+ |I_l|\gg_\rho b x^{\beta-1/2-o(1)},
+\]
+using $|H_z(\rho)|\ge x^{-o(1)}$. The implicit losses are independent of
+$\Delta$. Choose $\lambda$ of modulus one so that $\lambda I_l=|I_l|$.
+For a fixed $C_\rho$ with $|h_l|\le C_\rho k$, the two weights
+$k\pm(2C_\rho)^{-1}\Re(\lambda h_l)$ are between $k/2$ and $3k/2$.
+The corresponding integrals of $r$ have opposite signs with magnitude
+$\gg_\rho b x^{\beta-1/2-o(1)}$.
+
+\textbf{Restriction to $W_x$.} Put $L=\log v$. For $T$ the uniform
+divisor bound on its coefficients gives $|r(w)|\ll e^{w/2}(1+w)^C$ for
+$w\ge0$, with an absolute $C$, and $r(w)=0$ for $w<0$. The two tails
+$|t|>L$ of the positive weight against $|r(v+t)|$ are therefore
+$O((1+v)^{C+3}x^{1/2-c_0})$ by the displayed decay of $k$.
+
+For $S$ one can retain the factor $\Delta$ even when it is arbitrarily
+small. An integer $d$ contributes on a $t$-interval of length $\Delta$
+starting at $\log(d/x)$. On $t<-L$, $d\le x/v$ and
+$k(t)e^{-(v+t)/2}\ll x^{-1/2}v e^{-c_0v}$. On $t>L$ the bound is
+$O(x^{-1/2}e^{-c_0 e^t})$. This is at most
+$O(x^{-1/2}e^{-c_0v})$ for $d\le xv$, and
+$O(x^{-1/2}e^{-c_0d/x})$ for $d>xv$ in its interval of contribution.
+Multiply by $\Delta\tau(d)$, sum over $d$, and use partial summation with
+$\sum_{d\le q}\tau(d)\ll q\log(2q)$ to bound the tails by
+$O(\Delta(1+v)^3x^{1/2-c_0})$.
+
+Since $c_0>1/2$, truncating both positive weights to $|t|\le L$
+preserves each sign and its order of magnitude. Their masses are bounded.
+It follows that each signed supremum for the chosen $\rho$ is at least
+$b x^{\beta-1/2-o(1)}$. In $T$ removing the small cofactors costs
+$O_\eps(y^{1/2+\eps})$ in the original sum, which preserves the
+excursions on taking $\eps<\beta-1/2$. Let $\beta$ approach $\Theta$.
+For $S$ the condition $\log(1/\Delta)=o(\log x)$ gives the same exponent.
+This proves \eqref{roughlimit}. The one-sided arithmetic estimate for
+these rough integers on an unbounded sequence of windows remains open.
+\end{document}
