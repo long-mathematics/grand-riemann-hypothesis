@@ -7,11 +7,11 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\eps}{\varepsilon}
 \title{A class-group weighted cofactor estimate at discriminant $-23$}
-\author{}\date{3 December 2026}
+\author{}\date{3 December 2026, revised 4 December 2026}
 \begin{document}
 \begin{center}
 {\LARGE\bfseries A class-group weighted cofactor estimate at discriminant $-23$}\par
-\smallskip 3 December 2026
+\smallskip 3 December 2026, revised 4 December 2026
 \end{center}
 Let $K=\mathbb Q(\sqrt{-23})$, $F=\mathbb Q(\alpha)$ with
 $\alpha^3-\alpha-1=0$, $S=\{2,3,23\}$, and $A=\zeta_F/\zeta$.
@@ -58,8 +58,7 @@ root mean square. The weights on cofactors are nonnegative at every prime.
 \end{array}
 \]
 Averaging in $d$ leaves all completely split prime cofactors present.
-The individual one-sided estimate for the term $n=1$, namely $V(X)$,
-remains open.
+Removing one interval of prime square cofactors gives the negative main term in (S) below. The individual one-sided estimate for $V(X)$ remains open.
 
 \section*{One varying Hecke factor}
 Write $\epsilon=(\frac{-23}{\cdot})$ and $A_d=L(s,A\otimes\chi_d)$ for the
@@ -403,4 +402,120 @@ For each sign configuration a term of total index $j=k n^2$
 has a unique squarefree $k$ and weight of absolute value at most $j$.
 The discarded tail in the mean and root mean square after $64X$
 is thus at most $\sum_{j>64X}j e^{-j/X}$.
+\section*{The cost of isolating the individual field statistic}
+The product distribution above permits an exact test of whether
+conditioning on local quadratic characters can recover $V(X)$.
+On squarefree integers composed of primes with $a_p\ne0$ let
+$v_p=p/(p+1)$, $v_r=\prod_{p\mid r}v_p$, and
+$\xi_r=\prod_{p\mid r}\xi_p$. Take a real signed weight $Z$ with
+$\E Z=1$. Suppose it removes every nontrivial square cofactor $n\le R$,
+meaning that $\E[Z\prod_{p\mid n}(c(p)+a_p\xi_p)]=0$ for these $n$.
+Then the exact least squared norm of such a weight is
+\[
+ \min\E Z^2=\sum_{r\le R}\frac{c(r)}{v_r}\sim \kappa_*R
+ \qquad(\kappa_*>0).                                               \tag{I}
+\]
+The squarefree sum includes one and omits the fixed bad primes. Indeed,
+expanding in divisors and using induction forces
+$\E[Z\xi_r]=\mu(r)a(r)$ for every such $r$. Conversely these values
+suffice by divisor expansion, since $c(p)=a_p^2$. The monomials
+are orthogonal with squared norm $v_r$, giving (I) by projection.
+Equality is attained by $Z_R=\sum_{r\le R}\mu(r)a(r)\xi_r/v_r$.
+The asymptotic follows by the same positive-coefficient Tauberian
+argument as for $\sum c(r)$: replacing $c(p)$ by $c(p)/v_p$
+changes an Euler coefficient by $O(1/p)$ and gives a convergent
+correction at $1$, positive there. Equivalently divide the new
+positive series directly by $Z^S(w)L^S(w,\epsilon)$ near the
+closed line $\Re w=1$. Additional random data in a signed
+conditioner cannot lower this cost, since the orthogonal projection
+uses only the displayed moments. At $R=\sqrt X$ its least norm is
+of order $X^{1/4}$.
+
+There is also a signed asymptotic for an actual combined sum.
+For $R=\sqrt X$, $J=R/\log R$, $b_p=V((R/p)^2)$, define the contribution
+of prime square cofactors alone by
+\[
+ P_d(X)=\sum_{R<p\le2R}\big(c(p)+a_p\chi_d(p)\big)b_p,\qquad
+ I_1=\int_1^2 V(t^{-2})\,dt>0.
+\]
+Uniformly over all nonempty $\mathcal D(D)$ and any real weights with $\E_D Z=1$ and
+$\E_D Z^2\le C$ uniformly,
+\[
+       \E_D[Z(W_d(X)-P_d(X))]=-I_1 J+o_C(J).                      \tag{S}
+\]
+This includes $Z$ proportional to $h_3(d)^u h_5(d)^v$ when
+$u,v\ge0$ and $u+2v\le1$, using the two Pagano bounds through
+H\"older. Normalization is harmless since both group sizes are at
+least one. The same asymptotic holds for each fixed $d$ without
+averaging.
+
+In fact $B_0=\sum_{R<p\le2R}c(p)b_p\sim I_1J$ by Chebotarev and
+partial summation; the mean value of $c$ on $S_3$ is one. Positivity
+of $I_1$ was proved above for $1/4\le (R/p)^2\le1$.
+First suppose $D\ge R^2$ and put $L_d=P_d-B_0$. The diagonal contributes $O(J)$ to an upper
+bound for $\E_D|L_d|^2$. To bound the whole second moment, first
+drop the restrictions on $|d|$ inside the nonnegative square,
+summing over all integers in the dyadic interval, with the symbol
+of the negative integer at each good prime. For distinct $p,p'$
+the resulting primitive character modulo $pp'$ has incomplete sum
+$O(R\log R)$ by P\'olya--Vinogradov. Thus
+$\E_D|L_d|^2\ll J+R\log(R)J^2/D\ll J$. Cauchy--Schwarz gives
+$\E_D[ZP_d]=B_0+O_C(\sqrt J)$. The maximal inequality
+\eqref{max} gives $\E_D[ZW_d]=O_{C,\delta}(X^{1/4+\delta})=o(J)$
+for $0<\delta<1/4$. These estimates prove (S) in this range.
+The following argument covers the remaining discriminants and gives a uniform error term. Set $D_0=\exp(\sqrt{\log R}/4)$. For $D\le D_0$,
+let $\psi$ be a nontrivial cubic class character of
+$K=\mathbb Q(\sqrt{-23})$. The character
+$\psi(\chi_d\circ N_{K/\mathbb Q})$ has conductor dividing
+$|d|\mathcal O_K$ and is nonreal since its square is $\psi^2$.
+Thus its primitive character is nonexceptional, and its conductor norm
+is at most $4D^2\le\exp(\sqrt{\log R})$ for large $R$.
+The \href{https://doi.org/10.1017/fmp.2019.8}{uniform prime ideal
+theorem, Maynard, Lemmas~4.4--4.5}, bounds its von Mangoldt sum through
+$y\in[R,2R]$ by $O(y e^{-c\sqrt{\log y}})$. Removing higher powers
+and prime ideals of degree two costs $O(\sqrt y\log^2 y)$.
+The remaining rational prime trace is $a_p\chi_d(p)$ outside the
+ramified primes. Removing the latter from the first powers costs
+$O(\log(2|d|))$. Partial summation on $[R,2R]$ therefore gives
+$L_d\ll J e^{-c'\sqrt{\log R}}$ in this range.
+
+For $D_0<D\le\sqrt R$, apply the classical multiplicative large sieve
+to the primitive Kronecker characters of conductors $|d|$ and the
+coefficients $a_pb_p$ on $R<p\le2R$, whose squared norm is $O(J)$.
+It gives $\E_D |L_d|^2\ll(D+R/D)J$.
+For $\sqrt R<D\le R^2$, \href{https://doi.org/10.4064/aa-72-3-235-275}{Heath-Brown's quadratic large sieve} gives
+$\E_D |L_d|^2\ll_\varepsilon (DR)^\varepsilon(1+R/D)J$.
+Indeed $m=|d|\equiv3\pmod4$, so $(d/p)=(p/m)$ for all odd good primes.
+Choose $\varepsilon=1/12$.
+Together with P\'olya--Vinogradov for $D>R^2$, these bounds give
+\[
+ \sup_{D:\,\mathcal D(D)\ne\varnothing}\E_D|L_d|^2
+    \ll J^2e^{-c''\sqrt{\log R}}.
+\]
+Hence the weighted complementary sum in (S) equals $-B_0+
+O_C(J e^{-c'''\sqrt{\log R}})$ uniformly over all such $D$.
+The fixed-field prime number theorem gives
+$B_0=\int_R^{2R}V((R/t)^2)\,dt/\log t+O(J e^{-c_1\sqrt{\log R}})$,
+by Chebotarev and partial summation. This proves (S) in the full range. A weight concentrated at an individual $d$ in a fixed dyadic interval gives the fixed-field assertion.
+
+One may remove the $n=1$ term from $W_d-P_d$ in (S) with the same
+error. Indeed the Mellin transform of $V$ is $\Gamma(s)N(s)/Z^S(2s)$
+in the notation above. The fixed-field zero-free contour of the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_prime_square_cofactors.tex}{prime square cofactor estimate}
+gives $V(X)\ll \sqrt X\exp(-c\log X/\log\log X)$: take the
+same contour without its numerator factor $Z^S(2s+u)$. The reciprocal
+at $2s=1$ has a removable zero and no residue occurs. In particular
+the negative main term is already present among the nontrivial
+cofactors outside the indicated prime interval.
+In the limit model let $L=\sum_{R<p\le2R}a_p b_p\xi_p$.
+Then $\E L=0$ and $\E L^2\sim I_2J$, where
+$I_2=\int_1^2 V(t^{-2})^2dt>0$, by the same prime density.
+For any prescribed real shell mean $b$, the least squared norm of a
+normalized signed weight satisfying $\E[Z(B_0+L)]=b$ is exactly
+$1+(B_0-b)^2/\E L^2$, attained by
+$Z=1+(b-B_0)L/\E L^2$. Thus even removal of this one aggregate
+contribution to $o(J)$ costs a norm of at least
+$(I_1/\sqrt{I_2}+o(1))\sqrt J$. Equation (S) identifies where its
+negative main term is paid by the other cofactors. The bound requested
+for $V(X)$ requires cancellation within that remaining sum.
 \end{document}

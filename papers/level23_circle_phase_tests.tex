@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries High derivatives of cubic Hecke functions and circle tests}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 4 December 2026
+\end{center}
+For the cubic Hecke factor of either $z^3-z-1$ or $z^3-2$, let
+$H(t)=\Lambda(1/2+it)$ be its real even completion. For every
+sufficiently large integer $k$, \textbf{all zeros of $H^{(k)}$
+with $|\Re t|\le\exp(k/100)$ are real and simple}. The same conclusion
+holds for each of the sixteen imaginary quadratic class-number-three
+characters considered here, choosing either nontrivial character
+in each field. The proof counts zeros in successive intervals of
+phase, first using the Fourier integral and then the gamma factor
+and the absolutely convergent Euler series. The starting derivative
+order is unspecified. The argument supplies no all-height conclusion
+for $k=0$.
+
+The real-zero argument for the classical extremal weight enumerators
+gives a second result. Arbitrary positive shifts $a_j$ and real anchors
+$c_j$ in $(t-c_j)d/dt+a_j$ preserve a computable interior part of
+each verified range of simple real zeros. At level $23$ the existing
+critical-line certificate through height $4096$ therefore gives
+real, simple zeros through height $2048$ after any sequence of up to
+$16{,}777{,}216$ such operations on $H$ itself.
+
+\section*{Endpoint phases for the level-23 Fricke transform}
+The \href{https://github.com/long-mathematics/weng-higher-rank-zeta/blob/26e59c5b3039c6a9bc3a4e72c614032041b03e84/weng-higher-rank-zeta.tex}{higher-rank curve proof, Sections 2 and 5}, obtains an exhaustive count from a reflected polynomial of known degree, or from alternating signs at the extrema of its endpoint phase. We determine what the latter argument gives for the Fourier integral attached to the level-23 character. Write $c=2\pi/\sqrt{23}$ and
+\[
+ H(z)=c^{-1/2-iz}\Gamma(1/2+iz)A(1/2+iz)
+     =\int_{\mathbb R}\Phi(u)e^{izu}du,\qquad
+ \Phi(u)=e^{u/2}\eta(ie^u/\sqrt{23})\eta(i\sqrt{23}e^u).
+\]
+Let $Q(z)=\int_0^\infty\Phi(u)e^{izu}du$. This entire function has no zeros in the closed upper half-plane. In fact $t\,\Im Q(t+iy)>0$ for all real $t\ne0$, $y\ge0$, and $Q(iy)>0$. To see this, the Fricke law gives $\Phi(-u)=\Phi(u)$. In the logarithm of its eta product the leading term is $u/2-ce^u$ and the derivative of each $\log(1-e^{-v})$, $v=ae^u$, is the decreasing function $v/(e^v-1)$. Thus $\Phi$ is strictly log-concave and decreasing on the positive half-line. Pair successive half-periods in the sine transform of $e^{-yu}\Phi(u)$.
+
+On the positive real axis the following estimates hold as $t\to+\infty$.
+\[
+ Q(t)=\frac{i\Phi(0)}{t}+O(t^{-3}),\qquad
+ \arg Q(t)=\frac\pi2+O\big((1+t)^3e^{-\pi t/2}\big).
+\]
+The first estimate follows by integrating by parts three times using $\Phi'(0)=0$ and rapid decay of every derivative. For the second use $2\Re Q(t)=H(t)$, Stirling, and $|A(1/2+it)|\ll(1+t)^2$. For instance the Euler bound $|A(3/2+it)|\le\zeta(3/2)^2$, the functional equation at $-1/2+it$, and Phragm\'en--Lindel\"of applied to $A(s)/(s+2)^2$ give the latter polynomial bound. In particular a test requiring $|\Re Q(t)|\ge\delta|Q(t)|$ for a fixed $\delta>0$ gives only bounded ordinates.
+
+\paragraph{A moving cutoff where the phase does count all strip zeros.}
+Put $H_R(z)=\int_{-R}^R\Phi(u)e^{izu}du$, $X=ce^R$, and $\phi_R(t)=Rt+\arctan(t/X)$. Fix $M,\varepsilon>0$. For all sufficiently large $R$, in every closed rectangle
+\[
+  t_j\le\Re z\le t_{j+1},\quad |\Im z|\le M,\qquad
+  \phi_R(t_j)=j\pi,\quad t_j\ge(2/\pi+\varepsilon)X ,
+\]
+$H_R$ has exactly one zero, which is real and simple, with
+$\phi_R(t)=(j+1/2)\pi+O_{M,\varepsilon}(X^{-1})$.
+On the other side, uniformly for $0\le t\le(2/\pi-\varepsilon)X$,
+\[
+ e^{\pi t/2}|H_R(t)-H(t)|\ll X^{-1/2}e^{-\pi\varepsilon X/2}.
+\]
+The scale $2X/\pi=4e^R/\sqrt{23}$ compares the omitted endpoint with the gamma factor. The small-error estimate measures absolute error relative to this envelope, including near zeros of $H$.
+
+For the proof let $T_R(z)=\int_R^\infty\Phi(u)e^{izu}du$. For $z=t+iy$, $|y|\le M$, uniformly for $t\ge0$,
+\[
+ T_R(z)=\Phi(R)e^{iRz}\left(\frac1{X-iz}
+         +O_M\!\left(\frac1{X(X+t)}\right)\right).
+ \tag{*}
+\]
+Indeed, writing $\Phi(u)=e^{u/2-ce^u}g(u)$, the product gives $g(u)=1+O(e^{-ce^u})$ and $g'(u)=O(ce^u e^{-ce^u})$ as $u\to\infty$. In the variable $s=X(u-R)$ subtract $e^{-s-ys/X}$ from
+\[
+ e^{(1/2-y)s/X-X(e^{s/X}-1)}g(R+s/X)/g(R).
+\]
+The difference vanishes at zero. Its $L^1$ norm and the $L^1$ norm of its derivative are $O_M(1/X)$. For $s\le X^{1/3}$, Taylor's formula bounds both pointwise by $O_M((1+s^2)e^{-s/2}/X)$. For larger $s$ both functions and derivatives are $O_M(e^{-s/2})$ by $e^v-1\ge v$ and the product bounds. The Fourier integral of the difference at $t/X$ is therefore $O_M(X^{-1}\min(1,X/t))$ by one integration by parts. The change of variable supplies the remaining $1/X$ in (*). The same estimate holds at $-z$ by complex conjugation.
+
+Use $H_R(z)=H(z)-T_R(z)-T_R(-z)$ and Stirling with polynomial bounds for $A$ on fixed strips. Throughout $|y|\le M$, $t\ge(2/\pi+\varepsilon)X$, the full transform $H(z)\ll_M(1+t)^{B_M}e^{-\pi t/2}$ contributes $o(\Phi(R)/(X(X+t)))$. Thus the model for $H_R(z)$ is
+\[
+ -\frac{2\Phi(R)}{\sqrt{X^2+z^2}}
+       \cos\!\left(Rz+\arctan(z/X)\right)
+\]
+with error $O_M(\Phi(R)e^{R|y|}/(X(X+t)))$. Take the analytic branches agreeing with the positive real axis. The derivative of the arctangent here is $O_M(1/X)$. On the vertical sides the real part of its total phase differs from the corresponding $j\pi$ by $O_M(1/X)$, while the imaginary part is $Ry+O_M(|y|/X)$. On the horizontal sides its imaginary part has absolute value $RM+O_M(M/X)$. The model modulus on the rectangle boundary is therefore $\gg_M\Phi(R)e^{R|y|}/(X+t)$. Its zeros in the rectangle must be real, since its phase has nonzero imaginary part whenever $y\ne0$. There is one simple zero on the real interval, by strict increase of the phase. Rouch\'e gives the same count for $H_R$ and conjugation gives reality. Evaluating the error at that zero gives the location estimate. Finally $|T_R(t)|\le T_R(0)\ll\Phi(R)/X\ll e^{-X}/\sqrt X$ by (*) at zero; this proves the small-error estimate.
+
+\paragraph{An off-line quartet with the same endpoint phases.}
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/0d033655f99fcf93ecf8c9ce3098ed4eca1fca0f/papers/level23_high_ordinates.tex}{high-quartet construction} exhibits an explicit limitation of this test. For fixed $0<b<1/2$ and sufficiently large $Y$, put $v=(Y+ib)^{-2}$, $P(z)=(1-vz^2)(1-\bar v z^2)$. Then $P H$ has zeros at $\pm Y\pm ib$ and retains every zero of $H$. Its transformed density $\Phi+2\Re(v)\Phi''+|v|^2\Phi^{(4)}$ is even, positive, and strictly log-concave by the cited construction. Both the zero-free half-transform and the real, simple zeros of the high phase cells hold for this density as well, with the same phase $Rt+\arctan(t/X)$ and the same threshold coefficient $4/\sqrt{23}$. Indeed its tail is a constant times $e^{9u/2-ce^u}(1+O_Y(e^{-u}))$ with the same bound on the derivative of the relative remainder, by differentiating the Fourier expansion. This replaces $1/2$ by $9/2$ in the proof of (*) and leaves its relative $O_Y(1/X)$ error unchanged. The fixed polynomial $P$ changes only the polynomial factor in the full-transform bound. Thus interpolating from these phase cells to the zeros of the full transform requires further arithmetic input, even if the original low zeros and the transition coefficient are both known.
+
+\section*{Endpoint phases for derivatives of the full completion}
+Write $H(z)=\int_{\mathbb R}\Phi(u)e^{izu}du$ with the level-23 Fricke kernel above. For any fixed $L,M>0$, all zeros of $H^{(k)}$ in
+\[
+ |\Re z|\le L k/\log k,\qquad |\Im z|\le M
+\]
+are real and simple for all sufficiently large integers $k$. Their number is asymptotic to $2Lk/\pi$. Consecutive gaps in this range are $(1+O_L(1/a))\pi/a$, with $a$ specified below. This argument uses both parities. Compact rescaled cosine limits for repeated differentiation originate with \href{https://doi.org/10.1016/j.jnt.2005.11.004}{Ki} and their Selberg-class extension is treated in \href{https://doi.org/10.1016/j.jnt.2018.07.008}{Gunns and Hughes}. Here the phase comparison is uniform on a growing range in the original ordinate variable.
+
+Let $a>0$ be the unique solution $X=ce^a=k/a+1/2$, so $a\sim\log k$ and $X\sim k/\log k$. Put $Q_k(z)=\int_0^\infty u^k\Phi(u)e^{izu}du$. The reflected pair is exact:
+\[
+ i^{-k}H^{(k)}(z)=Q_k(z)+(-1)^kQ_k(-z).
+\]
+We work on $|\Re z|\le L_1X$, $|\Im z|\le M+1$, taking $L_1>L+1$ to leave room for whole phase cells. Define
+\[
+ F_z(w)=k\log w+(1/2+iz)w-ce^w,\qquad
+ F'_z(w)=k/w+1/2+iz-ce^w .
+\]
+There is an analytic saddle $w=a+s$ on this rectangle, with
+\[
+ s=\log(1+iz/X)+O_{L_1,M}(1/a).
+\]
+Indeed use the principal branch in the fixed-point equation
+$s=\log(1+iz/X-(k/(aX))s/(a+s))$. On a disk of radius $C_{L_1,M}/a$ around $\log(1+iz/X)$ the map takes the disk to itself and has derivative $O_{L_1,M}(1/a)$. Uniform iteration gives holomorphy as well as existence. Thus $|\Im w|\le\pi/2-\delta_{L_1}$ for some fixed $\delta_{L_1}>0$ at large $k$. Let
+\[
+ D(z)=k/w^2+ce^w,\qquad
+ U(z)=\frac{\sqrt{2\pi}\exp(F_z(w))}{\sqrt{D(z)}} .
+\]
+Uniformly, $\Re D\gg_{L_1,M}X$ and $|D|\ll_{L_1,M}X$, so the positive-axis branch specifies the square root. We claim
+\[
+                    Q_k(z)=U(z)(1+O_{L_1,M}(X^{-1/2})).             \tag{6}
+\]
+Here relative error remains valid even when $Q_k(z)$ is exponentially small compared with $Q_k(0)$.
+
+For clarity, the contour and error bounds in (6) are given explicitly. On $\Re v\ge0$, $|\Im v|\le\pi/2-\delta_{L_1}$ the eta product is analytic, and
+$\Phi(v)=e^{v/2-ce^v}g(v)$ with $g$ bounded there and $g(v)=1+O(\exp(-c_{L_1}e^{\Re v}))$ at its right end. Shift the half-line to $v=x+ih$, $x\ge0$, where $h=\Im w$. The vertical connector at zero has integral $O_{L_1,M}(C^k e^{C_{L_1}X})$ for some fixed $C$: along it $|v|\le\pi/2$ and $|\Re(izv)|\ll_{L_1}X$. The right connector vanishes by the double-exponential bound at fixed $k,z$. Put $U_0=\Re w$. Apart from the bounded $g$, the logarithm of the absolute integrand on the shifted line is
+\[
+ G(x)=k\log|x+ih|+(1/2-\Im z)x-(\Re z)h-ce^x\cos h .
+\]
+We have $G'(U_0)=0$ and $G(U_0)=k\log a+O_{L_1,M}(X+a)$, which absorbs the vertical connector with exponential saving. For $0\le x\le a/2$ the integral has the same saving relative to $e^{G(U_0)}$, since $\log|x+ih|\le\log a-\log 2+O(1/a^2)$ there. For $x\ge a/2$,
+\[
+ G''(x)=k\frac{h^2-x^2}{(x^2+h^2)^2}-ce^x\cos h<0 .
+\]
+For $|x-U_0|\le1$ this is $\le-\kappa X$ with a fixed $\kappa>0$. The two tangents at distance one therefore give an $O(e^{G(U_0)-\kappa' X})$ integral outside that neighborhood in $x\ge a/2$. Inside it the third derivative of $F_z$ is $O_{L_1,M}(X)$, so for small fixed $r>0$ and real $|v|\le r$,
+\[
+ F_z(w+v)=F_z(w)-D(z)v^2/2+O_{L_1,M}(X|v|^3).
+\]
+On decreasing $r$ the cubic term is absorbed by one half of the Gaussian decay. The $L^1$ error against the complex Gaussian is at most
+$O(e^{G(U_0)}X\int_{\mathbb R}|v|^3e^{-\kappa'Xv^2}dv)
+=O(e^{G(U_0)}/X)$. The replacement of $g(w+v)$ by $1$, the truncated Gaussian tails, and the region $r<|v|\le1$ all cost exponentially less. The full Gaussian integral is $\sqrt{2\pi/D(z)}$ of absolute size $\asymp X^{-1/2}$. This proves (6).
+
+Set $U^\#(z)=\overline{U(\bar z)}=U(-z)$ and take $\varphi(t)=\arg U(t)$ continuous from $\varphi(0)=0$. Implicit differentiation gives $w'=i/D$ and $(\log U)'=iw-D'/(2D)=ia+O_{L_1,M}(1)$, since $D'=(-2k/w^3+ce^w)w'=O_{L_1,M}(1)$. Thus $\varphi'(t)=a+O_{L_1,M}(1)>0$ and $(\log(U/U^\#))'=2ia+O_{L_1,M}(1)$. In particular $|U/U^\#|$ decreases strictly along every vertical line as its imaginary coordinate increases, and equals one just on the real axis. Take consecutive real samples with $\varphi(t_j)=j\pi$ for even $k$, and $(j+1/2)\pi$ for odd $k$. The comparison $U+(-1)^kU^\#$ has exactly one simple zero per sample interval, all its zeros being real. On the boundary of the rectangle over the interval with height $|\Im z|\le M$ its modulus is $\gg |U|+|U^\#|$. Indeed at $|\Im z|\ge1/a$ the ratio of the larger term to the smaller is at least $\exp(2-O(1/a))$. On the vertical sides at smaller heights their relative argument, after inserting $(-1)^k$, differs from its aligned sample value by $O(1/a)$, by the logarithmic derivative bound. Hence (6), Rouch\'e and conjugation give one real simple zero of $H^{(k)}$ in every such cell. Its phase differs from the phase midpoint by $O_{L_1,M}(X^{-1/2})$ by (6). The phase derivative gives the stated spacing, and summing its variation gives the count; the two boundary cells affect the count by at most two. This theorem concerns high derivative orders. The original character is the case $k=0$.
+
+The same derivative theorem applies to the standard factor of $z^3-2$ with $c=2\pi/\sqrt{108}$ and to all sixteen cubic class characters with $c=2\pi/\sqrt d$. In each case the real, even Fricke completion has on the positive half-line the density
+$e^{u/2}\sum_{n\ge1}a_ne^{-cne^u}$ with $a_1=1$ and $|a_n|\le\tau(n)$. On the shifted strips used above the series for $g(v)=\sum_{n\ge1}a_ne^{-(n-1)ce^v}$ is bounded and approaches $1$ exponentially in $e^{\Re v}$. These were the only kernel bounds used in (6).
+
+In these examples the strip cutoff $M$ can also be suppressed in the conclusion. The order-one even completion is the locally uniform limit of its finite paired Hadamard products in $z^2$, times $H(0)$ (with any central zero factored out). Each finite polynomial has its zeros in $|\Im z|\le1/2$ by the classical critical strip. Every derivative of each such polynomial has the same confinement by Gauss--Lucas. Local convergence of the derivatives and Hurwitz then give $|\Im z|\le1/2$ for the zeros of every $H^{(k)}$. Taking $M=1$ above exhausts all zeros with $|\Re z|\le Lk/\log k$.
+
+\paragraph{Extending the range to linear height.}
+For every fixed $L>0$, all zeros of $H^{(k)}$ with $|\Re z|\le Lk$ are real and simple for sufficiently large $k$. Their number is asymptotic to $2Lk\log k/\pi$. This holds for the same seventeen factors, counting the sixteen class characters and the pure cubic. We give the additional uniform estimates in the growing-saddle range. In this paragraph $|\Re z|\le (L+1)k$, $|\Im z|\le M+1$ and $Q=X+|\Re z|\ll_L Xa$. The letter $Q$ denotes this real size only.
+
+Write $s_0=\log(1+iz/X)$ with the principal branch. The fixed-point map for $s$ above is still a contraction on $|s-s_0|\le C_{L,M}/a$. Indeed $0\le\Re s_0+O_M(1/X)\le O_L(\log a)$, $|a+s|\gg a$, $|1+iz/X|\asymp Q/X$, and its relative correction inside the logarithm is $O((1+\log(Q/X))X/(aQ))=O(1/a)$. The derivative has the same uniform bound. For large $|\Re z|$ use the branch analytic near $1+iz/X$; the small correction cannot approach the negative real axis. It follows that for $w=A+ih=a+s$,
+\[
+ A=a+O_L(\log a),\quad ce^A\asymp Q,\quad
+ ce^A\cos h=\Re(k/w)+1/2-\Im z\asymp X .
+\]
+Consequently $|h|<\pi/2$, $\cos h\gg_L1/a$. The first two estimates initially give $|h|<\pi/2+O(1/a)$, so the last displayed identity fixes the side of that boundary. The imaginary saddle equation also gives $\Re z=ce^A\sin h+kh/(A^2+h^2)$. In particular $(\Re z)h\ge0$. We have $\Re D\gg X$, $|D|\asymp Q$, and $F_z'''\ll Q$ within distance one of the saddle.
+
+Throughout the contour deformation, $|\Im v|\le |h|$ and $\Re v\ge0$. The Fourier coefficient bound $|a_n|\le n$ gives directly
+\[
+ |g(v)|\le\sum_{n\ge1}n e^{-(n-1)ce^{\Re v}\cos(\Im v)}
+     \ll 1+(e^{\Re v}\cos(\Im v))^{-2}\ll_L a^2.
+\]
+Within distance one of the saddle along the horizontal line $g=1+O(e^{-c_1 X})$ for a uniform $c_1>0$. On the vertical connector at zero the factor $e^{izv}$ has modulus at most one by the sign of $h$. Its integral is $O_L(a^2(\pi/2)^k)$, while
+$G(A)\ge k\log(a-O(1))-O_L(k+a)$: indeed $(\Re z)h=O_L(k)$ and $ce^A\cos h\asymp X$. The connector is thus negligible even relative to $e^{G(A)}/\sqrt Q$.
+
+On $0\le x\le a/2$ compare $G(x)$ and $G(A)$ directly. The common term $-(\Re z)h$ cancels, the logarithms save at least $(\log2-o(1))k$, and the remaining terms cost $O_L(X+a)$. For $x\ge a/2$ the preceding strict concavity argument is unchanged. In particular $G(x)\le G(A)-\kappa X(x-A)^2$ for $|x-A|\le1$ and the tangent estimates apply outside. In the cubic Taylor expansion take $|x-A|\le r=c_2 X/Q$ with small fixed $c_2$. The remainder $O(Q|x-A|^3)$ is absorbed by half the real quadratic decay; its absolute integral costs $O(e^{G(A)}Q/X^2)$. The remaining parts of the neighborhood and Gaussian tails cost $O(e^{G(A)}\mathrm{poly}(a,X)e^{-\kappa' X^3/Q^2})$, which decays faster than any negative power after division by $e^{G(A)}$ since $Q\ll_L Xa$. Thus (6) holds here with uniform relative error
+\[
+ O_{L,M}(Q^{3/2}/X^2)=O_{L,M}(a^{3/2}/\sqrt X)=o(1).
+\]
+Finally $D'=O(1)$ still, and $(\log U)'=ia+O_{L,M}(\log a)$. In the boundary argument this changes the lower modulus ratio to $\exp(2-O(\log a/a))$ and the relative phase change near an aligned sample to $O(\log a/a)$. Hence all whole cells again give one real simple zero each. Since $a\sim\log k$, their phase variation up to $\pm Lk$ gives the stated count. Gauss--Lucas removes the strip cutoff as before.
+
+\paragraph{A gamma saddle up to height $\exp(k/100)$.}
+For every sufficiently large integer $k$, every zero of $H^{(k)}$ with
+$|\Re z|\le e^{k/100}$ is real and simple, for all seventeen factors above, counting one standard factor per field. At $T=e^{k/100}$ their number in $|\Re z|\le T$ is asymptotic to $2T\log T/\pi$. The linear-height theorem handles $|\Re z|\le 101k$. We establish the remaining range by differentiating the full completion in its Mellin variable. The following proof is uniform for real $90k\le t\le 2e^{k/100}$ and $|\Im z|\le1$, where $z=t+i\Im z$; negative ordinates follow by reflection. Here $C=1/c$, $s=1/2+iz$ and $\Lambda(s)=C^s\Gamma(s)A(s)=\Lambda(1-s)$. The Dirichlet series has $a_1=1$, $|a_n|\le\tau(n)$. On $\Re u\ge-1/2$, $|\Im u|\asymp t$, one has $|A(u)|\ll (1+t)^2$ uniformly: use the Euler series for $\Re u\ge3/2$, the functional equation at $-1/2$, and Phragm\'en--Lindel\"of for $A(u)/(u+2)^2$ between these lines. The same bounds apply to all seventeen fixed functions.
+
+Write $G(u)=C^u\Gamma(u)$ and $\ell=G'/G$. For $s$ as above or $1-s$, define $h=h(s)$ by
+\[
+             h\ell(s+h)=k,\qquad h\sim k/\log(Cs).
+\]
+All logarithms and conjugations use the branches near the relevant high ordinate, with $\log s$ principal. In a disk of radius $|h_0|/4$ about $h_0=k/\log(Cs)$, Stirling gives $\ell(s+u)=\log(Cs)+O((|h_0|+1)/t)$ and $\ell'(s+u)\ll 1/t$, $\ell''(s+u)\ll1/t^2$. The map $u\mapsto k/\ell(s+u)$ takes this disk into itself with derivative $O(k/(t\log^2t))=o(1)$. The saddle depends analytically on $s$ and commutes with conjugation. With $r=|h|$, $r\asymp k/\log t$, $r/t=o(1)$, $|\arg h|=O(1/\log t)$, and $r>90$ throughout for sufficiently large $k$. Put
+\[
+  D=k+h^2\ell'(s+h),\qquad
+  U_k(s)=\frac{k!}{\sqrt{2\pi D}}G(s+h)A(s+h)h^{-k}.
+\]
+Here $D/k=1+o(1)$, so the square root is unambiguous; $A(s+h)$ is bounded away from zero by absolute convergence and $a_1=1$.
+
+Consider a Cauchy contour in the increment $v$ about $0$, using the right semicircle of radius $r$ and the left semicircle of radius $|h(1-s)|$, joined along the positive and negative imaginary rays. All estimates below hold also with $1-s$ in place of $s$. On $v=he^{i\theta}$ in the right semicircle, Taylor expansion at $s+h$ along the straight segment gives
+\[
+ \log|G(s+v)/G(s+h)|
+ = k(\cos\theta-1)+O((r^2/t)|e^{i\theta}-1|^2).
+\]
+In particular its modulus is at most $\exp(-0.9k(1-\cos\theta))$ times $|G(s+h)|$ for large $k$. Choose the continuous range of $\theta$ containing $0$. Outside $|\theta|\le1/3$ the Gaussian saving exceeds $e^{-0.048 k}$. The factor $O((1+t)^2)=O(e^{0.02k})$ from $A$ leaves this part exponentially small relative to $|U_k(s)|$. In the central arc $|A(s+v)-A(s+h)|\ll |\theta|$: on each segment $\Re(s+u)\ge0.9r-1$ and $|A'(s+u)|\ll2^{-r/2}$ by the same series, so $r|\theta|\sup|A'|\ll|\theta|$. Near $\theta=0$ the complex exponent $\log(G(s+v)v^{-k})$ has first derivative zero, second derivative $-D$, and third derivative $O(k)$ on a fixed small arc, by the Stirling estimates above. Integrating the Gaussian gives the contribution $U_k(s)(1+O(k^{-1/2}))$, including the $k!/(2\pi)$ from the Cauchy integral. Indeed the cubic remainder and the replacement of $A(s+v)$ by $A(s+h)$ have integrals bounded, after division by $|G(s+h)h^{-k}|$, by $O(\int_{\mathbb R}(k|\theta|^3+|\theta|)e^{-c_1k\theta^2}d\theta)=O(1/k)$ before the factorial factor. Take a sufficiently small fixed Taylor arc to absorb the cubic and bound the rest by the global Gaussian saving with $A$ bounded on $|\theta|\le1/3$.
+
+Under $v\mapsto-v$, the functional equation makes the left semicircle contribution $(-1)^k U_k(1-s)(1+O(k^{-1/2}))$. For the connectors, implicit differentiation gives $h'/h=O(1/(t\log t))$. Since $s$ and $1-\bar s$ differ by a bounded real shift, the ratio of the radii is $1+O(1/(t\log t))$. On the connecting rays $\Re(v/h)=O(1/\log t)$, and the same Taylor formula before taking the real part gives the factor $\exp(-(1-o(1))k)$ relative to $|G(s+h)|$. The additional radial factor $|h/v|^k$ is bounded and $|A(s+v)|\ll(1+t)^2$. Their contributions are exponentially small. We obtain, uniformly on the stated strip,
+\[
+ \Lambda^{(k)}(s)=U_k(s)+(-1)^k U_k(1-s)
+       +O(k^{-1/2})(|U_k(s)|+|U_k(1-s)|).                      \tag{7}
+\]
+
+Let $V(z)=U_k(1/2+iz)$ and $V^\#(z)=\overline{V(\bar z)}=U_k(1-s)$. The logarithmic derivative of $U_k$ in $s$ equals
+\[
+  \ell(s+h)+(1+h')\frac{A'}{A}(s+h)-\frac{D'}{2D}.
+\]
+Indeed the saddle identity cancels the other terms in $h'$. The Dirichlet quotient is $O(1)$ by absolute convergence, and $D'\ll r^2/t^2$ by the displayed derivative estimates. Thus $(\log V)'=i\log(Ct)+O(1)$ uniformly. The phase $\arg V$ is strictly increasing on the real axis, and $(\log(V/V^\#))'=2i\log(Ct)+O(1)$. Repeat the phase-cell argument with extrema $j\pi$ for even $k$ and $(j+1/2)\pi$ for odd $k$. At $|\Im z|\ge1/\log(Ct)$ one reflected term dominates by a factor at least $\exp(2-o(1))$; closer to the real axis the relative argument on a vertical sample side changes by $O(1/\log t)$. The comparison thus has exactly one real simple zero in each full cell and dominates the error in (7) on its boundary. Rouch\'e and conjugation prove the assertion for $H^{(k)}$. The padded $t$-range covers the end cells. The phase derivative gives the count at $T$, since the initial range through $101k$ has $O(k\log k)$ zeros by the preceding result. Gauss--Lucas again exhausts all zeros with these ordinates. The bound concerns increasing derivative orders and finite height at each order.
+
+\section*{Testing the Duursma operators on the Fricke kernel}
+Write $C=1/c$. We apply two operations from the extremal weight-enumerator
+proof to the same kernel $\Phi$.
+\paragraph{An all-orders region for the Euler transforms.}
+Set $H_0=H$ and for real anchors $c_j$ and positive real shifts $a_j$ put
+\[
+ H_j(t)=(t-c_j)H'_{j-1}(t)+a_jH_{j-1}(t).
+\]
+For $n\ge1$ every nonreal zero $x+iy$ of $H_n$ has a nonreal
+ancestor $u+ib$ of $H$ satisfying
+\[
+              (x-u)^2/n+y^2\le b^2 .                               \tag{E}
+\]
+In particular all $H_n$ have only real, simple zeros throughout
+$|\Re t|\le 4096-\sqrt n/2$ when the right side is nonnegative.
+Thus every product of at most $16{,}777{,}216$ of these first-order
+operators has only real, simple zeros through height $2048$.
+The same conclusion using the appropriate initial certificate height
+$T$ and half-width $W$ holds on $|\Re t|\le T-W\sqrt n$.
+This statement concerns the entire transforms at every choice of shifts.
+
+Here are the details, including multiplicities. All the functions are
+real entire of order at most one. None is a polynomial, since the operator
+on its Taylor series around $c_j$ multiplies its degree-$k$
+coefficient by $a_j+k>0$. For $z=x+iy$ with $y>0$ a new zero requires
+\[
+     a_j/(z-c_j)+H'_{j-1}(z)/H_{j-1}(z)=0.
+\]
+In its imaginary part the genus-one Hadamard constant is real, as
+are the convergence corrections after pairing conjugates. The
+real zeros contribute nonpositively and $a_j/(z-c_j)$ strictly
+negatively. A pair $v\pm id$ contributes to the imaginary part
+the quantity
+\[
+ \frac{-2y((x-v)^2+y^2-d^2)}
+ {|z-v-id|^2|z-v+id|^2}
+\]
+per unit multiplicity. These terms are absolutely summable at each
+ordinary point. Hence a nonreal zero that is new lies strictly inside
+a parent disk $(x-v)^2+y^2<d^2$. An inherited nonreal zero uses
+the same point as parent. Conjugation handles the lower half-plane.
+Iterating gives $\sum_{j=1}^n(x_j-x_{j-1})^2+y_n^2\le y_0^2$.
+Cauchy--Schwarz gives (E). This is the conjugate-pair disk argument
+for derivatives, with the squared decreases retained at each Euler step.
+
+For simplicity, a protected real point $x$ lies outside the
+interior of every disk of a nonreal parent pair: otherwise a final step
+of height zero in the same chain would give $|x-u|<W\sqrt n$ from
+an original nonreal pair with $|u|>T$. At ordinary real points in
+this region every conjugate pair contributes a nonpositive term to
+$(H'_{j-1}/H_{j-1})'$, and the term $-a_j/(x-c_j)^2$ is strictly
+negative. Thus the displayed logarithmic equation has only simple
+real solutions away from zeros and the anchor. A simple parent zero
+can be inherited only at the anchor, where its derivative is multiplied
+by $a_j+1$. The protected regions shrink with $j$, so induction uses
+only simple parent zeros. For $c_j=0$ there is exactly one new zero
+between consecutive protected positive zeros of the parent, by this
+strict decrease and the pole limits, and one between zero and its first
+positive zero when that interval lies in the protected region.
+The factor $\sqrt n$ in (E) is sharp in the class allowing arbitrary
+real anchors. Start with $(t-u)^2+b^2$ and choose a desired horizontal
+step $s$. Applying $(t-c)\partial_t+a$ with $c=u+(a+2)s$
+gives, up to scalar, $(t-u-s)^2+d^2$ with
+$d^2=ab^2/(a+2)-s^2$. Repeat with the new center, choosing the same
+$a,s$. For $ns^2<b^2$ and large $a$ the final pair has horizontal
+displacement $ns$ and squared height tending to $b^2-ns^2$.
+This attains the boundary in the limit, without arithmetic assumptions.
+With $c_j=0$ and $a_j=j$ the product is $\partial_t^n(t^n H(t))$;
+under Fourier transformation it corresponds to the kernel
+$(-v)^n\Phi^{(n)}(v)$. Thus the next physical-space sign test also
+concerns a particular instance of these transforms.
+
+Combining (E) with the exponential-height estimate has a consequence
+uniform over all operator choices. Start at $H^{(k)}$ for $k$
+sufficiently large and take any $n\le e^{k/50}$ Euler operators.
+Every resulting zero with $|\Re z|\le e^{k/100}/2$ is real and simple.
+Use $T=e^{k/100}$ and $W=1/2$ in (E).
+\paragraph{A reciprocal quadrature.}
+Fix $h>0$ and define $P_N(z)=\sum_{k=-N}^N \Phi(kh)z^{N+k}$.
+The quadrature for $H(t)$ is $h e^{-iNht}P_N(e^{iht})$.
+Let $F_{m,N}$ be its polynomial preimage under the
+\href{https://github.com/long-mathematics/duursma-extremal-enumerators/blob/64f007eb03f690efcf92ec2607ffbd539d2c47f7/duursma-extremal.tex}{factorial multiplier in Section 2 of the Duursma paper}, allowing any integer $m\ge0$.
+Up to scaling, its coefficient of $z^{N+k}$ is
+\[
+ b_k=\Phi(kh)\frac{(m+N)!^2}{(m+N+k)!(m+N-k)!}.
+\]
+For every fixed $h$ there is $K(h)$ such that both $P_N$ and
+$F_{m,N}$ have at least $2(N-K(h))$ distinct negative real zeros
+off the unit circle, for all $N>K(h)$ and all $m\ge0$.
+In particular the number of possible circle zeros is bounded
+independently of $N$ on a fixed mesh.
+
+To see this, let $b_k$ denote the coefficients in either case
+and $r_k=b_k/b_{k+1}$. They are symmetric and strictly log-concave.
+The factorial quotient only increases $r_k/r_{k-1}$.
+Moreover, concavity of the logarithms of the individual eta factors gives
+\[
+ \log(r_k/r_{k-1})
+ \ \ge\ 2C^{-1}e^{kh}(\cosh h-1),\qquad 1\le k<N .
+\]
+Choose $K=K(h)\ge1$ so that this lower bound is greater than
+$\log9$ for $k\ge K$. At $z=-s_k$, with
+$s_k=\sqrt{r_{k-1}r_k}>1$, the $(N+k)$th monomial dominates
+the sum of the absolute values of all others: neighboring
+monomial ratios in either outward direction are at most
+$\sqrt{r_{k-1}/r_k}<1/3$ by log-concavity. Each tail is
+therefore less than half the central monomial. The signs alternate
+for $K\le k<N$. At $z\to-\infty$ the leading monomial supplies
+the last opposite sign. This gives $N-K$ distinct zeros below $-1$;
+reciprocity gives another $N-K$ in $(-1,0)$.
+At $m=0$ even a single nonempty quadrature already fails the
+all-circle input condition at every $h$: its penultimate coefficient
+divided by its leading one is $2N\Phi((N-1)h)/\Phi(Nh)>2N$,
+whereas the modulus of the sum of $2N$ unit roots is at most $2N$.
+These radial zeros concern the sampling polynomials; convergence to
+the continuous transform requires a vanishing mesh.
+
+\paragraph{Euler differentiation.}
+The binary Duursma proof uses $E=x\,d/dx$ on a rational function.
+For $x=e^v$ the same operator on the Fricke kernel is $d/dv$.
+For every $n\ge11$ the derivative $\Phi^{(n)}$ has at least $n+2$
+strict sign changes on $\mathbb R$. At order eleven the following
+consecutive evaluations suffice. The last row gives values rounded to
+the nearest integer, each certified within $1/2$.
+\[
+\begin{array}{c|rrrrrrr}
+ v&1/4&3/4&5/4&7/4&9/4&13/5&3\\ \hline
+ \Phi^{(11)}(v)&-9256&33558&-79063&86331&-68449&23803&-2039
+\end{array}
+\]
+Oddness gives the same six sign reversals on the negative half-line
+and one between $-1/4$ and $1/4$. If a decaying smooth function has
+$k$ alternating sign changes and tends to zero at both ends, the mean
+value theorem on the intervals between consecutive signed sample points,
+including two points sufficiently far in the tails, gives at least
+$k+1$ sign changes of its derivative. All derivatives of $\Phi$ decay,
+so induction proves the assertion.
+
+For the interval calculation write $X=e^v/C$,
+$\Phi=e^{v/2}\sum_{r\ge1}a_r e^{-rX}$, with $|a_r|\le r$.
+The derivative polynomial obeys $P_0=1$ and
+$P_{j+1}(y)=(1/2-y)P_j(y)+yP_j'(y)$.
+Truncating at $r=M=400$, with $q=e^{-X/2}$ and $X>1$ at all samples,
+costs at most
+\[
+ e^{v/2}\lVert P_{11}\rVert_1 22^{11}
+ \frac{q^{M+1}(M+1-Mq)}{(1-q)^2},
+\]
+using $y^{11}e^{-y/2}\le22^{11}$. The finite Euler product for
+$q\prod_{j\ge1}(1-q^j)(1-q^{23j})$ gives the retained $a_r$
+exactly. The strict margins persist for all sufficiently small
+positive real shifts in $(d/dv+a)^{11}\Phi$, by continuity at the
+fourteen signed sample points. The minimal count of eleven sign changes at order eleven is therefore
+strictly exceeded for the theta kernel, including after a small positive shift.
+
+\paragraph{The pure cubic character.}
+The Artin factor for $x^3-2$ has modular form $\eta(6z)\eta(18z)$
+and conductor $108$, as seen from the
+\href{https://www.kurims.kyoto-u.ac.jp/~saito/EARSV.pdf}{Euler product of Saito, Table~4.1 and case V}.
+With $C=\sqrt{108}/(2\pi)$ its even Fricke kernel is
+$\Phi_{108}(v)=e^{v/2}\eta(i e^v/\sqrt3)\eta(i\sqrt3 e^v)$.
+The concavity and reciprocal-quadrature argument apply verbatim
+with this value of $C$. Euler differentiation has an earlier
+verified excess here. The signs of $\Phi_{108}^{(5)}$ at
+$1/8,1/2,5/4,2,3$ are respectively $-,+,-,+,-$.
+The certified values are within $0.001$ of
+$-0.129,0.878,-5.624,6.230,-1.488$.
+Thus $\Phi_{108}^{(n)}$ has at least $n+4$ sign changes for
+every $n\ge5$. Use the same certificate with strides $6,18$,
+$P_5$ in place of $P_{11}$, and $10^5$ in place of $22^{11}$.
+The bound $rX>1$ required for the polynomial estimate holds for
+all omitted terms at these five points.
+\end{document}

@@ -48,6 +48,28 @@ def check_local_average():
     assert diagonal == total_second
 
 
+def check_cofactor_inversion():
+    primes = [p for p in [5, 13, 29, 59, 101] if cubic_roots(p) != 1]
+    traces = [cubic_roots(p) - 1 for p in primes]
+    subsets = [tuple(i for i, take in enumerate(bits) if take)
+               for bits in product([False, True], repeat=len(primes))]
+    subsets = [s for s in subsets if prod(primes[i] for i in s) <= 3000]
+    variances = {s: prod(Fraction(primes[i], primes[i]+1) for i in s) for s in subsets}
+    moments = {s: prod(-traces[i] for i in s) for s in subsets}
+    weights = {s: Fraction(moments[s], variances[s]) for s in subsets}
+    cofactor_means = dict.fromkeys(subsets, 0)
+    norm_squared = 0
+    for signs in product([-1, 0, 1], repeat=len(primes)):
+        prob = prod(Fraction(p if z else 2, 2*(p+1)) for p, z in zip(primes, signs))
+        conditioner = sum(weights[s] * prod(signs[i] for i in s) for s in subsets)
+        norm_squared += prob * conditioner**2
+        for s in subsets:
+            local = prod(traces[i] * (traces[i]+signs[i]) for i in s)
+            cofactor_means[s] += prob * conditioner * local
+    assert cofactor_means == {s: int(not s) for s in subsets}
+    assert norm_squared == sum(weights[s] * moments[s] for s in subsets)
+
+
 def moments(x):
     limit = 64*x
     eta = eta_coefficients(limit)
@@ -104,6 +126,7 @@ if __name__ == "__main__":
         parser.error("scales must be integers at least 2")
     ctx.prec = 160
     check_local_average()
+    check_cofactor_inversion()
     for scale in args.scales:
         mean, rms = moments(scale)
         print(f"X={scale}  mean {mean}  RMS {rms}  RMS/X^(1/4) {rms/arb(scale).sqrt().sqrt()}")
