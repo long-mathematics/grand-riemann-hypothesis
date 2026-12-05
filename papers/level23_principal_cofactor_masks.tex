@@ -1,0 +1,362 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\VE}{\mathcal V}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A negative sum over short principal-prime cofactors at discriminant $-23$}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+
+Put $F=\mathbb Q(\alpha)$ with $\alpha^3-\alpha-1=0$,
+$H$ its splitting field, $A=\zeta_F/\zeta$, $\epsilon=(-23/\cdot)$
+and $S=\{2,3,23\}$. Write $\PP$ for the unramified completely split primes
+in $H$. These are precisely the primes other than $23$ represented by
+$u^2+23v^2$. For $p\notin S$ let $a_p$ be the number of roots of the
+cubic modulo $p$ less one. Our individual quantity is
+\[
+ V(Y)=\sum_{(f,138)=1}\mu^2(f)\prod_{p\mid f}a_p\ e^{-f/Y}.
+\]
+For a subset $E\subseteq\PP$, set $b_E(n)=6^{\omega(n)}$ if $n$ is squarefree
+and all its primes belong to $\PP\setminus E$, and zero otherwise.
+In particular $b_E(1)=1$.
+
+\paragraph{The short sum.}
+Fix $M>0$. Uniformly over all $E$ such that
+$\sum_{p\in E}p^{-1/2}\le M\log(2X)$,
+\begin{align}
+ \sum_{n\ge1}b_E(n)V(X/n^2)&\ll_{M,\delta} X^{1/4+\delta}
+                    \quad(\delta>0),\label{full}\\
+ \sum_{n\le\sqrt X}b_E(n)V(X/n^2)&=
+      -\kappa_E I\sqrt X+ O_M(X^{1/2-c})                        \label{short}
+\end{align}
+for a fixed $c>0$. Here
+\[
+ I=\int_1^\infty V(t^{-2})\,dt>0,\qquad
+ \kappa_E=\kappa\prod_{p\in E}(1+6/p)^{-1},\qquad
+ \kappa=\mathop{\rm Res}_{w=1}\prod_{p\in\PP}(1+6p^{-w})>0 .
+\]
+In particular all split primes through $z\le M(\log(2X))^2$ may
+be removed, with a change of the constant in the reciprocal-prime budget.
+For that choice $\kappa_E\asymp1/\log(2z)$. For every allowed $E$,
+$\kappa_E\gg_M1/\log\log(6X)$. The sum in \eqref{short} is
+therefore eventually strictly negative. It has the same leading term
+on omitting $n=1$, with error $o_M(\kappa_E\sqrt X)$.
+
+The earlier \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_ring_class_counts.tex}{square-ideal estimate}
+removes small rational primes from norms of ideals of the cubic field.
+Here the surviving cofactors are squarefree products from a single
+rational prime class. The sign in \eqref{short} concerns their combined
+contribution with the sharp cutoff at $\sqrt X$.
+
+\paragraph{The full convolution.}
+Write $Z^S=\zeta_F^S$, deleting all local factors over $S$.
+The local calculation for the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_ring_class_counts.tex}{squarefree conductor series} gives
+\[
+ \VE(s)=\prod_{p\notin S}(1+a_pp^{-s})=N(s)/Z^S(2s),
+ \qquad N(s)=A^S(s)A^S(3s)H_4(s),
+\]
+where $H_4$ is bounded and holomorphic on closed half-planes to the
+right of $1/4$. Thus $N$ has polynomial growth on fixed vertical strips
+in this region. By the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_marked_transfer.tex}{completely split product identity},
+\[
+ D_E(w):=\sum b_E(n)n^{-w}
+  =\zeta_H^S(w)J(w)K_E(w),\qquad
+ K_E(w)=\prod_{p\in E}(1+6p^{-w})^{-1}.
+\]
+Indeed at an unramified prime $p$ the degree-one coefficient of
+$\zeta_{H,p}$ is six at the identity and zero otherwise.
+Multiplying $1+6{\bf1}_{\PP}(p)p^{-w}$ by the local inverse
+zeta polynomial therefore gives $1+O(p^{-2\Re w})$ with an absolute
+constant for $\Re w\ge1/2$. Their product $J$ is bounded and
+holomorphic on $\Re w\ge1/2+\eta$, $\eta>0$, and is positive at one.
+All omitted primes are in $S$, and none is completely split.
+The smallest prime in $\PP$ is $59$, so $6/\sqrt p\le6/\sqrt{59}<1$.
+Consequently on $\Re w\ge1/2+\eta$ we have
+\[
+ \log |K_E(w)|\ll\sum_{p\in E}p^{-1/2-\eta}=o_{M,\eta}(\log X).
+\]
+This is uniform: split at a fixed $B$, let $X\to\infty$, then
+$B\to\infty$, using the budget to bound the upper tail by
+$M B^{-\eta}\log(2X)$. It also covers infinite $E$ with the
+given summability. Since $\zeta_H^S/Z^S=L^S(\cdot,\epsilon)A^S$,
+the Mellin integrand for \eqref{full} is
+\[
+  \Gamma(s)X^sN(s)L^S(2s,\epsilon)A^S(2s)J(2s)K_E(2s).
+\]
+It is holomorphic for $\Re s>1/4$. Moving the contour to
+$1/4+\delta/2$ and using gamma decay and the preceding uniform
+bound proves \eqref{full}. It suffices to take $\delta<1/4$.
+The residual field-specific input used to omit the unit cofactor
+from \eqref{short} is
+$V(X)\ll\sqrt X\exp(-c_0\log X/\log\log X)$, from
+the fixed-field zero-free contour for $N(s)/Z^S(2s)$.
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_prime_square_cofactors.tex}{prime square cofactor note} gives the contour and the individual one-sided quarter-power criterion.
+
+\paragraph{The positive long tail.}
+For $u\ge\sqrt X$ the positive coefficients satisfy, uniformly,
+\[
+             \sum_{n\le u}b_E(n)=\kappa_E u+O_M(u^{1-\eta_0})
+                                                                 \tag{3}
+\]
+for some fixed $\eta_0>0$. To verify the power saving, $D_E(w)$ has
+only its simple pole at one on $\Re w\ge3/4$. On the line $3/4$
+it is $\ll_{M,\varepsilon}u^\varepsilon(2+|\Im w|)^B$
+for some fixed $B$ by the bound for $K_E$. Smooth the indicator of
+$\log(n/u)\le0$ above and below by convolving its translates by
+$\pm h$ with a smooth positive probability on $[-h,h]$, obtained
+by rescaling a fixed bump. The Mellin transforms of the resulting
+weights, in $n/u$, equal $e^{\pm hw}\widehat\chi(hw)/w$,
+where $\widehat\chi(z)=\int\chi(v)e^{zv}dv$.
+They have value $1+O(h)$ at $w=1$ and rapid decay for
+$h|\Im w|\gg1$. Shifting each contour gives
+$\kappa_E u+O(hu+u^{3/4+\varepsilon}h^{-B-2})$.
+Take $\varepsilon=1/32$ and $h=u^{-\eta_0}$ with sufficiently
+small fixed $\eta_0$. Positivity gives (3) for the sharp cutoff.
+
+For $0<Y\le1$ the term at $f=1$ in $V(Y)$ dominates.
+All other active $f$ are at least five and have coefficient
+bounded in absolute value by $f$, while $\sum_{f\ge5}f e^{-(f-1)}<1/2$.
+Hence $V(Y)> e^{-1/Y}/2$. Also $V(t^{-2})$ and its derivative
+decay exponentially as $t\to\infty$ by the defining series.
+Partial summation of (3) gives
+\[
+ \sum_{n>\sqrt X}b_E(n)V(X/n^2)=\kappa_E I\sqrt X+
+ O_M(X^{(1-\eta_0)/2}).
+\]
+Subtract from \eqref{full} to obtain \eqref{short}. Fixed-field Chebotarev
+and partial summation give
+$\prod_{p\le z,\,p\in\PP}(1+6/p)^{-1}\asymp1/\log(2z)$.
+For general $E$ split its product at $z=(\log(2X))^2$.
+Above $z$, $\sum_{p\in E,p>z}1/p\le M\log(2X)/\sqrt z$.
+This proves the asserted uniform lower bound on $\kappa_E$.
+
+\paragraph{A positive inverse for a prescribed splitting phase.}
+There is also a continuous way to exclude a chosen split cofactor
+prime, useful for comparing nearby primes. At $p\in\PP$ set
+$b_\tau(p)=6(2+2\cos(\tau\log p))$ and extend multiplicatively to
+squarefree products from $\PP$ only, with $b_\tau(1)=1$.
+For $0<|\tau|\le1$ the associated product at $w=2s$ factors as
+\[
+ \zeta_H^S(w)^2\zeta_H^S(w+i\tau)\zeta_H^S(w-i\tau)J_\tau(w).
+\]
+The linear coefficients agree at every good prime. Division uses
+only local inverse zeta polynomials, hence $J_\tau$ is holomorphic
+and bounded on $\Re w\ge1/2+\eta$ uniformly in $|\tau|\le1$.
+Upon division by $Z^S(w)$ the unshifted quotient is
+$\zeta^S(w)L^S(w,\epsilon)^2 A^S(w)^3$.
+The only possible poles to the right of $1/2$ are $1,1\pm i\tau$,
+all simple if $\tau\ne0$; at zero shift their combined order is three.
+Let $Sf(X)=2^{-1/2}f(2X)$, $\theta=\tau\log(2)/2$, and put
+\[
+      Q_\theta(z)=(1-z)^2(1-2z\cos\theta+z^2).
+\]
+Since $S$ multiplies the Mellin transform by $2^{s-1/2}$,
+$Q_\theta(S)$ cancels the poles including the coincident case.
+The same contour proof, now with the bounded shifts in the polynomial
+growth estimates, gives uniformly for $|\tau|\le1$
+\[
+        \sum_n b_\tau(n) (Q_\theta(S)V)(X/n^2)
+                           \ll_\delta X^{1/4+\delta}.              \tag{4}
+\]
+The reciprocal $1/Q_\theta(z)=\sum_{j\ge0}q_j z^j$ has nonnegative
+coefficients bounded by $O((1+j)^3)$ uniformly in $\theta$.
+Indeed the coefficients of
+$(1+z)/((1-z)(1-2z\cos\theta+z^2))$ are
+$[\sin((j+1)\theta/2)/\sin(\theta/2)]^2$ including the limiting value.
+Multiply by $1/(1-z^2)$. The fixed-field decay bound for $V$
+justifies coefficientwise cancellation in
+$V(X)=\sum_{j\ge0}q_j 2^{-j/2}(Q_\theta(S)V)(2^j X)$:
+the series with each of the five shifts separately converges absolutely.
+Thus a one-sided bound on $Q_\theta(S)V$ for one fixed phase
+at every large scale transfers with the same sign to $V$ at
+order $X^{1/4+\delta}$, $0<\delta<1/4$. At $R\ge e^\pi$ take
+$\tau=\pi/\log R$. Every split cofactor prime equal to $R$
+then disappears at every index, and on $[R,2R]$ its weight
+is $O(1/\log^2 R)$. This phase choice may vary in (4);
+the inverse formula uses the same phase throughout its dilations.
+
+The negative short-sum main term and the positive long tail cancel
+at order $\sqrt X$ up to the density factor $\kappa_E$.
+Bounding their combined non-unit contribution to quarter-power
+precision with the requisite sign is still equivalent, by \eqref{full}
+with $E$ empty and the individual one-sided criterion, to RH for
+$\zeta_F$.
+
+\paragraph{What happens at the quarter-power endpoint.}
+Denote the full sum on the left of \eqref{full} by $C_E(X)$.
+The unmasked convolution changes sign at least five times. There are
+constants $c_1,c_2>0$ such that for all sufficiently large $X$,
+\[
+ |C_\emptyset(X)|\ll X^{1/4}e^{-c_1\log X/\log\log X},
+ \qquad \pm C_{E_X^\pm}(X)\ge c_2 X^{1/4}\log X
+\]
+for two choices $E_X^\pm$ of split primes satisfying
+$\sum_{p\in E_X^\pm}p^{-1/2}\le\log X$.
+Thus either sign of a uniform bound of order $X^{1/4}$ fails
+under the reciprocal-prime budget.
+
+To check the analytic continuation, write $u=p^{-w}$ and list the
+three possible splitting types as identity, transposition and three-cycle.
+The local factors of $J(w)$ in this order are
+\[
+ (1+6u)(1-u)^6,\qquad (1-u^2)^3,\qquad (1-u^3)^2.
+\]
+Their quadratic coefficients $(-21,-3,0)$ equal the class function
+$-5-2\epsilon-7a$. Thus
+\[
+ J(w)=\frac{J_3(w)}
+ {\zeta^S(2w)^5 L^S(2w,\epsilon)^2 A^S(2w)^7}.
+\]
+The local factors of $J_3$ equal $1+O(|u|^3)$ uniformly on closed
+half-planes $\Re w>1/3$ and have no poles there. In the same class order
+the fourth coefficients of $H_4(s)$, now in $p^{-s}$, are $(-3,1,0)$,
+or $-\epsilon-a$. The squarefree conductor calculation therefore gives
+$H_4(s)=H_5(s)/(L^S(4s,\epsilon)A^S(4s))$ with $H_5$ bounded and
+holomorphic on closed half-planes to the right of $1/5$. Combining the
+two identities gives the Dirichlet factor
+\[
+ \frac{J_3(2s) H_5(s) A^S(s) A^S(3s) L^S(2s,\epsilon) A^S(2s)}
+ {\zeta^S(4s)^5 L^S(4s,\epsilon)^3 A^S(4s)^8}
+\]
+for $C_\emptyset$. The numerator is holomorphic for $\Re s>1/5$.
+The extra finite factors in the three incomplete denominators are
+nonzero in $\Re(4s)>0$, since every local Euler parameter has
+modulus at most one. The pole of $\zeta(4s)$ at $1/4$
+gives a zero of its reciprocal. Fixed-field zero-free regions for
+$\zeta$, $L(\cdot,\epsilon)$ and $A$, with the constant decreased
+to handle bounded ordinates, allow the contour to reach
+$\Re s=1/4-c/\log(3+4T)$ up to height $T=4\log X$. On this
+rectangle the reciprocals cost $T^{O(1)}$, as in the fixed-field
+disk estimate in the squarefree conductor calculation; the entire
+$L$-factors in the numerator also have polynomial growth. Shifting
+from $\Re s=2$, Stirling bounds the omitted tails and horizontal edges
+by $O(X^2 T^{O(1)}e^{-\pi T/2})$. The new vertical integral is
+$O(X^{1/4-c/\log(3+4T)}T^{O(1)})$, proving the first estimate.
+
+In particular the Mellin integral
+$\int_0^\infty C_\emptyset(Y)Y^{-s-1}\,dY$ and all of its
+$s$-derivatives converge absolutely on $\Re s=1/4$. At $Y\le1$ the
+defining series gives $C_\emptyset(Y)\ll e^{-1/Y}$ by $b(n)\le n$.
+By continuation from $\Re s>1$, the integral for $\Re s>1/4$ equals
+$\Gamma(s)$ times the displayed Dirichlet factor. At $s=1/4$ its
+holomorphic continuation has a zero of order at least five, since
+$L(1,\epsilon)A(1)\ne0$. Taking limits of the derivatives from the
+right gives
+\[
+   \int_0^\infty C_\emptyset(Y)Y^{-5/4}(\log Y)^j\,dY=0
+                \qquad(0\le j\le4).
+\]
+If $C_\emptyset$ had at most four sign changes, multiplying by the
+polynomial in $\log Y$ with simple roots at those changes and a
+suitable overall sign would give a nonnegative integrand, strictly
+positive on an open subinterval. It would also have zero integral by
+the five identities. Here $C_\emptyset$ is real analytic on $Y>0$
+and is strictly positive for $Y\le1$, by the small-scale estimate for $V$.
+
+Fixed-field Chebotarev supplies $\gg\sqrt X/\log X$ completely split
+primes in $[\sqrt X,2\sqrt X]$. Choose any $\lfloor X^{1/4}\log X\rfloor$
+of them for $E_X^-$. Each removed summand has $n\ge\sqrt X$ and hence
+$V(X/n^2)>0$. The terms $n=p$ alone decrease the full sum by at least
+$3 e^{-4}|E_X^-|$, since $X/p^2\in[1/4,1]$.
+
+For the opposite sign, fix $0<a<b$ such that
+$C_\emptyset(1/t^2)<-d<0$ for $a\le t\le b$. Such an interval
+exists by the moment identities and continuity. For any
+$E\subseteq\PP\cap[a\sqrt X,b\sqrt X]$ we have
+\[
+ C_\emptyset(X)-C_E(X)
+  =6\sum_{p\in E} C_\emptyset(X/p^2)+O_a(e^{-c_a X}).
+\]
+Indeed the terms on the right count $n=pm$ with weight $6b_\emptyset(m)$.
+For $n<a^2X$ there is at most one marked prime divisor and no repeated
+marked prime, giving exactly the removed weight. Above that threshold
+the discrepancy at index $n$ is $O(n^2)$ before multiplication by
+$V(X/n^2)$, and $|V(X/n^2)|\ll e^{-n^2/X}$ for large $X$ there.
+Chebotarev in the chosen annulus permits choosing $E_X^+$ with
+$\lfloor\sqrt a\,X^{1/4}\log X\rfloor$ primes. Its reciprocal-prime
+budget is at most $\log X$, and removing it increases the full sum
+by at least $6d|E_X^+|+O_a(e^{-c_a X})$. Together with the unmasked
+saving this proves both claims.
+
+\paragraph{The negative fifth-degree residue.}
+Put $s_0=1/5$. Write $M(s)$ for $\Gamma(s)$ times the Dirichlet
+factor above. Its continuation has a simple pole at $s_0$ with residue
+$r<0$, and unconditionally
+\[
+ \liminf_{X\to\infty} X^{-1/5} C_\emptyset(X)\le r .
+\]
+If $\zeta$, $L(\cdot,\epsilon)$ and $A$ are all zero-free in $\Re s>\theta$
+for some $\theta<4/5$, then for every $\delta>0$
+\[
+ C_\emptyset(X)=rX^{1/5}
+             +O_{\theta,\delta}(X^{\max(1/6,\theta/4)+\delta}).
+\]
+To compute the residue, let $u=p^{-s}$. In the same class order
+as above, $H_{4,p}$ has the three respective factors
+\[
+ \frac{(1+2u)(1-u)^2(1-u^3)^2}{(1-u^2)^3},
+ \qquad \frac{1-u^6}{1-u^4},\qquad \frac{1-u^9}{1-u^6}.
+\]
+Their fifth coefficients are $(6,0,0)$, and the multiplication by the
+degree-four factors forming $H_5$ preserves them since the linear
+terms vanish. This is exactly the first coefficient of $\zeta_{H,p}$
+at $5s$. Hence $H_5(s)=\zeta_H^S(5s)H_6(s)$ with $H_6$ bounded and
+holomorphic on closed half-planes to the right of $1/6$.
+In the displayed Dirichlet factor replace $H_5(s)$ by $H_6(s)$ and
+call the resulting quotient $D_6(s)$. Now
+\[
+ M(s)=\Gamma(s)\zeta_H^S(5s)D_6(s),\qquad
+ r=\frac{\Gamma(s_0)}5
+    \left(\mathop{\rm Res}_{z=1}\zeta_H^S(z)\right)D_6(s_0).
+\]
+On the positive real axis all local factors of $J_3$ and $H_6$ are
+positive: the displayed rational factors for $J$ and $H_4$ are
+positive for $0<u<1$, and the real local zeta and Artin factors used
+to correct them are positive there as well (nonreal roots occur in
+conjugate pairs). Thus the convergent products are strictly positive
+at the required arguments. The positive Fricke integral gives
+$A(x)>0$ for real $x>0$. The successive partial sums of $\epsilon$
+in a full period are nonnegative, beginning at one and returning to
+zero, so partial summation gives $L(x,\epsilon)>0$ for all $x>0$.
+The finite omissions preserve these signs. Finally $\zeta(4/5)<0$
+by its alternating series, and its fifth power is the only negative
+factor in $D_6(s_0)$. The splitting-field zeta residue is positive.
+These sign checks also give $M$ a zero of exactly order five at $1/4$.
+
+For the unconditional liminf, suppose that $C_\emptyset(X)\ge hX^{1/5}$
+eventually for some $h>r$. Truncate to that positive tail the Mellin
+transform of $C_\emptyset(X)-hX^{1/5}$. It differs from
+$M(s)-h/(s-s_0)$ by an entire function, since $C_\emptyset$ decays
+exponentially at zero. The continued transform is regular at every
+real $s>s_0$ by the real-factor checks, including $1/4$.
+Landau's theorem for a nonnegative Mellin integral implies its
+abscissa of convergence is at most $s_0$; a finite abscissa would be
+a real singularity. Hence the integral is nonnegative for real
+$s>s_0$. Its continuation tends to $-\infty$ as $s\downarrow s_0$,
+having residue $r-h<0$, a contradiction.
+Under the additional zero-free half-plane assumption, the reciprocal
+factors at $4s$ have polynomial growth on strips a fixed distance
+inside that half-plane, by the same disk bound used above. Shifting
+to a line between $\max(1/6,\theta/4)$ and $1/5$ now crosses only
+the simple pole of $\zeta_H^S(5s)$. Gamma decay gives the stated
+conditional remainder.
+
+\paragraph{Finite sign checks.}
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_level23_principal_cofactor_masks.py}{Arb verifier}
+encloses both sums at $X=10^3,10^4,10^5$, with $E$ empty and with
+$E=\{59\}$. It computes the squarefree traces from the eta product
+and checks cofactor primes by the norm form and polynomial Frobenius.
+For $E$ empty the short sums at these scales lie respectively in
+$(-2.56,-2.55)$, $(-1.81,-1.80)$ and $(1.17,1.18)$.
+Thus the eventual sign in \eqref{short} does experience a finite
+reversal. At $X=10^5$ deleting the seven split primes in
+$[\sqrt X,2\sqrt X]$ reduces the full sum by an amount in $(5.99,6.00)$.
+Deleting $59$ alone at the same scale increases it by an amount in $(4.12,4.13)$.
+For either component its omitted terms past $m=n^2f>80X$ have total
+absolute value at most $\sum_{m>80X}m e^{-m/X}$ by the uniqueness
+of the squarefree part $f$ and $|b_E(n)\prod_{p\mid f}a_p|\le nf$.
+\end{document}

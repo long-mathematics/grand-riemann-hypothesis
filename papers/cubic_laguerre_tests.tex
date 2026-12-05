@@ -1,0 +1,286 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.86in,vmargin=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A finite Laguerre test at each height for cubic class characters}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+
+Let $A(s)$ be the weight-one Artin or Hecke function of either a nontrivial cubic class character of one of the sixteen imaginary quadratic fields of class number three, or the standard representation of the splitting field of $x^3-2$. For conductor $D$, set $C=\sqrt D/(2\pi)$,
+$\Lambda(s)=C^s\Gamma(s)A(s)$ and $H(t)=\Lambda(1/2+it)$.
+These completions are real under conjugation and satisfy $\Lambda(s)=\Lambda(1-s)$, so $H$ is real and even. The level-23 and level-108 modular forms are respectively $\eta(z)\eta(23z)$ and $\eta(6z)\eta(18z)$.
+In all seventeen cases $a_1=1$, $|a_n|\le\tau(n)$ and the Euler factors have inverse roots of modulus at most one. These facts follow from the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/class_three_prime_products.tex}{class-character factorizations} and the \href{https://www.kurims.kyoto-u.ac.jp/~saito/EARSV.pdf}{level-108 dihedral Euler product (Saito, Table 4.1 and case V)}.
+
+At a real height $t$ form the polynomial coefficients from
+\[
+ B_t(v)=H(t+iv)H(t-iv)
+  =\Lambda(1/2+v+it)\Lambda(1/2+v-it)
+  =\sum_{j\ge0}\mathcal L_j(t)v^{2j}.
+\]
+This is an even entire function of $v$. Its coefficient $\mathcal L_j$ is the generalized Laguerre expression of order $j$ for $H$.
+
+For every $\varepsilon>0$ there exists $J_\varepsilon$ such that
+\[
+ \mathcal L_j(t)>0\quad\text{whenever}\quad
+ j\ge J_\varepsilon,\qquad
+ j\ge(1/2+\varepsilon)\log(2+|t|).                              \tag{1}
+\]
+This concerns the original $H$. If $H(t+ib)=0$ for some real $b\ne0$, then $B_t(b)=0$ and at least one $\mathcal L_j(t)$ is negative, by the positive tail in (1); $\mathcal L_0(t)=H(t)^2\ge0$. Consequently any sequence of off-line zero heights $t\to\infty$ has a negative Laguerre expression at an order $1\le j\le (1/2+o(1))\log t$. In particular it suffices for RH to prove nonnegativity of the remaining low orders at every real $t$. Conversely, under RH the paired real zeros in the Hadamard product give nonnegative coefficients for $B_t$, by multiplying factors proportional to $(t-\gamma)^2+v^2$ and passing to locally uniform limits. This gives both directions of the reduced criterion.
+
+
+Equivalently put $N(t)=\max(J_\varepsilon,\lceil(1/2+\varepsilon)\log(2+|t|)\rceil)$. RH for $A$ is equivalent to the one-sided inequality
+\[
+  \min_{0\le u\le1/4}\ \sum_{j=0}^{N(t)}\mathcal L_j(t)u^j\ \ge0
+                         \qquad(t\in\mathbb R).
+\]
+In fact at a displaced zero the polynomial at $u=b^2$ is the strictly negative of its omitted positive tail. On RH the coefficients are nonnegative. The critical strip ensures that this compact interval includes every possible $b^2$. Uniform positivity at the remaining orders or of this polynomial minimum is open.
+
+The zero product also localizes any negative sign. An off-line conjugate
+pair of zeros $\gamma\pm ib$ of $H$ contributes, up to a positive
+constant, the factor
+\[
+  \big((t-\gamma)^2+b^2\big)^2
+       +2\big((t-\gamma)^2-b^2\big)v^2+v^4
+\]
+to $B_t(v)$. A real zero contributes $(t-\gamma)^2+v^2$.
+These are the factors in the locally convergent Hadamard product,
+grouped also with the negatives of the zeros; the linear exponential
+normalization cancels by evenness. Hence a negative coefficient
+requires an off-line pair with $|t-\gamma|<|b|$.
+In particular, if every zero through height $T$ is known to be on the
+line, then all Laguerre expressions at every real $|t|\le T-1/2$
+are nonnegative, for every order. The margin $1/2$ is the
+unconditional bound on $|b|$ from the critical strip.
+
+For the ordinary Riemann xi-function the analogous high-order positivity theorem is given in \href{https://rstation.ai/problems/riemann_hypothesis/papers/41/v4}{rStation paper 41, Theorems 1 and 1a}; \href{https://rstation.ai/problems/riemann_hypothesis/papers/50/v2}{rStation paper 50} studies signs at a displaced zeta-zero ordinate. We give a degree-two argument with the full gamma pair. Its real saddle works with no upper restriction on $j$ or relation between how fast $j$ and $|t|$ grow. We also estimate the magnitude and width of a violation without a spacing or multiplicity hypothesis.
+
+\paragraph{The gamma pair.}
+Write $P_t(v)=C^{1+2v}\Gamma(1/2+v+it)\Gamma(1/2+v-it)$ and $\psi=\Gamma'/\Gamma$. For $\sigma\ge1/2$ the function $y\mapsto\log|\Gamma(\sigma+iy)|$ is concave. Indeed its second derivative is $-\Re\psi'(\sigma+iy)$. On $\sigma=1/2$ the reflection identity gives $\Re\psi'(1/2+iy)=\pi^2/(2\cosh^2\pi y)>0$. In the integral for $\Re\psi'(\sigma+iy)$ the cosine transform acts on $u e^{-\sigma u}/(1-e^{-u})$ on $u>0$. Passing from $1/2$ to $\sigma$ multiplies its even extension by $e^{-(\sigma-1/2)|u|}$, hence convolves the boundary transform with a positive Poisson kernel. This proves the sign on the whole half-plane. At $v=x+iy$, $x\ge0$, concavity at $t$ implies
+\[
+                      |P_t(x+iy)|\le P_t(x).                       \tag{2}
+\]
+Choose $r>0$ from $j=r(\log C+\Re\psi(1/2+r+it))$. Such $r$ is unique, since the parenthesis is strictly increasing by the trigamma sign and the product is strictly increasing where the parenthesis is positive. Write $L=\log(2+r+|t|)$. Uniform Stirling, including the bounded initial region by continuity, gives $j=r(L+O(1))$. As $j\to\infty$, $L\to\infty$. Under (1) one has $r\ge1/2+\varepsilon/2$ eventually: otherwise $r$ stays bounded and $j/\log(2+|t|)=r+o(1)$ along a countersequence. On the right semicircle let $q=\cos\theta$, $v=r e^{i\theta}$. Equation (2) and integration of the real logarithmic derivative on $[rq,r]$ give
+\[
+ \log|P_t(v)/P_t(r)|\le -2r(1-q)(L+O(1)).
+\]
+Indeed the average of $\log(2+x+|t|)$ on any terminal subinterval of $[0,r]$ lies between $L-1$ and $L$, by monotonicity and direct integration.
+
+\paragraph{The real saddle and the remaining arc.}
+Choose fixed $\theta_0>0$ small enough, depending only on $\varepsilon$, that $r\cos\theta_0\ge1/2+\varepsilon/4$. On $|\theta|\le\theta_0$ the Dirichlet series are absolutely convergent. The product
+$A(1/2+v+it)A(1/2+v-it)$ equals $|A(1/2+r+it)|^2+O_\varepsilon(|\theta|)$ there, by integrating along the segment from $r$ to $v$. The Euler product bounds this central value above and away from zero uniformly. In the Lipschitz estimate, for bounded $r$ use absolute convergence of the differentiated series; for unbounded $r$ its exponential decay absorbs the arc factor $r$. For the Cauchy integrand $P_t(v)v^{-2j}$, the first derivative of the logarithm in $\theta$ vanishes at zero, the second is $-D$ where
+\[
+ D=2j+2r^2\Re\psi'(1/2+r+it)=2j+O(r),\qquad D>0.
+\]
+The third derivative is $O(j)$ on a sufficiently small fixed arc: the gamma arguments have positive real part $\gg_\varepsilon 1+r$ there and modulus $\gg_\varepsilon 1+r+|t|$. Stirling bounds $\psi^{(m)}$ by $O_m((1+r+|t|)^{-m})$ for $m=1,2$. Taylor expansion and the global Gaussian bound above give a relative $O_\varepsilon(j^{-1/2})$ error after integration; explicitly the local remainder is bounded by a constant times $\int(j|\theta|^3+|\theta|)e^{-c_1j\theta^2}d\theta=O(1/j)$ compared with a main term of order $1/\sqrt j$. Conjugation makes the arc contribution real.
+
+For the rest of the right semicircle use, for $\sigma\ge1/2$ and every fixed $\delta>0$, the degree-two convexity bound
+$|A(\sigma+iu)|\ll_\delta (2+|u|)^{(1-\sigma)_++\delta}$. It follows by the Euler series at $1+\delta$, the functional equation and Stirling at $-\delta$, then Phragm\'en--Lindel\"of (smaller endpoint offsets can equally be used). Thus the log of the full modulus relative to $P_t(r)r^{-2j}$ is bounded above by
+\[
+   [-2r(1-q)+2(1/2-rq)_++2\delta]L+O_\varepsilon(r+1).
+\]
+If $rq\le1/2$, the bracket is $1-2r+2\delta$. Otherwise it is $-2r(1-q)+2\delta$. For $|\theta|\ge\theta_0$ and $\delta$ small enough depending only on $\varepsilon,\theta_0$, both are $\le-c_\varepsilon r$. This part is exponentially small in $j$. Since the full integrand for the $2j$th coefficient repeats under $v\mapsto-v$ by the even functional equation, the left semicircle contributes exactly the same amount. Cauchy's formula yields
+\[
+ \mathcal L_j(t)=\frac{2P_t(r)|A(1/2+r+it)|^2}
+                       {r^{2j}\sqrt{2\pi D}}
+              (1+O_\varepsilon(j^{-1/2})).
+\]
+This is strictly positive under (1) for sufficiently large $j$.
+
+\paragraph{Magnitude and width of an original-function violation.}
+Fix $0<b_0<1/2$ and $\eta>0$. If $\Lambda(1/2+b+it)=0$ with $b_0\le b<1/2$ and sufficiently large $t$, then for some integer $1\le j\le(1/2+\eta)\log t$,
+\[
+  -e^{\pi t}b^{2j}\mathcal L_j(t)>t^{1+\log(2b_0)-\eta}.
+\]
+The same unweighted $\mathcal L_j(\tau)$ is strictly negative throughout
+$|\tau-t|\le t^{\log(2b_0)-\eta}$, after choosing smaller slacks in the magnitude bound. To prove this fix $\alpha>1/2$ close to $1/2$ and take $J=\lceil\alpha\log t\rceil$. The saddle for that order satisfies $r=\alpha+O(1/\log t)$. Stirling and the positive asymptotic in (1) yield, uniformly for $b\in[b_0,1/2]$,
+\[
+ e^{\pi t}b^{2J}\mathcal L_J(t)
+ \ge t^{2\alpha(1+\log(b_0/\alpha))+o(1)} .
+\]
+All subsequent coefficients are positive. Since $B_t(b)=0$, the sum of the negative parts of the first $J$ terms, weighted by $b^{2j}$, is at least this single positive term before normalization. At least one term accounts for a fraction $1/J$. Letting $\alpha$ approach $1/2$ gives the claimed magnitude.
+
+Uniformly for all $j$, $0<b\le1/2$, and fixed $\delta>0$ one has
+\[
+ \left|\frac{d}{dt}\big(e^{\pi t}b^{2j}\mathcal L_j(t)\big)\right|
+      \ll_\delta t^{1+\delta}\qquad (t\ge3).
+\]
+Indeed take the $v$-coefficient on $|v|=b$ and apply Cauchy's derivative estimate on $|\tau-t|\le1/\log t$ for its center $\tau$. By evenness take $0\le x=\Re v\le1/2$. The real parts of the two arguments of $A$ are $1/2+x\pm\Im\tau$, and their gamma factors contribute $\ll t^{2x}$ after normalization by $e^{\pi\tau}$, by uniform Stirling. The two convexity bounds contribute $\ll_\delta t^{1-2x+\delta/2}$, using $|\Im\tau|\le1/\log t$ and convexity also on this slightly enlarged strip. The final factor $\log t$ is absorbed in $t^{\delta/2}$. The derivative bound and the magnitude assertion with smaller slacks prove persistence. Consequently, if nonnegativity at all orders up to $(1/2+\eta)\log t$ holds eventually on a set of ordinates with gaps $O(t^{-\lambda})$, then every fixed displacement $b_0>e^{-\lambda}/2$ is excluded at sufficiently large heights. Here $\lambda>0$, and $\eta$ can be any fixed positive number. This applies with arbitrary multiplicities and spacing between zeros.
+
+\section*{A smaller cutoff from a zero-free half-plane}
+Suppose $A$ has no zero with $\Re s>1/2+a$, $0\le a<1/2$. Then the coefficient bound (1) holds with $a+\varepsilon$ in place of $1/2+\varepsilon$, with a possibly larger initial order. Equivalently one may take $a$ to be the supremum of the real displacements of the zeros. The polynomial minimum criterion holds at the improved cutoff. This imports the half-plane as an input whenever a numerical $a$ is used. For example the uniform Hecke half-plane stated in \href{https://hexagonmath.org/2611.00741v1}{Liu, Theorem 7.33}, when applied to these finite-order Hecke characters, is one possible input. The corresponding shift of saddle for the degree-one Riemann xi-function is in \href{https://rstation.ai/problems/riemann_hypothesis/papers/41/v4}{rStation paper 41, Theorem 1b}.
+
+Here are details in this degree and normalization. For every fixed $d>0$, on compact real-part intervals to the right of $1/2+a+d$, a branch of $\log A(\sigma+it)$ and each of its first three derivatives are $O_d((\log t)^{1-\kappa_d})$ with $\kappa_d>0$ as $t\to\infty$. For small $d$, use the zero-free disk at $2+it$ of radius $2-(1/2+a)-d/4$ with the Euler branch at its center. Borel--Carath\'eodory on the smaller disk with $d/2$ instead gives $O_d(\log t)$ by polynomial growth of $A$. Three circles from the disk of radius $1/2$ where the Euler logarithm is bounded give the stated saving on the smaller radius with $d$ instead. Use a smaller $d$ first and Cauchy for derivatives; the Euler series takes care of larger real parts. Thus $|A|$ and its reciprocal there are $t^{o(1)}$. The functional equation on $\sigma=1/2-a-d$ now bounds $A$ by $(2+|t|)^{2(a+d)+o(1)}$ at large height. Strip interpolation to $1/2+a+d$ gives for $\sigma\ge1/2$ and every fixed $\delta>0$
+\[
+           |A(\sigma+it)|\ll_\delta(2+|t|)^{(1/2+a-\sigma)_++\delta}
+\]
+by taking $d$ sufficiently small. The same bound holds when $\sigma\ge1/2-1/\log t$ for $t$ large.
+
+By (1), only the compact range $a+\varepsilon\le j/\log t\le 3/4$ needs consideration at large $t$; if empty there is nothing further to show. We may decrease $\varepsilon$ when proving the claim. Write $F_t(v)=A(1/2+v+it)A(1/2+v-it)$, and now solve the real saddle equation
+\[
+ 2j=r(\log(P_tF_t))'(r),\qquad r=j/\log t+o(1).
+\]
+On a fixed neighborhood inside $(a,\infty)$ of the above interval, $F_t(r)>0$ and the first three logarithmic derivatives are $o(\log t)$ by the preceding disk estimates. Uniform Stirling therefore gives $(r(\log(P_tF_t))'(r))'=2\log t+o(\log t)>0$. The intermediate value theorem gives the claimed saddle uniformly, in particular $r>a+\varepsilon/2$. Choose a fixed small $\theta_0>0$ with $r\cos\theta_0>a+\varepsilon/4$. For $v=r e^{i\theta}$ on $|\theta|\le\theta_0$ the real part of the first angular logarithmic derivative of $F_t(v)$ at zero vanishes because $F_t$ is real and positive on this real interval. Its second angular derivative in logarithmic coordinates is $o(\log t)$ by the disk estimates. Consequently
+\[
+  \log|F_t(v)/F_t(r)|=o(\log t)\theta^2 .
+\]
+The gamma bound (2) supplies the Gaussian decay on this full arc. The total quadratic coefficient is $D=2j+r^2(\log(P_t F_t))''(r)=2j+o(j)>0$ and the third angular derivative is $O(j)$. Taylor integration as before gives the same positive saddle asymptotic with this $D$ and $r$.
+
+Off the small arc the convexity exponent in the earlier proof changes to $[-2r(1-q)+2(a-rq)_++2\delta]\log t+O(1)$. It is $\le-c_\varepsilon\log t$ for sufficiently small fixed $\delta$, using $r>a+\varepsilon/2$. The inverse of the central $F_t(r)$ costs only $t^{o(1)}$, so the complementary arc is negligible in relative terms. This finishes the proof for all orders, including arbitrary $j$ beyond the compact range via (1).
+
+For $0<b_0\le a$ and any fixed slack $\eta>0$, a zero at displacement $b\ge b_0$ now forces an order $j\le (a+\eta)\log t$ with
+\[
+ -e^{\pi t}b^{2j}\mathcal L_j(t)>t^{2a(1+\log(b_0/a))-\eta}.
+\]
+For $a>0$ choose $J=\lceil\alpha\log t\rceil$ with fixed $\alpha>a$ near $a$. The shifted saddle $r=\alpha+o(1)$ has $F_t(r)\ge t^{-o(1)}$, so the same evaluation at $v=b$ proves this lower bound. In the Cauchy derivative bound use $b\le a$ and the improved convexity estimate. On $|v|=b$, $x=|\Re v|\le a$, the normalized gamma contribution is $O(t^{2x})$, the two $A$ factors contribute $O_\delta(t^{2a-2x+\delta/2})$, and the differentiation costs $\log t$. Thus the derivative is $O_\delta(t^{2a+\delta})$, uniformly in $j,b$. Choosing smaller slacks first gives negativity throughout
+\[
+                 |\tau-t|\le t^{2a\log(b_0/a)-\eta}.
+\]
+An eventual polynomial mesh of gaps $O(t^{-\lambda})$ passing all orders up to $(a+\varepsilon)\log t$ therefore excludes every fixed displacement $b_0>a e^{-\lambda/(2a)}$ at sufficiently large heights. This last statement assumes $a>0$. At $a=0$ there are no displaced zeros.
+
+\section*{Which orders can detect a zero near the right edge?}
+Let $a_\infty=\limsup_{|\Im\rho|\to\infty}|\Re\rho-1/2|$ for the
+individual function, and put $\mu=1/3$. If $a_\infty>\mu$, there are
+zero ordinates $t\to\infty$ and negative expressions $\mathcal L_{j}(t)$
+with
+\[
+ (a_\infty-\mu-o(1))\log t\ \le j\le (a_\infty+o(1))\log t .
+\]
+In particular suppose nonnegativity is eventually known at every real
+height for all integer orders $d\log t\le j\le (a_*+\varepsilon)\log t$,
+where $d>0$, $\varepsilon>0$, and $a_*\ge a_\infty$ (one may always
+take $a_*=1/2$). Then $a_\infty\le 1/3+d$. For instance $d=0.03$
+would exclude $\Re\rho>0.864$ at sufficiently large heights. Establishing
+this band of signs would itself be a new analytic estimate.
+
+To prove the assertion, write $a=a_\infty>\mu$. For each $d'>0$ the disks
+in the half-plane argument above are zero-free at sufficiently large
+heights if their left endpoints exceed $1/2+a+d'$. Thus that argument
+applies along any sequence of right-hand zeros whose displacements $b$
+tend to $a$, including $a=1/2$ by the unconditional estimate.
+In particular the positive tail at orders just above $a\log t$ forces
+a negative term of normalized magnitude $e^{\pi t}b^{2j}|\mathcal L_j(t)|
+\ge t^{2a-o(1)}$ with $j\le(a+o(1))\log t$. Here and below the
+statements with $o(1)$ follow by first fixing a positive slack and then
+taking a diagonal subsequence.
+
+For the opposite bound on small orders use
+\href{https://arxiv.org/abs/1602.02326}{Blomer's subconvex bound for binary Epstein zeta functions}.
+It gives $|A(1/2+it)|\ll_\delta t^{\mu+\delta}$. For the sixteen
+class characters the Hecke series is a finite linear combination of
+Epstein series of the ideal classes, by summing the ideal norms.
+At conductor 108 the same representation follows from
+\href{https://doi.org/10.14992/00015567}{Sugiyama, Theorem 4.1},
+\[
+ 2\eta(6z)\eta(18z)=\Theta_{[1,0,27]}(z)-\Theta_{[4,2,7]}(z).
+\]
+Both sides have weight one on $\Gamma_0(108)$ and character
+$(-108/\cdot)$. The index is $216$, so the Sturm bound is $18$.
+On each side half the displayed series begins $q-q^7-q^{13}+O(q^{19})$,
+by the product formula and direct enumeration. This verifies the identity.
+
+Interpolate the critical-line bound to $1/2+a+d'$ using the
+subpolynomial bound there, and let $d'\downarrow0$. For fixed $r<a$
+on the right semicircle $|v|=r$, write $x=\Re v$. The normalized gamma
+pair contributes $O(t^{2x})$ by Stirling. The two Hecke factors
+contribute $O_\delta(t^{2\mu(1-x/a)+\delta})$ uniformly.
+Evenness handles the other semicircle. For any $0<c<a-\mu$ and all
+$j\le c\log t$, Cauchy's inequality therefore gives
+\[
+ e^{\pi t}b^{2j}|\mathcal L_j(t)|
+ \le t^{2\mu+2(1-\mu/a)r+2c\log(a/r)+o(1)}
+\]
+along the zero sequence. At $r=a$ the exponent is $2a$, and its
+left derivative there is $2(a-\mu-c)/a>0$. Choosing $r<a$ sufficiently
+close to $a$ gives a strict power saving. This excludes these orders
+from carrying the required negative term and proves the lower endpoint.
+
+\section*{A calculation for the original level-23 and level-108 functions}
+Interval arithmetic gives $\mathcal L_j(t)>0$ for both conductors, every integer $0\le t\le8192$, and every $0\le j\le6$. This certifies 114,702 signs. The computation samples the full functions at those particular heights and orders. The separate zero count below also yields every order on a continuous interval. The criterion at unbounded heights remains open.
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_cubic_laguerre_orders.py}{standalone Arb verifier} evaluates Taylor coefficients on a translated Fricke contour. For $D=23,108$, let $c=1/C$, $(m,n)=(1,23),(6,18)$ respectively, and put
+\[
+ \Phi(u)=e^{u/2}\eta(mi e^u/\sqrt D)\eta(ni e^u/\sqrt D),
+ \qquad H(z)=\int_{\mathbb R}\Phi(u)e^{izu}du .
+\]
+The Fricke identity gives $\Phi(-u)=\Phi(u)$. Take $P=16384$, $h=2\pi/P$, $d=1.54$, $d'=1.56$, and $N=\lceil11/h\rceil$. The analytic finite sum for $F_t(v)=e^{\pi t/2}H(t+iv)$ is
+\[
+ h e^{(\pi/2-d)t}\sum_{|n|\le N}\Phi(nh+id)e^{itnh} e^{-(nh+id)v}.
+\]
+Arb evaluates both eta functions through their modular algorithm. Poisson summation on the shifted line adds the aliases $e^{\pi t/2+d\ell P}H(t+iv+\ell P)$, $\ell\ne0$. With $s=c\cos d'$ the outer contour gives
+\[
+ |H(t+iv+\ell P)|\le K e^{-d'|t+\ell P|},\qquad
+ K=\frac{2e^{d'}(1+s)e^{-s}}{s^2(1-e^{-s})^2}
+ \qquad (|v|\le1).
+\]
+Indeed the two reflected half-lines reduce to the bound $\sum_{n\ge1}n e^{-ns e^u}$ for $u\ge0$. Substitute $y=e^u$, use $y^{1/2}\le y$ and integrate $y e^{-sy}$. The factor $e^{d'}$ covers the unit disk in $v$. The total alias bound is the sum of the resulting two geometric series. For the omitted spatial nodes take $s=c\cos d$, $x=s e^{11}$. The decreasing majorant for these nodes gives a tail of at most $2 e^{(\pi/2-d)t+d}(1+x)e^{-x}/(s^2(1-e^{-s})^2)$ by the same integral. The program verifies that the sum of the three bounds is below $10^{-80}$ on the whole stated height range for both conductors. This controls the error of each Taylor coefficient through Cauchy's estimate on $|v|=1$. For each degree up to twelve, a discrete Fourier transform evaluates the finite sum at every integer height together. Multiplying the enclosures for $F_t(v)F_t(-v)$ gives $e^{\pi t}\mathcal L_j(t)$; every reported sign uses its full interval. The calculation uses no precomputed zero ordinates.
+\subsection*{Complete zero counts through height 8,192}
+The two completed Artin functions have respectively $20{,}185$ and $22{,}201$
+zeros with $0<\Im s\le8192$, counted with multiplicity. Every one is simple
+and lies on $\Re s=1/2$. Conjugation gives the corresponding negative ordinates,
+and the positive Fricke kernel excludes real zeros of the completed functions.
+For conductor~23, the first $9{,}188$ brackets agree individually with the
+earlier height-$4{,}096$ certificate. The
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_two_cubic_zero_height.py}{Arb verifier}
+and its
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/two_cubic_zeros_8192.json}{bracket numerators}
+give the complete computation.
+
+To count zeros independently of any critical-line sign changes, take $T=8192$
+and enclose $e^{\pi T/2}\Lambda(1/2+x+iT)=F_T(-x)$ on $0\le x\le3/2$.
+The previous quadrature bounds still apply. On a half-line $y=e^{|u|}\ge1$
+the integral now contains $y^{|x|-1/2}\le y$, while $e^{i d x}$ has modulus one.
+Write $w_n=nh+id$, $M=3|w_N|/2$. Replacing $e^{w_n x}$ by its polynomial
+of degree $224$ contributes at most
+\[
+ 2h e^{(\pi/2-d)T}
+ \sum_{n=0}^N|\Phi(w_n)|\, e^M M^{225}/225! < 2^{-130}.
+\]
+The normalized alias and tail bounds sum to less than $3.1\cdot10^{-96}$
+and $6.7\cdot10^{-95}$, respectively for conductors $23$ and $108$.
+Interval evaluation over $13$ and $15$ dyadic panels encloses each panel
+image in an open half-plane bounded by a coordinate axis. Thus the principal
+arguments of the endpoint quotients add to the continuous argument change
+$V$ from $x=3/2$ to $x=0$.
+
+On the right edge put $G=\Im\log\Gamma(2+iT)-T\log c$ with the branch real
+at $2$. The Euler branch obeys $|\Im\log A(2+it)|\le 2\log\zeta(2)<\pi/2$,
+so its argument at $T$ is the principal one. The bottom is positive by the
+Mellin representation. The functional equation reflects the upper and side
+edges. The argument principle on $-1\le\Re s\le2$, $0\le\Im s\le T$
+therefore gives the count as
+$(G+\arg A(2+iT)+V)/\pi$.
+Each interval contains just the stated integer.
+For the independent critical-line test the same shifted quadrature computes
+$H(j/64)$ using interlaced Fourier transforms and 512-bit interval arithmetic.
+All endpoints have certified strict signs. The $1/32$ mesh gives $20{,}179$
+and $22{,}195$ sign changes. At $1/64$ the counts reach $20{,}185$ and
+$22{,}201$. The open brackets are pairwise disjoint; equality with the contour
+counts proves the claim, including simplicity and completeness.
+
+
+For both sextic splitting fields $H$, the factorization
+$\zeta_H(s)=\zeta(s)L(s,\epsilon)A(s)^2$ now puts every nontrivial
+Dedekind zero with $|\Im s|\le8192$ on the critical line.
+Here the quadratic conductors are $23$ and $3$.
+\href{https://arxiv.org/abs/1305.3087}{Platt's Dirichlet verification}
+covers heights at least $10^8/q$ at either conductor $q$;
+\href{https://arxiv.org/abs/2004.09765}{Platt and Trudgian}
+cover the rational zeta factor. Simplicity above is for $A$;
+its zeros enter $\zeta_H$ with multiplicity at least two.
+
+There is also a consequence for the level-23 prime sum
+$E_0(X)=\sum_{p\ne23}a_p\theta(2\pi p/(X\sqrt{23}))$, where
+$\theta(t)=\sum_{n\ge1}a_n e^{-nt}$. The
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_eta_spectral_range.tex}{spectral range paper, Corollary 2},
+proves that a nonnegative value at $U=\log X\ge30$ requires a zero
+$\beta+i\gamma$ with $(\beta-1/2)U>\pi|\gamma|/2-6\log|\gamma|-5$
+and $|\gamma|>4096$. Its right side is positive and increasing at
+these heights, so $\beta>1/2$ and the new certificate forces
+$|\gamma|>8192$. At $8192$ the right side exceeds $12808.89$.
+As $\beta<1$ this proves $E_0(X)<0$ for $0<X\le e^{25617}$, using
+the small-$X$ proof of the same paper. With Hu's stated zero-free
+half-plane $\beta\le7/8$ the conclusion holds through $e^{34157}$.
+\end{document}

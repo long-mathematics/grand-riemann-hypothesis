@@ -1,6 +1,18 @@
 # Verification record
 
-Latest update, 4 December 2026.
+Latest update, 5 December 2026.
+
+## Complete zero counts through height 8,192
+
+Run `make two-cubic-zero-check`. The contour counts 20,185 positive-height zeros at conductor 23 and 22,201 at conductor 108. Distinct sign-change intervals on the critical line, each of width 1/64, exhaust both counts with multiplicity. The certificate records every interval by successive differences of its lower numerator. The zero product then gives nonnegative Laguerre coefficients of every order on the full real interval $|t|\le8191.5$. [Argument-principle verifier](scripts/check_two_cubic_zero_height.py) · [Both certificates](output/two_cubic_zeros_8192.json)
+
+## Laguerre tests for the original cubic functions
+
+At conductors 23 and 108, the Arb verifier certifies orders 0 through 6 at every integer height from 0 to 8,192 inclusive. Its error bound covers the spatial truncation and all Fourier aliases before differentiation. The analytic proof also covers orders above a logarithmic threshold at every real height. That threshold has an unspecified initial constant. [Laguerre proof](papers/cubic_laguerre_tests.tex) · [Arb verifier](scripts/check_cubic_laguerre_orders.py)
+
+## Combined cofactor estimates
+
+Run `make cubic-descent-check` for the calculations and `make cubic-descent-pdfs` for all four papers. The shell verifier encloses both limiting constants and checks the signs of the combined deficits between all successive corners through 100,000, starting at 4602/16 and 100 for the respective conductors. The principal-cofactor script checks the local expansions and encloses the short and long sums at three cutoffs. The unexcised short sum is positive at 100,000, so the eventual negative sign has genuine finite exceptions. The two-prime verifier checks the nonnegative Euler coefficients through degree 36, both dyadic cancellations, and seven cases of the change of variables in the integral formula. [Shell sums](scripts/check_cubic_shell_cofactors.py) · [Squarefree conductor cofactor proof](papers/level23_principal_cofactor_masks.tex) · [Two-prime verifier](scripts/check_level23_one_long_prime.py)
 
 ## Conductor 108 and the splitting field of the cube roots of two
 

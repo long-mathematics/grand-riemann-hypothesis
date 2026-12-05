@@ -113,11 +113,65 @@ def verify_prime_power_layers():
                 assert expanded == local[h], (p, b, h)
 
 
+def verify_positive_cofactor_weights():
+    # At the three good Frobenius classes the Euler factors of End(V)
+    # have generator degrees (1,1,1,1), (2,2) and (1,3), respectively.
+    degree = 36
+    for ap, eps, steps in [(2, 1, (1, 1, 1, 1)),
+                           (0, -1, (2, 2)), (-1, 1, (1, 3))]:
+        traces = [2, ap]
+        for j in range(2, degree + 1):
+            traces.append(ap * traces[-1] - eps * traces[-2])
+        local = [1] + [0] * degree
+        for step in steps:
+            for j in range(step, degree + 1):
+                local[j] += local[j - step]
+        for j in range(1, degree + 1):
+            assert 1 + eps ** j + traces[j] == traces[j] ** 2
+            # Differentiate the logarithm and compare coefficients.
+            assert j * local[j] == sum(traces[i] ** 2 * local[j - i]
+                                       for i in range(1, j + 1))
+
+    # The dyadic polynomial is (1-z)(1-sqrt(2)z). Its roots
+    # encode the constant and square-root terms in the cutoff.
+    root = arb(2).sqrt()
+    for z in (arb(1), 1 / root):
+        assert (1 - (1 + root) * z + root * z ** 2).contains(0)
+
+    # Independent finite transform check. A uniform probability on
+    # [-1,1] gives H(exp(u))=(1-u)/2 on its transition interval.
+    # Integrate its linear pieces explicitly with the two changes of
+    # variables in (8), including arguments outside the transition.
+    def exponential_integral(lo, hi, intercept, slope, rate):
+        def primitive(x):
+            return (rate * x).exp() * (intercept + slope*x - slope/rate) / rate
+        return primitive(hi) - primitive(lo)
+
+    for log_ratio in (-4, -2, -1, 0, 1, 2, 4):
+        # Integral in t with log(p*q^nu/y)=-log_ratio.
+        lo, hi = -log_ratio - 1, -log_ratio + 1
+        left = arb(0)
+        for a, b, c, d in [(max(lo, -1), min(hi, 1), Fraction(1, 2), Fraction(1, 2)),
+                           (max(lo, 1), hi, 1, 0)]:
+            if a < b:
+                left += exponential_integral(a, b, arb(float(c)), arb(float(d)), -arb(1)/2) / 2
+        # sqrt(v) times the integral of e^(u/2) g(u) H(v*e^u).
+        right = arb(0)
+        for a, b, c, d in [(-1, min(1, -1-log_ratio), 1, 0),
+                           (max(-1, -1-log_ratio), min(1, 1-log_ratio),
+                            Fraction(1-log_ratio, 2), Fraction(-1, 2))]:
+            if a < b:
+                right += exponential_integral(a, b, arb(float(c)), arb(float(d)), arb(1)/2) / 2
+        assert left.overlaps((arb(log_ratio)/2).exp() * right)
+
+
 if __name__ == "__main__":
     ctx.prec = 192
     central, restricted = central_value()
     verify_interpolation(restricted)
     verify_prime_power_layers()
+    verify_positive_cofactor_weights()
     print(f"A(1/2) = {central}")
     print(f"A with primes through 23 removed at 1/2 = {restricted}")
     print("All 15 interpolation orders through moment 40 and all three local types through degree 16 passed.")
+    print("Positive cofactor factors through degree 36, both dyadic cancellations, and seven integral normalizations passed.")
