@@ -1,0 +1,165 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,hmargin=.86in,vmargin=.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\begin{center}{\LARGE\bfseries A positive defect in a single cubic trace comparison}\par
+\smallskip Long Mathematics\quad$\cdot$\quad 5 December 2026\end{center}
+
+Masullo's \href{https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf\#page=522}{Chapter 13, (13.3.1.1)--(13.3.1.5)}
+compares a local expression with a critical-line sum that counts each zero
+at most $[K:\mathbb Q]$ times. For the sixteen cubic class characters of
+imaginary quadratic fields and the cubic ray class character for
+$\mathbb Q(\sqrt[3]2,\sqrt{-3})/\mathbb Q(\sqrt{-3})$, this cap is two.
+We give a single smooth real probe, the same for every field, for which
+the comparison holds unconditionally in one direction. Equality detects
+every omitted zero, however high. This uses the classical full explicit
+formula; the restricted trace identity in the draft is the proposed equality.
+
+Use the log norm coordinate $u$ and $\wh q(z)=\int q(u)e^{zu}\,du$.
+For each function $A$ let $m_\gamma$ be the actual multiplicity at
+$1/2+i\gamma$. Below, sums over $\gamma$ use distinct critical ordinates of
+both signs. Our $q\in C_c^\infty(-\log2,\log2)$ is even and satisfies
+\[
+ q(0)=0,\qquad \int q(u)\,du=\int u q(u)\,du=0.
+\]
+Project onto the chosen class-character component using its inverse on the
+norm-one group and the usual positive archimedean norm section on which the
+finite-order character is trivial. The first condition gives the vanishing
+on norm-one ideles in Chapter 12. Orthogonality and the two moments give
+(13.3.1.2) in the chosen component and in every other component.
+Set
+\[
+ J=-\int_0^\infty\frac{q(u)}{\sinh(u/2)}\,du,\qquad
+ D_A=J-\sum_\gamma\min(m_\gamma,2)\wh q(i\gamma).
+\]
+The real number $J$ is independent of the conductor. For all seventeen functions
+$0\le D_A<2^{-330}$, and for conductors $23$ and $108$ we have
+$D_A<2^{-850}$. Moreover
+\[
+ D_A=0\quad\Longleftrightarrow\quad
+ \text{RH for }A\ \text{and }m_\gamma\le2\text{ at every ordinate}.
+\]
+If the sum uses $m_\gamma$ itself, equality is equivalent to RH alone.
+Positive upper bounds of the indicated size still allow a displaced zero.
+
+\paragraph{Construction.}
+Take 128 lengths $l=1/512$ followed by $l_j=2^{-j}/64$ for $j\ge1$.
+Their sum is $17/64$. For each length take the probability on $[-l,l]$
+of density proportional to $e^{u/l}$, convolve it with its reflection,
+and convolve all these reflected pairs. The resulting probability law
+has density $g$ supported on $[-17/32,17/32]$, with transform
+\[
+ G(z)=\prod_l F_l(z),\qquad
+ F_l(z)=\frac{\cosh2-\cosh(2lz)}{(\cosh2-1)(1-l^2z^2)}.
+\]
+Indeed the underlying random series is absolutely bounded, and its
+finite transforms converge uniformly on compact subsets. On the imaginary
+axis any fixed number of factors gives inverse-power decay of any
+prescribed order by increasing that number; remaining factors have
+modulus at most one. Fourier inversion gives the asserted smoothness.
+Also $G(it)>0$ for every real $t$, since the factors are positive and
+$F_l(it)=1+O_t(l^2)$. Define the positive number and test
+\[
+ c=\frac{\int_0^\infty t^4G(it)\,dt}{\int_0^\infty t^2G(it)\,dt},
+ \qquad q=g^{(4)}+c g'',\qquad \wh q(z)=z^2(z^2+c)G(z).
+\]
+Fourier inversion gives $q(0)=0$ exactly. Differentiating the compact
+density also gives the two zero moments. The test is nonzero since its
+transform is a nonzero polynomial times $G$.
+
+\paragraph{Controlling the sign throughout the zero strip.}
+First $c<2621440$. To check this, put $y=t/512$ for the repeated length.
+Its factor is
+$(1+\sin^2 y/\sinh^2 1)/(1+y^2)$, with $1/\sinh^21<3/4$.
+For $0\le y\le1$ it is at most $e^{-y^2/8}$, and for $y\ge1$
+it is at most $7/(8y)$ by $1+y^2\ge2y$. These bounds
+give a numerator at most
+\[
+ 512^5\left(\frac{3\sqrt\pi}{8\cdot16^{5/2}}+
+                 \frac{(7/8)^{128}}{123}\right).
+\]
+Each factor is at least $(1+l^2t^2)^{-1}$. On $[0,45]$ their product is at
+least $\exp(-45^2(128/512^2+1/12288))>4/13$, giving a denominator greater
+than $(4/13)45^3/3$. These estimates give the claimed bound.
+
+For $z=b+it$, $|b|\le1/2$, the argument of each $F_l$ has absolute
+value at most $l$. In fact the numerator's tangent of the absolute argument
+is bounded by $\sinh(l)/(\cosh2-\cosh l)<0.4l$. For the denominator the
+corresponding bound is
+$l^2 |t|/(1-l^2/4+l^2 t^2)\le l/(2\sqrt{1-l^2/4})<0.51l$.
+The real parts in both comparisons are positive. The nonvanishing
+product consequently has argument of magnitude at most $17/64$.
+For $|t|\ge2048$, the factors $-z^2$ and $-z^2-c$ have positive real
+parts, with tangents of absolute arguments at most
+$|t|/(t^2-1/4-c)<1/700$. It follows that
+\[
+               \Re\wh q(b+it)>0\qquad(|b|\le1/2,\ |t|\ge2048).
+                                                               \tag{1}
+\]
+
+\paragraph{Evaluation and the two tails.}
+The completion is $C^s\Gamma(s)A(s)$ with $C=\sqrt D/(2\pi)$.
+In the classical Weil explicit formula the prime terms vanish by the
+support, and the conductor term is $2q(0)\log C=0$.
+Using the integral for the digamma function, its gamma term is
+\[
+ -2\gamma_E q(0)+\int_0^\infty
+ \frac{2e^{-u}q(0)-e^{-u/2}(q(u)+q(-u))}{1-e^{-u}}\,du=J .
+\]
+Equivalently this follows from the
+\href{https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf\#page=606}{classical explicit formula in Masullo's Appendix B.4}.
+Thus $J=\sum_\rho\wh q(\rho-1/2)$ with full multiplicities and absolute
+convergence. All zeros up to $H=2048$ in these components, or $H=8192$
+for the two specified conductors, are already simple and on the critical
+line by the independent
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/class_three_zeros.json}{sixteen-field}
+and \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/two_cubic_zeros_8192.json}{two-field} contour certificates.
+Consequently the omitted terms all satisfy (1). Conjugate terms pair to a
+strictly positive real number. This proves both assertions about equality.
+
+For the size, the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/class_three_prime_products.tex}{sixteen cubic masses}
+and the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/local_cubic_prime_deficits.tex}{level-108 mass calculation}
+give $\sum_\rho 1/(\rho(1-\rho))<2$ unconditionally. For $|t|\ge2048$,
+$\Re(1/(\rho(1-\rho)))\ge1/(2t^2)$, and each remaining zero
+has positive real contribution to this mass. Hence the sum of $1/t^2$
+over omitted zeros, with multiplicity, is less than $4$.
+Throughout the strip $|F_l(z)|\le2/(l^2t^2)$ by the displayed formula,
+and also $|F_l(z)|\le e^l$ by its support.
+Take all factors with $lH\ge\sqrt2$, leaving the others at their
+support bounds. There are at least three retained factors, so
+$|t|^6$ times their inverse-square bounds is nonincreasing past $H$.
+Since $|z^2(z^2+c)|<2t^4$ there, we obtain
+\[
+ 0\le D_A<11 H^6\prod_l\min\{1,2/(lH)^2\}.
+\]
+At $H=2048$ the power of two from the product is $2^{-400}$:
+the first 128 factors give $2^{-384}$ and the four contributing tail
+lengths give $2^{-16}$. At $8192$ the corresponding powers are
+$2^{-896}$ and $2^{-36}$. Substitution gives the stated bounds. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_cubic_masullo_trace.py}{exact integer check} also verifies the bound for $c$.
+
+\paragraph{A one-sided growth test independent of the cap.}
+For $v\in\mathbb R$ let
+$D_A(v)=\sum_\rho\wh q(z_\rho)e^{v z_\rho}
+-\sum_\gamma\min(m_\gamma,2)\wh q(i\gamma)e^{iv\gamma}$,
+where $z_\rho=\rho-1/2$. The first sum is the full arithmetic explicit
+formula for the translated test. Under RH one has $|D_A(v)|\le D_A(0)$:
+every excess critical-line contribution has positive coefficient by (1).
+Conversely, even an unspecified constant upper bound on $D_A(v)$ for
+all large $v$ implies RH. The capped sum is bounded absolutely.
+For $\Re s>1/2$ the one-sided Laplace transform of $D_A(v)$ is the
+sum of the corresponding terms $\wh q(z_\rho)/(s-z_\rho)$ with the
+capped critical terms subtracted. Normal convergence off the discrete
+poles follows from the smooth compact probe. Every off-line zero on the
+right gives a genuine pole by (1); all real $s>0$ are regular, since
+the respective completions have no real zero in the critical strip.
+With an eventual upper bound $B$ apply Landau's theorem for nonnegative
+Laplace transforms to $B-D_A(v)$ on a half-line: its abscissa of
+convergence cannot be positive, whereas every positive-real-part pole
+would force a positive abscissa. This proves the converse. Obtaining
+the upper bound from Masullo's proposed trace evaluation at unbounded
+translates remains open.
+\end{document}

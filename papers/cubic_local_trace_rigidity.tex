@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.91in,vmargin=.83in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\mathcal T}
+\begin{document}
+\begin{center}{\LARGE\bfseries What a local trace comparison detects\\ in a cubic class character}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 5 December 2026\end{center}
+
+Let $A$ be any of the seventeen weight-one cubic Artin factors with
+completed function $C^s\Gamma(s)A(s)$ in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_laguerre_tests.tex}{cubic Laguerre paper}.
+They include the standard factors of the splitting fields of $x^3-x-1$ and $x^3-2$.
+Write $z_\rho=\rho-1/2=b+i\gamma$ at each nontrivial zero, counted with multiplicity.
+For a smooth, compactly supported function $q$ in the logarithmic norm variable define
+$\widehat q(z)=\int_{\R}q(u)e^{zu}\,du$ and
+\[
+   \Tr(q)=\sum_\rho\widehat q(z_\rho),\qquad
+   \Tr_d(q)=\sum_{|\Re z_\rho|<d}\widehat q(z_\rho)\quad (0<d<1/2).
+\]
+The second trace has full multiplicities and excludes the strip edges. The first
+theorem quantifies how precisely both the strip trace and Masullo's proposed
+capped critical-line trace can reproduce the predicted value on an entire
+interval, on the strength of the available finite-height certificates alone.
+The second theorem identifies the arithmetic content of exact agreement.
+
+\begin{theorem}\label{finite}
+At levels 23 and 108 take $H=8192$. For the other fifteen functions take
+$H=2048$. There is an explicit smooth probability density $f_H$ such that
+$q_v(u)=f_H''(u-v)$ is supported in $(0,\log2)$ for $1/3<v<3/8$.
+For the trace $\Tr_*$ of any subset of the zero multiset that contains every
+zero through height $H$, uniformly in this entire interval,
+\[
+ \left|\Tr_*(q_v)+\int f_H(u-v)K''(u)\,du\right|
+ <\begin{cases}2^{-1020}& H=8192,\\2^{-220}& H=2048,\end{cases}
+ \qquad K(u)=\frac1{2\sinh(u/2)}.                                  \tag{1}
+\]
+In particular $\Tr_d(q_v)<0$ throughout. The same estimates hold for the
+critical-line sum with each multiplicity capped at two, since every certified
+zero is simple and lies on the line.
+\end{theorem}
+
+\begin{theorem}\label{rigid}
+Fix $0<d<1/2$. For this single $f_H$, the identity
+$\Tr_d(q_{v_j})=-\int f_H(u-v_j)K''(u)\,du$ on any sequence of
+distinct translates $v_j$ converging to a point of $(1/3,3/8)$ is
+equivalent to the absence of zeros with $|\Re\rho-1/2|\ge d$.
+Equivalently, it suffices that the two traces have equal derivatives of
+every order at a single point. The same holds on any prescribed open
+interval $J\subset(0,\log2)$ after shrinking the support so that the
+probes used near the accumulation point lie in $J$.
+Consequently exact agreement for a sequence of strip
+widths tending to zero implies RH for $A$. If the strip omits a zero,
+there are only finitely many exact agreements on any compact interior
+interval. A single translate outside a countable exceptional set thus
+works simultaneously for all seventeen functions and all rational strip widths.
+\end{theorem}
+
+\paragraph{The test-function restrictions in the original draft.}
+In \href{https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf}{Masullo's 20 November draft},
+Theorem 12.5.1.1 (pp.~519--520) restricts a sum to an open strip for tests
+vanishing on the norm-one classes. The global to $S$-local comparison of
+\S12.3 (p.~514) is left to be supplied. Masullo's
+\href{https://drive.google.com/file/d/1IeXAs1jGyr5xx5i4RcrNAYj_Lr0jlFi-/view}{22 November summary, pp.~1--2},
+describes the removal of local kernels and a proposed dominated convergence
+along the diagonal. The
+\href{https://github.com/mccorvie/riemann-masullo/issues/5571}{formalization's exterior-zero condition}
+records the additional cancellation needed beyond the ordinary explicit formula.
+On p.~522, (13.3.1.2) requires two vanishing Mellin moments for a
+quadratic base field, and (13.3.1.3) uses critical-line multiplicity
+$\min(m,2)$.
+
+To check the domain, take $F$ to be the quadratic base field and $\chi$ its
+finite-order cubic Hecke character; its component at the complex place is
+trivial by connectedness. Normalize the Haar mass of the norm-one classes to
+one. The adelic test $\overline{\chi(g)}q_v(\log|g|)$ selects the $\chi$
+component by compact character orthogonality and vanishes on the norm-one
+classes. The two polar moments for the trivial character vanish as well.
+In the selected component, (13.3.1.2) becomes
+$\int q_v=\int u q_v(u)\,du=0$, by cancellation of the norm twist at
+the point of evaluation. Both identities follow by integration by parts. Thus
+these tests meet both sets of domain conditions. The class character at
+discriminant $-23$ is nontrivial and unramified. The ray class character for
+$x^3-2$ can be ramified at finite places; its complex gamma factor is the same.
+
+\paragraph{The full trace in a prime-free interval.}
+On the open positive half-line the centered logarithmic derivative gives,
+in distributions,
+\[
+ \sum_\rho e^{z_\rho u}
+ =-K(u)-\sum_{n\ge2}\frac{\Lambda_A(n)}{\sqrt n}\,\delta_{\log n}(u),
+ \qquad -A'/A(s)=\sum_{n\ge2}\Lambda_A(n)n^{-s}.                  \tag{2}
+\]
+For example, take the inverse Laplace transform of the completed Hadamard
+logarithmic derivative on a line $\Re s>1$. On $u>0$ each summand
+$1/(s-\rho)$ gives $e^{\rho u}$, the logarithmic derivative of
+$\Gamma(s)$ gives $-\sum_{m\ge0}e^{-mu}$ by its partial fractions, and
+$A'/A$ gives the negative prime-power masses. Constants at $u=0$ disappear.
+Multiplication by $e^{-u/2}$ proves (2). Distributional evaluation is
+justified on each compact smooth test by rapid decay of its transform in the
+critical strip. Thus $\Tr(q_v)=-\int f_H(u-v)K''(u)\,du$. Here
+$K''(u)=\sum_{m\ge0}(m+1/2)^2 e^{-(m+1/2)u}>1/8$ for $0<u<\log2$.
+
+\paragraph{Construction and the numerical bound.}
+Write $U_a$ for the uniform probability on $[-a,a]$. Define
+\[
+ r_j=\frac{\log2}{512}\left(\frac{1}{\log(j+1)}-\frac{1}{\log(j+2)}\right)
+ ,\quad \eta=*_{j\ge1}U_{r_j},\quad f_H=U_a^{*n}*\eta,
+ \quad n=3H/32,\ a=1/(4n).
+\]
+The infinite convolution exists since $\sum r_j=1/512$.
+The transform of a uniform factor is $\sinh(az)/(az)$ at radius $a$.
+The infinite product for $\widehat\eta$ converges normally and has no
+zeros off the imaginary axis: its individual factors have none there and
+their deviations from $1$ are summable on compact sets. Uniformly on
+$|\Re z|\le1/2$, for some fixed $c>0$,
+\[
+ |\widehat\eta(z)|\ll\exp\{-c|\Im z|/\log^2(2+|\Im z|)\}.          \tag{3}
+\]
+Indeed $r_j\gg1/((j+2)\log^2(j+2))$ by the mean value theorem. For
+$Y=|\Im z|$ large and $j\le c'Y/\log^2 Y$ with $c'$ sufficiently small,
+$r_jY\ge 3$. Each of these factors has magnitude at most
+$\cosh(r_j/2)/(r_jY)<1/2$. The product over the remaining factors is
+bounded by $e^{1/1024}$ using their masses and support radii.
+Fourier inversion now gives a smooth density, and the support radius
+of $f_H$ is $1/4+1/512$. Its translates in Theorem~\ref{finite} lie
+inside the stated prime-free gap.
+
+We use the certified zero masses $S_A=\sum_\rho1/(\rho(1-\rho))<2$
+for the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/class_three_prime_products.tex}{sixteen class characters}.
+At conductor 108 the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/local_cubic_prime_deficits.tex}{splitting-field mass}
+is less than $1.60$ and includes $2S_A$. Each factor mass is positive:
+if $z_\rho=b+i\gamma$ and $B=\gamma^2+1/4-b^2$, then
+$\Re(1/(\rho(1-\rho)))=B/(B^2+4b^2\gamma^2)>0$. For $|\gamma|\ge2$
+this is at least $1/(2\gamma^2)$, since
+$\gamma^4-(1/4-b^2)^2-4b^2\gamma^2>0$. Thus
+$\sum_{|\gamma|>H}\gamma^{-2}<4$ without RH.
+The complete finite-height certificates are those for
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/two_cubic_zeros_8192.json}{23 and 108}
+and for the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/output/class_three_zeros.json}{class-number-three family}.
+
+For $|\gamma|>H$ and $|b|\le1/2$ we have
+\[
+ |\widehat U_a(z_\rho)|\le
+  \frac{\cosh(a/2)}{a|\gamma|}<
+  \frac{47}{125}\frac{H}{|\gamma|}.
+\]
+Indeed $aH=8/3$ and $a\le1/768$. The Taylor series gives
+$\cosh(a/2)\le(1-(a/2)^2)^{-1}$.
+Since $|z_\rho|^2<2\gamma^2$ and
+$|e^{z_\rho v}\widehat\eta(z_\rho)|\le e^{(3/8+1/512)/2}<2$,
+\[
+ \sum_{|\gamma|>H}|\widehat q_v(z_\rho)|
+    <16H^4(47/125)^n.
+\]
+Here $n\ge4$ and $(H/|\gamma|)^n\le(H/|\gamma|)^4$.
+For $(H,n,k)=(2048,192,220),(8192,768,1020)$ the integer inequality
+$2^k16H^4 47^n<125^n$ verifies (1). The signed conclusion follows
+from the lower bound for $K''$. The accuracy of this comparison is
+compatible with an off-line zero of either factor above its certified height.
+
+\paragraph{Distinguishing a displaced zero at a single point.}
+The discrepancy $E(v)=\Tr(q_v)-\Tr_d(q_v)$ is a smooth exponential sum over
+$|\Re z_\rho|\ge d$. At each distinct exterior exponent $z$ the term is
+$c_z e^{zv}$, with $c_z=m z^2\widehat f_H(z)\ne0$ and $m$ its multiplicity.
+The series and its fixed-order derivatives converge locally uniformly by
+(3). By the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_laguerre_density.tex}{fixed-function density estimate, proof of (3)},
+symmetry of the zeros, and the $O_A(\log T)$ local zero count, the number of
+exterior exponents with $|z|\le Y$ is $O_d(Y^{\mu_d})$ for $Y\ge1$ and
+some $0<\mu_d<1$. Enlarge the exponent slightly to absorb logarithms.
+
+Suppose the exterior set contains $z_*$. Form the entire function
+\[
+ P(z)=\prod_{w\ne z_*}\left(1-\frac zw\right)=\sum_{k\ge0}p_k z^k ,
+\]
+over the distinct remaining exterior exponents. They have $|w|\ge d$.
+The density estimate gives $\sum_w1/|w|<\infty$, so the product
+converges normally and $P(z_*)\ne0$. Moreover, for $r\ge1$,
+\[
+ \sum_{k\ge0}|p_k|r^k\le \prod_w(1+r/|w|)
+      \le \exp(C_d r^{\mu_d}).
+\]
+For the last inequality take logarithms and integrate the counting
+function $N(t)\ll_d t^{\mu_d}$ against $r/(t(t+r))$; this bound holds
+for all $t>0$ by the lower cutoff $d$. Rescaling $t$ by $r$
+gives a finite integral since $0<\mu_d<1$. Equation (3) now dominates
+$\exp(C_d|z|^{\mu_d})$ with every fixed power of $|z|$ to spare.
+Consequently one can apply the differential operator with coefficients
+$p_k$ to $E$ at a single $v_0$, with absolutely convergent interchange:
+\[
+ \sum_{k\ge0}p_k E^{(k)}(v_0)
+     =\sum_z c_z e^{zv_0}P(z)=c_{z_*}e^{z_*v_0}P(z_*)\ne0.          \tag{4}
+\]
+Exact agreement along a sequence tending to $v_0$ makes all Taylor
+derivatives of $E$ there zero: a first nonzero derivative would give a
+nonzero leading power in Taylor's formula and forbid other sufficiently
+nearby zeros. This contradicts (4). Conversely, an empty exterior set
+gives the identity directly. Horizontal rescaling of $f_H$ preserves
+(3) with a different positive constant and fits any smaller prescribed gap.
+The density argument uses a positive fixed strip width. The cap of two
+on the critical line could omit excess multiplicities having no such
+density estimate. The finite bound (1) covers that cap directly.
+\end{document}

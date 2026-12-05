@@ -2,6 +2,22 @@
 
 Latest update, 5 December 2026.
 
+## Masullo's shell calculation, trace tests and prime-pair signs
+
+Run `make masullo-check` and `make masullo-pdfs`. The local calculation compares the first 8,192 coefficients of each depleted Artin factor with an independent theta expansion. Exact inequalities check the numerical bounds in both trace estimates. For 900,001 integer cutoffs per conductor, the prime-pair verifier finds 843,845 negative integer sums at conductor 23 and 769,240 at conductor 108. The rational companion is checked by fixed-point enclosures and exact fractions. [Shell verifier](scripts/check_cubic_masullo_shells.py) · [Trace constants](scripts/check_cubic_masullo_trace.py) · [Prime-pair verifier](scripts/check_cubic_prime_covariance.py)
+
+## Cubic-character prime windows
+
+Run `uv run scripts/check_cubic_trace_windows.py`. Ball arithmetic verifies the first positive integer ratio in each of the seventeen rows and a common ratio of 59. The finite margin uses only prime powers through 59. A separate rational calculation checks all real cutoffs through one million for conductors 23 and 108, and ten thousand for the other fifteen. A quadratic-form calculation checks the prime classification independently through 2,000. [Trace comparison and proof](papers/cubic_trace_windows.tex) · [Verifier](scripts/check_cubic_trace_windows.py)
+
+## Split-prime centers through ten billion
+
+Run `make cubic-window-check` for all three verifiers, or use the C++ commands in the paper for the two large sieves alone. The level-23 check reaches 75,840,555 split prime centers and the level-108 check reaches 75,839,979. Integer enclosures and concavity prove the margins on the full real interval. [Split-prime certificate](papers/cubic_deficit_center_counts.tex) · [Streaming verifier](scripts/check_cubic_deficit_centers.cpp)
+
+## Signed cofactor inversion and Laguerre tests
+
+Run `python3 scripts/check_level23_unit_cofactor_inversion.py` to verify the signed inversion with rational coefficients for two cutoffs and two budgets. The density cancels exactly in all four cases. The Laguerre density estimate and the small-order mean are analytical results. Run `make cubic-window-pdfs` to build all four papers. [Cofactor proof](papers/level23_unit_cofactor_inversion.tex) · [Laguerre proof](papers/cubic_laguerre_density.tex)
+
 ## Complete zero counts through height 8,192
 
 Run `make two-cubic-zero-check`. The contour counts 20,185 positive-height zeros at conductor 23 and 22,201 at conductor 108. Distinct sign-change intervals on the critical line, each of width 1/64, exhaust both counts with multiplicity. The certificate records every interval by successive differences of its lower numerator. The zero product then gives nonnegative Laguerre coefficients of every order on the full real interval $|t|\le8191.5$. [Argument-principle verifier](scripts/check_two_cubic_zero_height.py) · [Both certificates](output/two_cubic_zeros_8192.json)
