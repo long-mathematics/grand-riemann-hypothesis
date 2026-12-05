@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.86in,vmargin=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\LL}{\mathcal L}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Laguerre positivity at almost every cubic height}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+
+Let $A$ be any one of the seventeen real degree-two cubic Artin functions in
+the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_laguerre_tests.tex}{finite Laguerre test}.
+These are the standard factors of the sixteen cubic class fields over imaginary
+quadratic fields of class number three, and of the splitting field of $x^3-2$.
+Write $C=\sqrt{D}/(2\pi)$ for conductor $D$,
+$\Lambda(s)=C^s\Gamma(s)A(s)=\Lambda(1-s)$, and
+\[
+ B_t(v)=\Lambda(1/2+v+it)\Lambda(1/2+v-it)
+       =\sum_{j\ge0}\LL_j(t)v^{2j}.
+\]
+For zeta theorems at a proportional order and at almost every height see
+\href{https://rstation.ai/problems/riemann_hypothesis/papers/41/v4}{rStation paper 41}.
+Here the exception set covers a continuum of heights and all the indicated
+orders at once.
+
+\begin{theorem}\label{th:density}
+Fix $0<\lambda\le1/2$ and $\eta>0$. In $[T,2T]$, outside a union of
+$O_{\lambda,\eta}(T^{1-\lambda/2+\eta})$ closed unit intervals, every
+integer $j\ge\lambda\log t$ satisfies $\LL_j(t)>0$, for $T$ sufficiently
+large. The same intervals can cover the exceptions for all seventeen functions.
+\end{theorem}
+In particular there exist $k(T)\to\infty$ with $k(T)=o(\log T)$ and
+dyadic exceptional sets of measure $o(T)$ outside which $\LL_j(t)>0$
+for every integer $j\ge k(T)$. This follows by applying the theorem
+with $\lambda=1/n$, $\eta=1/(4n)$, and taking arbitrarily slowly
+increasing successive values of $n$ after all their thresholds, also
+requiring $\log T\ge n^2$; take $k(T)=\lceil\log(2T)/n\rceil$.
+The power saving is for each fixed $\lambda$. RH still requires control
+of the exceptional intervals and of the smaller orders. The earlier polynomial-mesh
+criterion required passing all of its low orders on a set with polynomially
+shrinking gaps. A density bound on the number of unit intervals leaves such
+gaps uncontrolled.
+
+\paragraph{A local analytic criterion.}
+Choose fixed $0<b<a<\lambda$. There is a fixed $K=K(a,b,\lambda)$ with
+the following property for all sufficiently large $t$. If $A$ has no zero with
+\[
+         \Re s\ge1/2+b,\qquad |\Im s-t|\le K,                 \tag{1}
+\]
+then $\LL_j(t)>0$ for \emph{all} $j\ge\lambda\log t$.
+The finite Laguerre test already proves this without (1) for
+$j\ge(1/2+1/8)\log t$. We give the details in the remaining bounded range
+$\lambda\le j/\log t\le5/8$.
+
+Put $L=\log t$. For every fixed $H>2$, on
+$1/2+a\le\sigma\le 3$, $|y|\le H$, the Euler branch of
+$\log A(\sigma+i(t+y))$ and its first three complex derivatives are $o(L)$,
+uniformly for $t$ satisfying (1) with $K\ge H+3$.
+Indeed the disk centered at $2+i(t+y)$ with radius $3/2-b$ is zero-free.
+Polynomial growth bounds the real part of its logarithm by $O(L)$,
+and the Euler series bounds the logarithm on the concentric disk of radius
+$1/2$. Borel--Carath\'eodory on a slightly smaller outer disk and Hadamard's
+three-circle theorem on any strictly intermediate disk give
+$O_{a,b}(L^{1-\kappa})$ with $\kappa>0$ on a neighborhood of the required
+real segment to the left of $2$. Cauchy's inequalities give the derivatives,
+and the Euler series handles large real parts. Conjugation gives the same
+bounds at negative heights.
+
+We need a bound as far left as the critical line. On the sides $x=\pm a$
+of the rectangle $s=1/2+x+i(t+y)$, $|y|\le H$, the right-hand bound just
+proved and the functional equation with Stirling give on $x=+a$ the bound
+$\log|A(s)|\le o(L)$, and on $x=-a$ the bound $\log|A(s)|\le 2aL+o(L)$.
+There is a fixed polynomial bound $C_0 L$ for $\log|A|$ on the horizontal
+edges, uniform for large $t$ and any fixed $H$. On the rectangle
+\[
+ h(x,y)=\sqrt2\cos\!\left(\frac{\pi x}{4a}\right)
+         \frac{\cosh(\pi y/(4a))}{\cosh(\pi H/(4a))}
+\]
+is positive harmonic and at least one on the horizontal edges.
+The subharmonic maximum principle, including at zeros, therefore gives
+\[
+ \log|A(s)|\le (a-x)L+o(L)+C_0 L h(x,y).
+\]
+For any fixed $e>0$ choose $H$ so that $C_0 h\le e$ throughout
+$|x|\le a$, $|y|\le1$. In particular
+$|A(1/2+x+i(t+y))|\le t^{a-x+e+o(1)}$ there.
+Take $e<(\lambda-a)/8$ and $K=H+3$.
+
+\paragraph{Cauchy's integral at the good heights.}
+On real $r$ close to $[\lambda,5/8]$ with $r>a$, the two gamma factors
+multiply to a positive real number, as do the two $A$-factors. Solving
+$r(\log B_t)'(r)=2j$ gives $r=j/L+o(1)$ uniformly in this interval:
+the left side is $2rL+o(L)$ and its derivative is $2L+o(L)$ by the
+preceding bounds and Stirling. Fix $\theta_0>0$ small enough that
+$r\cos\theta_0>a+(\lambda-a)/3$ and $r<1$ eventually. For
+$v=r e^{i\theta}$, $|\theta|\le\theta_0$, both logarithms of $A$ and
+their first three angular derivatives are $o(L)$. Consequently the
+logarithm of $B_t(v)e^{-2ij\theta}/B_t(r)$ has zero linear term and
+quadratic term $-D_t\theta^2/2$, where $D_t=2j+o(L)$.
+Its third derivative on this arc is $O(L)$. Reducing $\theta_0$ if necessary
+yields an upper bound $-c_\lambda L\theta^2$ on the real part by Taylor's
+theorem. Thus this arc contributes
+$B_t(r)/(r^{2j}\sqrt{2\pi D_t})(1+o(1))$ to the coefficient.
+For example, integration on $|\theta|\le L^{-2/5}$ has cubic remainder
+$O(L^{-1/5})$ and Gaussian integration controls the rest of the arc.
+
+On the rest of the right semicircle, write $x=r\cos\theta\ge0$.
+Uniform Stirling for the bounded imaginary shifts gives a gamma-pair
+modulus ratio to that at $v=r$ of $O(t^{2x-2r})$. If $x\ge a$, the pair of
+$A$-factors and the reciprocal of the central pair cost $t^{o(1)}$.
+The ratio of the full moduli is then at most $t^{-2r(1-\cos\theta_0)+o(1)}$.
+If $x<a$, the rectangle bound makes it at most $t^{2a-2r+2e+o(1)}$.
+Both alternatives save a fixed power. The opposite semicircle gives the
+same contribution by evenness. This proves (1)'s consequence for the
+full indicated range.
+
+\paragraph{Bounding the number of exceptional intervals.}
+The coefficients $a(n)$ of $A$ and $c(n)$ of $1/A$ are bounded by
+$\tau(n)$, directly from the degree-two Euler factors. We use the fixed-function
+degree-two mean square
+\[
+       \int_{-3T}^{3T}|A(1/2+iu)|^2du\ll_{\epsilon} T^{1+\epsilon},
+                                                               \tag{2}
+\]
+which follows from the approximate functional equation and the mean-value
+theorem for Dirichlet polynomials. For these primitive cuspidal $\mathrm{GL}_2$ forms this also follows from the sharper
+\href{https://arxiv.org/abs/1410.7765}{Barrett et al., Theorem~1.5}, or from
+\href{https://arxiv.org/abs/2609.27715}{Cossaboom, Lemma~6.1}.
+Fix $0<d<b$. Uniformly for $1/2+d\le\sigma\le1+(b-d)/2$ and all
+$\epsilon>0$ we claim
+\[
+ \int_{T-K-5}^{2T+K+5}|1-A(\sigma+iu)M_X(\sigma+iu)|\,du
+       \ll_{d,b,K,\epsilon} T^{1-d/2+\epsilon},               \tag{3}
+\]
+where $X=Y=\sqrt T/(\log T)^2$ and
+$M_X(s)=\sum_{m\le X}c(m)m^{-s}$.
+
+Put $D_Y(s)=\sum_{n\ge1}a(n)e^{-n/Y}n^{-s}$.
+Mellin inversion and displacement to $\Re w=1/2-\sigma\in(-1,0)$ give
+$D_Y(s)-A(s)$ as the integral of $A(s+w)\Gamma(w)Y^w$ on that line.
+By (2), the integral triangle inequality in $L^2$, and exponential gamma
+decay its $L^2(du)$ norm on the interval in (3) is
+$\ll T^{1/2+\epsilon}Y^{1/2-\sigma}$. In this use of (2), shifts of
+size $\le T/2$ stay inside $[-3T,3T]$ and larger shifts have exponentially
+small weight against polynomial growth. The Dirichlet-polynomial mean-value
+theorem gives $\|M_X\|_2\ll_d\sqrt T$, since its weighted coefficient
+square sum converges for $\sigma\ge 1/2+d$. It follows that
+$\|(A-D_Y)M_X\|_1\ll T^{1+\epsilon}Y^{-d}$.
+
+Truncate $D_Y$ at $Y(\log T)^2$ with exponentially small error in
+$\log^2 T$. The product with $M_X$ now has length less than $T$.
+For $n\le X$ the coefficient of $D_Y M_X-1$ is
+$O(\tau_4(n)n/Y)$ by convolution inversion and $|1-e^{-z}|\le z$ for
+$z\ge0$. For $n>X$ it is $O(\tau_4(n))$. Its squared coefficients
+weighted by $n^{-2\sigma}$ sum to $O_{d,\epsilon}(X^{-2d+\epsilon})$,
+by $X=Y$, $0<d<1/2$, and the divisor bound. The same mean-value theorem,
+followed by Cauchy--Schwarz, bounds its $L^1$ norm by
+$O_{d,\epsilon}(T X^{-d+\epsilon})$. This proves (3).
+
+Partition $[T,2T]$ into unit intervals (enlarging the final one if needed).
+Mark an interval if some $t$ there fails (1). Such an interval has a
+corresponding zero $\rho$, with $1/2+b\le\Re\rho\le1$.
+Take a disk of radius $r_0=(b-d)/2$ about this zero. It lies inside the
+real-part range of (3). Since $(1-AM_X)(\rho)=1$, the area submean inequality
+gives an integral of $|1-AM_X|$ of at least $\pi r_0^2$ on the disk.
+Choose one disk per marked interval. They have bounded overlap since their
+heights are within $K+2$ of the corresponding unit interval. Integrating
+(3) in the real part thus proves that the number of marked intervals is
+$O(T^{1-d/2+\epsilon})$. Choose $d<b<a<\lambda$ sufficiently close to
+$\lambda$ and take $\epsilon$ sufficiently small to obtain
+Theorem~\ref{th:density}. Union over the seventeen factors costs a fixed
+constant. For the unramified class characters a separately established
+density estimate is given by
+\href{https://www.mathnet.ru/eng/im8463}{Rezvyakova, equation (10)}.
+
+\paragraph{A positive mean in the small orders.}
+Set $L=\log T$ and $c_A=\mathop{\rm Res}_{s=1}\sum_{n\ge1}|a(n)|^2n^{-s}>0$.
+For every $j\ge0$, uniformly in the order, we have
+\[
+ \int_T^{2T} e^{\pi t}\LL_j(t)\,dt
+ =2\pi C c_A T\frac{(2L)^{2j+1}}{(2j+1)!}+O_A(T L^{2j}).
+                                                               \tag{4}
+\]
+In particular the asymptotic with relative error $o(1)$ and strict positivity
+of the mean hold uniformly for
+$j\le (1/2-\delta)\log\log T/\log\log\log T$ for any fixed $0<\delta<1/2$.
+The positive means assert existence of positive values separately for each
+order in each sufficiently high dyadic interval.
+
+For the proof use the complex-shift second moment for primitive
+$\mathrm{GL}_2$ functions in
+\href{https://arxiv.org/abs/1410.7765}{Barrett et al., Theorem~1.6},
+with $|\alpha|,|\beta|\le 1/L$. Writing $q=\alpha+\beta$, the simple
+pole and analytic finite part of the diagonal Dirichlet series give uniformly
+\[
+ \int_T^{2T} A(1/2+\alpha+it)A(1/2+\beta-it)\,dt
+      =c_A T\frac{1-e^{-2qL}}{q}+O_A(T);
+\]
+at $q=0$ take the removable value. In replacing $\log(t/(2\pi))$ in the
+exponential by $L$, the numerator changes by $O(|q|)$, uniformly.
+At $(\alpha,\beta)=(v,\bar v)$ this gives the upper bound $O(TL)$ for
+the absolute second moment of the first factor, and the same holds with
+$v$ conjugated. Thus the integral of the absolute product at $(v,v)$ is
+$O(TL)$ by Cauchy--Schwarz. Stirling, uniformly for $|v|\le1/L$, gives
+\[
+ e^{\pi t}C^{1+2v}\Gamma(1/2+v+it)\Gamma(1/2+v-it)
+     =2\pi C e^{2vL}(1+O_A(1/L)) \qquad(T\le t\le2T).
+\]
+Taking $\alpha=\beta=v$ therefore gives
+\[
+ \int_T^{2T}e^{\pi t} B_t(v)\,dt
+      =2\pi Cc_A T\frac{\sinh(2vL)}{v}+O_A(T).
+\]
+The analytic remainder is bounded throughout the disk. Cauchy's coefficient
+estimate on its boundary proves (4) with an absolute implied constant for
+each fixed function. In the stated growing range,
+$\log((2j+1)!)\le (1-2\delta+o(1))\log L$ by Stirling, proving the claim.
+\end{document}

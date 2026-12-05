@@ -1,0 +1,466 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,hmargin=.78in,vmargin=.69in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newcommand{\RR}{\mathbb R}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries An integer two-prime sign in a shrinking cubic window}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+For the cubic $z^3-z-1$ put $a_p=\#\{r\bmod p:r^3-r-1=0\}-1$ at
+$p\ne23$, and omit $p=23$. The values are $2,0,-1$ on the identity,
+transpositions, and three-cycles of $S_3$. Use the same rule for $z^3-2$,
+omitting $2,3$, or use the standard Frobenius trace for any of the sixteen
+class-number-three fields. Let $A$ be the associated degree-two Artin
+function. For an integer $N\ge2$, let $k$ be the number of binary digits
+of $\lfloor\log_2 N\rfloor$ and set $H=\lfloor N/k\rfloor$, $Z=N+H$.
+Define the integer and rational sums
+\[
+ S(N)=\sum_{N<p<q\le Z}(Z+1-q)a_p a_q,\qquad
+ C(N)=\sum_{N<p<q\le Z}\frac{a_p a_q}{q},\qquad
+ \ell=\log(Z/N).
+\]
+Both primes lie in a relative interval tending to zero. In particular
+$N^2<pq\le N^2(1+O(1/\log\log N))$. At discriminant $-23$, if $r_i$
+counts the representations by $u^2+uv+6v^2$ and $2u^2+uv+3v^2$, respectively,
+then $2a_pa_q=r_0(pq)-r_1(pq)$ by the class theta identity and
+coprime multiplicativity. Thus $2S(N)$ is a difference of integer
+representation counts on these balanced semiprimes.
+
+\begin{theorem}\label{thm}
+RH for $A$ is equivalent to $S(N)<0$ for arbitrarily large integers $N$.
+It is also equivalent to $C(N)<0$ for arbitrarily large integers $N$.
+Under RH,
+\[
+ \liminf_{N\to\infty}\frac{\log N}{H^2}S(N)=-\tfrac14,\qquad
+ \liminf_{N\to\infty}\frac{\log N}{\ell}C(N)=-\tfrac12.           \tag{1}
+\]
+For each fixed tolerance, the set of integer cutoffs where either normalized
+sum differs from its indicated limit by more than that tolerance has finite
+$\sum 1/(N\log N)$. If $\Theta=\sup_{A(\rho)=0}\Re\rho>1/2$ for the
+nontrivial zeros, then at every sufficiently large $N$ both signs are positive and
+\[
+ S(N)/N^2=N^{2\Theta-1+o(1)},\qquad C(N)=N^{2\Theta-1+o(1)}.        \tag{2}
+\]
+The same assertions hold with any fixed $k\ge1$ in the definitions.
+\end{theorem}
+The proof uses the arithmetic jump identity from the
+\href{https://anayebi.github.io/files/human_grh_unresolved.pdf\#page=39}{21 November second companion to Masullo's draft, Proposition 6.3}
+as its starting point. That proposition uses the rational von Mangoldt sum
+and a density subtraction. Here there is no continuous density for the
+trace $a_p$, and the nonnegative energy can be localized to the same
+short interval as the two primes.
+
+\paragraph{Two identities and their diagonals.}
+Write $P(t)=\sum_{p\le t}a_p$ over good primes and $B(t)=P(t)-P(N)$.
+A unit-weight square and a weighted jump give, for integer $N,Z$,
+\begin{align}
+2S(N)+D_S&=\sum_{m=N}^{Z}B(m)^2,
+ &D_S&=\sum_{N<p\le Z}(Z+1-p)a_p^2,                              \tag{3}\\
+2C(N)+D_C&=\frac{B(Z)^2}{Z}+\int_N^Z\frac{B(t)^2}{t^2}\,dt,
+ &D_C&=\sum_{N<p\le Z}\frac{a_p^2}{p}.                            \tag{4}
+\end{align}
+For (3) expand each square and sum the number of cutoffs containing $q$.
+For (4) each jump of $B(t)^2/t$ is
+$(2a_q B(q-)+a_q^2)/q$, and its derivative between jumps is
+$-B(t)^2/t^2$. By character orthogonality the conjugacy-class mean of
+$a_p^2$ is $(4+0+2)/6=1$. Fixed-field effective Chebotarev gives
+$\sum_{p\le t}a_p^2=\mathrm{Li}(t)+O_A(te^{-c\sqrt{\log t}})$ at large
+$t$ (any fixed exceptional real zero can be absorbed). Integrating this
+estimate by parts, uniformly for the indicated $H$, yields
+\[
+     D_S\sim H^2/(2\log N),\qquad D_C\sim\ell/\log N.                \tag{5}
+\]
+Indeed $D_S$ integrates the local count over $[N,Z+1]$, and $D_C$ has
+main integral $\int_N^Z dt/(t\log t)=\log(1+\ell/\log N)$.
+This immediately gives unconditional lower bounds for both limit inferiors.
+
+\paragraph{The mean square of the raw prime trace on RH.}
+Let $\psi_A(t)=\sum_{n\le t}\Lambda_A(n)$ for
+$-A'/A(s)=\sum\Lambda_A(n)n^{-s}$. We claim on RH, for $V\ge2$,
+\[
+ \int_V^{2V} e^{-v}|P(e^v)|^2\,dv\ll_A V^{-1}.                    \tag{6}
+\]
+For $0<\delta\le1/2$ put $s=1/2+\delta+it$.
+The Hadamard logarithmic derivative gives uniformly
+\[
+ \frac{A'}A(s)=\sum_{|\gamma-t|\le1}\frac1{s-1/2-i\gamma}
+                    +O_A(\log(2+|t|)).
+\]
+Subtract the derivative at $2+it$, use Stirling for the gamma term
+and the local zero count $O_A(\log(2+|t|))$; summing the far zero
+differences with their reciprocal-square decay gives the same error.
+Multiplicity is counted throughout. On each interval $j\le t\le j+1$
+the $L^2$ norm of each pole term (with its cutoff) is at most
+$(\pi/\delta)^{1/2}$. Summing the terms there and then summing their
+squared bounds with weight $(1+|j|)^{-2}$ gives
+\[
+  \int_\RR |(A'/A)(s)/s|^2\,dt\ll_A 1/\delta .
+\]
+The usual truncated explicit formula on RH gives
+$\psi_A(y)\ll_A\sqrt y\log^2(2y)$, also obtained by truncating at a
+height comparable with $y$ in the local zero count argument. The Laplace
+transform of $\psi_A(e^v)$ for $v\ge0$ therefore equals $-(A'/A)(s)/s$
+throughout $\Re s>1/2$ by continuation from $\Re s>1$.
+Plancherel with $\delta=1/V$ gives
+$\int_0^{2V}e^{-v}|\psi_A(e^v)|^2dv\ll_A V$.
+For $\vartheta_A(y)=\sum_{p\le y}a_p\log p$ the same bound holds:
+$\psi_A(y)-\vartheta_A(y)=O_A(\sqrt y)$ by the elementary prime upper
+bound applied to the squares and higher powers. Put
+$F(v)=e^{-v/2}\vartheta_A(e^v)$. Partial summation gives
+\[
+ v e^{-v/2}P(e^v)
+ =F(v)+v\int_{\log2}^{v} e^{-(v-u)/2}F(u)\,du/u^2.
+\]
+For $u<v/2$, use $F(u)\ll_A(1+u)^2$ from the explicit formula.
+For $u\ge v/2$, $v/u^2$ is bounded when $v\ge2$, and convolution
+with the one-sided exponential is bounded on $L^2$. The squared
+integral on $[V,2V]$ of the displayed left side is $O_A(V)$,
+which proves (6).
+
+\paragraph{Exceptional integer cutoffs.}
+Write $f(t)=P(t)^2/t$, and let $\mathcal I_V$ contain the integers
+$e^V\le N<e^{2V}$. For both right sides in (3)--(4), dividing (3)
+by $N^2$, an upper bound up to an absolute factor is
+\[
+ E_N=f(Z)+f(N)+\int_N^{Z+1} f(t)\,dt/t .
+\]
+For (3) use that $P$ is constant on $[m,m+1)$ and $t\asymp N$.
+By the same observation and (6),
+$\sum_{N\in\mathcal I_V} f(N)/N\ll_A1/V$.
+On each interval of constant $k$, the integer map $N\mapsto Z$ is
+strictly increasing and $Z\asymp N$. Only a bounded number of such
+intervals meet $\mathcal I_V$. Consequently the same bound holds for
+$\sum f(Z)/N$. For the integral in $E_N$, interchange integration
+and summation, using $\sum_{t/3\le N\le t}1/N=O(1)$.
+This gives $\sum_{N\in\mathcal I_V}E_N/N\ll_A1/V$.
+The contributions of these energies to both normalized expressions in
+(1) are $O(V(1+\log V)^2 E_N)$. For a fixed tolerance, their exceptional
+cutoffs in $\mathcal I_V$ have total $1/(N\log N)$ weight
+$O((1+\log V)^2/V)$. Summing over $V=2^j$ proves the finite-weight
+assertion; the total weight of all cutoffs diverges. Equations (3)--(5)
+then give (1).
+
+\paragraph{Isolating one displaced zero in a shrinking interval.}
+Suppose $\Theta>1/2$. Choose $1/2<b<\Re\rho_0\le\Theta$ for a fixed
+zero $\rho_0$ whose real part is as close to $\Theta$ as desired.
+We construct a complex smooth function $g_N$ supported inside
+$(0,\ell)$ with transform $G_N(s)=\int e^{su}g_N(u)du$ such that
+\begin{align*}
+ |G_N(\rho_0)|&\ge1/2,&
+ G_N(\rho)&=0\quad(\Re\rho>b,\ \rho\ne\rho_0),\\
+ \|g_N^{(j)}\|_\infty&\le N^{o(1)}
+ &&(j=0,1,2).
+\end{align*}
+The constants can depend on $b,\rho_0$. The
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_laguerre_density.tex}{fixed-function zero-density estimate, proof of Eq.~(3)},
+and the local zero count give $O_b(T^{1-\eta})$ zeros with $\Re\rho>b$
+and $|\Im\rho|\le T$, for some $\eta>0$. Partial summation gives
+$\sum_{\Re\rho>b,\ |\Im\rho|>T}1/|\Im\rho|=O_b(T^{-\eta})$.
+Put $L=\min(\ell,1/\log\log N)$ at sufficiently large $N$; then
+$L\asymp1/\log\log N$ for either choice of $k$. Choose $T=L^{-2/\eta}$.
+
+At each distinct pair of high zeros $\beta'\pm i\gamma'$, $\gamma'>T$,
+use a probability on $0,h'$, $h'=\pi/\gamma'$, with the mass at $h'$
+equal to $e^{-\beta'h'}$ times the mass at $0$. Its transform kills
+the pair. The convolution of these probabilities is supported in
+$[0,L/8]$ when $N$ is large, by the reciprocal sum, and its transform
+at $\rho_0$ equals $1+O_{\rho_0}(L)$ by this support. The convolution
+can be realized as the law of a sum of independent bounded random
+variables whose total maximum is finite.
+
+List the $M$ distinct remaining zeros with real part $>b$ and imaginary
+part of magnitude at most $T$, omitting $\rho_0$ only. Take
+$h=L/(16(M+1)(1+T))$. For each listed $\rho_j$ use the complex measure
+\[
+       \frac{\delta_h-e^{\rho_jh}\delta_0}{e^{\rho_0h}-e^{\rho_j h}} .
+\]
+Its transform is zero at $\rho_j$ and one at $\rho_0$, including when
+$\rho_j$ is the conjugate of $\rho_0$. Since $|(\rho_0-\rho_j)h|<1/4$
+eventually, the denominator is $\gg h|\rho_0-\rho_j|\gg_{\rho_0}h$
+by discreteness. Their convolution has support width at most $L/16$ and
+total variation $\le(C_{\rho_0}/h)^M=N^{o(1)}$: indeed
+$M\ll T\log(2T)$ and $T$ is a fixed power of $\log\log N$.
+Convolve both measures with a smooth unit-mass nonnegative bump supported
+in $[L/4,L/2]$, obtained by rescaling a fixed bump. Its derivatives through
+order two cost $O(L^{-3})$, and its transform at $\rho_0$ is $1+O_{\rho_0}(L)$.
+This constructs $g_N$. In particular, two integrations by parts give
+$|G_N(s)|\ll N^{o(1)}(1+|\Im s|)^{-2}$ on the closed critical strip.
+Complex measures let us retain a single oscillation of constant absolute
+value without averaging over a period.
+
+\paragraph{What the shell energy sees.}
+Apply the integrated explicit formula to $g_N(\log(t/N))$. Its
+prime-power side is
+\[
+ \sum_n\Lambda_A(n)g_N(\log(n/N))
+           =-\sum_\rho N^\rho G_N(\rho)+O_A(N^{o(1)}).
+\]
+For the uniform remainder, twice integrate by parts the fixed-function
+formula $\sum_{n\le y}\Lambda_A(n)(y-n)
+=-\sum_\rho y^{1+\rho}/(\rho(1+\rho))+O_A(y\log(2y))$.
+The integral of the absolute second derivative of the test in $t$
+costs $N^{-1+o(1)}$. The sum over zeros of real part at most $b$
+is $O_A(N^{b+o(1)})$. The remaining term is
+$-m(\rho_0)N^{\rho_0}G_N(\rho_0)$.
+Higher prime powers and ramified primes contribute $O_A(N^{1/2+o(1)})$.
+Thus for every sufficiently large $N$
+\[
+ \left|\sum_{N<p\le Z} a_p\log p\,g_N(\log(p/N))\right|
+                  \gg_{\rho_0}N^{\Re\rho_0}.
+\]
+With $W(t)=(\log t)g_N(\log(t/N))$, integrate by parts against $dB(t)$.
+The endpoints vanish. The integral of $t^2|W'(t)|^2$ is at most
+$N^{1+o(1)}$. Cauchy--Schwarz therefore gives
+\[
+ \int_N^Z B(t)^2\,dt/t^2\ge N^{2\Re\rho_0-1-o(1)} .
+\]
+This integral is also at most $N^{-2}\sum_{m=N}^Z B(m)^2$.
+Substitution in (3)--(5) gives the lower exponents in (2), since we
+may take $\Re\rho_0$ arbitrarily close to $\Theta$. The upper exponents
+follow from $P(t)\ll_\epsilon t^{\Theta+\epsilon}$ by the truncated explicit
+formula and partial summation; when $\Theta=1$ the elementary bound
+suffices. This completes the proof, also for an unattained $\Theta$.
+
+\section*{An unconditional sign for two genuine primes}
+Dropping the factor $Z+1-q$ in the integer sum gives a sign we can
+prove at arbitrarily large cutoffs, in the very same shrinking interval.
+Put $U(N)=\sum_{N<p<q\le Z}a_pa_q$. Then for each of the seventeen
+factors, unconditionally,
+\[
+                 \liminf_{N\to\infty}\frac{\log N}{H}U(N)=-\tfrac12.
+                                                               \tag{6a}
+\]
+Indeed,
+\[
+ 2U(N)=(P(Z)-P(N))^2-\sum_{N<p\le Z}a_p^2.
+\]
+The diagonal is asymptotic to $H/\log N$ by the same Chebotarev estimate
+as (5), proving the lower bound for (6a). On RH the endpoint square,
+after multiplication by $(\log N)/H$, tends to zero outside sets of
+finite $\sum 1/(N\log N)$ at each fixed tolerance. This follows from the
+same $f(N),f(Z)$ estimates used in proving (1).
+
+If RH fails, take a long block of integers on which $k$ is fixed.
+We prove that $|P(N+\lfloor N/k\rfloor)-P(N)|$ is bounded by an absolute
+constant somewhere in every sufficiently large such block. For real $x$
+set $w_k(t)=\mathbf 1_{(1,1+1/k]}(t)$ and
+$B_k(x)=\sum_p a_p w_k(p/x)$ over good primes. Its multiplicative
+convolution $g_k=w_k*w_k$ is a continuous tent in $\log t$, with three
+corners and uniformly bounded slopes. Its Mellin transform is
+\[
+ \widehat g_k(s)=\left(\frac{(1+1/k)^s-1}{s}\right)^2 .
+\]
+Let $L_k(x)=\sum_p a_p(\log p)g_k(p/x)$. The integrated explicit formula,
+used above, yields
+\[
+ e^{-v/2} L_k(e^v)=-\sum_\rho \widehat g_k(\rho)e^{(\rho-1/2)v}+O_A(1)
+ \qquad (v\ge1).
+\]
+The error is uniform in $k$: the support stays in $[1,4]$, the derivative in
+$t$ has bounded variation uniformly, and omitting prime powers costs
+$O(\sqrt{x})$. Also $|\widehat g_k(\rho)|\ll(1+|\Im\rho|)^{-2}$
+throughout the strip.
+
+Fix $0<d<\Theta-1/2$ and retain a pair $\rho_*,\bar\rho_*$
+with $\Re\rho_*>1/2+d$ of least positive ordinate $\gamma_*$ in this range.
+Use the fixed compact positive measure constructed in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_trace_windows.tex}{log-free window proof}
+to annihilate all other pairs to the right of this threshold.
+The measure is independent of $k$. Indeed its two-point factors have
+width $\pi/\gamma$ of finite sum and mass ratio
+$\exp(- (\Re\rho-1/2)\pi/\gamma)$; each retains the chosen exponent.
+The resulting average is a cosine of frequency $\gamma_*$ and amplitude
+$C_A |\widehat g_k(\rho_*)|e^{(\Re\rho_*-1/2)v}$, up to
+$O_A(e^{dv})$. The coefficient is $k^{-2}(1+O_{\rho_*}(1/k))$
+apart from the fixed positive multiplier, since
+$\widehat w_k(\rho_*)=1/k+O_{\rho_*}(1/k^2)$.
+For fixed $k$ this transform is also nonzero by $\Re\rho_*>0$.
+Choose $v$ in the interior of each block, allowing a fixed margin for
+the support, two cosine extrema and a further translation by $\log2$.
+The lengths of the blocks in log coordinate tend to infinity, and
+$k=O(\log v)$ there. The cosine dominates its error at both extrema.
+
+Consequently $L_k(x)$ takes both signs inside the block. The exact identity
+\[
+ L_k(x)=\int_1^{1+1/k}(\log x+2\log u)B_k(xu)\,du/u
+\]
+follows by exchanging $u$ with $p/(xu)$ in each prime term. The
+positive multipliers show that $B_k$ takes both signs as well. This
+step function has jumps of absolute value at most four, including
+ties at its endpoints. Somewhere between opposite signs it has absolute
+value at most four. Replacing this real center by a nearest integer
+changes the trace sum by a bounded amount: the two interval ends move
+by at most two each, $|a_p|\le2$, and integer rounding of the upper
+endpoint does not alter the prime set. Hence the asserted bound occurs
+in arbitrarily large blocks. For fixed $k$ the same argument applies
+far out without the block restriction. Chebotarev's diagonal now proves
+(6a) in the other case too.
+
+The liminf in (6a) is unchanged if $N$ runs only over perfect squares.
+In each case just proved there exist integer centers with
+$|P(Z)-P(N)|=o(\sqrt{H/\log N})$. Choose a square in the same constant-$k$
+block within $O(\sqrt N)$, possible since successive squares have this
+spacing and the blocks are much longer. Both ends of the prime window
+move by $O(\sqrt N)$. The classical Brun--Titchmarsh interval bound
+$\pi(x+h)-\pi(x)\ll h/\log h$ for $h\ge3$ shows that the resulting
+change of the trace is $O(\sqrt N/\log N)=o(\sqrt{H/\log N})$.
+This proves the claim using the same uniform diagonal estimate.
+
+Thus two genuine primes already give the extremal negative sign for
+the unweighted count. The triangular weight in (3) asks for small
+squared trace discrepancies across the intermediate cutoffs in the
+same interval; cancellation at its endpoint supplies (6a).
+
+\paragraph{How much of the triangular weight can already be retained?}
+For $1\le L\le H$ truncate the triangular weight at $L$ and write
+\[
+ S_L(N)=\sum_{N<p<q\le Z}\min\{L,Z+1-q\}\,a_pa_q .
+\]
+In particular $S_1=U$ and $S_H=S$. There is one unbounded sequence of
+square cutoffs along which $S_L(N)<0$ simultaneously for every integer
+$1\le L\le c_0\sqrt{H\log N}$, with an absolute $c_0>0$.
+For every $1\le L=L(N)=o(\sqrt{H\log N})$, even along squares,
+\[
+ \liminf\frac{\log N}{LH}S_L(N)=-\tfrac12.                       \tag{6b}
+\]
+Both conclusions are unconditional. Indeed $2S_L$ is the sum of
+$B(m)^2-\sum_{N<p\le m}a_p^2$ over the last $L$ integers
+$Z-L+1\le m\le Z$. On the sequence of square cutoffs just proved,
+$|B(Z)|=o(\sqrt{H/\log N})$. For the full indicated range of $m$,
+Brun--Titchmarsh on an interval of length $c_0\sqrt{H\log N}$
+gives $|B(m)-B(Z)|\ll c_0\sqrt{H/\log N}$ for all large $N$.
+The diagonal is uniformly $(1+o(1))H/\log N$ by (5)'s argument since
+$L=o(H)$. Choosing $c_0$ small gives the simultaneous strict signs.
+For (6b) one may take $c_0$ arbitrarily small after fixing the
+sequence, proving the upper bound for the liminf. Dropping the
+nonnegative squares proves the reverse bound at all cutoffs.
+
+At the other end of the range, for \emph{every prescribed} integer
+$L=L(N)\le H$ satisfying $\log(N/L)=o(\log\log N)$ and $L=o(H)$,
+a negative $S_L(N)$ at arbitrarily large integer $N$ is equivalent
+to RH. For example take $L=\lfloor N\exp(-\sqrt{\log\log N})\rfloor$.
+On RH, the truncated diagonal is asymptotic to $LH/\log N$.
+In the exceptional-set proof for (1) the nonnegative truncated energy
+divided by $N^2$ is still bounded by a constant times $E_N$.
+On $\mathcal I_V$ its new normalization costs
+$O(V N^2/(LH))=V^{1+o(1)}$. The exceptional $1/(N\log N)$
+weight is $V^{-1+o(1)}$, summable on dyadic $V$.
+Off RH, redo the complex isolation preceding (6a) in the interval
+$[Z-L+1,Z]$. Its log width $l_N$ has
+$\log(1/l_N)=o(\log\log N)$ and tends to zero. With
+$T=l_N^{-2/\eta}$ the cost of the finite measures remains $N^{o(1)}$,
+since $T=(\log N)^{o(1)}$ and $M\ll T\log(2T)$.
+Use $Z-L+1\asymp N$ in place of the original scale in the signed prime
+sum; in Stieltjes integration by parts keep $B(t)=P(t)-P(N)$,
+which has the same derivative regardless of its centering.
+It follows that $N^{-2}\sum_{m=Z-L+1}^Z B(m)^2\ge
+N^{2\Re\rho_0-1-o(1)}$. This dominates the diagonal divided by
+$N^2$, which is $O(1)$, establishing eventual positivity.
+Thus the missing bound can be confined to a vanishing final fraction
+of the interval. The square-root length in (6b) settles a shorter range.
+
+\section*{Unconditional removal of small prime cofactors}
+The binary quadratic forms give unconditional negative signs for two
+approximations in the same product window. Write $A(s)=\sum_n a_n n^{-s}$ and
+call an integer $y$-rough if all its prime divisors exceed $y$ (including $1$).
+First replace \emph{both} prime indices in $S$ by distinct $y$-rough integers
+with coefficients $a_n$, retaining the same integer weights. Call the result
+$S_y$, with diagonal $D_y=\sum_{N<n\le Z,\ n\ {\rm rough}}(Z+1-n)a_n^2$.
+Uniformly for $2\le y\le c(\log N)^2$, for every fixed $0<c<9/(16e^2)$,
+\[
+                     S_y=-(1+o(1))D_y/2<0                          \tag{7}
+\]
+at every large cutoff. This allows common prime factors in the two distinct
+indices.
+
+For the class-number-three family $\sum_{n\le t}a_n=O_A(t^{1/3})$: the
+theta difference counts two ellipses of equal area. The
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_integer_prime_sign.tex}{smoothed planar lattice count}
+has error $O(t^{1/3})$ for each fixed positive binary form. For conductor
+108 the formula for $\eta(6z)\eta(18z)$ counts
+$m^2+3n^2\le4t$ with weight $\chi_{12}(m)\chi_{12}(n)$ and $m,n>0$.
+Both characters are even and vanish on the axes. Passing to the full plane
+gives one quarter of a signed sum of shifted mod-12 lattices. Their areas
+cancel and the same discrepancy bound applies, since translation only
+changes the unit phases in Poisson summation.
+
+Put $v=\log N$, $\sigma=1/2-1/(2\log v)$. The Euler series with these primes
+removed is $A(s)\prod_{p\le y}A_p(s)^{-1}$. Apply the preceding partial-sum
+bound in its weaker form $O(t^\sigma)$ for $t\ge1$. Summing the finite
+Euler inverse coefficients in absolute value after convolution shows that
+the rough prefix at every $t\in[N,Z]$ is at most
+\[
+ \ll_A N^\sigma\prod_{p\le y}(1+|a_p|p^{-\sigma}+p^{-2\sigma}).
+\]
+The mean of $|a_p|$ on $S_3$ is $2/3$. By fixed-field Chebotarev and
+partial summation, the log of the product at $y=cv^2$ is at most
+$((2/3)e\sqrt c+o(1))v/\log v$:
+the linear prime sum is asymptotic to
+$(2/3)y^{1-\sigma}/((1-\sigma)\log y)$, and
+$\sum_{p\le y}p^{-2\sigma}=O(\log\log y)$ since
+$p^{1-2\sigma}$ is bounded there. Monotonicity gives the upper bound at
+smaller $y$. We obtain a rough prefix $O(\sqrt N\exp(-\kappa v/\log v))$
+for some $\kappa>0$. Now apply the identity (3) to these rough coefficients.
+Every prime in $(N,Z]$ is retained, so $D_y\ge D_S\asymp H^2/\log N$.
+Squaring the prefix bound and summing the $H+1$ cutoffs gives $o(D_y)$,
+as required.
+
+There is a second estimate with \emph{one genuine prime} in each term.
+Fix a nonzero real smooth bump $b$ compactly supported in $(0,1)$, and put
+$w(n)=b((n-N)/H)$. For any fixed $0<\epsilon<1/2$, uniformly for $2\le y\le(1/2-\epsilon)\log N$, at all large
+$N$,
+\[
+ \sum_{p\ {\rm good}}\;\sum_{\substack{n\ {\rm rough}\\ n\ne p}}
+           a_p a_n w(p)w(n)
+       \sim -\frac{H}{\log N}\int_0^1 b(u)^2\,du.                 \tag{8}
+\]
+To see this, remove the condition $n\ne p$ and factor the result into
+the two separate sums. Write the finite inverse Euler product as $\sum_d c_y(d)d^{-s}$.
+Every index in it divides $\prod_{p\le y}p^2$, so the rational prime
+number theorem gives $d\le N^{1-\epsilon}$ uniformly at large $N$.
+Its coefficient variation is at most $4^{\pi(y)}=N^{o(1)}$ since each
+local inverse has coefficients of total absolute value at most four.
+For every fixed $B>0$ and $Y\ge1$,
+\[
+ \sum_m a_m b((m/Y-1)N/H)
+  \ll_{A,b,B}Y^{-B}(1+N/H)^{O_{A,B}(1)}.
+\]
+Indeed the Mellin inversion contour for the entire $A(s)$ may be moved to
+$\Re s=-B$; bounded-strip polynomial growth is absorbed by a fixed number
+of integrations by parts in the smooth bump. In the finite convolution put
+$Y=N/d\ge N^\epsilon$. Taking $B$ arbitrarily large shows that the
+rough sum is $O_{A,b,\epsilon,J}(N^{-J})$ for every fixed $J>0$,
+uniformly over the stated $y$. The prime sum is trivially $O_b(N)$.
+Removing the diagonal now gives (8), by partial summation of Chebotarev
+for $a_p^2$. Controlling the remaining rough composites with both indices
+restricted to primes would be needed to deduce the prime sign theorem's
+arithmetic condition.
+
+\paragraph{Finite arithmetic check.}
+For $100{,}000\le N\le1{,}000{,}000$ the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_cubic_prime_covariance.py}{verifier}
+gives the following numbers of integer cutoffs. Neither $S$ nor $C$ vanishes in this range.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+conductor&$S<0$&$S>0$&$C<0$&$C>0$\\\midrule
+23&843,845&56,156&858,349&41,652\\
+108&769,240&130,761&782,929&117,072\\\bottomrule
+\end{tabular}
+\end{center}
+The unweighted sum $U$ has respectively $856{,}376$ and $781{,}857$
+negative cutoffs and vanishes at six and 121 cutoffs in the two fields.
+With the cap $L=\lfloor\sqrt N\rfloor$, $S_L$ is negative at
+$856{,}868$ and $779{,}458$ cutoffs, respectively, with no zero values.
+For example the summand at $q$ in $C$ is $a_q(P(q-)-P(N))/q$.
+Prefix sums evaluate all the pairs without looping over the smaller prime.
+All triangular sums use integers. For the rational test floors of
+$2^{72}a_q/q$ and $2^{72}a_qP(q-)/q$ give certified upper and lower
+bounds; the code can sum exact fractions whenever these bounds touch zero.
+Direct enumeration independently checks both prefix formulas at small cutoffs.
+The unbounded sign question for either cubic remains open.
+\end{document}
