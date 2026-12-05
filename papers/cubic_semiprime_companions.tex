@@ -1,0 +1,186 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,hmargin=.83in,vmargin=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Removing semiprime companions from the cubic triangular sum}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+
+Let $A$ be the standard degree-two Artin function for the splitting field of
+$x^3-x-1$, for the splitting field of $x^3-2$, or for any of the sixteen
+imaginary quadratic class-number-three fields in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_laguerre_tests.tex}{cubic family}.
+Each is the primitive weight-one cusp form $L$-function obtained by inducing
+a nontrivial cubic Hecke character of the quadratic field. At good primes
+its trace $a_p$ is $2,0,-1$ on the identity, transpositions, and three-cycles.
+Delete the finitely many ramified Euler factors and denote the resulting
+Dirichlet series by $A^*(s)=\sum a(n)n^{-s}$.
+
+Define $h(n)$ using the following polynomial in $A^*(s)$,
+\[
+  F(s)=(A^*(s)-1)-\tfrac12(A^*(s)-1)^2=\sum_{n\ge1} h(n)n^{-s}
+  \qquad (\Re s>1).
+\]
+Set $b(n)=0$ at proper prime powers and $b(n)=h(n)$ otherwise.
+Both sequences vanish on multiples of a ramified prime. For good primes
+$p\ne q$, coefficient multiplication gives
+\[
+ h(p)=a_p,\qquad h(pq)=0,\qquad
+ h(p^2)=a(p^2)-\tfrac12 a_p^2=\tfrac12\operatorname{tr}(\mathrm{Frob}_p^2).
+\]
+Here the trace denotes that of the standard representation. More generally,
+at squarefree $n>1$ the coefficient is
+$h(n)=(2-2^{\omega(n)-1})a(n)$ by multiplicativity of $a$. Thus the
+composite support of $b$ consists only of indices with at least three prime
+factors counted with multiplicity and at least two distinct prime divisors.
+
+For integer $N\ge2$ use the same window as the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_prime_covariance.tex}{prime sign criterion}.
+Let $k$ be the number of binary digits of $\lfloor\log_2 N\rfloor$,
+$H=\lfloor N/k\rfloor$ and $Z=N+H$. Set
+\[
+ S_b(N)=\sum_{N<m<n\le Z}(Z+1-n)b(m)b(n),\qquad
+ D_b(N)=\sum_{N<n\le Z}(Z+1-n)b(n)^2 .
+\]
+
+\begin{theorem}
+Unconditionally, as $X\to\infty$,
+\[
+ \frac1X\sum_{X<N\le2X}\left|\frac{2S_b(N)}{D_b(N)}+1\right|=o(1).
+\]
+In particular $S_b(N)<0$ on a set of integer cutoffs of natural density one,
+for each of the seventeen factors.
+\end{theorem}
+
+\paragraph{A mean square for the sharp prefix.}
+Write $U(t)=\sum_{n\le t} h(n)$. We show that for the fixed choice
+$\sigma=1/2-1/48$,
+\begin{equation}
+       \int_X^{2X}|U(t)|^2\,dt\ll_A X^{1+2\sigma}.                 \tag{1}
+\end{equation}
+Theorem~1.1 of \href{https://arxiv.org/abs/1707.01576}{Booker, Milinovich
+and Ng} gives $A(1/2+it)\ll_A |t|^{1/3}\log |t|$ for $|t|\ge2$.
+Their theorem is stated for primitive holomorphic forms in $S_k(\Gamma_1(N))$
+of arbitrary level, which includes these weight-one forms with nebentypus.
+The fixed-function second moment
+$\int_T^{2T}|A(1/2+it)|^2dt\ll_{A,\epsilon} T^{1+\epsilon}$ follows,
+for example, from \href{https://arxiv.org/abs/1410.7765}{Barrett et al.,
+Theorem~1.5}. Consequently the fourth moment on that line is
+$\ll_{A,\epsilon}T^{5/3+\epsilon}$.
+
+The same fourth-moment upper bound holds at $\beta=1/2+1/48$.
+Indeed apply Cauchy's formula on the strip $[1/2,2]$ with the factor
+$\exp((w-\beta-it)^2)$. The right edge is bounded, and H\"older on
+the left gives
+\[
+ |A(\beta+it)|^4\ll_A 1+
+ \int_{\mathbb R}e^{-(u-t)^2}|A(1/2+iu)|^4\,du .
+\]
+Integration for $T\le t\le2T$ gives the claim. The functional equation
+and Stirling's formula bound $|A(\sigma+it)|$ by
+$O_A(T^{2/48}|A(\beta-it)|)$ on this interval. The finite Euler
+polynomial in $A^*(s)/A(s)$ is bounded on the line $\Re s=\sigma$.
+For either sign of $t$ it follows that
+\[
+ \int_{T\le |t|\le2T}|F(\sigma+it)|^2dt
+ \ll_{A,\epsilon} T^{5/3+8/48+\epsilon}.
+\]
+The exponent is strictly below two for small fixed $\epsilon$, so
+$F(\sigma+it)/(\sigma+it)$ is square-integrable on the real line.
+
+For clarity, Mellin--Plancherel applies to the original step function.
+At $c>1$, the Fourier transform of $e^{-cv}U(e^v)$ equals
+$F(c+it)/(c+it)$, by termwise integration. Test Fourier inversion there
+against $e^{(c-\sigma)v}\phi(v)$ for $\phi\in C_c^\infty(\mathbb R)$.
+The resulting contour integral contains the factor
+$\int e^{(s-\sigma)v}\phi(v)dv$, which decays rapidly on vertical lines
+uniformly for $\sigma\le\Re s\le c$. Shift to $\Re s=\sigma$ using
+holomorphy and polynomial strip growth of $F(s)/s$. Thus
+$e^{-\sigma v}U(e^v)$ agrees as a distribution with the inverse Fourier
+transform of $F(\sigma+it)/(\sigma+it)$. Plancherel now bounds
+$\int_1^\infty |U(t)|^2t^{-1-2\sigma}dt$, giving (1).
+
+\paragraph{The prime diagonal and the discarded powers.}
+For $X<N\le2X$ write $K=\log\log X$, taking $X$ sufficiently large, so
+$H\asymp X/K$. With $I_N(t)=\sum_{N<n\le t}b(n)$ the exact square identity is
+\[
+ E_N:=\sum_{t=N}^{Z}I_N(t)^2=2S_b(N)+D_b(N).
+\]
+The prime part of $D_b$ is asymptotic to $H^2/(2\log N)$ by the
+fixed-field Chebotarev estimate for $a_p^2$ and partial summation, as in the
+prime sign criterion. Its class mean is $(4+0+2)/6=1$. In particular
+$D_b\gg X^2/(K^2\log X)$ uniformly. The theorem only needs this lower
+bound on the full diagonal.
+
+At prime powers $|h(p^j)|\ll(j+1)^3$, since $|a(p^i)|\le i+1$ and
+the quadratic term is a convolution. Summing over $p^2\le3X$ costs
+$O(\sqrt X/\log X)$ by the elementary prime upper bound. The powers
+with $j\ge3$ cost $O(X^{1/3}(\log X)^4)$. Thus uniformly for $N\le t\le Z$,
+\[
+ |I_N(t)|\le |U(t)|+|U(N)|+O(\sqrt X/\log X).
+\]
+By (1) and constancy on unit intervals,
+$\sum_{X<n\le3X}|U(n)|^2\ll_A X^{1+2\sigma}$.
+Every $t$ in the double sum over $N$ and $N\le t\le Z$ occurs at most
+$O(X/K)$ times. The $U(N)$ term has the same multiplicity bound.
+Squaring the previous inequality and summing therefore gives
+\[
+ \frac1X\sum_{X<N\le2X}\frac{E_N}{D_b(N)}
+ \ll_A K(\log X) X^{2\sigma-1}+\frac{K}{\log X}=o(1).
+\]
+This proves the theorem. It removes every semiprime index on both sides
+of the triangular sum. The remaining composite coefficients differ from
+the original Hecke coefficients.
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_cubic_semiprime_companions.py}{finite coefficient check}
+uses the integer sequence $2b(n)$ for $100{,}000\le N\le1{,}000{,}000$.
+All $900{,}001$ signs of $S_b$ are negative for conductor $23$. For conductor
+$108$, $861{,}416$ are negative and $38{,}585$ are positive.
+
+\paragraph{A criterion supported entirely on composites.}
+Let $c(n)=b(n)$ if $n$ is composite and $c(n)=0$ otherwise. Set
+\[
+ C(t)=\sum_{n\le t}c(n),\qquad
+ \overline C_N=\frac{1}{H+1}\sum_{t=N}^{Z}C(t),\qquad
+ Q(N)=\frac{6\log N}{H^2}\sum_{t=N}^{Z}|C(t)-\overline C_N|^2 .
+\]
+All sums in the definition involve only the indicated composite coefficients
+and integer cutoffs. In particular the normalization requires no prime count.
+Write $\Theta$ for the supremum of the real parts of the nontrivial zeros of $A$.
+
+\begin{theorem}
+On RH for $A$, $Q(N)\to0$. If $\Theta>1/2$, then
+$Q(N)=N^{2\Theta-1+o(1)}$ as $N\to\infty$. Consequently on any prescribed
+unbounded sequence of integer cutoffs, RH is equivalent to $Q(N)<1$
+infinitely often. This includes the dyadic cutoffs $N=2^j$ and the geometric
+cutoffs $N=\lfloor u^j\rfloor$ for any fixed $u>1$.
+\end{theorem}
+
+For any real sequence $Y(t)$ write
+$V_N(Y)=\min_{z\in\mathbb R}\sum_{t=N}^{Z}|Y(t)-z|^2$.
+Let $B(t)=\sum_{n\le t}b(n)$ and $P(t)=\sum_{p\le t}a_p$ over good primes,
+so $B=P+C$. Centering permits a uniform estimate on each individual window.
+In fact the prime-power bound above gives $|B(t)-U(t)|\ll\sqrt N/\log N$
+throughout $[N,Z]$. Taking $z=0$ in the minimum and using (1) over the
+whole containing dyadic range gives
+\[
+ V_N(B)\ll_A N^{1+2\sigma}+HN/(\log N)^2,\qquad
+ \frac{6\log N}{H^2}V_N(B)\ll_A
+ k^2(\log N)N^{2\sigma-1}+k/\log N=o(1).
+\]
+There is no fixed left-endpoint prefix in this estimate. Orthogonal
+projection off the constant vector and the reverse triangle inequality yield
+\[
+ \big|\sqrt{V_N(C)}-\sqrt{V_N(P)}\big|\le\sqrt{V_N(B)}.
+\]
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_centered_prime_pairs.tex}{centered prime-pair theorem}
+gives $(6\log N/H^2)V_N(P)=o(1)$ on RH and
+$(6\log N/H^2)V_N(P)=N^{2\Theta-1+o(1)}$ off RH, in each case at all
+large cutoffs. Indeed its prime diagonal is asymptotic to
+$H^3/(6\log N)$ and its pair energy is $(H+1)V_N(P)$.
+The two variance bounds prove the criterion. Establishing its small-value
+condition along an unbounded sequence remains open.
+\end{document}

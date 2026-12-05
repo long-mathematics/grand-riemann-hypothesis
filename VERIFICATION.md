@@ -2,6 +2,10 @@
 
 Latest update, 5 December 2026.
 
+## Centered prime-pair sums and composite companions
+
+Run `make cubic-centered-check` for the integer calculations and `make cubic-centered-pdfs` for the proofs. At conductor 23 the centered prime-pair sum is negative at 855,576 of the 900,001 cutoffs from 100,000 through 1,000,000 and at 9,860 of the 9,991 square cutoffs from 100 through 100,000,000. The respective counts at conductor 108 are 784,932 and 8,995. Each centered sum is also checked against direct enumeration for every cutoff from 8 through 599. With the modified coefficients that remove all semiprimes and proper prime powers, the original triangular sum is negative at all 900,001 tested cutoffs at conductor 23 and at 861,416 cutoffs at conductor 108. For each conductor the same verifier also checks 12,600 vanishing coefficients and 3,434 first omitted coefficients of the truncated logarithms of degrees one through six. Twelve further prime-power-times-prime examples exercise both signs in all six degrees. [Centered prime-pair calculation](scripts/check_cubic_centered_pairs.py) · [Composite coefficient calculation](scripts/check_cubic_semiprime_companions.py)
+
 ## Masullo's shell calculation, trace tests and prime-pair signs
 
 Run `make masullo-check` and `make masullo-pdfs`. The local calculation compares the first 8,192 coefficients of each depleted Artin factor with an independent theta expansion. Exact inequalities check the numerical bounds in both trace estimates. For 900,001 integer cutoffs per conductor, the prime-pair verifier finds 843,845 negative integer sums at conductor 23 and 769,240 at conductor 108. The rational companion is checked by fixed-point enclosures and exact fractions. [Shell verifier](scripts/check_cubic_masullo_shells.py) · [Trace constants](scripts/check_cubic_masullo_trace.py) · [Prime-pair verifier](scripts/check_cubic_prime_covariance.py)

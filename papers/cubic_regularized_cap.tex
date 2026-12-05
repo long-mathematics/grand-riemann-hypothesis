@@ -1,0 +1,279 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,hmargin=.82in,vmargin=.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Two-prime cancellation with an averaged upper cutoff}\\[4pt]
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+
+Let $a_p$ be the standard Frobenius trace of one of the sixteen
+class-number-three splitting fields, or of the splitting field of $z^3-2$.
+Omit ramified primes. For $z^3-z-1$ this is the number of roots modulo $p$
+minus one for $p\ne23$. The traces $2,0,-1$ on the three conjugacy classes
+of $S_3$ have group mean zero and mean square one.
+Write $P(x)=\sum_{p\le x}a_p$, and let $A$ be the associated Artin function.
+For an integer $N$ let $k$ be the number of binary digits of
+$\lfloor\log_2 N\rfloor$, or fix any integer $k\ge1$.
+Set $H=\lfloor N/k\rfloor$ and $Z=N+H$.
+
+Choose a nonnegative smooth density $h$ supported in $(0,1)$ with integral
+one. For a width $W$, define
+\[
+ b_m(p)=\int_0^1 h(u)\mathbf 1_{N<p\le m-uW}\,du,\qquad
+ \mathcal S_L(N)=\sum_{m=Z-L+1}^{Z}\sum_{p<q}a_pa_q b_m(p)b_m(q).
+\]
+All primes in the sum lie in $(N,Z]$. The weights agree with the
+ordinary capped weight $\min(L,Z+1-q)$ whenever $q\le Z-L+1-W$.
+Only the upper strip changes.
+
+We specify widths on blocks to use a single multiplicative test throughout
+each oscillation. Put $j=\lfloor\sqrt{\log N}\rfloor$, $W=N\delta_j$. A
+logarithmic width uses $\delta_j=(1+j^2)^{-B}$, $B>0$ fixed, giving
+$W\sim N/(\log N)^B$. A power width uses $\delta_j=e^{-d j^2}$, giving
+$W=N^{1-d+o(1)}$. Write $E(N)=(\log N/\log\log N)^{1/3}$.
+
+\begin{theorem}
+For each factor and each of the following choices of width and cap $L_*$,
+there are arbitrarily large squares $N$ along which, uniformly for all
+integers $1\le L\le L_*$,
+\[
+          \frac{\log N}{LH}\mathcal S_L(N)=-\frac12+o(1).             \tag{1}
+\]
+\begin{enumerate}
+\item With the logarithmic width, one may take
+$L_*=\sqrt{H\log N}\exp(c\sqrt{\log N})$ for some $c>0$.
+\item With any power width $0<d<2/5$, one may take
+$L_*=\sqrt{H\log N}\exp(c E(N))$ for some $c>0$.
+\item Suppose $P(x)\ll_\varepsilon x^{\theta+\varepsilon}$ for every
+$\varepsilon>0$, with $1/2\le\theta<1$. For $0<d<1-\theta$ and
+$0<\lambda<3/2-\theta-d$, one may take the power width and $L_*=N^\lambda$.
+\end{enumerate}
+The first two conclusions are unconditional. In the third the trace
+hypothesis holds, by the truncated explicit formula, with
+$\theta=\sup_{A(\rho)=0}\Re\rho$ over nontrivial zeros if that supremum
+is less than one. An unconditional bound $\theta<1$ is not needed
+for the first two conclusions.
+\end{theorem}
+
+There is also a consequence using only integer cutoffs. Set
+$e_{m,r}(p)=\mathbf 1_{N<p\le m-r}$ and define
+\[
+ C_{r,s}(N,L)=\tfrac12\sum_{m=Z-L+1}^Z\sum_{p<q}a_pa_q
+  \bigl(e_{m,r}(p)e_{m,s}(q)+e_{m,s}(p)e_{m,r}(q)\bigr).
+\]
+For each prescribed $L$ in (1), some integers $0\le r,s\le\lceil W\rceil$
+satisfy $C_{r,s}(N,L)\le(-1/2+o(1))LH/\log N$ on those squares:
+$\mathcal S_L$ is precisely the average over independent
+$r=\lceil uW\rceil$, $s=\lceil vW\rceil$ of density $h(u)h(v)$.
+The shifts can depend on $L$. This argument leaves the common unshifted
+cutoff $r=s=0$ open at the larger scales. In particular it establishes no
+all-height critical-line theorem.
+
+\paragraph{Locating a small endpoint.}
+Write $a=1+1/k$. For a real center $x$ in a block of constant $k,j$, put
+\[
+ Q(x)=\int_0^1h(u)[P((a-u\delta_j)x)-P(x)]\,du
+      =\sum_p a_p w(p/x),\quad
+ w(t)=\int_0^1 h(u)\mathbf 1_{1<t\le a-u\delta_j}\,du .
+\]
+For all sufficiently large blocks $\delta_j=o(1/k)$.
+We prove that arbitrarily large squares satisfy
+\[
+                    \left|\sum_p a_p b_Z(p)\right|
+                        =o(\sqrt{H/\log N}).                          \tag{2}
+\]
+On RH for $A$ use the bound
+$\int_V^{2V} e^{-v}P(e^v)^2\,dv\ll_A 1/V$ from the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_prime_covariance.tex}{two-prime covariance theorem, Eq.~(6)}.
+Jensen's inequality gives the same estimate for $Q(e^v)$. For fixed $u$,
+the change $v\mapsto v+\log(a-u\delta_j)$ is a translation on each block.
+Its images have bounded overlap: each preimage lies within $\log2$ of
+its image, and such an interval meets only a bounded number of breakpoints
+$j^2$ or $(\log2)2^n$ for large $v$. The bounded enlargement of $[V,2V]$
+costs $O(1/V)$ by the same estimate. Discarding a unit neighborhood of
+each breakpoint removes $O(\sqrt V)$ length. At some remaining center
+$e^{-v}Q(e^v)^2\ll 1/V^2$, which suffices since $k\ll1+\log V$.
+
+If RH fails, use the positive zero-isolating measure in the proof of
+Eq.~(6a) of the same covariance theorem. Here are the checks for the
+varying window. In log coordinates $w$ is a nonnegative function with
+total variation at most two. Its multiplicative convolution $g=w*w$
+has uniformly bounded slopes and its second distributional derivative
+in log coordinates has total variation at most four, by convolution
+of the two first derivative measures. All supports lie in $[1,4]$
+in the original coordinate. Thus the integrated explicit formula gives,
+uniformly on each block,
+\[
+ e^{-v/2}\sum_p a_p(\log p)g(p/e^v)=
+    -\sum_\rho \widehat w(\rho)^2e^{(\rho-1/2)v}+O_A(1),\qquad
+ \widehat w(s)=\int_0^1h(u)\frac{(a-u\delta_j)^s-1}{s}\,du .
+\]
+The omitted higher prime powers cost $O_A(e^{v/2})$ before normalization.
+The zero sum is absolutely convergent since
+$|\widehat w(s)|\ll(1+|\Im s|)^{-1}$ on the strip.
+Fix $0<\eta<\sup\Re\rho-1/2$, and take the least positive ordinate of
+a zero $\rho_*=\beta+i\gamma$ with $\beta>1/2+\eta$, as in Eq.~(6a).
+The fixed compact positive measure cancels all other such pairs, retaining
+this pair. Its average is a cosine of amplitude
+$\gg |\widehat w(\rho_*)|^2 e^{(\beta-1/2)v}$ plus $O_A(e^{\eta v})$.
+For $k\to\infty$, $\widehat w(\rho_*)=1/k+O_{\rho_*}(k^{-2}+\delta_j)$.
+For fixed $k$ its limit $(a^{\rho_*}-1)/\rho_*$ is nonzero.
+There are arbitrarily long intervals in $v$ where both $k$ and $j$ are
+constant, because $[(j)^2,(j+1)^2)$ is split by at most one $k$ breakpoint
+for large $j$. On their interiors the averaged sum takes both signs,
+with room for the support of the measure and a further shift of $\log2$.
+The original logged sum therefore takes both signs. In the identity
+\[
+ \sum_p a_p(\log p)g(p/x)
+       =\int_1^2 w(t)(\log x+2\log t)Q(xt)\,dt/t
+\]
+the two convolution variables are interchangeable and their logarithms
+sum to $\log(p/x)$. The weights are nonnegative, so $Q$ also takes both
+signs in the block. Its upper cutoff is continuous and its lower
+cutoff has jumps of size at most two. Hence $|Q(x)|\le 2$ somewhere
+between the sign witnesses.
+
+In either case choose a square $N$ in the same block with
+$|N-x|=O(\sqrt x)$. In the integral for $Q$, both sharp ends move by
+$O(\sqrt x)$, including the rounding $aN\mapsto Z$. Brun--Titchmarsh
+bounds the resulting change by $O(\sqrt x/\log x)$ uniformly in $u$.
+This yields (2).
+
+\paragraph{The derivative at the upper cutoff.}
+For fixed $N$ and real $m$ near $Z$ let $R(m)=\sum_p a_p b_m(p)$.
+Since the support of the derivative stays to the right of $N$,
+\[
+ R'(m)=W^{-1}\sum_p a_p h((m-p)/W),\qquad
+ |R'(m)|\ll_h W^{-1}\sup_{m-W\le t\le m}|P(t)-P(m-W)|.              \tag{3}
+\]
+The second inequality is partial summation; the constant is independent
+of the width. Effective fixed-field Chebotarev gives
+$P(t)\ll_A t\exp(-c_0\sqrt{\log t})$, since the density terms cancel.
+Any fixed exceptional real zero would also be absorbed in this estimate.
+For the logarithmic width (3) is $O(\exp(-c_1\sqrt{\log N}))$.
+Under the power hypothesis of part 3, it is
+$O_\varepsilon(N^{\theta-1+d+\varepsilon})$.
+
+For part 2 the dihedral representation defining $A$ is cuspidal with
+unitary central character. Since its square is an entire-function factor
+of the sextic Dedekind zeta function up to the two degree-one factors
+away from $s=1$, it inherits that field's fixed Vinogradov--Korobov
+zero-free region. For each $0<\xi<2/5$, uniformly for
+$x^{3/5+\xi}\le y\le x$, one has
+\[
+ \sum_{x<p\le x+y}a_p\log p\ll_{A,\xi} y\exp(-c_2 E(x)).            \tag{4}
+\]
+To see the stated exponent in the error, apply the proof of
+\href{https://arxiv.org/html/2609.27715v1\#S9}{Cossaboom,
+Proposition~9.2, Eq.~(54)}, taking $T=x^{2/5-\xi/2}$ in the explicit
+formula immediately preceding (54). The truncation costs
+$O_A(x\log^3x/T)=O(yx^{-\xi/3})$. For $1/2\le\sigma\le9/10$,
+her Theorem~1.1 gives
+$x^{\sigma-1}N_A(\sigma,T)\ll x^{-c_3}$, with $c_3>0$ depending
+on $\xi$. For $9/10\le\sigma<1$ her Lemma~9.1 bounds the same
+quantity by $(\log T)^C(T^{2(1+\eta)}/x)^{1-\sigma}$ for
+arbitrarily small fixed $\eta>0$. On the support of the zero count,
+$1-\sigma\gg_A(\log T)^{-2/3}(\log\log T)^{-1/3}$. Thus this
+last estimate, including the extra logarithm in (54), is
+$O(\exp(-c_2 E(x)))$ after decreasing $c_2$. The finite-image Euler
+factors bound the higher powers by $O_A(\sqrt{x}\log^2 x)$.
+This proves (4). The older
+\href{https://uva.theopenscholar.com/files/ken-ono/files/062.pdf}{Balog--Ono,
+Theorem~2, Eqs.~(3.2)--(3.4)} supplies (4) already for
+$y\ge x^{5/6+\xi}$ in the sextic field, taking $T=x^{1/6-\xi/2}$
+in (3.2) for $0<\xi<1/6$ and combining the conjugacy classes.
+
+Choose $\xi>0$ small enough that $3/5+2\xi<1-d$.
+Every partial interval of the width $W$ longer than
+$W\exp(-2c_4 E(N))/\log N$ satisfies the length hypothesis of (4)
+for large $N$. In shorter intervals the trivial absolute bound for the
+logarithmically weighted sum is $O(W\exp(-2c_4 E(N)))$.
+Taking $c_4$ sufficiently small gives
+$\sup_{m-W\le t\le m}|P(t)-P(m-W)|\ll W\exp(-c_4 E(N))/\log N$
+by partial summation with $1/\log t$.
+Thus (3) is $O(\exp(-c_4 E(N))/\log N)$.
+These arguments use only widths $W=o(H)$ and cutoffs $m=Z-o(H)$,
+so the implied constants are uniform throughout the required terminal
+intervals.
+
+\paragraph{The sign.}
+In parts 1 and 2 choose $c$ strictly below the corresponding
+derivative saving. In part 3 take $\varepsilon$ smaller than the
+gap $3/2-\theta-d-\lambda$. Then in all cases
+$L_*\sup |R'(m)|=o(\sqrt{H/\log N})$.
+By (2), $\max_{Z-L_*\le m\le Z}|R(m)|=o(\sqrt{H/\log N})$ on
+the chosen squares. Also, uniformly for these $m$,
+\[
+       D(m)=\sum_pa_p^2 b_m(p)^2=(1+o(1))H/\log N .
+\]
+Indeed it lies between the hard diagonals with upper cutoffs $m-W$
+and $m$. Both have the displayed asymptotic by effective Chebotarev
+and $L_*+W=o(H)$. The exact identity
+$2\mathcal S_L=\sum_{m=Z-L+1}^Z(R(m)^2-D(m))$ proves (1).
+At every sufficiently large center the nonnegativity of $R(m)^2$ gives
+the matching lower bound for the normalized averaged sum. Thus $-1/2$
+is also its exact liminf for every allowed choice $L=L(N)$.
+
+\paragraph{A power gain from a zero-free half-plane.}
+Assume that the nontrivial zeros of $A$ have real part at most a fixed
+$\theta<1$. For a power width $0<d<2/5$, put
+\[
+ \kappa=\min\left\{\tfrac12-d,       \min_{1/2\le\sigma\le\theta}
+       (1-\sigma)(1-d\alpha(\sigma))\right\},\qquad
+ \alpha(\sigma)=
+ \begin{cases}
+ 4/(3-2\sigma),&1/2\le\sigma\le7/10,\\
+ 5/2,&7/10\le\sigma\le4/5,\\
+ 2/\sigma,&4/5\le\sigma\le1 .
+ \end{cases}                                                        \tag{5}
+\]
+Then (1) and its two-integer-shift consequence hold for
+$L_*=N^{1/2+\kappa-\varepsilon}$ for every fixed sufficiently small
+$\varepsilon>0$. The bound $\alpha\le5/2$ already gives
+$\kappa\ge\min(1/2-d,(1-\theta)(1-5d/2))$.
+
+Indeed evaluate (3) with the first prime powers of $-A'/A$.
+For the full prime-power sum use the Mellin transform of
+$h((m-t)/W)/(W\log t)$, defined on its support near $N$ and zero
+elsewhere. Integration by parts in $\log t$ gives, for each fixed $J$,
+\[
+ |F(\beta+i\gamma)|\ll_{h,J}
+ \frac{N^{\beta-1}}{\log N}(1+|\gamma|W/N)^{-J},
+ \qquad -1/2\le\beta\le1 .
+\]
+The explicit formula contributes $-\sum_\rho F(\rho)$ plus
+$O_A(N^{-1+o(1)})$: on $\Re s=-1/2$ the functional equation bounds
+$A'/A$ by $O_A(\log(2+|\Im s|))$, and a trivial zero at $0$ costs
+$O(N^{-1})$. Dropping the higher powers and ramified primes costs at most
+$N^{1/2+o(1)}/W=N^{d-1/2+o(1)}$.
+The local zero count bounds the terms with $\beta\le1/2$ by the same
+quantity. For each fixed $b\in[1/2,\theta]$, the
+\href{https://arxiv.org/html/2609.27715v1\#S4}{density estimate
+of Cossaboom, Theorem~4.2}, gives $N_A(b,T)\ll T^{\mu(b)+o(1)}$,
+$\mu(b)=\alpha(b)(1-b)$. Summing over $|\gamma|\le N/W$ and successive
+dyadic bands above $N/W$ bounds the count with the decay factor in the
+display by $N^{d\mu(b)+o(1)}$ for $J\ge3$. In a fixed mesh
+$b\le\beta\le b+\eta$ the zero contribution is therefore
+$O(N^{b+\eta-1+d\mu(b)+o(1)})$. Take $\eta$ arbitrarily small to get
+$R'(m)\ll_{\varepsilon'} N^{-\kappa+\varepsilon'}$ for every
+$\varepsilon'>0$. The argument following (3), with $\varepsilon'<\varepsilon$,
+now proves the cap assertion.
+
+As a specific external hypothesis take the seven-eighths half-plane
+claimed for unitary Weil representations by
+\href{https://hexagonmath.org/2610.00216v2}{Boyang Hu, v2, 13 October 2026}.
+Each of our standard representations has finite image, so this statement
+would allow $\theta=7/8$. At $d=1/3$ the three branches in (5) have
+minima at their endpoints: the first two decrease with $\sigma$, and
+the last is $1+2d-\sigma-2d/\sigma$, a concave function. The four
+endpoint values are $1/6,1/20,1/30,5/168$. Consequently that half-plane
+would give $L_*=N^{89/168-\varepsilon}$ with
+$W=N^{2/3+o(1)}$. This application is conditional on the quoted
+half-plane, whose proof we have not verified. The unconditional cases
+above are independent of it.
+\end{document}

@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.82in,vmargin=.74in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\RR}{\mathbb R}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A two-prime sign at every large cutoff}\\[4pt]
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+For $f(x)=x^3-x-1$ define $a_p=\#\{x\bmod p:f(x)=0\}-1$ at primes
+$p\ne23$. The splitting types give $a_p=2,0,-1$. For $x^3-2$ omit
+$2,3$ and use the same definition. More generally let $a_p$ be the
+standard trace at the unramified primes for any of the sixteen cubic
+class characters in the class-number-three family. Write $A(s)$ for the
+corresponding degree-two Artin function and $\Theta$ for the supremum
+of the real parts of its nontrivial zeros.
+
+For an integer $N\ge2$, let $k$ count the binary digits of
+$\lfloor\log_2 N\rfloor$, $H=\lfloor N/k\rfloor$, and $Z=N+H$. Put
+\[
+ G(N)=\sum_{N<p<q\le Z}(p-N)(Z+1-q)a_pa_q,\qquad
+ D(N)=\sum_{N<p\le Z}(p-N)(Z+1-p)a_p^2 .
+\]
+Every pair consists of two distinct good primes. At discriminant $-23$,
+$2a_pa_q$ also equals the difference of the representation counts of
+$pq$ by $u^2+uv+6v^2$ and $2u^2+uv+3v^2$.
+
+\begin{theorem}
+On RH for $A$, as $N$ tends to infinity through all the integers,
+\[
+ G(N)\sim-\frac{H^3}{12\log N}.
+\]
+If $\Theta>1/2$, then $G(N)>0$ at every sufficiently large $N$ and
+$G(N)/D(N)=N^{2\Theta-1+o(1)}$. Consequently, on any prescribed
+unbounded sequence of integer cutoffs, infinitely many negative signs
+are equivalent to RH for this factor. Unconditionally the sign stabilizes.
+\end{theorem}
+
+\paragraph{Averaging over both ends of a subinterval.}
+Write $P(t)=\sum_{p\le t}a_p$ over good primes, $r=H+1$, and let
+$\bar P=r^{-1}\sum_{m=N}^ZP(m)$. Then
+\begin{align}
+ 2G+D
+ &=\sum_{N\le u<v\le Z}(P(v)-P(u))^2
+   =r\sum_{m=N}^Z(P(m)-\bar P)^2.                       \label{var}
+\end{align}
+Indeed a pair $p\le q$ occurs for the $p-N$ starts $u<p$ and the
+$Z+1-q$ ends $v\ge q$. The second equality is the finite variance
+identity. The class average of $a_p^2$ is one. Fixed-field effective
+Chebotarev gives
+$\sum_{p\le t}a_p^2=\mathrm{Li}(t)+O_A(te^{-c_A\sqrt{\log t}})$
+at large $t$. Partial summation gives
+\[
+ D\sim H^3/(6\log N)
+\]
+because $\int_0^H u(H+1-u)\,du=H^3/6+H^2/2$ and the total variation
+of the weight is $O(H^2)$. The same estimate holds for
+$H\le N$ with $N/H$ bounded by a fixed power of $\log N$ and $H\to\infty$.
+
+\paragraph{A local mean square on RH.}
+For $N$ large, $2\le H\le N$, and $h=\log((N+H+1)/N)$, we claim
+\begin{equation}
+ \sum_{m=N}^{N+H}(P(m)-\bar P)^2
+ \ll_A \frac{NH}{(\log N)^2}\log^2(2/h).                         \label{cramer}
+\end{equation}
+Here the implied constant is independent of the location and length of
+the window. We give a zero-sum proof, in the spirit of the classical
+Cram\'er mean square for $\psi(x)-x$ (see
+\href{https://arxiv.org/abs/2008.06140}{Brent, Platt and Trudgian}).
+Put $a=\log N$ and $\psi_A(x)=\sum_{n\le x}\Lambda_A(n)$
+for the coefficients of $-A'/A$. On RH the explicit formula, in the
+sense of distributions on $v>\log2$, reads
+\[
+ e^{-v/2}\psi_A(e^v)=-\sum_{\rho=1/2+i\gamma}\frac{e^{i\gamma v}}{\rho}
+                        +O_A((1+v)e^{-v/2}).
+\]
+To see the remainder, test Perron inversion of $-A'(s)/(sA(s))$ against
+a smooth function of compact support in this interval and shift left.
+The logarithmic derivative and Perron factor at the origin can contribute a polynomial of
+degree at most one in $v$ before normalization. The remaining trivial
+zero terms converge absolutely there by the gamma factors. There is no
+pole at one. Zeros in the sum are counted with multiplicity.
+
+Write $Y=1/h$ and split the zeros at $|\gamma|=Y$. On $a\le v\le a+h$
+replace the contribution of each low zero to $\psi_A(e^v)$ by its value
+at $v=a$. Its variation is at most $C\sqrt{N}h$ by differentiating
+$e^{\rho v}/\rho$. The fixed-function unit-interval zero count
+$O_A(\log(2+|t|))$ bounds the total variation by
+$O_A(\sqrt{N}\log(2/h))$. For the high zeros put
+\[
+  b_j=\sum_{\substack{|\gamma|>Y\\jY\le\gamma<(j+1)Y}}|1/\rho|,
+  \qquad j\in\mathbb Z.
+\]
+The same count gives $b_j\ll_A
+\log(2+(|j|+1)Y)/(1+|j|)$ and
+$\sum_j b_j^2\ll_A \log^2(2/h)$. Majorize the indicator of the
+interval by a smooth nonnegative bump in $(v-a)/h$ whose Fourier
+transform decays quadratically. Expanding a finite high-zero sum and
+grouping bins bounds its squared integral by
+\[
+ C h\sum_{j,l}\frac{b_jb_l}{(1+|j-l|)^2}
+       \ll h\sum_j b_j^2 .
+\]
+The same estimate for tails gives convergence in $L^2$ on the interval
+and identifies the series with the distribution above. Multiplication
+by $e^{v/2}$ costs $O(\sqrt N)$ there. Thus there is a real constant
+$c$ (from the low zeros in conjugate pairs) with
+\[
+ \int_a^{a+h}|\psi_A(e^v)-c|^2\,dv \ll_A Nh\log^2(2/h).
+\]
+Removing the ramified primes and the higher prime powers changes
+$\psi_A(e^v)$ by $O_A(\sqrt N)$, by the elementary prime upper bound.
+Write $R(v)=\sum_{p\le e^v}a_p\log p-c$. Partial summation shows that,
+up to a constant independent of $v$, $P(e^v)$ equals
+$R(v)/v+\int_a^v R(w)\,dw/w^2$. Its squared norm after this
+constant is subtracted is $O(a^{-2}\int |R|^2)$ by Cauchy--Schwarz.
+Change variables back to $t=e^v$, use that $P$ is constant on
+$[m,m+1)$, and minimize over the constant. This proves \eqref{cramer}.
+
+In our window, \eqref{var} and \eqref{cramer} give uniformly
+\[
+ 0\le \frac{2G+D}{D}\ll_A \frac{k\log^2(2k)}{\log N}=o(1).
+\]
+In fact the RH direction applies to every integer length $2\le H\le N$
+for which $(N/H)\log^2(2N/H)=o(\log N)$, with the same asymptotic.
+
+\paragraph{A displaced zero survives the subtraction.}
+The zero isolator of
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_prime_covariance.tex}{the earlier two-prime criterion, section on isolating a displaced zero}
+gives the following input for the specified $k$. For each fixed zero
+$\rho_0$ with $\beta_0=\Re\rho_0>1/2$ and every sufficiently large $N$,
+there is a smooth complex $W_N$ supported in $(N,Z)$ such that
+\[
+ \left|\int W_N(t)\,dP(t)\right|\gg_{\rho_0}N^{\beta_0},\qquad
+ \int_N^Z |W_N'(t)|^2dt\le N^{-1+o(1)}.
+\]
+The construction annihilates the other zeros to the right of a fixed
+line strictly between $1/2$ and $\beta_0$. The factor $\log t$ in the
+construction is included in $W_N$. Since $\int W_N'=0$, integration by
+parts and Cauchy--Schwarz give, for \emph{every} real constant $c$,
+\[
+ \int_N^Z |P(t)-c|^2dt\ge N^{1+2\beta_0-o(1)} .
+\]
+Take $c=\bar P$. The corresponding integer sum includes one further
+nonnegative endpoint term. The upper bound follows from
+$P(t)\ll_{A,\epsilon} t^{\Theta+\epsilon}$ by the truncated explicit
+formula (the trivial bound suffices at $\Theta=1$). Letting $\beta_0$
+approach $\Theta$ proves the asserted exponent and sign by \eqref{var}.
+
+\paragraph{An integer size bound.}
+For $D>0$ define $J(N)=\max(1,\lceil(2G+D)/D\rceil)$. On any
+prescribed unbounded sequence, $J(N)=N^{o(1)}$ is equivalent to RH and
+$\log J(N)/\log N\to 2\Theta-1$ unconditionally. On RH, $J(N)=1$
+eventually on the whole sequence. This yields a one-sided target involving
+only root counts of a fixed cubic modulo rational primes. Proving the
+target on an unbounded sequence remains open.
+
+\paragraph{Exact finite signs.}
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_cubic_centered_pairs.py}{integer verifier} uses \eqref{var} and three moments of the prime diagonal.
+A separate double loop checks the pair weights at each $8\le N<600$.
+There are no zero sums in either range of the following table.
+\begin{center}
+\begin{tabular}{rrrrr}\toprule
+&\multicolumn{2}{c}{$10^5\le N\le10^6$}
+&\multicolumn{2}{c}{$N=n^2$, $10\le n\le 10^4$}\\
+conductor & $G<0$ & $G>0$ & $G<0$ & $G>0$\\\midrule
+23 & 855,576 & 44,425 & 9,860 & 131\\
+108 & 784,932 & 115,069 & 8,995 & 996\\\bottomrule
+\end{tabular}
+\end{center}
+The largest positive square cutoffs tested are $5{,}456{,}896=2336^2$
+and $73{,}908{,}409=8597^2$, respectively.
+\end{document}
