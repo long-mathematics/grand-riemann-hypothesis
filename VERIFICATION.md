@@ -1,6 +1,10 @@
 # Verification record
 
-Latest update, 3 December 2026.
+Latest update, 4 December 2026.
+
+## Local cubic prime inequalities and circle tests
+
+Run `make local-cubic-check` and `make local-cubic-pdfs`. Arb encloses both field constants. Outward-rounded prefix sums certify the sign at all 959,887 split prime centers through $10^8$ at level 23 and 110,587 through $10^7$ at level 108, as well as the two interval endpoints in each case. Concavity covers intermediate real centers. The Fricke verifier encloses seven eleventh-derivative values at conductor 23 and five fifth-derivative values at conductor 108. The high-derivative theorem uses analytic estimates at unbounded orders. The cofactor verifier checks the finite local moments and the optimal signed weight by exact enumeration. [Prime inequality](papers/local_cubic_prime_deficits.tex) · [Circle tests](papers/level23_circle_phase_tests.tex) · [Torsion averages](papers/level23_torsion_cofactor_moments.tex)
 
 ## Principal-form crossings and cubic-field prime products
 

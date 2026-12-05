@@ -478,3 +478,20 @@ prime-product-check:
 	uv run scripts/check_level23_principal_crossings.py
 	uv run scripts/check_class_three_prime_products.py
 	uv run scripts/check_level23_one_long_prime.py
+
+LOCAL_CUBIC_PAPERS := local_cubic_prime_deficits level23_circle_phase_tests level23_torsion_cofactor_moments
+.PHONY: local-cubic-pdfs local-cubic-check
+local-cubic-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(LOCAL_CUBIC_PAPERS); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(LOCAL_CUBIC_PAPERS))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(LOCAL_CUBIC_PAPERS))) output/
+
+local-cubic-check:
+	uv run scripts/check_level23_local_deficit.py
+	uv run scripts/check_pure_cubic_local_deficit.py
+	uv run scripts/check_level23_fricke_derivative.py
+	uv run scripts/check_level23_torsion_cofactor_moments.py

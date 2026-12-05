@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\PP}{\mathcal P}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A local prime inequality for two cubic splitting fields}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 4 December 2026
+\end{center}
+Take $H$ to be the splitting field of $z^3-z-1$ or $z^3-2$.
+Let $\PP$ be the rational primes that are unramified and split completely
+in $H$. Use $R=4$ for the first field and $R=5$ for the second. At a
+real center $y=Rx$, define the deficit
+\[
+ B_R(x)=(R-1)x\log R-6\sum_{x<p<R^2x,\ p\in\PP}\log p\,w_R(p/x),
+ \qquad
+ w_R(t)=\begin{cases}
+ 1-1/t,&1\le t\le R,\\
+ R/t-1/R,&R<t\le R^2,\\
+ 0,&\text{otherwise}.
+ \end{cases}                                                     \tag{1}
+\]
+The density prediction in (1) is exactly $x\int w_R(t)dt$.
+The inequality $B_R(p/R)>0$ at every sufficiently large $p\in\PP$
+is equivalent to RH for $\zeta_H$. Assuming RH for the two abelian
+factors, this is a test for the individual cubic Hecke character.
+The sum uses only primes between $p/R$ and $Rp$, including its center.
+All weights at a prime center are rational. Clearing their denominators
+expresses the test as a comparison of two positive integers.
+
+For the first field the prime condition is $p\ne23$ represented by
+$u^2+23v^2$; for the second it is $p\equiv1\pmod3$ with
+$2^{(p-1)/3}\equiv1\pmod p$, omitting $2,3$. The first
+description follows from the principal form at discriminant $-23$.
+The second follows by factoring $z^3-2$ over $\mathbb F_p$.
+For the first field interval arithmetic proves $B_4(y/4)>0$ at
+every real center $1\le y\le10^8$, including all $959{,}887$
+represented prime centers. For the second field the corresponding test passes
+at every real center through $10^7$, including $110{,}587$ completely split
+prime centers. The sign at unbounded centers remains open.
+
+\paragraph{The deficit on RH.}
+Write $\vartheta(t)=6\sum_{p\in\PP,p\le t}\log p$ and let
+$\psi_H$ be the ideal von Mangoldt sum. Fixed-field Chebotarev gives
+\[
+ \psi_H(t)-\vartheta(t)=(4+o(1))\sqrt t .                         \tag{2}
+\]
+At an unramified prime the coefficient of $\log p$ at $p^j$ in
+$\psi_H$ is six when the order of Frobenius divides $j$, and zero
+otherwise. The identity and transpositions account for $4/6$ of
+the elements of $S_3$. Powers of order three or higher contribute
+$O(t^{1/3}\log^2(2t))$, and the finitely many ramified primes cost
+$O_H(\log t)$. This proves (2). In particular the prime-square term is
+the same in the two fields.
+
+Let $\widehat w(s)=\int w_R(t)t^{s-1}dt$. An integration by parts gives
+\[
+ \widehat w(s)=\frac{(1-R^{s-1})(1-R^s)}{s(s-1)}.                 \tag{3}
+\]
+The singularities at zero and one are removable; the transform has
+no zeros in the open critical strip. Applying (2) by parts on $[x,R^2x]$
+gives the contribution $2\sqrt{x}\widehat w(1/2)+o(\sqrt x)$ to
+the deficit. For the remaining ideal sum use the integrated explicit formula
+\[
+ \int_0^u(\psi_H(t)-t)dt
+ =-\sum_\rho\frac{u^{1+\rho}}{\rho(1+\rho)}+O_H(u\log(2u)),
+\]
+as in \href{https://arxiv.org/html/2612.01091v1}{Alkan, Eq.~8.1}.
+Integrate twice by parts against $w_R(t/x)$, extending it by zero
+at both ends. Its second distributional derivative is a finite signed
+measure of total variation $O_R(1/x)$, including its three corner
+atoms. Thus the integrated remainder costs $O_{H,R}(\log(2x))$. The
+absolutely convergent zero sum can be integrated term by term on this
+compact interval. The result, also valid off RH, is
+\[
+ B_R(x)=2\sqrt{x}\widehat w(1/2)
+           +\sum_\rho x^\rho\widehat w(\rho)+o_{H,R}(\sqrt x).
+                                                                  \tag{4}
+\]
+Put $t_R=(R+1)/\sqrt R$, $S_H=\sum_\rho 1/(\rho(1-\rho))$, and
+$K_H(u)=\sum_\rho e^{(\rho-1/2)u}/(\rho(1-\rho))$. On RH,
+\[
+ \widehat w(1/2+i\gamma)=
+ R^{i\gamma}\frac{t_R-2\cos(\gamma\log R)}{1/4+\gamma^2}.
+\]
+All coefficients after removing $R^{i\gamma}$ are positive. Hence
+\[
+ \frac{B_R(x)}{\sqrt x}\ge 8(t_R-2)-t_RS_H+2K_H(\log R)+o(1).                              \tag{5}
+\]
+For $z^3-z-1$ the certified right side before the remainder exceeds
+$0.71920$. For $z^3-2$ it exceeds $1.1645$. For the first case, the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/class_three_prime_products.tex}{finite Euler-factor kernel, Eq.~(3)},
+gives $K_H(\log4)=-0.02242885\ldots$ and the certified mass is
+$S_H=1.294375\ldots$ (rounded to six decimals). Separating phases in
+(5) matters: independently bounding all three kernel translates by
+$S_H$ would give a negative lower bound for $R=4$.
+With the opposite sign on the kernel mass the upper endpoint
+$8(t_R-2)+t_RS_H-2K_H(\log R)$ is the exact limit superior on RH.
+Indeed on a sequence of simultaneous near-periods for the ordinates,
+all phases $e^{i\gamma\log(Rx)}$ tend to one. Absolute convergence
+justifies passing from finite sets of ordinates to the whole sum.
+
+\paragraph{Why an off-line zero forces violations.}
+Write $D(s)=6\sum_{p\in\PP}(\log p)p^{-s}$. By the local factors,
+$D(s)+\zeta'_H(s)/\zeta_H(s)$ extends holomorphically to
+$\Re s>1/2$. For $\Re s>1$, substitution in (1) gives
+\[
+ \int_1^\infty B_R(x)x^{-s-1}dx
+   =\frac{(R-1)\log R}{s-1}-\widehat w(s)D(s)+E(s)
+\]
+with $E$ entire, from the finitely many intervals reaching below $x=1$.
+Since $\widehat w(1)=(R-1)\log R$, the pole at $1$ cancels.
+Every off-line zero to the right of $1/2$ gives a pole, by (3).
+There are no real zeros in $(1/2,1)$ in either field. Indeed
+$\zeta_H=\zeta L(s,\epsilon)A(s)^2$. The quadratic characters
+of conductors $23$ and $3$ both have nonnegative prefix sums over a
+period, with some sums positive. Hence both quadratic $L$-functions
+are positive on the positive real axis. The alternating zeta series
+excludes real zeta zeros in $(0,1)$. For the cubic factors the eta
+products $\eta(z)\eta(23z)$ and $\eta(6z)\eta(18z)$ are positive
+on the positive imaginary axis. Their Mellin transforms converge
+there at both ends for real $s$ and have the same sign.
+
+Landau's theorem on Mellin transforms of eventually nonnegative
+functions now excludes either eventual sign if RH fails. More
+precisely if $\Re\rho=\beta>1/2$ and $1/2<b<\beta$, both
+$B_R(x)>Cx^b$ and $B_R(x)<-Cx^b$ occur arbitrarily far out for any
+$C>0$. Otherwise the real abscissa of convergence of the transform
+of one of $Cx^b\pm B_R(x)$ would be a singularity at or to the
+right of $\beta$, in conflict with regularity on that real interval.
+Finally $B_R(y/R)$ is continuous and piecewise affine in $y$. A single
+prime makes its slope jump upward only at $y=p$ and downward at
+$y=p/R,Rp$. Consequently it is concave between successive split
+prime centers, and positivity at both ends propagates across each
+such interval. This proves the equivalence and also justifies the
+finite verification at prime centers and the two endpoints.
+
+\paragraph{Finite verification.}
+For integer center $q$ let $L_1,L_2$ be sums of $\log p$ in
+$(q/R,q]$ and $(q,Rq]$ over $\PP$, and $S_1,S_2$ the corresponding
+sums of $\log p/p$. Direct substitution gives
+\[
+ R B_R(q/R)=(R-1)q\log R-6(RL_1-qS_1+RqS_2-L_2).
+\]
+The verifier encloses each logarithm and each quotient with Arb, then
+stores lower integer approximations scaled by $2^{64}$. Each term is
+bounded above by adding one integer unit. Differences of prefix sums
+with these outward errors give a rigorous bound at every center.
+The level-23 run enumerates represented primes through $4\cdot10^8$
+by a segmented form and prime sieve.
+
+\section*{The pure cubic constants}
+Put $K=\mathbb Q(\sqrt[3]{2},\sqrt{-3})$. The standard Artin factor is
+the Mellin function of the \href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/108/1/c/a/}{weight-one level-108 eta product}.
+To evaluate the margin, let \(S_K=\sum_\rho1/(\rho(1-\rho))\) and
+write \(K_K(u)=\sum_\rho e^{(\rho-1/2)u}/(\rho(1-\rho))\).
+Euler's pentagonal identity gives the coefficient of \(q^j\) in
+the newform as \(\sum_{m^2+3n^2=4j}\chi_{12}(mn)\), summed over
+positive \(m,n\), with \(\chi_{12}=(12/\cdot)\).
+The normalization of its Fricke integral is
+\(c=2\pi/\sqrt{108}\) and the coefficients satisfy
+\(|a_j|\le\tau(j)\) by the two-dimensional Artin Euler factors.
+Thus the coefficient and integral tails in
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/class_three_prime_products.tex}{the field-mass calculation, Eq.~(1)},
+apply with conductor \(108\). Including the two degree-one factors gives
+\(1.5900637701962<S_K<1.5900637701964\).
+
+The \href{https://www.lmfdb.org/NumberField/6.0.34992.1}{splitting
+field} has absolute discriminant \(34992=3\cdot108^2\) by the
+Artin conductor-discriminant formula. The cubic subfield is totally
+ramified at \(2\) and \(3\) (use \(X^3-2\) at \(2\) and replace its
+root by \(\sqrt[3]{2}+1\) at \(3\)). The quadratic subfield is inert
+at \(2\) and ramified at \(3\); compositum degrees therefore give
+one prime of residue degree two at \(2\), and one of residue degree
+one at \(3\). The primes above \(5\) have degree two.
+Consequently the finite prime-power term in the field-kernel formula
+at \(5\) is \(2\log2\,(5/4-1)+\log3\,(5/3-1)\). Inserting it in
+the sextic kernel formula with \(\log34992\) in the discriminant term
+gives \(-0.017553857930<K_K(\log5)<-0.017553857929\).
+With \(t=6/\sqrt5\), interval arithmetic encloses
+\(8(t-2)-tS_K+2K_K(\log5)\) between \(1.1645560536769\) and
+\(1.1645560536771\). This proves the stated lower margin.
+
+\section*{How often a failure would occur}
+An off-line zero of the splitting-field zeta function would give
+a constant $C>1$ such that \emph{every} sufficiently large interval
+$[Y,CY]$ contains a failing split prime center. Thus positivity at all
+split prime centers in some sequence $[Y_j,C_jY_j]$ with
+$Y_j,C_j\to\infty$ suffices. No fixed zero-free strip is required.
+If the supremum of the real parts is displaced and unattained, every
+fixed $C>1$ works for locating a failure.
+
+Here are details. Apply the two-point measures of the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_companion_windows.tex}{compact interval argument}
+to $e^{-v/2}B_R(e^v)$ in (4). For $0<d<b$ select a zero
+$1/2+b+i\gamma$ of least positive ordinate on its vertical line.
+For each other distinct conjugate pair $1/2+b'+i\gamma'$ with $b'>d$,
+take the probability on $0,h=\pi/\gamma'$ whose second-to-first mass
+ratio is $e^{-b'h}$. The sum of the support widths is finite by
+\href{https://doi.org/10.1017/S0305004122000445}{Beckwith, Liu,
+Thorner and Zaharescu, Theorem~1.1}, applied to each fixed cuspidal
+dihedral representation on $\mathrm{GL}_2$. Their zero density bound
+on dyadic ordinate intervals is $O_d(T^{1-cd}\log T)$ for a
+constant $c>0$. For the rational and fixed quadratic factors the same reciprocal
+height sum is finite by Montgomery's density estimate,
+$N(1/2+d,T)\ll T^{3(1/2-d)/(3/2-d)}\log^{13}(2T)$, whose
+exponent is strictly below one. See
+\href{https://www.numdam.org/articles/10.5802/jtnb.1162/}{Inoue, Section~4} for the fixed-conductor form. The convolution of the probabilities kills each undesired pair
+while retaining the selected pair: at its exponent each factor
+is nonzero by minimality, and differs from one by $O_{b,\gamma}(h)$.
+The retained coefficient $\widehat w(1/2+b+i\gamma)$ is nonzero by
+(3). Absolute convergence of the remaining coefficients in (4) gives
+the smoothed sum
+\[
+ c_0 e^{bv}\cos(\gamma v+\phi)+O(e^{dv}),\qquad c_0>0.
+\]
+Opposite phases and positivity give a negative deficit of order at
+least $e^{(1/2+b)v}$ somewhere in every sufficiently long fixed
+interval in $v$. Use an interior subinterval when locating this point. The adjacent split primes to its center have ratio
+$1+o(1)$ by Chebotarev. Concavity puts a failure at one of them.
+If the supremum of the displacements is unattained, take $d$ increasingly
+close to it. Dominated convergence sends the sum of widths to zero,
+and the selected ordinate tends to infinity. The phase interval
+$2\pi/\gamma$ therefore tends to zero as well, proving the last assertion.
+\end{document}
