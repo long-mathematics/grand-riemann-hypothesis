@@ -495,3 +495,19 @@ local-cubic-check:
 	uv run scripts/check_pure_cubic_local_deficit.py
 	uv run scripts/check_level23_fricke_derivative.py
 	uv run scripts/check_level23_torsion_cofactor_moments.py
+
+LEVEL108_PAPERS := level108_signed_cofactor_range level108_fixed_prime_windows level108_hilbert_class_reduction level108_eta_aspect
+.PHONY: level108-pdfs level108-check
+level108-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(LEVEL108_PAPERS); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(LEVEL108_PAPERS))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(LEVEL108_PAPERS))) output/
+
+level108-check:
+	python3 scripts/verify_level108_cofactors.py
+	uv run scripts/verify_level108.py --verify-json output/level108_zeros.json
+	uv run scripts/verify_level108_cm.py

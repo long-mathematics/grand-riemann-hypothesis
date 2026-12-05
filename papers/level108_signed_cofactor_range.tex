@@ -1,0 +1,609 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=.85in,headheight=14pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.4em}
+\setlength{\abovedisplayskip}{.48em}
+\setlength{\belowdisplayskip}{.48em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small Signed cofactor sums}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\asym}{\asymp}
+\newcommand{\supp}{\operatorname{supp}}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries Signed cofactor sums through \boldmath$y^{6/17}$}\\[3pt]
+{\large The standard Artin factor for the splitting field of $X^3-2$}
+
+Let $A(s)=L(s,\eta(6z)\eta(18z))$ be the conductor-108 Artin factor,
+with Dirichlet coefficients $a(n)$ and reciprocal coefficients $c(n)$.
+Write $S(t)=\sum_{n\le t}a(n)$ and $B(t)=\sum_{n\le t}a(n)\log n$.
+The coefficients of $-A'/A$ have summatory function
+$\Psi(y)=\sum_{d\le y}c(d)B(y/d)$. The prime trace is the number of
+roots of $X^3-2$ modulo $p$ minus one for $p>3$.
+See \href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/108/1/c/a/}{LMFDB, newform 108.1.c.a}.
+
+\textbf{Theorem.} Put $\alpha=6/17$. Uniformly for real $y\ge2$ and every real interval
+$I\subset[1,y^\alpha]$, one has
+\begin{equation}
+ \left|\sum_{d\in I}c(d)B(y/d)\right|\ll_\eps y^{1/2+\eps}.
+ \label{main}
+\end{equation}
+Every $d$ with $c(d)\ne0$ has a unique expression $d=k\ell^2$ with
+$k,\ell$ squarefree and coprime. For any interval $J\subset[1,y]$,
+\begin{equation}
+ \left|\sum_{\substack{d=k\ell^2\in J,\ c(d)\ne0\\ k^{17/6}\ell^2\le y}}
+             c(d)B(y/d)\right|\ll_\eps y^{1/2+\eps}.
+ \label{sq}
+\end{equation}
+In particular the signed sum over $y^{1/4}<d\le y$ differs by
+$O_\eps(y^{1/2+\eps})$ from the sum restricted to $k^{17/6}\ell^2>y$.
+Each of these remaining indices has $d>y^{6/17}$.
+The appendix further restricts the square part in each window. The one-sided
+estimate for the remaining terms stays open.
+
+\textbf{Where the saving occurs.}
+On $D<d\le2D$ let $U=y/D$ and $R=\sqrt U$.
+Sampling the Fourier expansion of the ellipse gives a square-root bound
+in absolute values for $D\le R$, equivalently $D\le y^{1/3}$.
+For larger $D$ the same argument handles dual indices $n\gg(D/R)^2$.
+Below that threshold the proof uses a signed estimate for
+$\sum_{d\asym D}c(d)\e(f(d))$, where
+$\e(v)=\exp(2\pi i v)$ and $f(d)$ is a multiple of $d^{-1/2}$.
+A one-dimensional derivative estimate gives a saving of $D^{1/18}$.
+The two-dimensional estimate on pages 6--7 saves $D^{1/12}$, enough
+when $D/R\le D^{1/12}$, equivalently $D\le y^{6/17}$. The sharpness of the absolute bound at
+$y^{1/3}$ and its relation to the prime sum are proved in the companion
+\href{level108_fixed_prime_windows.pdf}{\emph{Prime sums in fixed multiplicative windows}}.
+
+\textbf{Arithmetic inputs.} Each reciprocal Euler polynomial is
+$1+c(p)Z+c(p^2)Z^2$ and factors into at most two terms $1-\lambda Z$
+with $|\lambda|\le1$. Hence $|a(n)|,|c(n)|\le\tau(n)$ and
+$|c(\ell^2)|\le1$ for squarefree $\ell$. Euler's pentagonal identity gives
+\begin{equation}
+ S(t)=\frac14\sum_{m,v\in\mathbb Z}\chi_{12}(mv)
+          {\bf1}_{m^2+3v^2\le4t},\qquad
+ \chi_{12}(m)=\left(\frac{12}{m}\right).
+ \label{ellipse}
+\end{equation}
+
+\newpage
+{\Large\bfseries Fourier expansion of the ellipse}
+
+Use coordinates $(m/2,\sqrt3 v/2)$ and let $t\asym U$, $1\le P\le U$.
+Smooth the disk of radius $\sqrt t$ by convolution with a radial smooth
+probability density $P\phi(\sqrt P\,w)$ supported on $|w|\le P^{-1/2}$.
+Only squared norms in an interval of length $O(1+\sqrt{U/P})$ around $4t$
+can contribute to the error in \eqref{ellipse}.
+The representation count for $N=m^2+3v^2$ is at most $6\tau(N)$:
+$m+v\sqrt{-3}$ has norm $N$ in the Eisenstein integers, and each of the
+at most $\tau(N)$ ideals of norm $N$ has at most six generators.
+Thus the error is $O_\eps(U^\eps(1+\sqrt{U/P}))$.
+
+Poisson summation in residue classes modulo $12$ gives dual vectors with
+lengths $r=\kappa\sqrt{3j^2+h^2}$, $\kappa=1/(6\sqrt3)$. The zero term
+vanishes since $\sum_{m\bmod12}\chi_{12}(m)=0$. The finite Fourier weights
+are bounded. The disk transform is $\sqrt t\,J_1(2\pi r\sqrt t)/r$.
+Its leading term and the same representation bound give
+\begin{equation}
+ S(t)=t^{1/4}\sum_{n\ge1} q_n(P)
+       \cos(2\pi\kappa\sqrt{nt}-3\pi/4)
+       +O_\eps\big(U^\eps(1+\sqrt{U/P})\big),
+ \label{poisson}
+\end{equation}
+where, for every $j\ge0$,
+$|q_n(P)|\ll_{\eps,j}n^{-3/4+\eps}(1+n/P)^{-j}$.
+Indeed the remainder $O(t^{-1/4}r^{-5/2})$ is summable on the dual
+lattice and the smoothing multiplier is $\widehat\phi(r/\sqrt P)$.
+Take $P=U$ and integrate \eqref{poisson} with $\dd t/t$ over any
+subinterval of $[U,2U]$. Each oscillatory integral of $t^{-3/4}$
+is $O(U^{-1/4}n^{-1/2})$ by integration by parts. Summing dyadically and
+applying partial summation gives
+\begin{equation}
+ B(t)=S(t)\log t+O_\eps(t^\eps).
+ \label{partial}
+\end{equation}
+
+\textbf{Sampling.} Assume $1\le D\le U$, put $P=D$ and $u_d=\sqrt{y/d}$.
+For $d\asym D$ the $u_d$ lie in an interval of length $O(R)$ with spacing
+$\gg R/D$. In a dyadic shell $N\le n<2N$, take any interval of indices
+and set $G(u)=\sum_n q_n(D)\e(\kappa\sqrt n\,u)$ over that interval.
+On an interval of length $O(R)$ the mean square is bounded by
+$(R+\sqrt N\log(2N))\sum_n|q_n(D)|^2$ up to a constant, by integration
+of the expanded square and the row bound
+$\sum_{n'\ne n}|\sqrt{n'}-\sqrt n|^{-1}\ll\sqrt N\log(2N)$.
+For $G'$ the same bound holds with an additional factor $O(N)$.
+Use disjoint intervals of length $\asym R/D$ around the samples. Integrate
+the derivative of $|G|^2$ to compare each sample with its interval mean,
+then apply Cauchy--Schwarz to $\int|GG'|$. This gives
+\begin{equation}
+ \sum_{d\asym D}|G(u_d)|^2\ll
+ (D/R+\sqrt N)(R+\sqrt N\log(2N))\sum_n|q_n(D)|^2 .
+ \label{sampling}
+\end{equation}
+For indices $n\ge(D/R)^2$, \eqref{sampling} is $\ll_\eps R y^\eps$
+per shell up to $N=U$. Above $U$ the rapid decay in $N/D$ yields a
+summable tail of this size, as $D\le U$. This also covers a partial
+shell at the cutoff, where $\sqrt N\asym D/R$. Multiplying by
+$t^{1/4}\log t\ll U^{1/4}\log(2U)$ and applying Cauchy--Schwarz to
+$c(d)$ bounds the entire high-frequency contribution by
+$O_\eps(y^{1/2+\eps})$. The errors in \eqref{poisson} and \eqref{partial}
+cost $O_\eps(y^\eps(D+\sqrt{DU}))$.
+
+\newpage
+{\Large\bfseries An exponential sum with reciprocal coefficients}
+
+\textbf{Lemma.} If $D^{17/18}\ll F\ll D$, then for every interval
+$I\subset(D,2D]$ and either sign
+\begin{equation}
+ \sum_{d\in I}c(d)\e(\pm F\sqrt{D/d})\ll_\eps D^{17/18+\eps}.
+ \label{inverse}
+\end{equation}
+The implied constant may depend on the constants in the range for $F$.
+
+\textbf{Decomposition.} Use Dirichlet convolution, write $\delta$ for its
+identity, put $C_0(n)=c(n){\bf1}_{n\le(2D)^{1/12}}$ and $r=13$.
+The first possible nonzero coefficient of
+$(\delta-a*C_0)^{*r}$ is beyond $2D$, since $a*c=\delta$.
+The binomial theorem, after convolution with $c$, gives on $d\le2D$
+\[
+ c(d)=\sum_{j=1}^r(-1)^{j-1}\binom rj
+           (a^{*(j-1)}*C_0^{*j})(d).
+\]
+Split each variable into dyadic intervals, including $1$. There are
+$O((\log(2D))^{2r})$ boxes. In a nonempty box the product of their length
+scales is $\asym D$, with constants depending only on $r$.
+Every product of grouped coefficients is bounded by $O_\eps(D^\eps)$
+after summing over its factorizations, by the fixed-order divisor bound.
+
+\textbf{Two groups.} Suppose every dyadic variable has scale at most
+$D^{8/9}$. If any scale is at least $D^{1/9}$, take that variable as
+one group. Otherwise accumulate variables until the product crosses
+$D^{1/9}$, hence is at most $D^{2/9}$. The two group scales, in
+decreasing order $M,V$, satisfy $MV\asym D$ and $M\ge V\gg D^{1/9}$.
+Grouped variables are supported in fixed multiples of these scales.
+Write the sum as $T=\sum_{m,v}b_m b'_v{\bf1}_{mv\in I}\e(f(mv))$,
+where $f(w)=\pm F\sqrt{D/w}$. Cauchy--Schwarz in $m$ removes $b_m$.
+Apply van der Corput's shift inequality in $v$ for each $m$, with
+$H\asym D^{1/9}$, $H\le V$. In the resulting sum take absolute values of
+the $h$-correlations only \emph{after} summing in $m$. This follows directly
+from summing the signed correlations in the shift inequality, before
+using the triangle inequality. For each $v,h$, both $mv,m(v+h)\in I$
+restrict $m$ to an interval. On it the phase
+$f(m(v+h))-f(mv)$ has second derivative in $m$ of magnitude
+$\asym Fh/(VM^2)$. The second derivative estimate gives
+\[
+ \frac{|T|^2}{D^2}\ll_\eps D^\eps
+ \left(\frac1H+\frac{\sqrt{FH/V}}M+\sqrt{V/F}\right).
+\]
+Indeed the diagonal is $O_\eps(D^{2+\eps}/H)$, and the normalized
+$m$-sum for $1\le h<H$ is
+$\ll\sqrt{Fh/V}/M+\sqrt{V/(Fh)}$.
+The second term displayed in parentheses is
+$\ll\sqrt{H/M}\ll D^{-7/36}$, and the last is $\ll D^{-2/9}$.
+Taking the square root proves the lemma for these boxes.
+
+\textbf{Derivative tests used here.} On an interval of length $L$, the
+second derivative estimate is $O(L\lambda^{1/2}+\lambda^{-1/2})$
+when $|g''|\asym\lambda$. For $\lambda\le1$ split at the portions where
+$g'$ is within $\sqrt\lambda$ of an integer. Monotonicity bounds the
+lengths and the first derivative test bounds the intervening sums.
+For $|g'''|\asym\lambda\le1$, differencing at
+$H\asym\lambda^{-1/3}$ and applying the second derivative estimate at
+each shift gives $O(L\lambda^{1/6}+L^{1/2}\lambda^{-1/6})$.
+When $H>L$, the latter bound follows from the trivial estimate.
+
+\newpage
+{\Large\bfseries A long theta factor and the signed cutoff}
+
+\textbf{A single large factor.}
+A dyadic variable of scale $K>D^{8/9}$ is an $a$-factor since
+$C_0$ is supported below $(2D)^{1/12}$. Fix all other variables, with
+product $u\asym D/K$. The condition on $uk$ and the box for $k$
+restrict $k$ to a subinterval of $[K,2K]$. By \eqref{ellipse},
+the free sum is a lattice sum with $Q=m^2+3v^2\asym K$ and phase
+$g(m,v)=\pm 2F\sqrt{D/u}\,Q^{-1/2}$.
+For the scaled coordinates $x=m$, $z=\sqrt3 v$,
+\[
+ \partial_x^3(x^2+z^2)^{-1/2}
+   =3x(3z^2-2x^2)(x^2+z^2)^{-7/2},
+\]
+and $\partial_z^3$ has the interchanged formula. Their zero sets on the
+unit circle are disjoint. Partition the circle into finitely many arcs on
+each of which one of these derivatives has modulus bounded below.
+On the corresponding sector the chosen lattice-coordinate third derivative
+of $g$ has modulus $\asym\lambda=FK^{-3/2}$. Coordinate lines meet a
+sector of the annulus in a bounded number of intervals of length
+$O(\sqrt K)$. On each of the $12$ residue classes the weight in this
+coordinate is constant, and the progression step changes the derivative
+by a fixed factor. The third derivative bound, summed over the
+$O(\sqrt K)$ choices of the other coordinate, gives
+\[
+ \ll K\big((F K^{-3/2})^{1/6}+F^{-1/6}\big)
+ \ll K D^{-1/18}.
+\]
+Indeed $F K^{-3/2}\ll D^{-1/3}$. Summing the other variables costs
+$O_\eps((D/K)D^\eps)$. This proves \eqref{inverse} for the remaining
+boxes. Every estimate is uniform in both endpoints of $I$.
+
+\textbf{The first cutoff.} For $D\le y^{9/26}$
+one has $D\le U$, and
+\[
+ L=D/R\le D^{1/18}.
+\]
+The high frequencies and the errors on the second page already satisfy
+\eqref{main}. If $L\le1$ there are no lower frequencies. Otherwise, for
+each integer $1\le n<L^2$, the exponential phase in \eqref{poisson} has
+$F=\kappa\sqrt n\,R$, hence
+$D^{17/18}\ll F\ll D$. Apply \eqref{inverse} to its two signs. The
+factor $(y/d)^{1/4}\log(y/d)$ is handled by partial summation, with cost
+$O(U^{1/4}\log(2U))$ since \eqref{inverse} holds on every subinterval.
+The two low-frequency sums together are
+\[
+ \ll_\eps y^\eps U^{1/4}D^{17/18}
+        \sum_{n<L^2}n^{-3/4+\eps}
+ \ll_\eps y^\eps U^{1/4}D^{17/18}L^{1/2}
+ =y^\eps \sqrt{DU}\,D^{-1/18}L
+ \le y^{1/2+\eps}.
+\]
+As usual one first takes the auxiliary exponents smaller than the final
+$\eps$. Sum over dyadic blocks $D<d\le2D$, truncating either endpoint
+to $I$. The index $d=1$ obeys the claimed bound directly from
+\eqref{poisson} with $P=1$. This proves \eqref{main} through $y^{9/26}$. The final pages extend the argument to $y^{6/17}$.
+
+\newpage
+{\Large\bfseries Including larger square parts}
+
+For squarefree $\ell$ put
+$g_\ell(k)=\mu^2(k){\bf1}_{(k,\ell)=1}c(k)$. Introduce the
+multiplicative sequence $h_\ell$ by $g_\ell=c*h_\ell$.
+Its local generating functions are
+\[
+ H_{\ell,p}(Z)=
+ \begin{cases}
+ \dfrac{1+c(p)Z}{1+c(p)Z+c(p^2)Z^2}, & p\nmid\ell,\\[6pt]
+ \dfrac1{1+c(p)Z+c(p^2)Z^2},&p\mid\ell.
+ \end{cases}
+\]
+For $p\nmid\ell$ the linear term vanishes and the coefficient at $Z^j$,
+$j\ge2$, is $-c(p^2)a(p^{j-2})$, of modulus at most $j-1$.
+For $p\mid\ell$ the coefficient at $Z^j$ has modulus at most $j+1$.
+It follows, uniformly in $\ell$, that
+\begin{equation}
+ \sum_{t\ge1}\frac{|h_\ell(t)|}{t^{1/2+\eps}}
+ \ll_\eps \prod_{p\mid\ell}(1-p^{-1/2-\eps})^{-2}
+ \ll_\eps \ell^\eps.
+ \label{local}
+\end{equation}
+The first product over $p\nmid\ell$ converges since the terms beyond
+one are $O_\eps(p^{-1-2\eps})$. In the displayed product each sufficiently
+large prime satisfies $(1-p^{-1/2-\eps})^{-2}\le p^\eps$.
+
+Take $X=y/\ell^2\ge1$ and intersect $k\le X^\alpha$ with the interval
+$k\ell^2\in J$. Inserting $g_\ell=c*h_\ell$, the inner sum at fixed $t$
+is over an interval in
+\[
+ 1\le d\le X^\alpha/t\le (X/t)^\alpha .
+\]
+Its weight is $c(d)B((X/t)/d)$, so \eqref{main} bounds it by
+$O_\eps((X/t)^{1/2+\eps})$. For $1\le X/t<2$ the same bound follows
+directly. Summing \eqref{local} therefore gives
+\[
+ \left|\sum_{\substack{k\le X^\alpha\\ k\ell^2\in J}}
+             g_\ell(k)B(X/k)\right|
+       \ll_\eps X^{1/2+\eps}\ell^\eps.
+\]
+For coprime squarefree $k,\ell$ the identity
+$c(k\ell^2)=c(k)c(\ell^2)$ applies. Sum over squarefree
+$\ell\le\sqrt y$, using $|c(\ell^2)|\le1$ and
+$\sum_\ell \ell^{-1-\eps}<\infty$. This proves \eqref{sq}.
+
+The difference between the two regions is explicit. The diagonal
+restriction $d\le y^{6/17}$ implies $k^{17/6}\ell^2\le y$.
+For a fixed square part $\ell^2$ the latter admits $k$ up to
+$(y/\ell^2)^{6/17}$ and therefore $d$ up to
+$y^{6/17}\ell^{22/17}$. The bound in \eqref{sq} uses cancellation in
+the remaining squarefree variable $k$.
+
+\newpage
+{\Large\bfseries The two-dimensional estimate for a long theta factor}
+
+Let \(D^{11/12}\ll F\ll D\), \(D^{5/6}\ll K\ll D\), and
+\(u\asym D/K\). For every interval \(J\subset[K,2K]\) we prove
+\[
+ \left|\sum_{k\in J}a(k)\e(\pm F\sqrt{D/(uk)})\right|
+      \ll_\eps K D^{-1/12+\eps}.                                   \tag{A}
+\]
+In \(\log(k/K)\), smooth the interval indicator by convolution with a
+smooth probability of support \([-\delta,\delta]\), \(\delta=D^{-1/12}\).
+Since \(|a(k)|\le\tau(k)\), this costs \(O_\eps((1+K\delta)K^\eps)\).
+The Fourier multiplier of the smoothed interval is bounded by
+\(O_j((1+|t|)^{-1}(1+\delta|t|)^{-j})\) for each fixed \(j\).
+Insert a fixed smooth annular cutoff, equal to one on the smoothed support.
+Fourier inversion, costing \(O(\log D)\), reduces (A) to this fixed
+cutoff with the extra phase \(t\log(k/K)\), \(|t|\le D^{1/4}\);
+the omitted tail is \(O(KD^{-2})\) on taking \(j\) large.
+
+Put \(N=\sqrt K\). In the coordinates
+\(x=(m,\sqrt3 v)/N\) of \eqref{ellipse}, the phase up to a constant is
+\(F g(x)\), where
+\[
+ g(x)=c|x|^{-1}+(t/F)\log|x|^2,\qquad |c|\asym 1.
+\]
+The support lies in a fixed annulus. Separate the lattice into the
+finitely many residue classes modulo \(12\) so that each weight is
+constant. Each lattice then has the form \(x=(Ln+b)/N\),
+\(n\in\mathbb Z^2\), with fixed invertible diagonal matrix \(L\).
+Let \(T\) denote its sum with the smooth cutoff. Average its translates by
+\(r\in\{1,\dots,H\}^2\) and apply Cauchy--Schwarz to the outer sum
+over \(O(N^2)\) points. Expansion of the square gives
+\[
+ \frac{|T|^2}{N^4}\ll H^{-2}
+   +H^{-2}\!\sum_{0<\|h\|_\infty<H}\frac{|T_h|}{N^2},             \tag{B}
+\]
+where \(T_h\) has phase \(F(g(x+v_h)-g(x))\), \(v_h=Lh/N\), and
+a smooth amplitude of uniformly bounded derivatives.
+
+For \(P=F|v_h|\), set \(G(x)=(g(x+v_h)-g(x))/|v_h|\).
+Rotate Euclidean coordinates so that \(x=(r,0)\), and put
+\(w=v_h/|v_h|=(w_1,w_2)\) in these coordinates. The Hessian of the
+directional derivative of the leading phase is
+\[
+ \nabla^2\partial_w |x|^{-1}
+   =r^{-4}\begin{pmatrix}-6w_1&3w_2\\3w_2&3w_1\end{pmatrix},
+ \qquad
+ \det=-9r^{-8}(2w_1^2+w_2^2).
+\]
+Consequently both singular values are bounded above and away from zero
+on the annulus, uniformly over \(w\). For \(H/N=o(1)\) the Hessian of
+\(G\) differs from \(c\nabla^2\partial_w|x|^{-1}\) by
+\(O(H/N+|t|/F)=o(1)\). Its required higher derivatives are also
+bounded uniformly. These estimates apply on a fixed neighborhood of
+the support for all sufficiently large \(D\).
+
+\newpage
+{\Large\bfseries Poisson summation and the exponent \(6/17\)}
+
+For a compactly supported smooth amplitude \(b_0\) with bounded derivatives,
+the Fourier integral \(I(\xi)=\int b_0(x)\e(PG(x)-\xi\cdot x)\dd x\)
+on the preceding annulus satisfies \(|I(\xi)|\ll P^{-1}\), \(P\ge1\).
+To see this, partition the support into a bounded number of small convex
+patches where the Hessian varies by less than half its least singular
+value at a fixed point. On each patch, square the integral and shift the
+two variables by their difference \(z\). The inner integral has phase
+\(P(G(x+z)-G(x))\) up to a constant; its gradient has size
+\(\gg P|z|\) and its higher derivatives are \(O_j(P|z|)\).
+Integration by parts bounds it by \(O_j((1+P|z|)^{-j})\). Integrating
+in \(z\in\mathbb R^2\) gives the squared bound \(O(P^{-2})\).
+For \(|\xi|\ge C P\), direct integration by parts also gives
+\(|I(\xi)|\ll_j (1+|\xi|)^{-j}\).
+
+Poisson summation on the indicated translated lattice samples \(I\) at
+\(\xi=NL^{-\mathsf T}m\), \(m\in\mathbb Z^2\), with prefactor
+\(N^2/|\det L|\). There are \(O((1+P/N)^2)\) terms with
+\(|m|\le C'(1+P/N)\); the rest have summable rapid decay. Since
+\(P\ll D\ll N^{12/5}\), choosing \(j\ge4\) bounds the normalized tail
+by \(O(P^{-1})\). Thus
+\[
+ \frac{|T_h|}{N^2}\ll P^{-1}(1+P/N)^2
+       \ll \frac{N}{F|h|}+\frac1N+\frac{F|h|}{N^3}.
+\]
+In (B), \(\sum_{0<|h|\ll H}|h|^{-1}\ll H\), while
+\(\sum_{|h|\ll H}|h|\ll H^3\). Take
+\(H\asym N F^{-1/3}\), which tends to infinity and satisfies \(H/N=o(1)\).
+After taking square roots, the normalized original sum is
+\[
+   |T|/N^2\ll F^{1/3}/N+N^{-1/2}+F^{-1/3}\ll D^{-1/12}.
+\]
+This proves (A), including sharp subintervals by the smoothing estimate.
+
+\textbf{The reciprocal coefficients.}
+Use the same convolution decomposition as in the proof of \eqref{inverse}.
+If some factor has length \(K>D^{5/6}\), it is an \(a\)-factor and (A)
+saves \(D^{1/12}\) after the other variables are summed. Otherwise the
+same grouping argument gives \(MV\asym D\) with
+\(D^{1/6}\ll V\le M\). In its shift inequality take
+\(H\asym D^{1/6}\), \(H\le V\). Then the three terms on the right are
+\(\ll D^{-1/6}\): in particular
+\(\sqrt{FHV}/D\ll D^{-1/6}\) and
+\(\sqrt{V/F}\ll D^{-5/24}\). For every interval \(I\subset(D,2D]\)
+this proves
+\[
+ \sum_{d\in I} c(d)\e(\pm F\sqrt{D/d})
+       \ll_\eps D^{11/12+\eps}\qquad(D^{11/12}\ll F\ll D).
+\]
+For \(D\le y^{6/17}\), the ratio \(L=D/R\) is at most \(D^{1/12}\).
+The remaining low-frequency terms have \(1\le n<L^2\), so their phases
+satisfy \(D^{11/12}\ll\kappa\sqrt n\,R\ll D\).
+The previous partial summation now bounds their contribution by
+\(O_\eps(y^\eps U^{1/4}D^{11/12}L^{1/2})
+ =O_\eps(y^{1/2+\eps}D^{-1/12}L)\).
+This proves \eqref{main} up to \(y^{6/17}\); the convolution argument
+on the square-part page then gives \eqref{sq} for \(\alpha=6/17\).
+\newpage
+{\Large\bfseries Appendix. Large square parts in a common window}
+\label{large-squares}
+
+Write $d=k\ell^2$ in the cube-free support as above and put
+\[
+ T(y,Q)=\sum_{\substack{d=k\ell^2\le y,\ c(d)\ne0\\ \ell>Q}}
+                    c(d)B(y/d).
+\]
+For $x$ sufficiently large let $Y=x/\log x$, $X=x\log x$ and $V_0=Y^{2/7}$.
+There is a single real $Q_x\in[V_0/2,V_0]$ such that for every $\eps>0$
+\begin{equation}
+  \sup_{Y\le y\le X} y^{-1/2-\eps}|T(y,Q_x)|\ll_\eps 1 .
+  \label{adaptive}
+\end{equation}
+For every $y$ in the window, $Q_x\le y^{2/7}$. For a prescribed cutoff
+$Q=y^{3/10}$ the same pointwise bound holds, also after imposing any interval
+condition on $d$. At exponent $2/7$ we prove \eqref{adaptive} with a chosen
+sharp cutoff, and a pointwise bound with a prescribed smooth transition.
+The analytic input in this appendix is RH for the ordinary Riemann zeta
+function. See the \href{https://math.mit.edu/~drew/grh/}{verification
+record of the Alp\"oge proof}.
+
+\textbf{The squarefree character.} For $p\nmid6$, $c(p^2)$ is the determinant
+of the standard representation, hence $\chi_{-3}(p)$. At $p=2,3$ inertia
+acts nontrivially in this faithful representation, so the local invariants
+have dimension at most one and $c(p^2)=0$. Put
+$\xi(n)=\chi_{-3}(n){\bf1}_{(n,2)=1}$ and $f(n)=\mu^2(n)\xi(n)$.
+Then $c(\ell^2)=f(\ell)$ on squarefree $\ell$.
+Let $P(v)=\sum_{n\le v} f(n)$ and
+$P_k(v)=\sum_{n\le v,(n,k)=1}f(n)$, both zero for $v<1$.
+Removing the local factors $1+\xi(p)p^{-s}$ at $p\mid k$ gives
+\begin{equation}
+ P_k(v)=\sum_{\operatorname{rad}(r)\mid k} h(r)P(v/r),
+ \qquad |h(r)|\le1,\quad h(p^a)=(-\xi(p))^a.
+ \label{coprime-large}
+\end{equation}
+Here $h$ is multiplicative and $\operatorname{rad}(r)=\prod_{p\mid r}p$.
+
+\textbf{An integral bound.} For every $\delta>0$,
+\begin{equation}
+ \int_V^{2V}|P(u)|\dd u\ll_\delta V^{5/4+\delta}\qquad(V\ge1).
+ \label{mean-large}
+\end{equation}
+It suffices to take small $\delta>0$ and $\sigma=1/4+\delta$. The
+Dirichlet series is $F(s)=L(s,\xi)/L(2s,\xi^2)$, with denominator
+$\zeta(2s)\prod_{p\mid6}(1-p^{-2s})$. Under zeta RH the reciprocal
+of $\zeta(2s)$ on this line is $O_{\delta,\eta}((2+|t|)^\eta)$ for every
+$\eta>0$. Fixed-conductor convexity bounds the numerator by
+$O_{\eta}((2+|t|)^{(1-\sigma)/2+\eta})$. Hence
+$F(\sigma+it)/(\sigma+it)$ belongs to $L^2(\mathbb R)$.
+Its inverse Fourier transform in $t$ equals $e^{-\sigma v}P(e^v)$
+with the convention $e^{itv}$ in inversion.
+Indeed this holds by Perron to the right of one, and pairing with a
+compactly supported smooth test function permits the contour shift to
+$\Re s=\sigma$, by rapid decay of the test transform and polynomial
+growth in the strip. Plancherel gives
+$\int_1^\infty |P(u)|^2u^{-1-2\sigma}\dd u<\infty$.
+Cauchy--Schwarz on $[V,2V]$ gives \eqref{mean-large}.
+
+\newpage
+{\Large\bfseries The common cutoff and the sampled endpoints}
+
+Expanding $B$, putting $t=kn$ and restricting $k$ to squarefree integers,
+we obtain an identity with sharp endpoints
+\[
+ T(y,Q)=\sum_{kn\le y/Q^2}\mu^2(k)c(k)a(n)\log n
+      \big[P_k(\sqrt{y/(kn)})-P_k(Q)\big].
+\]
+At each fixed $t$ the absolute weights sum to $O_\eta(X^\eta)$ by the divisor
+bound. This holds also when only $k$ divisible by a specified integer is
+retained. Throughout the proof the auxiliary exponents $\eta,\delta$ may
+be taken arbitrarily small.
+
+\textbf{Choosing the common endpoint.} Put $T_0=4X/V_0^2$. For
+$V_0/2\le q\le V_0$ set
+\[
+ E(q)=\sum_{t\le T_0}\ \sum_{\operatorname{rad}(r)\mid t}|P(q/r)|.
+\]
+This is a finite step function because nonzero terms require $r\le q$.
+By \eqref{mean-large}, its average on that interval is
+\begin{equation}
+ \ll_\delta T_0 V_0^{1/4+\delta}
+  \sum_{r\ge1}\frac{r^{-1/4-\delta}}{\operatorname{rad}(r)}
+ \ll_\delta T_0 V_0^{1/4+\delta}.
+ \label{cut-mean}
+\end{equation}
+Indeed there are at most $T_0/\operatorname{rad}(r)$ possible $t$.
+The last series converges by its Euler product, whose nonconstant
+terms at $p$ sum to $p^{-1}p^{-1/4-\delta}/(1-p^{-1/4-\delta})$.
+Choose $Q_x$ minimizing $E(q)$. This choice works for all $\eps$.
+By \eqref{coprime-large}, the lower endpoints in $T(y,Q_x)$ cost
+$O_\eta(X^\eta E(Q_x))$, uniformly for $y\le X$.
+
+\textbf{Upper endpoints.} Break $1\le t\le y/Q_x^2$ into dyadic blocks
+$H\le t<2H$, possibly truncated. Write $V=\sqrt{y/H}\ge Q_x$.
+If $H<V$, one has $|P_k(u)|\ll_\eta k^\eta\sqrt u$. In fact
+$P(u)\ll\sqrt u$ follows by expanding $\mu^2(n)=\sum_{r^2\mid n}\mu(r)$
+and using bounded partial sums of the nonprincipal periodic character $\xi$.
+Formula \eqref{coprime-large} changes the bound by at most
+$\prod_{p\mid k}(1-p^{-1/2})^{-1}\ll_\eta k^\eta$.
+The upper endpoints of this block therefore cost
+$O_\eta(X^\eta H V^{1/2})=O_\eta(X^\eta\sqrt y)$ since $H\le y^{1/3}$.
+
+For $H\ge V$, fix $r\le V$ and $d_r=\operatorname{rad}(r)$. The sample
+points $u_t=\sqrt{y/t}/r$ for $d_r\mid t$ are spaced by
+$\gg\Delta=Vd_r/(Hr)$, with $\Delta\le1$.
+On an interval of length at most one, $|P|$ varies by at most two.
+Average around each point over a disjoint interval of length
+$\asym\Delta$. Since $V/r\ge1$, \eqref{mean-large} on a bounded number
+of dyadic intervals bounds the sum by
+\[
+  \sum_{\substack{t\asym H\\ d_r\mid t}}|P(u_t)|
+  \ll_\delta \frac{H}{d_r}
+      +\Delta^{-1}(V/r)^{5/4+\delta}
+  \ll_\delta \frac{H}{d_r}(V/r)^{1/4+\delta}.
+\]
+The range $u<1$ contributes zero. Now \eqref{coprime-large} and
+the convergent series in \eqref{cut-mean} bound this block by
+$O_{\delta,\eta}(X^\eta HV^{1/4+\delta})$.
+Since $HV^{1/4}=y/V^{7/4}$, the total, including the lower endpoints,
+is $O_\eps(X^\eps(\sqrt y+X/V_0^{7/4}))$. Here $X/V_0^{7/4}=X/\sqrt Y$
+differs from $\sqrt y$ by at most a power of $\log x$.
+Taking the auxiliary exponents small proves \eqref{adaptive}.
+
+\newpage
+{\Large\bfseries Pointwise smoothing and the signed remainder}
+
+\textbf{A fixed smooth transition.} Let $w$ be smooth and nondecreasing
+with $w(v)=0$ for $v\le1/2$ and $w(v)=1$ for $v\ge1$. Then for all $y\ge2$,
+\begin{equation}
+ \left|\sum_{\substack{d=k\ell^2\le y\\c(d)\ne0}}
+    c(d)B(y/d)\,w(\ell/y^{2/7})\right|\ll_{w,\eps} y^{1/2+\eps}.
+ \label{smooth-large}
+\end{equation}
+Indeed put $V_0=y^{2/7}$, $X=y$, and integrate $T(y,q)$ over
+$q\in[V_0/2,V_0]$ against $w'(q/V_0)\dd q/V_0$. The upper-endpoint
+estimates on the preceding page hold for every $q$ in this interval.
+The lower-endpoint majorant has the required integral bound
+\eqref{cut-mean}, since $w'$ is bounded. Here $y/V_0^{7/4}=\sqrt y$.
+
+\textbf{A prescribed sharp cutoff.} There is also a pointwise estimate
+with any additional interval condition $k\ell^2\in J$ if $Q=y^{3/10}$.
+The fixed-character theorem of
+\href{https://arxiv.org/pdf/2205.00972}{Q. Liu, \emph{Multiplicative
+functions resembling the M\"obius function}, Theorem 1.1(ii)}
+gives $O_\eps(v^{1/3+\eps})$ for the sharp sum of $\mu^2$ times the
+completely multiplicative extension of $\chi_{-3}$ taking value one at $3$,
+under ordinary zeta RH. Removing the factors at $2,3$ recovers $P$,
+at a bounded cost at $\Re s=1/3+\eps$. By \eqref{coprime-large} the
+additional coprimality with $k$ costs at most
+$\prod_{p\mid k}(1-p^{-1/3-\eps})^{-1}\ll_\eps k^\eps$.
+Thus discrepancies of $f(\ell){\bf1}_{(\ell,k)=1}$ on any subinterval
+of $[L,2L]$ are $O_\eps(k^\eps L^{1/3+\eps})$. For fixed $k,n$ the
+conditions $k\ell^2\in J$, $kn\ell^2\le y$ and $\ell>Q$ give an interval.
+Summing for $kn\le y/L^2$ costs $O_\eps(y^{1+\eps}L^{-5/3})$,
+which is $O_\eps(y^{1/2+\eps})$ throughout $L\ge y^{3/10}$.
+Sum dyadically starting at the stated cutoff.
+
+\textbf{The remaining squarefree variable.} For each fixed $\ell$ the
+proof of \eqref{sq} bounds the contribution from $k^{17/6}\ell^2\le y$,
+in absolute value \emph{after} summation in $k$, by
+$O_\eps((y/\ell^2)^{1/2+\eps}\ell^\eps)$. This is summable in $\ell$
+at total cost $O_\eps(y^{1/2+\eps})$, also with an arbitrary weight of
+modulus at most one depending on $\ell$ alone. Since $\ell^2>y^{1/4}$
+for $\ell>Q_x$ throughout the window at large $x$, \eqref{adaptive} gives
+\[
+ \sum_{y^{1/4}<d\le y} c(d)B(y/d)=
+ \sum_{\substack{d=k\ell^2\le y,\ c(d)\ne0\\
+               k^{17/6}\ell^2>y,\ \ell\le Q_x}}c(d)B(y/d)
+       +O_\eps(y^{1/2+\eps}) .
+\]
+Alternatively \eqref{smooth-large} gives the pointwise version for every
+large $y$, replacing $\mathbf{1}_{\ell\le Q_x}$ by $1-w(\ell/y^{2/7})$.
+Its remaining weights are supported on $\ell<y^{2/7}$.
+The sharp threshold in \eqref{adaptive} is chosen once for each window.
+The smooth transition in \eqref{smooth-large} stays in the pointwise remainder.
+
+\end{document}

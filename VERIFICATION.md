@@ -2,6 +2,10 @@
 
 Latest update, 4 December 2026.
 
+## Conductor 108 and the splitting field of the cube roots of two
+
+Run `make level108-pdfs` for the four proofs and `make level108-check` for the finite certificates. The cofactor check compares the reciprocal eta coefficients with the local Artin factors through 1,024 and checks both sharp boundaries of the $d>y/13$ identity. The zero check uses interval arithmetic to count and isolate all 936 zeros of positive ordinate through height 512. The CM check uses PARI/GP and FLINT to certify the real cubic and sextic class groups, construct symplectic bases for nine polarized ideals, and distinguish the theta trace from both conjugates. The cofactor and prime-window estimates at unbounded heights are analytic. [Cofactor check](scripts/verify_level108_cofactors.py) · [Zero brackets](output/level108_zeros.json) · [Zero verifier](scripts/verify_level108.py) · [CM verifier](scripts/verify_level108_cm.py)
+
 ## Local cubic prime inequalities and circle tests
 
 Run `make local-cubic-check` and `make local-cubic-pdfs`. Arb encloses both field constants. Outward-rounded prefix sums certify the sign at all 959,887 split prime centers through $10^8$ at level 23 and 110,587 through $10^7$ at level 108, as well as the two interval endpoints in each case. Concavity covers intermediate real centers. The Fricke verifier encloses seven eleventh-derivative values at conductor 23 and five fifth-derivative values at conductor 108. The high-derivative theorem uses analytic estimates at unbounded orders. The cofactor verifier checks the finite local moments and the optimal signed weight by exact enumeration. [Prime inequality](papers/local_cubic_prime_deficits.tex) · [Circle tests](papers/level23_circle_phase_tests.tex) · [Torsion averages](papers/level23_torsion_cofactor_moments.tex)
