@@ -1,0 +1,262 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=.86in,headheight=14pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
+\setlength{\abovedisplayskip}{.5em}\setlength{\belowdisplayskip}{.5em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small Unweighted cofactor energy}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\eps}{\varepsilon}\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}\newcommand{\kapp}{\varkappa}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries Unweighted cofactor energy through the hyperbola}\\[3pt]
+{\large The conductor-108 Artin factor of the splitting field of $T^3-2$}
+
+Let $A(s)=L(s,\eta(6z)\eta(18z))=\sum a(n)n^{-s}$ and
+$B(t)=\sum_{n\le t}a(n)\log n$. For a finite interval $I$ of positive
+integers let $F_I(y)=\sum_{d\in I}b(d)B(y/d)$, where for every
+$\eta>0$ the fixed complex coefficients satisfy $|b(d)|\le C_\eta d^\eta$.
+
+\textbf{Theorem.} For $X\ge2$ and each $\eps>0$,
+\begin{equation}
+ \int_X^{2X}
+    \max_{I\subset [1,\sqrt{2X}]}
+           \left|\frac{F_I(y)}{y}\right|^2 \dd y
+   \ll_{\eps,b} X^\eps .                                             \label{energy}
+\end{equation}
+The maximum is over intervals and includes the empty interval. Thus the
+endpoints may vary arbitrarily with $y$. In particular the estimate holds
+for $y^{1/4}<d\le\sqrt y$. The square is integrated against Lebesgue
+measure $\dd y$ after normalization of the cofactor sum by $y$.
+Equivalently, its root-mean-square size before normalization is
+$O_{\eps,b}(X^{1/2+\eps})$ on $[X,2X]$.
+
+Write $c(d)$ for the coefficients of $1/A$. Their support is cube-free,
+so $d=k\ell^2$ uniquely with $k,\ell$ coprime and squarefree.
+For any interval $J(y)$ of positive integers depending measurably on $y$,
+put
+\[
+ F(y)=\sum_{\substack{d=k\ell^2\in J(y),\, c(d)\ne0\\
+                      k\ell\le\sqrt y}} c(d) B(y/d).
+\]
+Then
+\begin{equation}
+ \int_X^{2X}\left|\frac{F(y)}y\right|^2\dd y\ll_\eps X^\eps .
+ \label{radical}
+\end{equation}
+The cutoff $k\ell\le\sqrt y$ is precisely $\operatorname{rad}(d)\le\sqrt y$
+on this support. Positive values of $B(y/d)$ and negative ones enter
+before the sum is squared. Neither assertion bounds the absolute sum of
+the individual terms.
+
+\textbf{The ellipse expansion.} Use $S(t)=\sum_{n\le t}a(n)$ and
+$\e(z)=\exp(2\pi i z)$. Euler's pentagonal identity represents $S(t)$
+as $\tfrac14\sum_{m,n\in\mathbb Z}\chi_{12}(mn)
+\mathbf1_{m^2+3n^2\le4t}$. For $t\asymp M$, $1\le P\le M$,
+the following two consequences of Poisson summation are formulas (9)
+and the ensuing partial summation in
+\href{level108_fixed_prime_windows.pdf}{\emph{Prime sums in fixed multiplicative windows}}:
+\begin{align}
+ S(t)&=t^{1/4}\sum_{n\ge1}q_n(P)
+       \cos(2\pi\kapp\sqrt{nt}-3\pi/4)
+       +O_\eta(M^\eta(1+\sqrt{M/P})),                               \label{poisson}\\
+ B(t)&=S(t)\log t+O_\eta(t^\eta),\qquad
+ |q_n(P)|\ll_{\eta,j} n^{-3/4+\eta}(1+n/P)^{-j},\quad
+ \kapp=(6\sqrt3)^{-1}.                                             \label{coeff}
+\end{align}
+Here $j$ can be arbitrarily large. The smoothing is by a disk of radius
+$P^{-1/2}$ after changing coordinates to $(m/2,\sqrt3 n/2)$, so the
+coefficients $q_n(P)$ are independent of $t$.
+
+\newpage
+{\Large\bfseries Sampling the high dual frequencies}
+
+Fix a dyadic cofactor block $D\le d<2D$, truncated when necessary at
+$\sqrt{2X}$. Put
+\[
+ M=X/D,\qquad R=\sqrt M,\qquad L=D/R,\qquad P=\min(D,M).
+\]
+Thus $D\le2M$, $P\asymp D$ and $t=y/d\asymp M$. Bounded parameters
+are covered by increasing the constants. The errors in
+\eqref{poisson}--\eqref{coeff}, after summation over $d$, are
+$O_{\eta,b}(X^{O(\eta)}(D+\sqrt{DM}))=O_{\eps,b}(X^{1/2+\eps})$,
+uniformly for every subinterval of the block. Auxiliary exponents
+$\eta$ below are taken sufficiently small in terms of $\eps$.
+
+Let $n\asymp N$ be a dyadic shell restricted to the part $n\ge L^2$.
+For either exponential in the cosine put
+$G(u)=\sum_n q_n(P)\e(\pm\kapp\sqrt n\,u)$ over these indices.
+The points $u_d=\sqrt{y/d}$ range over an interval of length $O(R)$
+with mutual spacing $\gg R/D$. For each $y\in[X,2X]$,
+\begin{equation}
+ \sum_d |G(u_d)|^2\ll (D/R+\sqrt N)(R+\sqrt N\log(2N))
+                         \sum_n |q_n(P)|^2 .                        \label{sample-d}
+\end{equation}
+Indeed, integrating the expanded square on an interval of length $O(R)$
+and using $\sum_{m\ne n,\,m\asymp N}|\sqrt m-\sqrt n|^{-1}
+\ll\sqrt N\log(2N)$ yields the second factor on the right.
+For $G'$ the bound has an extra factor $O(N)$. Compare $|G(u_d)|^2$
+with its average on a disjoint interval of length $\asymp R/D$ using
+$2\int |GG'|$, and apply Cauchy--Schwarz on the union. This gives
+\eqref{sample-d}; the same proof covers a partially occupied shell.
+
+Here $\sqrt N\gg L$ on a nonempty shell and \eqref{coeff} gives
+$\sum |q_n(P)|^2\ll_{\eta,j}N^{-1/2+2\eta}(1+N/P)^{-j}$.
+For $N\le M$, \eqref{sample-d} is therefore $O_\eps(RX^\eps)$.
+For $N>M$ the total of the square roots of these upper bounds is
+$O_\eps(R^{1/2}X^\eps)$ by rapid decay, since $P\le M$.
+Multiply by $M^{1/4}\log(2X)$ and
+$(\sum_{d\asymp D}|b(d)|^2)^{1/2}\ll_{\eta,b}D^{1/2+\eta}$,
+and sum shells. This bounds the total high-frequency contribution
+by $O_{\eps,b}(\sqrt X X^\eps)$ pointwise, simultaneously for all
+subintervals in $d$. If $L\le1$ this includes the entire dual expansion.
+
+\textbf{Averaging in the other variable.}
+For $L>1$ and $1\le n<L^2$, fix $n$ and put $z=\sqrt y$.
+For every fixed subinterval $H$ of the cofactor block and every
+set of complex numbers $v_d$, expansion of the square yields
+\begin{equation}
+ \frac1{\sqrt X}\int_{\sqrt X}^{\sqrt{2X}}
+ \left|\sum_{d\in H}v_d\e(\pm\kapp\sqrt{n/d}\,z)\right|^2\dd z
+ \ll \left(1+\frac{L\log(2D)}{\sqrt n}\right)\sum_{d\in H}|v_d|^2.
+ \label{sample-y}
+\end{equation}
+In fact $|d^{-1/2}-d'^{-1/2}|\gg |d-d'|D^{-3/2}$.
+The absolute off-diagonal row sums in the normalized integral are
+$O(D^{3/2}\log(2D)/\sqrt{nX})$, which gives \eqref{sample-y}.
+
+\newpage
+{\Large\bfseries Moving endpoints and square parts}
+
+The bound in \eqref{sample-y} remains valid for the maximum over
+subintervals $H$ inside the integrand, with the sum of $|v_d|^2$
+over the full block and an extra factor $O(\log^2(2D))$.
+To see this, pad the block by zeros to a power of two and partition
+it into dyadic subintervals at each length. Every interval is a
+union of at most two such intervals of each length. Cauchy--Schwarz
+bounds the squared maximum by $O(\log(2D))$ times the sum of the
+squared partial sums over all intervals in these partitions.
+At each length the coefficient square sums add up to the full
+square sum. Applying \eqref{sample-y} and summing over the lengths
+gives the stated factor.
+
+Write $\|f\|_X^2=X^{-1}\int_X^{2X}|f(y)|^2\dd y$. Its measure is
+comparable to $\dd z/\sqrt X$ on the preceding interval.
+In \eqref{poisson} the prefactor $(y/d)^{1/4}$ splits as
+$M^{1/4}(y/X)^{1/4}(D/d)^{1/4}$. Also
+$\log(y/d)=\log(y/X)+\log(X/d)$, so the logarithmic weights split
+into two terms with either fixed $d$-coefficients or bounded $y$-factors,
+at total cost $O(\log(2X))$. Minkowski's inequality, the maximal
+version of \eqref{sample-y}, and \eqref{coeff} thus give the following
+$\|\cdot\|_X$ bound for the maximal low-frequency contribution:
+\[
+ \ll_{\eps,b} X^\eps M^{1/4}\sqrt D
+ \sum_{1\le n<L^2} n^{-3/4}
+                    \big(1+\sqrt L\, n^{-1/4}\big)
+ \ll_{\eps,b} X^{2\eps}M^{1/4}\sqrt D\,\sqrt L
+ =O_{\eps,b}(X^{2\eps}D).
+\]
+Here the $n^{-1}$ sum costs only a logarithm; $n^{O(\eta)}$ may be
+absorbed since $L^2\le 2D$. As $D\le\sqrt{2X}$, the low part too
+has norm $O_{\eps,b}(\sqrt X X^\eps)$ after relabeling the auxiliary
+exponents. Sum the norms of all dyadic cofactor blocks. Since
+$y\asymp X$, passage from $\|\cdot\|_X^2$ to the energy of $F_I(y)/y$
+divides the bound for the squared norm by a factor comparable to $X$.
+This proves \eqref{energy}, including arbitrary moving endpoints.
+
+For \eqref{radical} fix $\ell$, put $Z=X/\ell^2$ and $z=y/\ell^2$,
+and take $b_\ell(k)=\mu^2(k)\mathbf1_{(k,\ell)=1}c(k)$.
+Its divisor bound is uniform in $\ell$. The admissible $k$ lie in the
+interval given by $k\ell^2\in J(y)$ and $1\le k\le\sqrt z$.
+On changing variables, $\dd y/y^2=\ell^{-2}\dd z/z^2$.
+Thus the square root of the corresponding energy is
+$O_\eps(\ell^{-1}Z^\eps)$ by \eqref{energy}, since $|c(\ell^2)|\le1$
+for squarefree $\ell$. If $\ell>\sqrt{2X/7}$ the block vanishes,
+as $B(t)=0$ for $t<7$; the other blocks satisfy $Z\ge7/2$.
+Summing the norms over $\ell$ proves \eqref{radical}.
+The same argument permits an additional factor $w_\ell(y)$ with
+$|w_\ell(y)|\le1$ in each $\ell$-sum.
+
+For example, the restricted normalized discrepancy
+$F(2y)/(2y)-F(y)/y$ also satisfies an $O_\eps(X^\eps)$ bound for its
+squared Lebesgue integral on $[X,2X]$, by dilation and
+$|u-v|^2\le2|u|^2+2|v|^2$. This is the measure in the prime-energy
+criterion of \href{https://anayebi.github.io/files/human_grh_unresolved.pdf}{the companion
+\emph{Further repairs, attempted closures, and the remaining estimate},
+Section 6}. The squarefree cofactors $d>\sqrt y$ belong to the untreated
+range. Bounds for that range are needed to estimate the full energy.
+
+\textbf{Sharpness for arbitrary coefficients.} Take $b(d)=1$,
+$D=X^\delta$ with $1/2<\delta<1$, and $I=(D,2D]$. By the first Riesz
+mean in \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level108_prime_cofactors.tex}{\emph{Prime cofactors for the level-108 Artin factor}},
+$C(U)=-\int_1^U B(t)\dd t=c_0 U+O(U^{3/4}\log(2U))$ with $c_0=A'(0)>0$.
+Changing variables separately for each $d$ gives
+\[
+ \frac1X\int_X^{2X} F_I(y)\dd y
+ =-\sum_{d\in I}\frac dX\{C(2X/d)-C(X/d)\}
+ =-c_0\#I+O\!\left(D(D/X)^{1/4}\log X\right).
+\]
+Consequently $\int_X^{2X}|F_I(y)/y|^2\dd y\gg D^2/X$ by
+Cauchy--Schwarz. Every fixed power extension of the hyperbola cutoff
+therefore requires additional information about the coefficients.
+\newpage
+{\Large\bfseries A one-sided energy criterion for the remaining cofactors}
+
+Let $W_x=[x/\log x,x\log x]$, $t_+=\max(t,0)$ and let $R$ be the
+actual remaining signed sum
+\[
+ R(y)=\sum_{\substack{d=k\ell^2\le y,\ c(d)\ne0\\ k\ell>\sqrt y}}
+          c(d)B(y/d).
+\]
+Write $\Theta=\sup_\rho\Re\rho$ over nontrivial zeros of $A$.
+For either sign, set
+\[
+ {\cal E}_\pm(x)=\int_{W_x}(\pm R(y))_+^2\,\frac{\dd y}{y^2}.
+\]
+Then the limit exists and equals
+\[
+ \lim_{x\to\infty}\frac{\log(1+{\cal E}_\pm(x))}{\log x}
+       =2\Theta-1.                                                    \tag{E}
+\]
+In particular it would suffice to prove
+$1+{\cal E}_-(x_j)=x_j^{o(1)}$ on one unbounded sequence. The
+squarefree cofactors $d>\sqrt y$ still contribute to this integral.
+All indices in $R$ satisfy $d>\sqrt y$, hence also $d>y^{1/4}$.
+
+To prove (E), put $\Psi(y)=\sum_{n\le y}\Lambda_A(n)$, where
+$-A'/A(s)=\sum\Lambda_A(n)n^{-s}$. The convolution identity is exact:
+$\Psi=R+S$, where $S$ consists of the cofactors with $k\ell\le\sqrt y$.
+Cover $W_x$ by $O(1+\log\log x)$ dyadic intervals.
+The preceding theorem gives $\int_{W_x}|S(y)|^2\dd y/y^2\ll_\eps x^\eps$.
+The standard explicit formula gives
+$|\Psi(y)|\ll y^\Theta\log^2(2y)$, so the upper limit in (E) is at most
+$2\Theta-1$. This also proves (E) when $\Theta=1/2$.
+
+For the lower bound, take $1/2<\sigma<\beta=\Re\rho$, with
+$\rho=\beta+i\gamma$ a zero of $A$ and $\gamma>0$. The positive
+zero-isolating kernel in
+\href{level108_fixed_prime_windows.pdf}{\emph{Prime sums in fixed multiplicative windows}},
+pp.\ 2--3, gives $h\ge0$ smooth of fixed compact support, and $c\ne0$, with
+\[
+ \int h(u)\frac{\Psi(e^{v+u})}{e^{(v+u)/2}}\,\dd u
+ = e^{(\beta-1/2)v}\Re(c e^{i\gamma v})
+      +O_h(e^{(\sigma-1/2)v}).
+\]
+Its construction uses the fixed-form zero-density bound to annihilate
+the other zeros to the right of $\sigma$. For each sign choose
+$v\in[\log x,\log x+2\pi/\gamma]$ attaining the corresponding
+extremum of the main cosine. The arguments $e^{v+u}$ are all in
+$W_x$ when $x$ is large. Nonnegativity and Cauchy--Schwarz then give
+\[
+ \left(\int_{W_x} (\pm\Psi(y))_+^2\frac{\dd y}{y^2}\right)^{1/2}
+      \gg_\rho x^{\beta-1/2}.
+\]
+The map $t\mapsto t_+$ is $1$-Lipschitz. Replacing $\Psi$ by $R$ in
+this norm costs $O_\eps(x^\eps)$ by the bound for $S$. Take
+$\eps<\beta-1/2$ and let $\beta$ approach $\Theta$ to prove (E).
+The required unbounded-sequence estimate for this residual energy is open.
+\end{document}

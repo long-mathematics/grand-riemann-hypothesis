@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Certify the sign of the second Riesz sum on 7 < X <= 65536.
+"""Certify the second Riesz sum and the inverse-square integral on 7 < X <= 65536.
 
 The companion analytic bound applies for X >= 65536. All computations
 below are integer or rational operations, including the logarithm bounds.
@@ -50,7 +50,9 @@ def verify() -> None:
     assert coeffs[1] == 1 and not any(coeffs[2:7]) and coeffs[7] == -1
     low_two, high_two = log_ratio_bounds(2, 1)
     moment0 = moment1 = moment2 = 0
+    inverse_moment = 0
     minimum, location = None, None
+    integral_minimum, integral_location = None, None
     for h in range(2, CUTOFF):
         a = coeffs[h]
         if a:
@@ -58,6 +60,7 @@ def verify() -> None:
             low, high = log_ratio_bounds(h, 2**k)
             # Signed lower bound for SCALE * b_h, b_h = -a(h) log(h).
             weight = -a * (k * high_two + high if a > 0 else k * low_two + low)
+            inverse_moment += weight // h
             moment0 += weight
             moment1 += weight * h
             moment2 += weight * h * h
@@ -74,6 +77,17 @@ def verify() -> None:
         lower_bound = Fraction(smallest, SCALE * (h + 1) ** 2)
         if minimum is None or lower_bound < minimum:
             minimum, location = lower_bound, h
+        # I(T) = sum b_n (1/n - 1/T) is monotone on each unit interval.
+        # Include both endpoints; the atom at h+1 has weight zero there.
+        for endpoint in (h, h + 1):
+            value = Fraction(inverse_moment * endpoint - moment0, SCALE * endpoint)
+            if endpoint >= 9:
+                assert value > Fraction(1, 28)
+            if integral_minimum is None or value < integral_minimum:
+                integral_minimum, integral_location = value, endpoint
+    assert integral_minimum > Fraction(1, 30)
+    print(f"I(T) >= {integral_minimum} for 8 <= T <= {CUTOFF}"
+          f" (smallest endpoint certificate at {integral_location}).")
     print(f"R_2(X) > 0 on (7, {CUTOFF}].")
     print(f"Uniform lower bound on [8, {CUTOFF}]: {minimum} (interval at {location}).")
 

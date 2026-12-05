@@ -496,7 +496,7 @@ local-cubic-check:
 	uv run scripts/check_level23_fricke_derivative.py
 	uv run scripts/check_level23_torsion_cofactor_moments.py
 
-LEVEL108_PAPERS := level108_signed_cofactor_range level108_prime_cofactors level108_positive_cofactor_average level108_fixed_prime_windows level108_hilbert_class_reduction level108_eta_aspect
+LEVEL108_PAPERS := level108_cofactor_sign_classes level108_masullo_trace level108_gamma_cofactor_window level108_cofactor_energy level108_short_weil_form level108_signed_cofactor_range level108_prime_cofactors level108_positive_cofactor_average level108_fixed_prime_windows level108_hilbert_class_reduction level108_eta_aspect
 .PHONY: level108-pdfs level108-check
 level108-pdfs:
 	mkdir -p build output
@@ -510,6 +510,7 @@ endif
 level108-check:
 	python3 scripts/verify_level108_cofactors.py
 	python3 scripts/verify_level108_riesz.py
+	uv run scripts/verify_level108_short_weil.py
 	uv run scripts/verify_level108.py --verify-json output/level108_zeros.json
 	uv run scripts/verify_level108_cm.py
 
