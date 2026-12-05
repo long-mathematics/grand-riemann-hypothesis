@@ -1,5 +1,6 @@
 """Check local cofactor signs, ideal parity, and sharp endpoints."""
 
+from fractions import Fraction
 from itertools import accumulate
 from math import isqrt
 
@@ -65,6 +66,21 @@ def check():
         assert squarefree_sign[d] == (c[d] if squarefree else 0), d
         if squarefree:
             assert c[d] * (-1) ** prime_divisors[d] == a[d], d
+
+    # exp(B(t)) is rational at every endpoint of the comparable-prime ranges.
+    profile = Fraction(1)
+    first_level = Fraction(24025, 1729)
+    mixed_level = first_level / 37
+    second_level = mixed_level * 43**2
+    for n in range(2, 49):
+        profile *= Fraction(n) ** a[n]
+        if 31 <= n < 37:
+            assert profile == first_level
+        elif 37 <= n < 43:
+            assert profile == mixed_level
+        elif 43 <= n < 49:
+            assert profile == second_level
+    assert first_level > 8 and Fraction(1, 4) < mixed_level < 1 and second_level > 256
 
     assert [(n, a[n]) for n in range(2, 13) if a[n]] == [(7, -1)]
     partial = list(accumulate(c))
