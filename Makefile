@@ -518,3 +518,38 @@ two-cubic-zero-check:
 	mkdir -p build
 	uv run scripts/check_two_cubic_zero_height.py --height 8192 --grid 64 --json build/two_cubic_zeros_8192.json
 	cmp build/two_cubic_zeros_8192.json output/two_cubic_zeros_8192.json
+
+CUBIC_WINDOW_PAPERS := cubic_trace_windows cubic_deficit_center_counts level23_unit_cofactor_inversion cubic_laguerre_density
+.PHONY: cubic-window-pdfs cubic-window-check
+cubic-window-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(CUBIC_WINDOW_PAPERS); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(CUBIC_WINDOW_PAPERS))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(CUBIC_WINDOW_PAPERS))) output/
+
+cubic-window-check:
+	mkdir -p build
+	uv run scripts/check_cubic_trace_windows.py
+	python3 scripts/check_level23_unit_cofactor_inversion.py
+	$(CXX) -O3 -std=c++20 scripts/check_cubic_deficit_centers.cpp -lmpfr -lgmp -o build/check_cubic_deficit_centers
+	build/check_cubic_deficit_centers 4 10000000000
+	build/check_cubic_deficit_centers 5 10000000000
+
+MASULLO_PAPERS := cubic_masullo_shells cubic_local_trace_rigidity cubic_masullo_positive_defect cubic_prime_covariance
+.PHONY: masullo-pdfs masullo-check
+masullo-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(MASULLO_PAPERS); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(MASULLO_PAPERS))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(MASULLO_PAPERS))) output/
+
+masullo-check:
+	uv run scripts/check_cubic_masullo_shells.py
+	python3 scripts/check_cubic_masullo_trace.py
+	uv run scripts/check_cubic_prime_covariance.py

@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\hh}{\widehat w}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A log-free prime comparison for seventeen cubic characters}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+Let $A$ denote the standard Artin factor of the splitting field of $z^3-z-1$,
+of $z^3-2$, or of one of the other fifteen cubic class fields in the table below.
+At a good prime write $a_p=2,0,-1$ according as Frobenius is the identity,
+a transposition, or a three-cycle. For the two displayed cubics, $a_p$ is
+the number of roots modulo $p$ minus one. For $R>1$ put
+\[
+ w(t)=\begin{cases}1-1/t&1\le t\le R,\\ R/t-1/R&R<t\le R^2,\\0&\text{otherwise},\end{cases}
+ \qquad G_R(x)=-\sum_{p\nmid D}a_p w(p/x),
+\]
+where $D$ is the conductor. The inequality $G_R(x)>0$ says that the
+weighted count of primes with no root exceeds twice that of completely split
+primes. At a rational cutoff it involves only rational numbers.
+
+\begin{theorem}\label{thm}
+Use the indicated $R$, or use $R=59$ throughout. Fix any integer $k\ge1$.
+RH for $A$ is equivalent to $G_R(n^k)>0$ for every sufficiently large
+integer $n$. Even a power saving in the exception count suffices:
+for some $\delta>0$ and an unbounded sequence of $N$,
+\[
+ \#\{n\le N:G_R(n^k)\le0\}\ll N^{1-\delta}.
+\]
+Under RH there is an explicit $m_D(R)>0$ with
+$G_R(x)\ge(m_D(R)+o(1))\sqrt x/\log x$ at all real $x\to\infty$.
+If RH fails the exception count is $N^{1-o(1)}$ for all sufficiently large $N$.
+\end{theorem}
+
+\begin{center}\small
+\begin{tabular}{c|rrrrrrrrr}
+$D$&23&31&59&83&107&108&139&211&283\\
+$R$&4&4&5&6&8&7&8&11&12\\\midrule
+$D$&307&331&379&499&547&643&883&907&\\
+$R$&14&16&18&24&27&29&57&59&
+\end{tabular}
+\end{center}
+These are the first integer ratios $R\ge2$ giving a positive margin by
+the formula below. For $D=23,108$ the margins exceed $0.23334,0.21305$,
+respectively. An independent rational calculation certifies the strict sign
+at every real $1\le x\le10^6$ in both cases and through $10^4$ for the other fifteen. The theorem is about the
+individual degree-two factor and has no prerequisite on abelian zeros.
+
+\paragraph{Removing the logarithms on RH.}
+For a fixed compactly supported piecewise smooth continuous weight $h$ on
+$[1,M]$, with second distributional derivative a finite signed measure, write
+$L_h(x)=-\sum_{p\nmid D}a_p(\log p)h(p/x)$ and
+$\widehat h(s)=\int_1^M h(t)t^{s-1}\,dt$. The integrated explicit formula
+for $-A'/A$ and Chebotarev give
+\[
+ L_h(x)=\sum_\rho x^\rho\widehat h(\rho)
+          +\tfrac12\sqrt x\,\widehat h(1/2)+o(\sqrt x).             \tag{1}
+\]
+Indeed the integrated von Mangoldt sum for $A$ is
+$-\sum_\rho u^{1+\rho}/(\rho(1+\rho))+O_D(u\log(2u))$
+by the integrated Perron formula (or subtract the rational zeta formula from
+that of the cubic subfield). Twice integrating by parts bounds its smoothed
+remainder by $O_{h,D}(\log x)$. Terms of exponent at least three cost
+$O_{h,D}(x^{1/3}\log^2 x)$. For squares the average of
+$\mathrm{tr}(\mathrm{Frob}_p^2)$ is $(2+3\cdot2-2)/6=1$, which gives
+the second term by partial summation. The finitely many bad primes contribute
+$O_{h,D}(\log x)$. These estimates are uniform in families of weights with
+common support and uniformly bounded total variations of their first
+derivatives, as is the Chebotarev remainder by one integration by parts.
+
+Apply (1) with $h_x(t)=w(t)\log x/\log(xt)$ for $x\ge2$. The left side
+is exactly $(\log x)G_R(x)$. The total variation of the first derivative
+of $h_x-w$, including the corner jumps, is $O_R(1/\log x)$ by the
+product rule. Hence its transform is $O_R((1+|s|)^{-2}/\log x)$ on the
+critical strip. Under RH we may replace $\widehat h_x$ by $\hh$ in (1)
+at cost $O_R(\sqrt x/\log x)$ because the reciprocal-square zero sum
+converges.
+
+\paragraph{A finite margin using only primes up to $R$.}
+Integration gives $\hh(s)=(1-R^{s-1})(1-R^s)/(s(s-1))$,
+which is nonzero in the open critical strip. At $s=1/2+i\gamma$ its value is
+$R^{i\gamma}(t_R-2\cos(\gamma\log R))/(1/4+\gamma^2)$, where
+$t_R=\sqrt R+1/\sqrt R$. Thus (1) on RH gives the lower margin
+\[
+ m_D(R)=2(t_R-2)-t_R S+2K(\log R),\quad
+ S=\sum_\rho\frac1{\rho(1-\rho)},\quad
+ K(v)=\sum_\rho\frac{e^{(\rho-1/2)v}}{\rho(1-\rho)}.              \tag{2}
+\]
+In particular $K(0)=S$. Let $T(R)=\sum_{n\le R}\Lambda_A(n)(R/n-1)$,
+where $-A'/A=\sum\Lambda_A(n)n^{-s}$. The completion is
+$C^s\Gamma(s)A(s)$ with $C=\sqrt D/(2\pi)$. Its even functional equation
+and logarithmic derivative at $1$ give
+$h_1=-A'(1)/A(1)=\log C-\gamma_E-S/2$. Perron inversion of
+$(-A'/A)(s)R^s/(s(s-1))$ now yields
+\[
+ \sqrt R K(\log R)=T(R)+S-h_1(R-1)-\log R+(R-1)\log(1-1/R).
+\]
+At $1$ the residue is $h_1R$, at $0$ it is $\log R$ plus a constant,
+and each negative integer $-m$ contributes $-R^{-m}/(m(m+1))$.
+The left shift follows along heights separated from zero ordinates and then
+along negative half-integer lines by the functional equation. Taking $R\downarrow1$
+fixes the constant. Substitution into (2) cancels $S$ exactly, giving
+\[
+ \boxed{\frac{\sqrt R}{2}m_D(R)=(\sqrt R-1)^2+T(R)
+ -(\log C-\gamma_E)(R-1)-\log R+(R-1)\log(1-1/R).}               \tag{3}
+\]
+For example, $T(4)=-\log2-(\log3)/3$ at conductor 23.
+The table uses only prime powers through $59$ and ball evaluations of elementary
+constants. The formula tests positivity of this lower bound without using a zero
+list. It gives $m_D(59)>0.0139$ in all seventeen cases.
+
+Positive integer combinations of the seventeen traces also give a test of
+simultaneous RH. With equal coefficients the first integer ratio yielding a
+positive sum of the margins in (3) is $13$, with sum exceeding $0.63035$.
+At $R=4$ give the conductor-23 trace weight $158$ and all others weight one:
+the combined margin exceeds $0.12134$. In either case the converse below
+applies to the product of the Artin factors with these multiplicities.
+Every zero keeps a positive multiplicity, including at a coincidence.
+
+\paragraph{A positive identity for logarithmically weighted primes.}
+Let $g=w*w$ be the multiplicative convolution
+$g(t)=\int w(u)w(t/u)\,du/u$, so $\widehat g=\hh^2$ and $g\ge0$.
+For every real $x>1$ we have the exact identity
+\[
+ L_g(x)=\int_1^{R^2}(\log x+2\log u)w(u)G_R(xu)\,\frac{du}{u}.   \tag{4}
+\]
+In each prime contribution write $\log p=\log x+\log u+\log(p/(xu))$.
+The last two summands have equal integrals by $u\leftrightarrow p/(xu)$.
+All multipliers of $G_R$ in (4) are nonnegative. Thus an excursion of either
+sign for $L_g$ gives one for the rational prime comparison on the same
+multiplicative scale. This exact step handles arbitrarily many zeros to
+the right of a chosen zero.
+
+\paragraph{Excursions at every sufficiently large scale.}
+Suppose $\Theta=\sup_\rho\Re\rho>1/2$. The completed functions are positive
+on the real axis by the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_primitive_parity.tex}{class theta comparison}
+and the positive eta integral at level $108$. Choose $0<d<\Theta-1/2$.
+Among zeros $1/2+b+i\gamma$ with $b>d$ and $\gamma>0$, choose one of
+least ordinate. For each other distinct pair $b'\pm i\gamma'$ with $b'>d$,
+take a probability measure on $0,h'$ where $h'=\pi/\gamma'$, with
+mass ratio $e^{-b'h'}$ at $h'$ relative to $0$. The sum of the $h'$ is
+finite: the fixed-function density estimate in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_laguerre_density.tex}{exceptional-interval proof, Eq.~(3)}
+bounds the number of unit intervals meeting these zeros up to height $T$
+by $O_d(T^{1-c_d})$ with $c_d>0$; each has $O_D(\log T)$ zeros at heights
+comparable with $T$. Dyadic summation proves the claim.
+
+Average $e^{-v/2}L_g(e^v)$ over the positive shifts $v\mapsto v+u$ with
+the convolution of the two-point measures. Its support is compact.
+The Laplace transform vanishes at all unwanted exponents $b'\pm i\gamma'$.
+At the selected exponent every factor is nonzero: for larger $\gamma'$
+the phase is strictly between $0$ and $\pi$, and coincident ordinates with
+unequal real parts have unequal weighted magnitudes. The infinite product
+is nonzero there since each factor is $1+O_{b,\gamma}(h')$. Equation (1),
+absolute convergence and $\widehat g(1/2+b+i\gamma)\ne0$ now give
+\[
+    c e^{bv}\cos(\gamma v+\phi)+O(e^{dv}),\qquad c>0 .
+\]
+The remaining zeros have displacement at most $d$, and the prime-square
+term and the error in (1) are bounded after normalization. Both extremes
+of the cosine occur within any log interval of length $2\pi/\gamma$.
+Positivity of the averaging measures, followed by (4), therefore gives
+points of both signs and magnitude $\gg_d X^{1/2+b}/\log X$ in every
+$[X,C_dX]$ with $X$ sufficiently large.
+
+To thicken the excursions, put $P(y)=\sum_{p\le y,\,p\nmid D}a_p$.
+The truncated explicit formula gives
+$P(y)\ll_{D,\epsilon}y^{\Theta+\epsilon}$.
+For instance truncate $-A'/A$ at height comparable to $y$ at a half-integer
+cutoff, using a height separated from ordinates by $\gg1/\log^2 y$.
+Each zero contributes $O(y^\Theta/|\rho|)$ and their reciprocal weights
+up to this height sum to $O_D(\log^2 y)$. The truncation and horizontal
+errors are polylogarithmic by $|\Lambda_A(n)|\le2\Lambda(n)$,
+and the prime powers of order at least two cost $O(\sqrt y\log^2 y)$.
+Partial summation removes the logarithm. When $\Theta=1$ the trivial
+bound suffices. Between consecutive corners the derivative of $G_R$ is
+a linear combination, with fixed coefficients, of sums of $a_p/p$ on
+subintervals of $[x,R^2x]$. Consequently $|G_R'(x)|\ll x^{\Theta-1+\epsilon}$
+by partial summation. Continuity gives the same Lipschitz bound across corners
+on fixed-ratio intervals.
+
+For each sufficiently small $\epsilon>0$ choose $d$ close enough to
+$\Theta-1/2$ and use the derivative estimate with a smaller exponent.
+After enlarging $C_\epsilon$, every sufficiently large $[X,C_\epsilon X]$
+then contains an interval of length at least $X^{1-\epsilon}$ on which
+$G_R(x)<-X^{\Theta-\epsilon}$, and another where $G_R(x)>X^{\Theta-\epsilon}$.
+This argument allows an unattained supremum. Take $X=N^k/C_\epsilon$.
+Successive $k$th powers here have gap $O_k(N^{k-1})$, so the negative
+interval contains $\gg_{k,\epsilon}N^{1-k\epsilon}$ sampled points.
+Letting $\epsilon$ decrease proves Theorem~\ref{thm}.
+
+\paragraph{The finite rational calculation.}
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_cubic_trace_windows.py}{verifier}
+uses the three rational corners $p/R^2,p/R,p$ and the endpoints.
+Between corners $G_R$ is affine in $x$. Prefix sums of $a_p$ are exact.
+For sums of $a_p/p$ the integer $\lfloor 2^{64}a_p/p\rfloor$ encloses each
+scaled summand to within one unit with known direction. Integer arithmetic
+gives strictly positive lower enclosures at $696{,}020$ distinct points
+for $D=23$ and $1{,}749{,}597$ for $D=108$, including the endpoints.
+In the first case split primes are represented by $u^2+23v^2$; inert
+quadratic primes have zero trace. In the second case a prime $p\equiv1\pmod3$
+splits completely if and only if $2^{(p-1)/3}\equiv1\pmod p$.
+Extending the inequality to unbounded cutoffs is the remaining arithmetic step.
+\end{document}

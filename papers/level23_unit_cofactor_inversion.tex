@@ -1,0 +1,235 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.93in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\norm}[1]{\lVert#1\rVert_1}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The cost of isolating the unit cofactor at discriminant $-23$}\par\smallskip
+Long Mathematics
+\end{center}
+
+Let $\PP$ be the rational primes splitting completely in the splitting
+field of $x^3-x-1$. For $p\nmid138$ let $a_p$ be the number of roots
+of this polynomial modulo $p$, less one. Put
+\[
+ V(X)=\sum_{(f,138)=1}\mu^2(f)\prod_{p\mid f}a_p\,e^{-f/X}.
+\]
+Let $b(n)=6^{\omega(n)}$ for squarefree $n$ supported on $\PP$ and
+zero otherwise. A mask excluding a finite set $E\subset\PP$ acts by
+$m_E(n)={\bf1}_{p\nmid n\ (p\in E)}$. Its cost is $w(E)=\sum_{p\in E}p^{-1/2}$.
+Write $k(E)=\prod_{p\in E}(1+6/p)^{-1}$ and
+$C_E(X)=\sum_{n\ge1}b(n)m_E(n)V(X/n^2)$. The
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_principal_cofactor_masks.tex}{principal cofactor estimate}
+gives, uniformly for $w(E)\le B=M\log(2X)$,
+\[
+ |C_E(X)|\ll_{M,\delta}X^{1/4+\delta},\qquad
+ \sum_{n\le\sqrt X} b(n)m_E(n)V(X/n^2)
+       =-\kappa I k(E)\sqrt X+O_M(X^{1/2-c}),
+\]
+where $\kappa,I,c>0$ are fixed. We construct an exact finite inversion
+of these masks and simultaneously cancel the density $k(E)$.
+
+\paragraph{The inversion norm.} Fix $M,U>0$. As $X,Y\to\infty$ with
+$Y\le X^U$, there are finitely supported real coefficients $\lambda_E$
+on masks of cost at most $B$ such that $h(n)=\sum_E\lambda_E m_E(n)$
+satisfies
+\begin{gather}
+ h(1)=1,\qquad h(n)=0\quad(1<n\le Y,\ b(n)\ne0),\qquad
+ \sum_E\lambda_E k(E)=0,                                      \label{normalize}\\
+ \norm{\lambda}=\sum_E|\lambda_E|
+       \ll_{M,U}1+\frac{\sqrt Y}{B\log Y}.                   \label{upper}
+\end{gather}
+For every exact inversion through $Y$, with or without the density
+condition,
+\[
+ \norm{\lambda}\ge \frac{2}{B}\sum_{p\le Y,\,p\in\PP}p^{-1/2}-1,
+ \qquad \sum_{p\le Y,\,p\in\PP}p^{-1/2}\sim\frac{\sqrt Y}{3\log Y}.
+\]
+Together with $\norm{\lambda}\ge1$ this proves the order in
+\eqref{upper} is optimal uniformly over the stated range. In particular
+all cofactors up to $Y\asymp(B\log B)^2$ can be removed, with
+zero density and bounded total variation. To see the lower bound, $\sum_E\lambda_E=1$ and
+$h(p)=0$ give $\sum_{E\ni p}\lambda_E=1$. Summing against $p^{-1/2}$
+costs at most $B\sum_E(\lambda_E)_+=B(1+\norm{\lambda})/2$.
+Partial summation of the fixed-field Chebotarev prime count gives the
+stated asymptotic. More generally, for any signed combination
+with unit weight, the weighted sum of $1-h(p)$ is bounded above by
+the same $B(1+\norm{\lambda})/2$. A positive average thus leaves
+a proportion $1-o(1)$ of the initial weighted prime mass when
+$B=o(\sqrt Y/\log Y)$.
+
+\paragraph{A construction through all composite indices.}
+Put $K=\lfloor\log_2Y\rfloor$. Partition all split primes into levels
+$2^k\le p<2^{k+1}$. Let $m$ be the largest integer $0\le m\le K$
+with $2^{m/2}/(1+m)\le c_0B$, where $c_0>0$ is a sufficiently small
+absolute constant. Group all primes of $\PP$ through level $m$
+in $E_0$. By partial summation of the elementary prime upper bound,
+$w(E_0)\ll2^{m/2}/(1+m)\le B/4$ with this choice of $c_0$.
+For $m<k\le K$, put consecutive primes of each level in blocks of at
+most $\lfloor Bk2^{k/2}/(4K)\rfloor$ primes, filling all but the
+last block. As $B/K$ is bounded below and $m\to\infty$, the integer
+part is eventually at least half its argument. A block $b$ at level
+$k_b$ costs at most $Bk_b/(4K)$. The number of level-$k$ blocks satisfies
+\[
+ N_k\ll1+\frac{K}{B}\frac{2^{k/2}}{k^2}
+       \ll\frac{K}{B}\frac{2^{k/2}}{(1+k)^2}\qquad(m<k\le K).
+\]
+The first inequality uses the prime upper bound on that level and the
+second uses $2^{k/2}>c_0B(1+k)$ and $k\le K$.
+
+Define the preliminary combination by
+\[
+ h_0(n)=m_{E_0}(n)
+    \sum_{T:\ \sum_{b\in T}k_b\le K}
+         (-1)^{|T|}\prod_{b\in T}(1-m_b(n)),
+\]
+where $m_b$ is the mask excluding all primes in block $b$, and $T$ runs
+over finite sets of blocks. Expansion gives a linear combination of
+$m_{E_0\cup\bigcup_{b\in J} b}$ for $J\subseteq T$, all admissible.
+If $b(n)\ne0$, $n\le Y$, and $m_{E_0}(n)=1$, the levels of the blocks
+hit by $n$ sum to at most $\log_2 n$, since each such block supplies
+a distinct prime divisor. Every subset of the hit blocks therefore occurs
+in the sum. Inclusion--exclusion gives $h_0(n)={\bf1}_{n=1}$ there.
+The same identity holds when $m_{E_0}(n)=0$.
+
+Before collecting equal masks the total variation is bounded by
+$\sum_{T:\sum k_b\le K}2^{|T|}$. Put
+$G(z)=\prod_{m<k\le K}(1+2^{1-k/2}z^k)^{N_k}$. Coefficientwise it is
+bounded by $\exp(\sum_k 2^{1-k/2}N_kz^k)$, whose exponent has
+coefficients $O((K/B)(1+k)^{-2})$. For $v_l=(1+l)^{-2}$, splitting the
+convolution at $l/2$ gives $(v*v)_l\le 8(\sum_jv_j)v_l$. The exponential
+series and its factorials thus give $[z^l]G=O_{M,U}((K/B)v_l)$ for
+$l\ge1$, since $K/B$ is bounded above. It follows that
+\[
+ \sum_{T:\sum k_b\le K}2^{|T|}
+       =\sum_{l\le K}2^{l/2}[z^l]G
+       \ll_{M,U}1+\frac{2^{K/2}}{B(1+K)}.
+\]
+
+\paragraph{Exact cancellation of the short-sum density.}
+The density of a union of disjoint blocks factors. Put
+$\nu_b=1-k(b)$ and write $S=\sum_E\lambda_E^{(0)}k(E)$ for the
+density of the preliminary combination. Expanding each block product gives
+\[
+ S=k(E_0)[z^K]\frac{\prod_b(1-\nu_b z^{k_b})}{1-z}.
+\]
+The construction includes the whole last level, even above $Y$.
+Uniformly in the grouping within a level $m<k\le K$,
+\[
+ \sum_{k_b=k}\nu_b=1/k+O((1+k)^{-2}).
+\]
+Indeed the whole level has prime mass $\sum 6/p=\log(1+1/k)
++O(e^{-c'\sqrt k})$, by partial summation of the fixed-field
+\href{https://doi.org/10.2140/ant.2019.13.1039}{effective Chebotarev estimate}
+$\pi_{\PP}(u)=\mathrm{Li}(u)/6+O(u e^{-c'\sqrt{\log u}})$ with
+a suitably decreased constant. Replacing each $\sum_{p\in b}6/p$ by
+$\nu_b$ costs $O((\sum_{p\in b}6/p)^2)$. The sum of these costs is
+bounded by a constant times the square of the whole level mass.
+
+Through degree $K$ the logarithm of the quotient above equals
+$\sum_{j=1}^m z^j/j + \sum_{l=1}^K e_l z^l$ with
+$|e_l|\ll(1+l)^{-2}$. Indeed the linear block terms cancel $1/l$ to
+this accuracy when $m<l\le K$. For powers $j\ge2$, since the largest
+$\nu_b$ at level $k$ is at most its whole prime mass $O(1/k)$, we have
+$\sum_{k_b=k}\nu_b^j\ll k^{-2}2^{-(j-2)}$ for all sufficiently large
+$k$. Summing over $jk=l$ after division by $j$ costs $O(l^{-2})$
+because $\sum_{j\ge2}j2^{-(j-2)}<\infty$. The finitely many smaller
+levels have their largest possible hit probabilities bounded strictly
+below one and contribute exponential decay. The exponential of the
+error series has coefficients $O((1+l)^{-2})$ by the convolution
+bound already proved.
+
+Write $g_n=[z^n]\exp(\sum_{j=1}^m z^j/j)$. Comparison with
+$1/(1-z)$ gives $0\le g_n\le1$. Logarithmic differentiation gives
+$n g_n=\sum_{j\le\min(m,n),\,j\ge1}g_{n-j}\le m$, and
+$\sum_n g_n=\exp(\sum_{j=1}^m1/j)\ll1+m$. Moreover
+$k(E_0)\asymp1/(1+m)$ by the split-prime Mertens estimate from Chebotarev.
+Convolving with the errors at indices $l\le K/2$ therefore contributes
+$O(1/K)$ to $S$. At $l>K/2$, summing $g_{K-l}$ contributes
+$O((1+m)/K^2)$ before multiplication by $k(E_0)$. Thus $|S|\ll1/K$
+uniformly in the prefix.
+
+Now take $Z$ consisting of $\lfloor d\min(B\sqrt Y,Y/\log Y)\rfloor$
+split primes in $[2Y,4Y]$, for sufficiently small absolute $d>0$.
+Chebotarev gives enough primes, $w(Z)\le B$, and
+$1-k(Z)\asymp\min(B/\sqrt Y,1/\log Y)$ by its defining product.
+Set
+\[
+ h=h_0+\frac{S}{1-k(Z)}(m_Z-m_\emptyset).
+\]
+The correction vanishes on every $n\le Y$, has density $-S$, and
+costs only $O(1+\sqrt Y/(B\log Y))$ additional total variation.
+This proves \eqref{normalize} and \eqref{upper}.
+
+\paragraph{Pointwise nonnegative sieve weights.}
+Suppose $h=\sum_E\lambda_E m_E$ is nonnegative on all supported
+squarefree cofactors, $h(1)=1$, $w(E)\le B$ and $L=\norm{\lambda}$.
+Then its density satisfies the quantitative lower bound
+\[
+                    \sum_E\lambda_E k(E)\gg\frac1{\log(2+BL)}.
+\]
+Take independent prime hits with probability $6/(p+6)$ on the finite
+union of the masks. The expectation of $m_E$ is $k(E)$.
+Condition on the event that no prime through $R$ is hit. Its probability
+is at least $\prod_{p\le R,\ p\in\PP}(1+6/p)^{-1}\gg1/\log(2R)$ by
+Chebotarev and partial summation. Under that condition the expectation
+of $m_E$ differs from one by at most
+$\sum_{p\in E,\,p>R}6/p\le6B/\sqrt R$. The conditional mean of $h$ is
+therefore at least $1-6BL/\sqrt R$. Take
+$R=\max(4,(12BL)^2)$ and use nonnegativity on the complement.
+
+For example, the square of $h_0$ gives a pointwise nonnegative
+inversion through $Y$. Run the block construction with half the budget
+so that all unions arising in the square are admissible. The total
+variation is $O_{M,U}((1+\sqrt Y/(B\log Y))^2)$. For any such nonnegative inversion
+with $L=X^{o(1)}$, $Y\le\sqrt X$ and $B=M\log(2X)$, the short sum
+over $Y<n\le\sqrt X$ is at most $-c_M\sqrt X/\log(2+BL)$ for
+sufficiently large $X$. Indeed the uniform individual mask errors
+cost $O_M(LX^{1/2-c})$ and the unit term is
+$V(X)=o(\sqrt X/\log X)$ by the fixed-field zero-free estimate in the
+principal cofactor paper. Thus pointwise positivity forces a residual
+short-sum density even after all smaller cofactors have been removed.
+
+\paragraph{What the inversion yields for $V$.}
+For $Y=Y(X)\to\infty$ with $\log Y=o(\log X)$, including for example
+$Y=\exp((\log X)^{9/10})$, put
+$R(X)=\sum_{n>Y} b(n)h(n)V(X/n^2)$. The unit is exactly isolated up to
+$Y$ and the uniform principal-mask estimates give
+\begin{align*}
+ V(X)+R(X)&\ll_{M,\delta} X^{1/4+\delta},\qquad \delta>0,\\
+ V(X)+\sum_{Y<n\le\sqrt X}b(n)h(n)V(X/n^2)
+     &=O_M(X^{1/2-c+o(1)}).
+\end{align*}
+For the first line use the mask estimate with $\delta/2$ and
+$\norm{\lambda}=X^{o(1)}$; the threshold can depend on $Y(X)$.
+The second line uses the exact density cancellation in \eqref{normalize}.
+For a fixed sign $\sigma=\pm1$, an upper estimate on $\sigma R(X)$
+gives an upper estimate of the same order on $-\sigma V(X)$.
+By the \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/level23_prime_square_cofactors.tex}{individual one-sided criterion},
+for $F=\mathbb Q(\alpha)$ with $\alpha^3-\alpha-1=0$ this yields
+\[
+ \left(\forall\delta>0,\quad \sigma R(X)\le C_\delta X^{1/4+\delta}\right)
+       \quad\Longleftrightarrow\quad {\rm RH\ for\ }\zeta_F .
+\]
+The surviving coefficients $h(n)$ can have either sign.
+
+There is also a numerical recovery identity to arbitrary absolute
+accuracy. Given $A>0$, take $Y=\sqrt{(A+3)X\log X}$. For $n>Y$ we
+have $b(n)\le n$, $|h(n)|\le\norm{\lambda}$ and
+$|V(X/n^2)|\ll e^{-n^2/X}$ by the defining series. Comparison of
+the decreasing Gaussian tail with its integral gives
+$|R(X)|\ll\norm{\lambda} X e^{-Y^2/X}=O_A(X^{-A})$. Thus
+\[
+ V(X)=\sum_E\lambda_E C_E(X)+O_A(X^{-A}),\qquad
+ \norm{\lambda}\asymp_{M,A}\frac{X^{1/4}}{(\log X)^{7/4}}.
+\]
+The lower bound on this norm uses only exact cancellation at the prime
+cofactors, so it also applies to any polynomial in masks whose expanded
+union masks all satisfy the same budget. Independent worst-case errors
+in the input values are amplified in the supremum norm by precisely
+$\norm{\lambda}$. Applying the individual quarter-power estimates thus gives $O_\delta(X^{1/2+\delta})$ for $V$ here. A further
+saving requires information about their signed combination.
+\end{document}
