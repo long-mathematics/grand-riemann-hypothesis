@@ -539,6 +539,7 @@ two-cubic-zero-check:
 	mkdir -p build
 	uv run scripts/check_two_cubic_zero_height.py --height 8192 --grid 64 --json build/two_cubic_zeros_8192.json
 	cmp build/two_cubic_zeros_8192.json output/two_cubic_zeros_8192.json
+	python3 scripts/check_zero_overlaps.py
 
 CUBIC_WINDOW_PAPERS := cubic_trace_windows cubic_deficit_center_counts level23_unit_cofactor_inversion cubic_laguerre_density
 .PHONY: cubic-window-pdfs cubic-window-check

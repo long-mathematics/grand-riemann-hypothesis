@@ -17,6 +17,10 @@ The 15 conductor-108 notes and four companion notes on cubic primes use analytic
 
 ### Additional finite checks
 
+After recomputing the zeros, `make two-cubic-zero-check` runs the [overlap check](scripts/check_zero_overlaps.py). It decodes both delta lists, recomputes their digests and checks the earlier 4,143, 9,188 and 936 brackets against the height-8,192 tables. All 4,143 brackets at discriminant −23 also agree with the class theta calculation after conversion to denominator 128. These overlapping counts must not be added together.
+
+The optional `make entropy-check` tests both differences against the documented tolerance of `2e-12`. It writes a fresh result under `build/` and leaves the published sample intact. Small floating-point differences in the last digits are expected.
+
 Run `make cubic-centered-check`. The [mask verifier](scripts/check_cubic_heavy_prime_masks.py) compares local expansion with direct Dirichlet convolution on divisor-closed sets, with and without transpositions. It checks 534 indices at conductor 23 and 554 at conductor 108 in each version. The [window verifier](scripts/check_cubic_window_identities.py) tests 162 endpoint and neighboring samples, both signs and zero, two-variable split Euler products of degrees 2 and 6 at orders 2, 4 and 6, and multinomial cancellation through six slots. Its integer translations test the algebra independently of the asymptotic spline estimates.
 
 Run `make level108-check`. The [GP verification](scripts/verify_level108_cm.gp) now also certifies the unramified degree-three extension of the sextic field, checks the degree-18 field's trivial class group, and compares the weight-three theta expansion with the newspace through index 54. The finite aspect-ratio sum consists of 39,816 primitive pairs and has integer numerator 10,043,283,787 over ten billion. Each floor is checked by two integer inequalities. The program also checks the integer tail comparison at height 8,192. The conductor-108 zero target compares the complete regenerated JSON file, including the contour data.

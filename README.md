@@ -461,7 +461,17 @@ kernel, do not imply those Toeplitz inequalities.
 
 ## Reproduce
 
-Python 3 with its standard library is sufficient for the certificates:
+The [verification record](VERIFICATION.md) lists the checks and dependencies for each paper. For the December cubic papers, install Python 3.10 or later, Make, `uv`, PARI/GP with its number-field data, and the LaTeX tools below. Run the following from the repository root.
+
+```sh
+make cubic-centered-check level108-check
+make two-cubic-zero-check
+make cubic-centered-pdfs level108-pdfs
+```
+
+The first line checks the finite arithmetic and the conductor-108 zeros through height 512. It reads the published height-8,192 certificate for the strip calculation. The second line regenerates that certificate for both conductors and compares it byte for byte.
+
+The original folding certificates need only Python 3 and its standard library.
 
 ```sh
 make check
@@ -477,7 +487,7 @@ make pdf
 
 The second note is built with `make transfer-pdf`, and the third with
 `make descent-pdf`. The optional
-`make entropy-check` requires `numpy` and `mpmath` in addition to Python 3.
+`make entropy-check` uses `uv` to supply NumPy and mpmath, checks the floating-point tolerance and writes to `build/`.
 
 Alternatively, with Tectonic and its bundle available:
 
