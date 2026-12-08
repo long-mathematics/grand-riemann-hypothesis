@@ -34,7 +34,7 @@ endif
 
 # Optional floating-point normalization check; needs numpy and mpmath.
 entropy-check:
-	python3 scripts/eta23_entropy_check.py --output output/eta23_entropy_check.json
+	uv run --with numpy --with mpmath scripts/eta23_entropy_check.py --output build/eta23_entropy_check.json --check
 
 clean:
 	cd papers && latexmk -C -outdir=../build dihedral_folding.tex
@@ -496,6 +496,27 @@ local-cubic-check:
 	uv run scripts/check_level23_fricke_derivative.py
 	uv run scripts/check_level23_torsion_cofactor_moments.py
 
+LEVEL108_PAPERS := level108_even_prime_products level108_semiprime_windows level108_far_cofactor_blocks level108_strip_defect level108_cofactor_sign_classes level108_masullo_trace level108_gamma_cofactor_window level108_cofactor_energy level108_short_weil_form level108_signed_cofactor_range level108_prime_cofactors level108_positive_cofactor_average level108_fixed_prime_windows level108_hilbert_class_reduction level108_eta_aspect
+.PHONY: level108-pdfs level108-check
+level108-pdfs:
+	mkdir -p build output
+ifeq ($(PDF_ENGINE),tectonic)
+	set -e; cd papers; for note in $(LEVEL108_PAPERS); do tectonic --outdir ../build --keep-logs "$$note.tex"; done
+else
+	cd papers && latexmk -pdf -pdflatex='pdflatex -no-shell-escape %O %S' -interaction=nonstopmode -halt-on-error -outdir=../build $(addsuffix .tex,$(LEVEL108_PAPERS))
+endif
+	cp $(addprefix build/,$(addsuffix .pdf,$(LEVEL108_PAPERS))) output/
+
+level108-check:
+	mkdir -p build
+	python3 scripts/verify_level108_cofactors.py
+	python3 scripts/verify_level108_riesz.py
+	uv run scripts/verify_level108_short_weil.py
+	uv run scripts/verify_level108_strip_defect.py
+	uv run scripts/verify_level108.py --json build/level108_zeros.json
+	cmp build/level108_zeros.json output/level108_zeros.json
+	uv run scripts/verify_level108_cm.py
+
 CUBIC_DESCENT_PAPERS := cubic_laguerre_tests cubic_shell_cofactors level23_principal_cofactor_masks level23_one_long_prime
 .PHONY: cubic-descent-pdfs cubic-descent-check
 cubic-descent-pdfs:
@@ -518,6 +539,7 @@ two-cubic-zero-check:
 	mkdir -p build
 	uv run scripts/check_two_cubic_zero_height.py --height 8192 --grid 64 --json build/two_cubic_zeros_8192.json
 	cmp build/two_cubic_zeros_8192.json output/two_cubic_zeros_8192.json
+	python3 scripts/check_zero_overlaps.py
 
 CUBIC_WINDOW_PAPERS := cubic_trace_windows cubic_deficit_center_counts level23_unit_cofactor_inversion cubic_laguerre_density
 .PHONY: cubic-window-pdfs cubic-window-check
@@ -554,7 +576,7 @@ masullo-check:
 	python3 scripts/check_cubic_masullo_trace.py
 	uv run scripts/check_cubic_prime_covariance.py
 
-CUBIC_CENTERED_PAPERS := cubic_centered_prime_pairs cubic_semiprime_companions cubic_regularized_cap cubic_log_cap cubic_many_factor_companions cubic_repeated_prime_companions
+CUBIC_CENTERED_PAPERS := cubic_centered_prime_pairs cubic_semiprime_companions cubic_regularized_cap cubic_log_cap cubic_many_factor_companions cubic_repeated_prime_companions cubic_positive_divisor_counts cubic_balanced_prime_packets cubic_heavy_prime_masks cubic_sparse_translated_pairs
 .PHONY: cubic-centered-pdfs cubic-centered-check
 cubic-centered-pdfs:
 	mkdir -p build output
@@ -568,3 +590,5 @@ endif
 cubic-centered-check:
 	uv run scripts/check_cubic_centered_pairs.py
 	uv run scripts/check_cubic_semiprime_companions.py
+	python3 scripts/check_cubic_heavy_prime_masks.py
+	python3 scripts/check_cubic_window_identities.py

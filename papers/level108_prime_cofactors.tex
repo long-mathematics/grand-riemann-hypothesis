@@ -1,0 +1,690 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=.86in,headheight=14pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.42em}
+\setlength{\abovedisplayskip}{.5em}
+\setlength{\belowdisplayskip}{.5em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small Prime cofactors at a power cutoff}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\Th}{\Theta}
+\newcommand{\companion}{\href{level108_fixed_prime_windows.pdf}{\emph{Prime sums in fixed multiplicative windows}}}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries Prime cofactors at a power cutoff}\\[3pt]
+{\large Signed prime sums for the splitting field of the cube roots of two}
+
+Let $A(s)=L(s,\eta(6z)\eta(18z))$ be the standard Artin factor of the
+splitting field of $X^3-2$. Write $a(n)$ and $c(n)$ for the coefficients
+of $A$ and $1/A$ and put $B(z)=\sum_{n\le z}a(n)\log n$.
+For $p>3$, $a(p)$ is the number of roots modulo $p$ minus one, and
+$c(p)=-a(p)$. Write $\Th=\sup_\rho\Re\rho$ over the nontrivial zeros of
+$A$. A positive integer is $P$-rough if all its prime factors exceed $P$.
+
+\textbf{The full sum with a moving cutoff.}
+Fix $1/2\le\kappa<1$ and define
+\[
+ T_\kappa(y)=\sum_{y^\kappa<p\le y}c(p)B(y/p).
+\]
+These are precisely all the $y^\kappa$-rough cofactors $d>y^{1/4}$
+in the original cofactor sum. For either fixed choice of sign, RH for $A$
+is equivalent to the bound $\pm T_\kappa(y)\ll_\eps y^{1/2+\eps}$
+for all $y\ge2$ and every $\eps>0$. More precisely, under RH the bound
+holds in absolute value. If $\Th>1/2$, then for every $1/2\le b<\Th$,
+\begin{equation}
+ \limsup_{y\to\infty}\frac{T_\kappa(y)}{y^b}=+\infty,\qquad
+ \liminf_{y\to\infty}\frac{T_\kappa(y)}{y^b}=-\infty .
+ \label{global}
+\end{equation}
+
+\textbf{A fixed cutoff across a window.}
+For $x$ large and $x/\log x\le y\le x\log x$, set
+$P_x=\sqrt{x\log x}$ and
+\[
+ R_x(y)=\sum_{\substack{y/13<d\le y\\d\ \text{$P_x$-rough}}}c(d)B(y/d).
+\]
+For either fixed sign, RH for $A$ is equivalent to the existence of
+$x_j\to\infty$ such that, for every $\eps>0$,
+\[
+ \sup_{x_j/\log x_j\le y\le x_j\log x_j}
+       \frac{\pm R_{x_j}(y)}{\sqrt y}\ll_\eps x_j^\eps .
+\]
+For every zero $\rho=\beta+\ii\gamma$ with $\beta>1/2$ there exists
+$C_\rho>1$ such that, for both signs and all sufficiently large $x$,
+\begin{equation}
+ \sup_{x/C_\rho\le y\le C_\rho x}\frac{\pm R_x(y)}{\sqrt y}
+      \gg_\rho \frac{x^{\beta-1/2}}{\log x}.
+ \label{local}
+\end{equation}
+The same assertions hold with $P_x=x^\lambda$ for any fixed
+$1/2<\lambda<1$.
+
+\textbf{A growing endpoint interval.}
+The final sections prove that the second Riesz mean of \(-a(n)\log n\) is
+positive for every real scale above seven. This sign gives the same
+one-sided RH criterion for prime cofactors \(p>y/U_x\), where a single
+integer \(U_x\sim(\log x)^2/\log\log x\) works throughout the window.
+
+The lower bound in \eqref{global} concerns global oscillation. The
+uniform-in-center oscillation in \eqref{local} concerns the indicated
+endpoint interval. Both statements concern restricted cofactor sums.
+An additive estimate for the discarded terms of the full Artin prime sum
+remains open.
+
+\newpage
+{\Large\bfseries The Mellin transform of the moving cutoff}
+
+Put $r=1/\kappa-1$ and $\theta=1/3$. Two estimates used below are
+\begin{equation}
+ B(z)\ll_\eps z^{\theta+\eps},\qquad
+ C_p(z):=\sum_{p\le z}c(p)\ll_\eps z^{\Th+\eps}.
+ \label{summatory}
+\end{equation}
+For the first, the ellipse expansion (9) of the companion
+\companion\ has a retained sum of size
+$O_\eps(z^{1/4+\eps}M^{1/4})$ and error
+$O_\eps(z^\eps(1+\sqrt{z/M}))$. Choose $M=z^{1/3}$ and use partial
+summation for the logarithm. For the second, the explicit formula gives
+$\sum_{n\le z}\Lambda_A(n)\ll z^\Th\log^2(2z)$, where
+$-A'/A=\sum\Lambda_A(n)n^{-s}$. Prime powers with exponent at least two
+cost $O(\sqrt z\log^2(2z))$, and partial summation removes $\log p$.
+The positive eta Mellin kernel also shows that $A$ has no real zero
+in $s>0$.
+
+For $\Re s>1$, integrate each term over $pn\le y<p^{1/\kappa}$.
+If $n=p^r$ the two endpoints agree. With $\mathcal P(s)=\sum_p c(p)p^{-s}$,
+summation by parts gives the exact identity
+\begin{align}
+ \mathcal T_\kappa(s)
+ &=\int_1^\infty T_\kappa(y)y^{-s-1}\dd y \nonumber\\
+ &=-\frac{A'(s)}s\mathcal P(s)
+   -\sum_p c(p)p^{-s}\int_{p^r}^\infty B(t)t^{-s-1}\dd t.
+ \label{mellin}
+\end{align}
+Indeed the finite inner sum from the first endpoint is
+$p^{-s}\sum_{n\le p^r}a(n)\log(n)n^{-s}/s$. Its boundary term
+$p^{-s/\kappa}B(p^r)/s$ cancels the contribution of the second endpoint.
+
+The series in the last term of \eqref{mellin} is holomorphic on
+$\Re s>\sigma_\kappa:=\kappa\Th+(1-\kappa)\theta$.
+To see this, put $W_s(u)=u^{-s}\int_{u^r}^\infty B(t)t^{-s-1}\dd t$.
+For $\sigma=\Re s>\theta+\eps$ this weight is locally absolutely
+continuous and, uniformly for $s$ in compact subsets,
+\[
+ W_s(u)\ll u^{-\sigma+r(\theta+\eps-\sigma)},\qquad
+ W_s'(u)\ll u^{-1-\sigma+r(\theta+\eps-\sigma)}
+       \quad\text{almost everywhere}.
+\]
+Partial summation against $C_p(u)$ now gives locally uniform convergence
+whenever $(1+r)\sigma>\Th+r\theta$, by taking $\eps$ sufficiently small.
+
+The Euler product gives $\mathcal P(s)=-\log A(s)+E(s)$, where $E$ is
+the absolutely convergent prime-power series on $\Re s>1/2$ with
+exponents at least two. Thus \eqref{mellin} continues along the positive
+real axis above $\max(1/2,\sigma_\kappa)$. Near every zero $\rho$
+to the right of that line, continuation along a path avoiding the zeros
+has a logarithmic branch. In fact if $A(s)=(s-\rho)^m G(s)$ with
+$G(\rho)\ne0$, the leading nonholomorphic term is
+\[
+ \frac{m^2G(\rho)}{\rho}(s-\rho)^{m-1}\log(s-\rho).
+\]
+In particular this is a genuine singularity at every multiplicity.
+
+\textbf{Landau's theorem.} If $\Th>1/2$, choose $\rho$ with
+$\Re\rho>\max(b,\sigma_\kappa)$. If either conclusion of
+\eqref{global} failed, $Cy^b\pm T_\kappa(y)$ would be nonnegative for
+all large $y$ with a suitable $C$ and sign. Its Mellin transform after
+removing a bounded starting interval has finite abscissa of convergence
+$\sigma_c\ge\Re\rho$ by the branch just proved, and $\sigma_c\le1$ by
+absolute convergence on $\Re s>1$. Landau's theorem for a nonnegative
+Laplace transform makes the real point $\sigma_c$ singular. Formula
+\eqref{mellin} continues holomorphically through that point since $A$
+has no positive real zero and $\sigma_c>b,\sigma_\kappa$.
+This contradiction gives both assertions of \eqref{global}.
+
+\newpage
+{\Large\bfseries Upper bounds under RH}
+
+Assume RH for $A$. On $\Re s\ge 1/2+\delta$ we have, for each
+$\delta,\eta>0$,
+\[
+ |A'(s)|+|A'(s)/A(s)|\ll_{\delta,\eta}(2+|\Im s|)^\eta .
+\]
+For a quick justification, use the Euler-product branch of $\log A$.
+Borel--Carath\'eodory on disks centered at $2+\ii t$ gives
+$|\log A(s)|\ll_\delta\log(2+|t|)$ on the line $1/2+\delta/4$ from
+polynomial growth and the zero-free half-plane. On the line $2$ the
+Euler product gives a constant bound. Interpolation on this strip,
+with a Gaussian vertical weight centered at $t$, gives
+$|\log A(s)|\ll_\delta(\log(3+|t|))^{1-c_\delta}$
+on $\Re s\ge1/2+\delta/2$, for some $c_\delta>0$.
+Cauchy's formula applied there to $A$ and $\log A$ gives the assertion.
+
+For $1\le U\le y$, $|t|\le y^3$, and any interval $I\subset[U,2U]$,
+this yields
+\begin{equation}
+ \sum_{p\in I}c(p)p^{-\ii t}\ll_\eps U^{1/2} y^\eps,\qquad
+ \sum_{n\in I}a(n)\log n\,n^{-\ii t}\ll_\eps U^{1/2}y^\eps.
+ \label{twists}
+\end{equation}
+Indeed apply truncated Perron to $(-A'/A)(s+\ii t)$ or $-A'(s+\ii t)$
+at half-integer endpoints, with height $y^6$, and shift the line to
+$1/2+\delta$. The coefficients are $O_\eta(n^\eta)$, giving truncation
+error $O_\eta(y^\eta)$ by half-integer separation. The horizontal sides
+are $O_{\delta,\eta}(y^{1-6+O(\eta)})$ and the new line costs
+$O_{\delta,\eta}(U^{1/2+\delta} y^{O(\eta)}\log(2y))$.
+For the prime estimate remove powers of exponent at least two at cost
+$O(U^{1/2}\log^2(2U))$, then remove the real weight $\log p$ by partial
+summation on subintervals. Taking $\eta,\delta$ small gives \eqref{twists}.
+
+On dyadic ranges $p\asymp P$, $n\asymp N$, with $PN\ll y$, restrict the
+prime interval to $p>y^\kappa$. A second truncated Perron integral
+implements $pn\le Y=\lfloor y\rfloor+1/2$ on the line
+$\sigma=1/\log(2y)$ with height $y^3$. The factors $p^{-\sigma},n^{-\sigma}$
+are removed by partial summation. The two polynomials in \eqref{twists}
+give the bound $O_\eps(\sqrt{PN}\,y^\eps)$ after absorbing
+$\int_{-y^3}^{y^3}|\sigma+\ii t|^{-1}\dd t$. For clarity, when $m=pn$
+is within a fixed multiple of $y$, the pointwise truncation weight is
+$O(\min(1,y/(y^3|Y-m|)))$. The absolute coefficient is
+$O_\eta(y^\eta)$ and $|Y-m|\ge1/2$. Outside this range the weight is
+$O(y^{-3})$ with $(Y/m)^\sigma\ll1$ in the box. These errors are
+summable. Summing over the dyadic boxes proves
+$T_\kappa(y)\ll_\eps y^{1/2+\eps}$ under RH.
+
+\textbf{The endpoint prime interval.}
+The first nonconstant eta coefficient is $a(7)=-1$, and all coefficients
+strictly between $7$ and $13$ vanish. Hence $B(t)=0$ for $t<7$ and
+$B(t)=-\log7$ for $7\le t<13$. Throughout the stated window at large $x$
+we have $y/13>P_x$ and $P_x^2\ge y$. The rough integers contributing to
+the endpoint are exactly the primes in $(y/13,y/7]$, and
+\begin{equation}
+ R_x(y)=(\log7)\sum_{y/13<p\le y/7} a(p).
+ \label{prime-identity}
+\end{equation}
+These inequalities still hold for $P_x=x^\lambda$ as stated.
+The first estimate of \eqref{twists}, at $t=0$, gives
+$R_x(y)\ll_\eps y^{1/2+\eps}$ under RH.
+
+\newpage
+{\Large\bfseries Both signs for the unweighted prime interval}
+
+Put $a=\log7$, $b_0=\log13$, $J=\mathbf1_{[a,b_0)}$ and
+$U(v)=\sum_p a(p)J(v-\log p)$. For a smooth nonnegative compactly
+supported function $h$ there is an exact identity
+\begin{equation}
+ \begin{split}
+  \sum_p a(p)\log p\,(J*J*h)(v-\log p)
+   =\int_{\mathbb R}h(w)\int_a^{b_0}
+          (v-2u-w)U(v-u-w)\dd u\,\dd w .
+ \end{split}
+ \label{boxes}
+\end{equation}
+In the convolution on the left, $\log p=v-u_1-u_2-w$.
+The moments with factors $u_1,u_2$ are equal by interchanging the
+two copies of $J$, proving \eqref{boxes}. For $v$ large its right-hand
+weight is positive and has mass $O_h(v)$.
+
+Fix a zero $\rho_0=\beta_0+\ii\gamma_0$ with $\beta_0>1/2$. Conjugation
+allows $\gamma_0>0$. Choose $1/2<\sigma<\beta_0$. There is a smooth
+nonnegative probability density $h$ of compact support with
+$\widehat h(\rho_0)\ne0$ and $\widehat h(\rho)=0$ for all other distinct
+conjugate pairs with $\Re\rho>\sigma$, where
+$\widehat h(s)=\int h(w)e^{-sw}\dd w$.
+Here are the details of the construction in \companion.
+The fixed-form zero-density bound gives
+$\sum_{\Re\rho>\sigma,\,\Im\rho>0}1/\Im\rho<\infty$,
+as verified there from
+\href{https://doi.org/10.1007/BF01761499}{A. Perelli, \emph{General
+$L$-functions}, Theorem 5}. For each other pair $\rho=\beta+\ii\gamma$,
+$\gamma>0$, take a probability with density proportional to
+$e^{\beta w}$ on $[0,2\pi/\gamma]$. Its transform vanishes at $\rho$.
+If $\beta=\beta_0$ and $\gamma_0=k\gamma$ for an integer $k\ge2$,
+multiply the density by $1+\frac12\cos(k\gamma w)$ and renormalize.
+This still annihilates $\rho$ and restores a nonzero transform at $\rho_0$.
+In the other cases integration of the exponential gives a nonzero
+transform there. The convolution of these probabilities has bounded
+support since the lengths sum to a finite value. Its transform at
+$\rho_0$ is nonzero, since each factor equals $1+O_{\rho_0}(1/\gamma)$
+for large $\gamma$. A final narrow positive smooth bump preserves the target.
+
+Put $G=J*J*h$. Then $\widehat G(s)=\widehat J(s)^2\widehat h(s)$ and
+$\widehat J(s)=(7^{-s}-13^{-s})/s\ne0$ for $\Re s>0$.
+Mellin inversion of $(-A'/A)(s)\widehat G(s)e^{sv}$ gives
+$\sum_n\Lambda_A(n)G(v-\log n)$. Shift to $\Re s=-1/2$
+along heights separated from zero ordinates. The functional equation
+bounds the logarithmic derivative by $O(\log(2+|t|))$ on the new line.
+Rapid vertical decay of $\widehat G$ gives an absolutely convergent
+sum over crossed zeros and new-line contribution $O_G(e^{-v/2})$.
+The residue at zero is $O_G(1)$.
+Removing higher prime powers costs $O_G(e^{v/2}(1+v)^2)$ by their
+absolute coefficients and the support of $G$. The left side of
+\eqref{boxes} consequently equals
+\[
+ -2m_0 e^{\beta_0 v}\Re\big(\widehat G(\rho_0)e^{\ii\gamma_0 v}\big)
+      +O_G(e^{\sigma v})
+\]
+for $m_0=\operatorname{ord}_{\rho_0}A$. All other surviving zeros have
+real part at most $\sigma$. In every phase interval of length
+$2\pi/\gamma_0$ the main cosine reaches both extrema. Positivity and
+the mass bound in \eqref{boxes} yield both signs of $U$ with magnitude
+$\gg_{\rho_0} e^{\beta_0 v}/v$ in an interval a fixed distance from $v$.
+Taking $v=\log x$ and enlarging $C_{\rho_0}$ gives \eqref{local} by
+\eqref{prime-identity}. The claimed subsequence criterion follows by taking
+$\eps<\beta_0-1/2$ for each hypothetical off-line zero and applying the
+functional equation.
+
+\newpage
+{\Large\bfseries Positivity on the real axis and the first Riesz mean}
+
+Write \(A(s)=\sum_{n\ge1}a(n)n^{-s}\) for the conductor-\(108\)
+factor, \(B(t)=\sum_{n\le t}a(n)\log n\), and \(Q=3\sqrt3/\pi\).
+The following estimates are unconditional:
+\[
+ A'(s)>0\quad(s>0\text{ real}),\qquad
+ C(U):=-\int_1^U B(t)\,dt
+   =A'(0)U+O(U^{3/4}\log(2U)).
+\]
+The coefficient \(A'(0)=Q A(1)\) is strictly positive. The function
+\(C\) takes negative values at small arguments.
+
+\textbf{Two positive kernels.}
+Put \(F(t)=\sum_{n\ge1}a(n)e^{-nt}\). The eta product gives
+\[
+ G(t):=e^tF(t)
+   =\prod_{j\ge1}(1-e^{-6jt})(1-e^{-18jt}).
+\]
+Thus \(0<G(t)<1\), and \(G\) is strictly increasing on \(t>0\).
+The Mellin integral for \(F\) gives \(A(s)=\mathbb E[G(Z)]\)
+for \(Z\) with density \(t^{s-1}e^{-t}/\Gamma(s)\), for every real
+\(s>0\). Indeed the integral agrees with the Dirichlet series for
+\(\Re s>1\) and is holomorphic for \(\Re s>0\).
+Differentiating under the integral and taking an independent copy
+\(Z'\) yields
+\[
+ A'(s)=\tfrac12\mathbb E\bigl[(G(Z)-G(Z'))(\log Z-\log Z')\bigr]>0.
+\]
+The functional equation for \(Q^s\Gamma(s)A(s)\) at \(s=0,1\)
+gives \(A'(0)=QA(1)\). Frullani's identity also gives a positive
+exponential smoothing at every scale:
+\[
+ -\sum_{n\ge1}a(n)\log n\,e^{-nt}
+  =\int_0^\infty \frac{F(t+v)-e^{-v}F(t)}{v}\,dv>0.
+\]
+The integrand has the sign of \(G(t+v)-G(t)\). The interchange
+is absolute since \(\sum |a(n)|\log n\,e^{-nt}<\infty\).
+
+\textbf{Poisson summation with a linear weight.}
+Set \(P(U)=\sum_{n\le U}a(n)(U-n)\). Then
+\[
+ P(U)=QU\sum_{n\ge1}\frac{a(n)}{n}
+              J_2\!\left(\frac{2\sqrt{nU}}{Q}\right).
+ \tag{R1}
+\]
+To check the normalization, Euler's pentagonal identity gives
+\(4a(n)=\sum_{m^2+3v^2=4n}\chi_{12}(mv)\), where the sum runs over
+integer pairs and \(\chi_{12}=(12/\,\cdot\,)\).
+Apply Poisson in the residue classes modulo \(12\) of
+\((m/2,\sqrt3\,v/2)\) to \(w(z)=(U-|z|^2)_+\).
+With Fourier kernel \(e^{-2\pi i z\cdot\xi}\) the radial transform
+is \(U J_2(2\pi r\sqrt U)/(\pi r^2)\), \(r=|\xi|>0\).
+The zero frequency vanishes. The sublattice covolume is \(36\sqrt3\);
+the two character Gauss sums give \(12\chi_{12}(jk)\) at dual index
+\((j,k)\), where \(r^2=(3j^2+k^2)/108\).
+Grouping terms by \(n=(3j^2+k^2)/4\) now gives (R1).
+The formula follows first for a mollification of \(w\), then by dominated
+convergence: \(w\) is continuous and its transform is
+\(O_U((1+r)^{-5/2})\).
+
+\newpage
+{\Large\bfseries Size and sign of the integrated coefficient sum}
+
+The unitary Euler factors give \(|a(n)|\le\tau(n)\). Since
+\(J_\nu(z)=O_\nu(z^{-1/2})\) for \(z\ge1\), (R1) converges absolutely
+and \(P(U)\ll U^{3/4}\) for \(U\ge1\).
+Put \(S(t)=\sum_{n\le t}a(n)\). Integration by parts using
+\(P(t)=\int_1^t S(v)\,dv\) and
+\(B(t)=S(t)\log t-\int_1^t S(v)\,dv/v\) gives
+\[
+ C(U)=U\int_1^U\frac{P(t)}{t^2}\,dt+
+          \int_1^U\frac{P(t)}t\,dt-P(U)\log U.
+\]
+For \(\Re s>1\), two integrations give
+\(A(s)=s(s+1)\int_1^\infty P(t)t^{-s-2}\,dt\).
+The integral converges locally uniformly for \(\Re s>-1/4\), so
+\(A'(0)=\int_1^\infty P(t)t^{-2}\,dt\). Substitution proves the
+claimed estimate and, more precisely,
+\[
+ C(U)=A'(0)U-P(U)\log U+O(U^{1/4}).                 \tag{R2}
+\]
+For the refinement, substitute (R1) in
+\(\int_1^U P(t)\,dt/t-U\int_U^\infty P(t)\,dt/t^2\).
+With \(z=2\sqrt{nt}/Q\), the identities
+\[
+ \int zJ_2(z)\,dz=-2J_0(z)-zJ_1(z),\qquad
+ \int_z^\infty J_2(v)\,\frac{dv}{v}=J_1(z)/z
+\]
+bound each resulting \(n\)-term by
+\(O((1+U^{1/4})|a(n)|n^{-7/4})\). Both identities follow from the
+Bessel recurrences. The majorant is summable.
+
+\textbf{A negative value.}
+The nonzero \(a(n)\) with \(n<59\), in increasing order, are
+\[
+\begin{array}{c|rrrrrrrr}
+ n&1&7&13&19&25&31&37&43\\ \hline
+ a(n)&1&-1&-1&-1&1&2&-1&2 .
+\end{array}
+\]
+Expanding the eta product through \(q^{58}\) gives this table.
+Consequently
+\[
+ C(59)=\log\frac{N}{D},\qquad
+ N=7^{52}13^{46}19^{40}37^{22},\quad D=5^{68}31^{56}43^{32}.
+\]
+Integer comparison gives \(302N<D<303N\). In particular \(C(59)<0\).
+
+
+\newpage
+{\Large\bfseries The least positive integer Riesz order}
+
+Write \(b_n=-a(n)\log n\) and \(R_k(X)=\sum_{n<X}b_n(1-n/X)^k\).
+Then \(R_2(X)>0\) for every real \(X>7\), and \(R_2(X)=0\) for
+\(0<X\le7\). Since \(R_1(59)=C(59)/59<0\), order two is minimal
+among positive integers.
+
+\textbf{An effective analytic bound.} Set
+\(V(X)=\tfrac12\sum_{n<X}a(n)(X-n)^2=\int_0^X P(t)\,dt\).
+Integrate (R1) using
+\((z^3J_3(z))'=z^3J_2(z)\) to obtain
+\[
+ V(X)=Q^2X^{3/2}\sum_{n\ge1}\frac{a(n)}{n^{3/2}}
+                    J_3(2\sqrt{nX}/Q),\qquad Q=3\sqrt3/\pi.
+\]
+Termwise integration down to zero follows from the bound
+\(\sup_{z>0}\sqrt z\,|J_2(z)|<\infty\), which supplies the
+integrable majorant \(O(t^{3/4})\sum |a(n)|n^{-5/4}\).
+
+We claim \(\sqrt z\,|J_3(z)|\le4\) for all \(z>0\).
+The integer-order integral representation
+\(J_3(z)=\pi^{-1}\int_0^\pi\cos(3u-z\sin u)\,du\) bounds both
+\(|J_3|\) and \(|J_3'|\) by \(1\). This suffices for \(z\le4\).
+For \(z\ge4\), \(w=\sqrt z\,J_3(z)\) satisfies \(w''+p(z)w=0\)
+with \(p=1-35/(4z^2)>0\). Its energy
+\(E=w^2+(w')^2/p\) satisfies \(E'=-p'(w')^2/p^2\le0\).
+At \(z=4\), \(|w|\le2\), \(|w'|\le9/4\), and
+\(E(4)\le4+(9/4)^2(64/29)<16\), proving the claim.
+The eta product has \(a(n)=0\) when \((n,6)>1\); the Euler bound
+\(|a(n)|\le\tau(n)\) therefore gives, at \(s=7/4\),
+\[
+ \sum_n |a(n)|n^{-s}
+ \le\zeta(s)^2(1-2^{-s})^2(1-3^{-s})^2
+ <(7/3)^2(3/4)^2(8/9)^2=196/81 .
+\]
+Here \(\zeta(7/4)<1+\int_1^\infty t^{-7/4}\,dt=7/3\).
+Using \(3/2<Q<5/3\) now gives \(|V(X)|\le27X^{5/4}\).
+
+The linear identity below follows by checking the kernel
+\((t-n)_+^2/2\) for each \(n\):
+\[
+ \tfrac12 X^2R_2(X)
+ =-V(X)\log X+\int_1^X V(t)
+       \left(\frac{X^2}{t^2}+\frac Xt+1\right)\frac{dt}{t}.
+\]
+For \(\Re s>-3/4\) we thus have
+\[
+ A(s)=s(s+1)(s+2)\int_1^\infty V(t)t^{-s-3}\,dt .
+\]
+At zero this gives
+\(\int_1^\infty V(t)t^{-3}\,dt=A'(0)/2\).
+Isolating this term and applying the bound for \(V\) to the three
+remaining integrals yields
+\[
+ |R_2(X)-A'(0)|\le54X^{-3/4}
+       \bigl(\log X+\tfrac43+4+\tfrac45\bigr)
+       \qquad(X\ge1).
+\]
+In the earlier notation \(A'(0)=Q\int_0^\infty e^{-t}G(t)\,dt
+ \ge Qe^{-1}G(1)>9/20\). Indeed \(e<3\) and
+\(G(1)\ge1-\sum_{j\ge1}(e^{-6j}+e^{-18j})>9/10\).
+For \(X\ge2^{16}\) the error bound decreases and is less than
+\(54(12+92/15)/4096<6/25\). This proves \(R_2(X)>21/100\)
+throughout that range.
+
+\newpage
+{\Large\bfseries The finite certificate and its consequences}
+
+\textbf{Exact coverage of the real interval.}
+On \(7<X\le8\), \(R_2(X)=(\log7)(1-7/X)^2>0\).
+For \(8\le X\le65536\), the certificate uses arbitrary-precision
+integers. First compute \(a(n)\) by summing \(\chi_{12}(mv)\) over
+positive pairs \(m^2+3v^2=4n\). Put \(D=10^{16}\) and form integer
+lower bounds \(L_n\le D b_n\) as follows. For integers \(q\le p\le2q\)
+with \(q>0\), set \(z=(p-q)/(p+q)\). Then
+\[
+ L=\sum_{j=0}^{19}\left\lfloor
+       \frac{2Dz^{2j+1}}{2j+1}\right\rfloor
+ \ \le\ D\log(p/q)\ \le\ L+21 .
+\]
+Each floor loses less than one unit, and the remaining series has
+size at most \(3D(1/3)^{41}<1\). The decomposition
+\(\log n=k\log2+\log(n/2^k)\), \(k=\lfloor\log_2 n\rfloor\),
+gives two integer bounds for \(D\log n\). Multiply the appropriate
+endpoint by \(-a(n)\) to obtain \(L_n\).
+
+For each integer \(8\le h<65536\), evaluate
+\[
+ B_0=\sum_{n\le h}L_n(h-n)^2,\quad
+ B_1=\sum_{n\le h}L_n(h-n)(h+1-n),\quad
+ B_2=\sum_{n\le h}L_n(h+1-n)^2 .
+\]
+At \(X=h+u\), \(0\le u\le1\), the polynomial
+\(\sum_{n\le h}L_n(X-n)^2\) equals
+\((1-u)^2 B_0+2u(1-u)B_1+u^2B_2\). The three scalar weights are
+nonnegative and sum to one. The integer verifier
+\texttt{verify\_level108\_riesz.py} gives
+\[
+ \min_{8\le h<65536}
+ \frac{\min(B_0,B_1,B_2)}{D(h+1)^2}
+ =\frac{810795895439713}{33750000000000000}>0.024 .
+\]
+The minimum occurs at \(h=8\). Since
+\(DX^2R_2(X)\ge\sum_{n\le h}L_n(X-n)^2\), this certifies
+every point of the interval. Together with the analytic estimate,
+it gives the uniform inequality \(R_2(X)>0.024\) for every \(X\ge8\).
+
+\textbf{Higher orders and the Mellin transform.}
+For every real \(k>2\), the beta integral gives
+\[
+ X^kR_k(X)=\frac{k(k-1)(k-2)}2
+   \int_0^X t^2R_2(t)(X-t)^{k-3}\,dt .
+\]
+It follows that \(R_k(X)>0\) for all \(k\ge2\) and \(X>7\).
+For real \(s>0\), Mellin transformation also gives
+\[
+ \frac{7^s A'(s)}{s(s+1)(s+2)}
+ =\tfrac12\int_7^\infty
+       R_2(X)(X/7)^{-s}\,\frac{dX}{X}.
+\]
+The identity follows first for \(\Re s>1\) by absolute summation,
+and extends to \(\Re s>0\) by the bound on \(R_2\). The right side
+has strictly positive derivatives after multiplication by
+\((-1)^j\) at each order \(j\ge0\).
+
+\newpage
+{\Large\bfseries A positive kernel for sharply truncated weights}
+
+For \(U>7\) let \(W_U(u)=-B(e^u){\bf1}_{e^u<U}\), and write \(W_\infty(u)=-B(e^u)\).
+The quantity \(M_U=\sup_{1\le t\le U}|B(t)|\) is
+\(O_\eps(U^{1/3+\eps})\) by \eqref{summatory}.
+We use a cutoff \(U\) satisfying
+\[
+ C(U)-C(t)\ge (U-t)/2\qquad(1\le t\le U).                       \tag{P1}
+\]
+The next page specifies such a cutoff from \(x\) and the integer values of \(C\).
+
+\textbf{Proposition.} There are a fixed nonnegative kernel \(q\) of bounded
+support and a constant \(D\) such that for all sufficiently large \(U\)
+satisfying (P1), and every real \(v\),
+\[
+ 0\le (|W_U|*q)(v)\le D(1+M_U)(W_U*q)(v).
+\]
+Its transform \(\widehat q(s)=\int q(w)e^{-sw}\,dw\) is nonzero for \(\Re s>0\).
+
+For \(j=1,2\) put \(q_{j,L}(w)=j e^{-jw}{\bf1}_{[0,L]}(w)\), also allowing
+\(L=\infty\). Let \(r(v)=R_2(e^v)\). The step response of
+\(q_{1,\infty}*q_{2,\infty}\) is \((1-e^{-v})^2\) for \(v\ge0\).
+It follows term by term that \(W_\infty*q_{1,\infty}*q_{2,\infty}=r\).
+Choose \(L>0\) so large that
+\(\|r\|_\infty(e^{-L}+e^{-2L}+e^{-3L})<0.012\), possible by the
+effective bound for \(R_2\), and set \(q=q_{1,L}*q_{2,L}\).
+Removing the exponential tails is a translation at each stage. Hence
+\[
+ (W_\infty*q)(v)=r(v)-(e^{-L}+e^{-2L})r(v-L)+e^{-3L}r(v-2L).
+\]
+For \(\log8\le v\le\log U\), this is at least \(0.012\) and equals
+\((W_U*q)(v)\); the corresponding absolute convolution is at most
+\(M_U\|q\|_1\). For \(v<\log8\) the sampled values of \(W_U\) are
+nonnegative, so the absolute convolution equals the signed one.
+
+It remains to check the upper edge. Put \(f_U=W_U*q_{1,L}\).
+For \(z\le\log U\) we have
+\[
+ f_U(z)=e^{-z}\{C(e^z)-C(e^{z-L})\}\longrightarrow c(1-e^{-L})>0
+\]
+as \(z\to\infty\) within this range, where \(c=A'(0)\).
+For \(\log U<z<\log U+L\) the same expression replaces \(C(e^z)\)
+by \(C(U)\). By (P1) it is at least \(e^{-z}(U-e^{z-L})/2\);
+the convolution using \(|W_U|\) is at most
+\(M_U e^{-z}(U-e^{z-L})\). Beyond \(\log U+L\) both are zero.
+Together these bounds give
+\((|W_U|*q_{1,L})(z)\ll (1+M_U)f_U(z)\) for \(z\ge\log U-L\)
+when \(U\) is large. Convolving with \(q_{2,L}\) proves the proposition
+for \(v>\log U\). Finally each transform is
+\(j(1-e^{-(j+s)L})/(j+s)\), which is nonzero for \(\Re s>0\).
+
+\newpage
+{\Large\bfseries A growing cutoff for the prime cofactor}
+
+For a large real center \(x\), define
+\[
+ Z=\left\lfloor\frac{(\log x)^2}{\log\log x}\right\rfloor,
+ \qquad U=U_x=\mathop{\rm argmax}_{m\in\{1,\ldots,Z\}}
+                    \bigl(C(m)-m/2\bigr).
+\]
+Use the smallest maximizer in case of a tie. This choice uses the eta coefficients
+and finitely many logarithms of positive integers. Indeed,
+\(C(m)=-\sum_{n<m}a(n)(m-n)\log n\). We have \(c=A'(0)>1/2\):
+\(A(1)\ge e^{-1}G(1)\), and the product for \(G(1)\) gives
+\(G(1)\ge1-\sum_{j\ge1}(e^{-6j}+e^{-18j})>0.99\).
+With \(Q=3\sqrt3/\pi>1.6\) and \(e<3\) this proves the claim.
+Since \(C\) is affine between consecutive integers, \(U\) is a record
+with slope \(1/2\) on the whole real interval \([1,U]\).
+Comparison with \(m=Z\) using (R2) gives
+\(Z-U=O(Z^{3/4}\log(2Z))\). In particular \(U\sim Z\).
+
+For \(y\in[x/\log x,x\log x]\), let
+\[
+ V_x(y)=\sum_{y/U_x<p\le y}c(p)B(y/p).
+\]
+On this window \(y/U_x>\sqrt{x\log x}\) for large \(x\). Thus the sum
+also equals the contribution of all \(\sqrt{x\log x}\)-rough integers
+in \((y/U_x,y]\). The interval convention at \(y/U_x\) corresponds to
+using \(e^u<U\) in \(W_U\), which does not affect integrals of that kernel.
+
+\textbf{Theorem.} For every zero \(\rho=\beta+\ii\gamma\) of \(A\)
+with \(\beta>1/2\), both signs satisfy, at every sufficiently large center,
+\[
+  \sup_{x/\log x\le y\le x\log x}
+     \frac{\pm V_x(y)}{\sqrt y}
+      \gg_\rho \frac{x^{\beta-1/2}}{(\log x)^5}.                  \tag{G1}
+\]
+Consequently a one-sided subpower bound on one unbounded sequence of these
+windows is equivalent to RH for \(A\). To see the upper bound, put
+\(S_p(t)=\sum_{p\le t}a(p)\). In the finite expansion of \(V_x\), each
+inner prime sum is a difference of two values of \(S_p\) for arguments
+at most \(y\), and the outer index is \(n\le U\). The bound
+\(S_p(t)\ll_\eps t^{\Th+\eps}\) in \eqref{summatory} gives
+\(V_x(y)\ll_\eps (yU)^{\eps}y^\Th U\).
+Together with (G1), this identifies the limit of
+\(\log(1+\sup(\pm V_x(y)/\sqrt y)_+)/\log x\) with \(\Th-1/2\), the
+supremum taken over the stated window. Under RH this limit is zero.
+
+\textbf{The transform at a zero.} The fixed positive kernel \(q\) of the preceding proposition has \(\widehat q(\rho)\ne0\).
+Partial integration using (R2) gives, for fixed \(s\) of real part \(b>0\),
+\[
+ \widehat W_U(s)=\frac{A'(s)}s-\frac{c}{s}U^{-s}
+                +O_s(U^{-b-1/4}\log(2U)).
+\]
+The formula first holds for \(b>1\) and extends by the convergent integrated
+tail. In particular \(|\widehat W_U(\rho)|\gg_\rho U^{-\beta}\), also for
+multiple zeros, and \(\widehat W_U(1/2)=O(1)\).
+
+\newpage
+{\Large\bfseries Recovering the prime logarithm on the whole window}
+
+Use the zero-isolating smooth nonnegative \(h\) from the double-box proof,
+for the chosen \(\rho\) and a fixed \(1/2<\sigma<\beta\). Put
+\(H=q*h\), \(K_U=W_U*H\), \(L_U=W_U*(wH(w))\), where the second
+factor in the last convolution is the function \(w\mapsto wH(w)\).
+The proposition and \(h\ge0\) show that \(K_U\ge0\) and
+\[
+ |L_U(t)|\ll_{q,h}(1+M_U)K_U(t),\qquad
+ M_U\ll_\eps U^{1/3+\eps}.
+\]
+Indeed \(|wH(w)|\ll_H H(w)\) by bounded support.
+The support of \(K_U,L_U\) lies in \([-D,\log U+D]\) for a constant
+\(D\) independent of \(x\).
+
+Write \(v_0=\log x+\tfrac12\log U\).
+On any fixed-length interval about \(v_0\), define the logged sum
+\[
+ J_U(v)=\sum_p a(p)\log p\,(W_U*W_U*H)(v-\log p).
+\]
+The same symmetry as in \eqref{boxes} gives
+\[
+ J_U(v)=\int_{\mathbb R}
+  \big[(v-2t)K_U(t)+L_U(t)\big] V_x(e^{v-t})\,dt.              \tag{G2}
+\]
+Here \(c(p)=-a(p)\) and the minus sign is already in \(W_U\).
+In deriving (G2), interchange the two copies of \(W_U\) so that the
+factor \(u_1+u_2+w\) can be replaced by \(2u_1+w\);
+write \(t=u_1+w\). The weight in brackets is between
+\(\tfrac12 v K_U(t)\) and \(2v K_U(t)\) for large \(x\), since
+\(M_U=o(\log x)\) and \(t=O(1+\log U)\).
+After normalizing \(V_x(e^{v-t})\) by \(e^{(v-t)/2}\), its total
+weight is at most
+\(2v e^{v/2}\widehat K_U(1/2)\ll_{q,h}v e^{v/2}\).
+All points \(e^{v-t}\) lie in the requested window, because
+\(\log\log x-\tfrac12\log U\to+\infty\).
+
+For clarity, the constants in the logged explicit formula can be uniform
+in this moving support. The two unsmoothed factors \(W_U\) have
+\(L^1\)-norm \(O_\eps(U^{1/3+\eps}\log(2U))\);
+\(H\) is fixed and smooth. On the strip \(-1/2\le\Re s\le2\),
+the transform of \(W_U*W_U*H\) and its rapid vertical decay are bounded
+by \(O_{h,q,N}(U^4(1+|\Im s|)^{-N})\) for any fixed \(N\).
+The prime powers cost \(O_{h,q}(U^4 e^{v/2}(1+v)^2)\) by the same
+pointwise bound on the kernel and the fixed lower endpoint of its support.
+The zero filter therefore gives, for some fixed \(d>0\),
+\[
+ J_U(v)=-2m_\rho e^{\beta v}
+   \Re\!\left(e^{\ii\gamma v}\widehat W_U(\rho)^2
+                            \widehat H(\rho)\right)
+        +O_{h,q,\rho}(U^d e^{\sigma v}).
+\]
+The coefficient has magnitude \(\gg_\rho U^{-2\beta}\).
+In one period starting at \(v_0\) take opposite extrema of the cosine.
+Since \(U\le(\log x)^2\), division by the positive mass bound in (G2)
+gives (G1). This proves the criterion for the indicated prime cofactors.
+The one-sided estimate for them along an unbounded sequence remains open.
+
+\end{document}

@@ -1,0 +1,289 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=.91in,headheight=14pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyfoot[C]{\small\thepage}
+\fancyhead[L]{\small Conductor 108}\fancyhead[R]{\small The cubic character in Masullo's trace}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
+\setlength{\abovedisplayskip}{.55em}\setlength{\belowdisplayskip}{.55em}
+\setlength{\abovedisplayshortskip}{.37em}\setlength{\belowdisplayshortskip}{.37em}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}\newcommand{\OO}{\mathcal O}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Mas}{https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries The cubic character in Masullo's trace formula}\\[3pt]
+{\large A good-prime counterexample and the centered cutoff}
+
+Put \(F=\Q(\sqrt{-3})\), \(K=F(\sqrt[3]{2})\), and let \(\chi\) be a nontrivial
+character of \(\operatorname{Gal}(K/F)\), viewed as a Hecke character of \(F\).
+Masullo's stated Hecke GRH would apply directly to $K$ with its trivial
+character, whose $L$-function is $\zeta_K$. It also applies factor
+by factor through the identities $A(s)=L_F(s,\chi)=L_F(s,\bar\chi)$ and
+$\zeta_K=\zeta(s)L(s,\chi_{-3})A(s)^2$. We examine this conductor-108 factor.
+The induction conductor formula gives \(3N\mathfrak f_\chi=108\).
+The prime \(2\) is inert and \(3\) ramifies in \(F\), so
+\(\mathfrak f_\chi=(6)\). The archimedean component is trivial since
+\(\C^\times\) is connected and \(\chi\) has finite image.
+
+\textbf{A witness at \(v=(5)\).}
+This place has residue field \(\mathbb F_{25}\). There \(3^3=2\), and the
+field contains all cube roots of unity. The three roots are simple, so
+\(v\) splits in \(K/F\) and \(\chi(\pi_v)=1\).
+The rational prime packet at \(5\) consists of this single place.
+Write \(q=25\), \(C_F=\mathbb A_F^\times/F^\times\), and regard \(\pi_v\)
+as an idèle with other components equal to \(1\). Its norm is \(q^{-1}\).
+Choose \(B\in C_c^\infty((24,26))\) with \(B(25)=1\), and put
+\[
+ b=\pi_v^{-1},\qquad
+ \phi(g)=\overline{\chi(g)}B(|g|),\qquad
+ \psi(g)=\phi(b^{-1}g)=\overline{\chi(g)}B(|g|/q).
+\]
+These smooth tests are compactly supported on \(C_F\), since the
+norm-one subgroup \(C_F^1\) is compact. They vanish throughout \(C_F^1\)
+and have support strictly above norm one. They are invariant under local
+units outside \(2,3\), and their two polar Mellin moments vanish by
+orthogonality on \(C_F^1\). Indeed \(\chi\) is nontrivial there,
+since it is ramified on the units above \(2\). For the standing choices
+in Chapter 11 one may take \(S\) to consist of the infinite place and
+the places above \(2,3\). Its \(S\)-class group is trivial since \(F\)
+has class number one.
+
+In \S11.3.1.1(2), a spectral sum is identified with an unweighted
+orbit sum. For either test the orbit sum equals \(1\): only the
+exponents \(-1\) and \(-2\) contribute for \(\phi\) and \(\psi\),
+respectively. The common printed value is \(\log q/\mu_v(\OO_v^\times)>0\).
+The spectral terms involve the roots \(\epsilon\) of \(1-q^{-\epsilon}\),
+all in the specified character component. Haar translation gives
+\[
+ \int_{C_F}\psi(g)\chi(g)|g|^{\epsilon-1/2}\dd\mu(g)
+  =\chi(b)q^{\epsilon-1/2}\int_{C_F}\phi(g)\chi(g)|g|^{\epsilon-1/2}\dd\mu(g)
+  =\tfrac15\int_{C_F}\phi(g)\chi(g)|g|^{\epsilon-1/2}\dd\mu(g).
+\]
+The spectral sums converge absolutely by smoothness in the norm
+variable. The two printed equalities are therefore incompatible.
+This specializes the translation test of the
+\href{https://github.com/mccorvie/riemann-masullo/pull/6149}{original prime-\(2\) audit}
+to the cubic character and its good place of norm \(25\).
+See \href{\Mas\#page=494}{Masullo, p.~494}.
+
+\newpage
+{\Large\bfseries The local Poisson identity}
+
+Let \(v\) be an unramified place, \(q=Nv\), \(\alpha=\chi(\pi_v)\),
+and take \(\phi(g)=\overline{\chi(g)}f(|g|)\) with
+\(f\in C_c^\infty(\R_{>0})\). Disintegrate the global Haar measure
+as \(\dd\mu_1\,\dd t/t\) using a norm section, and write
+\(V=\mu_1(C_F^1)>0\). The choice of unit mass on \(C_F^1\) sets \(V=1\).
+Choose \(\epsilon_0\in i\R\) with \(q^{\epsilon_0}=\alpha\). The simple
+zeros of \(1-\alpha q^{-s}\) are \(\epsilon_m=\epsilon_0+2\pi i m/\log q\).
+Ordinary Poisson summation in \(u=\log t\) gives
+\begin{align*}
+ \sum_{m\in\Z}\int_{C_F}\phi(g)\chi(g)|g|^{\epsilon_m-1/2}\dd\mu(g)
+ &=V\sum_{m\in\Z}\int_{\R} f(e^u)e^{(\epsilon_0-1/2)u}
+                                      e^{2\pi i m u/\log q}\dd u\\
+ &=V\log q\sum_{j\in\Z}q^{-j/2}\alpha^j f(q^j)\\
+ &=V\log q\sum_{j\in\Z}q^{-j/2}\phi(\pi_v^{-j}).
+\end{align*}
+The factor \(q^{-j/2}\) comes from the shift by \(-1/2\) in the
+Mellin integral. For the tests on page 1 the two corrected sums are
+\(V\log(25)/5\) and \(V\log(25)/25\). Rescaling Haar measures preserves
+their ratio. At a ramified place \(L_v(s,\chi)=1\) and there is no
+local root progression. In the local explicit-formula integral,
+if \(f(1)=0\), the unit shell contributes zero. On every other shell
+the norm and \(|1-g|_v\) are constant and the nontrivial unit character
+averages to zero. This applies at both conductor primes.
+
+\textbf{How the large base \(S\) changes the test.}
+The proof on p.~520 chooses \(S\) \emph{after} the test. There must
+be a \(T\) such that the support lies in norms \((1/T,T)\) and \(Nv>T\)
+for every finite \(v\notin S\). Our two tests attain norms \(25\) and
+\(625\), respectively, so each choice of \(S\) must include \(v=(5)\).
+For a test supported above norm one, the orbital terms at places
+outside this large \(S\) do vanish by support, even in the corrected
+Poisson identity. Thus the explicit contradiction on p.~494 concerns
+the general prime-shell step. The large-\(S\) cutoff puts the
+challenged place into the \(S\)-local calculation. See
+\href{\Mas\#page=520}{Masullo, pp.~519--520} and the
+\href{https://github.com/mccorvie/riemann-masullo/pull/7496}{normalized-lift audit}.
+
+\textbf{The complex-place cutoff.}
+The raw approximants in \S1.4.3 face a separate failure for this
+\(\chi\). At a fixed real parameter \(z>1\), the nonnegative norm
+profiles tend at \(r>1\) to \((r^2)^{-z}\), with \(\chi_\infty=1\).
+The angular mean of \(|1-r e^{i\theta}|^{-2}\) equals \(1/(r^2-1)\).
+Fatou's lemma on \(1<r<1+c\) gives an infinite lower limit for the
+claimed bounded integral. All extra radial powers and the Haar factor
+are positive and bounded above and below near \(r=1\). This is the
+complex-place version of the
+\href{https://philpapers.org/rec/NIEIOM}{Nielsen cutoff objection}.
+See the \href{\Mas\#page=29}{complex integral on p.~29}.
+
+\newpage
+{\Large\bfseries The centered strip still requires a global comparison}
+
+Theorem 12.5.1.1 (pp.~519--520) sums the zeros in the interior of the
+strip \(\tfrac12-\alpha<\Re s<\tfrac12+\alpha\). The geometric
+expression on the other side is independent of \(\alpha\).
+Definition 10.4.3.7 constructs the geometric kernel by subtracting
+the spectral kernel from the convolution kernel. This explains the
+appearance of the chosen strip on the kernel side of (12.5.1.4).
+The required identification of its integrated diagonal with the
+\(S\)-local expression still needs a proof. Section 12.3 (p.~514),
+assigned the global-to-local comparison, contains a heading and an
+editorial footnote. The cutoff theorem in \S12.4 has no strip
+parameter. Section 13.3 (p.~522) leaves its divisor theorem unstated.
+See \href{\Mas\#page=514}{the original cutoff argument}, the
+\href{\Mas\#page=522}{final chapter}, and the
+\href{https://github.com/mccorvie/riemann-masullo/issues/7673}{line-by-line audit of p.~520}.
+
+\textbf{Why cancellation for all tests would settle this character.}
+Compare the proposed strip expression with the classical explicit
+formula (Masullo, Theorem B.4.4.7), using consistent Haar normalization
+and full zero multiplicity. The latter sums every zero. Since tests of
+the form \(\overline\chi(g)h(\log|g|)\) select this character by
+orthogonality, cancellation of the omitted zeros would require
+\[
+ \sum_{\rho\ {\rm outside}} m_\rho
+        \int_{\R}h(u)e^{(\rho-1/2)u}\dd u =0
+       \quad\text{for every }h\in C_c^\infty((0,\infty)).
+ \tag{1}
+\]
+The index set includes zeros on the strip edges. These tests are
+supported above norm one and their polar moments vanish.
+To see that (1) detects even a single omitted zero, suppose one is
+\(\rho_0\). Choose \(h\) with \(H(\rho_0-\tfrac12)\ne0\), where
+\(H(w)=\int h(u)e^{wu}\dd u\). A sufficiently narrow nonnegative
+bump suffices. Translate its support to the right by each \(t\ge0\).
+Its transform becomes \(e^{wt}H(w)\). Applying the Laplace transform
+in \(t\) to (1) gives, initially for \(\Re s>1/2\),
+\[
+   \sum_{\rho\ {\rm outside}}
+       \frac{m_\rho H(\rho-1/2)}{s-(\rho-1/2)}=0 .
+\]
+Repeated integration by parts makes \(H\) rapidly decreasing in
+bounded vertical strips. The zero count \(O(T\log(2T))\) therefore
+justifies the interchange and gives locally uniform convergence off the
+displayed poles. At \(s=\rho_0-1/2\) the residue is
+\(m_{\rho_0}H(\rho_0-1/2)\ne0\), contradicting meromorphic
+continuation of the zero function. Conversely, (1) holds when its
+index set is empty.
+
+For each fixed positive width, comparison on all these tests thus
+excludes every exterior zero of \(A\). For widths tending to zero it
+is equivalent to RH for \(A\). Correcting the local Poisson weight
+and enlarging \(S\) leave this centered comparison to be established.
+\newpage
+{\Large\bfseries A one-sided family with both moments zero}
+
+There is a direct correction of the radial tests from pp.\ 28--30 that
+keeps track of every zero. Write $u=\log |g|_F$, $z\in\mathbb C$,
+$\Re z>0$, and fix an integer $m\ge3$. On $u>0$ let
+\[
+ G_{m,z}(u)=e^{-zu}(1-e^{-u})^m,\qquad f_{m,z}(u)=G_{m,z}''(u);
+\]
+extend both by zero on $u\le0$. At $0$, $G,G',G''$ vanish. In particular
+$f$ vanishes on the norm-one classes and the complex-place integral
+against $f(u)/(2\sinh(u/2))$ is absolutely convergent. Two integrations
+by parts give $\int_0^\infty f(u)\,du=\int_0^\infty u f(u)\,du=0$.
+These are the two radial moments of (13.3.1.2) on the cubic character
+component. The compact norm-one group is projected using its conjugate
+character, with probability Haar measure and a norm section on which
+the finite-order character is trivial. Smooth compactly supported tests
+with these same moments are obtained by cutting off $G$ inside
+$(\delta,R)$ before differentiating twice. Take smooth transitions
+of widths comparable to $\delta$ and $1$ at the respective ends.
+At the lower end the new second derivatives are $O_{m,z}(\delta^{m-2})$.
+At the upper end they are $O_{m,z}(e^{-R\Re z})$.
+These bounds justify passage to the limit at the complex place, and on
+the prime side when $\Re z>1/2$, locally uniformly there.
+
+Put $w_\rho=\rho-1/2$ for every nontrivial zero of $A$, counted with
+multiplicity. For $\Re w<\Re z$ a beta integral and two integrations
+by parts give
+\[
+ K_{m,z}(w)=\int_0^\infty f_{m,z}(u)e^{wu}\,du
+     =\frac{m!\,w^2}{\prod_{j=0}^m(z+j-w)}.
+\]
+Write $\Lambda(s)=Q^s\Gamma(s)A(s)$, $Q=3\sqrt3/\pi$. Then
+\begin{equation}
+ \sum_{j=0}^m(-1)^j\binom mj(z+j)^2
+       \frac{\Lambda'}{\Lambda}(1/2+z+j)
+   =\sum_\rho K_{m,z}(w_\rho).                                  \tag{*}
+\end{equation}
+Indeed the Hadamard expansion for the genus-one completed function
+consists of its simple fractions and regularizing constants. The
+alternating binomial sum kills constants multiplied by $(z+j)^2$.
+In each simple fraction put $v=z+j$ and use
+$v^2/(v-w)=v+w+w^2/(v-w)$. The first two terms cancel, and the
+partial fractions of $m!/\prod_{j=0}^m(z+j-w)$ give the last.
+The sum over zeros converges normally off its poles, since
+$K_{m,z}(w)=O_{m,z}(|w|^{1-m})$ and the zero count is $O(T\log(2T))$.
+
+In $\Re z>1/2$, the prime term in (*) is
+\[ -\sum_n\Lambda_A(n)n^{-1/2} f_{m,z}(\log n), \]
+where $-A'/A(s)=\sum_n\Lambda_A(n)n^{-s}$.
+For $\Re z>0$ every $j\ge1$ term is holomorphic. An exterior zero
+$w_\rho$ with $\Re w_\rho>0$ gives a pole of residue
+$\mathrm{mult}(\rho)w_\rho^2$. Thus the two moment conditions and the
+archimedean correction retain every exterior zero. Convergence of the
+original sharp prime cutoff in the larger half-plane does not follow
+from the meromorphic continuation.
+
+\newpage
+{\Large\bfseries A uniform bound for the high zeros}
+
+For $H\ge16$, $m=\lfloor H/4\rfloor$ and $|\Im z|\le H/4$,
+the entire omitted contribution above height $H$ in (*) satisfies
+\[
+ \sum_{|\Im\rho|>H}|K_{m,z}(w_\rho)|
+     \le 32(4/3)^4 m^3\,3^{-(m-3)}.                              \tag{**}
+\]
+The bound holds for every $\Re z>0$ and uses the classical critical
+strip. In particular it applies to the subcollection of zeros omitted
+by any narrower vertical strip after its low zeros have been accounted for.
+
+To make the constant explicit, use the paired Hadamard product for
+$\Lambda(1/2+s)$, an even entire function of order one. Its positive
+central value follows from the positive eta Mellin kernel.
+Pairing $w$ with $-w$ removes the linear exponential factor by evenness.
+At $s=3/2$ this gives
+\[
+ \frac{\Lambda'}{\Lambda}(2)=
+ \sum_{\rho}\frac{2-\Re\rho}{(2-\Re\rho)^2+(\Im\rho)^2}
+ \ \ge\sum_\rho\frac1{4+(\Im\rho)^2}.
+\]
+Here the real parts of the paired simple fractions are summable.
+We also have $\Lambda'/\Lambda(2)<6$ since $\log Q<1$,
+$\Gamma'/\Gamma(2)=1-\gamma_{\mathrm E}<1$ and
+$|A'/A(2)|\le2\sum_{n\ge2}(\log n)n^{-2}<4$. For the last inequality
+the summand decreases on $[2,\infty)$, and its integral from $2$ plus
+its value at $2$ is less than $2$. Hence
+$\sum_{|\gamma|>H}\gamma^{-2}<12$ for $H\ge 2$, writing
+$\gamma=\Im\rho$.
+
+For $|\gamma|>H$ every denominator factor in $K$ has modulus at least
+$3|\gamma|/4$, and $|w_\rho|^2\le2\gamma^2$.
+Use $m!\le m^m$ and $4m/(3|\gamma|)\le1/3$ in $m-3$ of the factors.
+The remaining contribution is at most
+$2(4/3)^4 m^3\gamma^{-2}3^{-(m-3)}$. The reciprocal-square sum proves (**).
+
+At $H=8192$ the conductor-108 contour certificate counts exactly
+22,201 zeros of positive ordinate through $H$. Disjoint critical-line
+sign changes exhaust that count. For $m=2048$ and $|\Im z|\le2048$,
+replacing the zero sum in (*) by the sum over the certified zeros and
+their conjugates has absolute truncation error less than $10^{-963}$.
+The numerical comparison is an integer inequality,
+$32\cdot4^4\cdot2048^3\cdot10^{963}<3^{2049}$.
+The finite sum here is defined at the true ordinates. Numerical evaluation
+from brackets would need an additional enclosure for the ordinate errors.
+See the \href{cubic_laguerre_tests.pdf}{zero-count proof} and its
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/30d1ca25f2ca31e11f05b64d9b13700b78057c0b/output/two_cubic_zeros_8192.json}{certificate}.
+
+The estimate controls each finite-height approximation. To obtain the
+trace identity with all exterior zeros omitted at unbounded heights,
+one would still have to show that their combined contribution vanishes.
+\end{document}

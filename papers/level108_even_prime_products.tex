@@ -1,0 +1,187 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=.85in,headheight=14pt,headsep=14pt,footskip=24pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.43em}
+\setlength{\abovedisplayskip}{.46em}\setlength{\belowdisplayskip}{.46em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small Even products of primes}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}\raggedbottom
+\begin{document}
+{\LARGE\bfseries A lower bound for even products of comparable primes}\\[3pt]
+{\large A sharp part of the original signed conductor-108 cofactor sum}
+
+Write $A(s)=\sum a(n)n^{-s}=L(s,\eta(6z)\eta(18z))$,
+$1/A(s)=\sum c(d)d^{-s}$ and $B(t)=\sum_{n\le t}a(n)\log n$.
+For the \href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/108/1/c/a/}{conductor-108 newform},
+the inverse Euler factor at $p>3$ is $1-a(p)t+\chi_{-3}(p)t^2$,
+with $t=p^{-s}$ and $\chi_{-3}$ the quadratic character modulo $3$.
+Here $a(p)$ is the number of roots of $X^3-2$ modulo $p$ minus one.
+The factors at $2,3$ are $1$, as the eta product has exponents
+congruent to $1$ modulo $6$. In particular $c$ is multiplicative,
+$|c(p)|\le2$, and $|c(p^2)|\le1$.
+
+For each even $r\ge2$ and each $y\ge49^2$, take the set $P_r$ of primes
+in
+\[
+           (y/36)^{1/r}<p\le(y/32)^{1/r}.
+\]
+Let $\mathcal E_r$ be the products of $r$ distinct members of $P_r$.
+For each fixed $m\ge1$ there is a constant $C_m$ such that
+\begin{equation}
+ \sum_{\substack{r\ge 2m\\ r\ {\rm even}}}\ \sum_{d\in\mathcal E_r}
+        c(d)B(y/d)\ \ge\ -C_m\frac{\sqrt y}{(\log y)^m}
+               \qquad(y\ge49^2).                                  \tag{1}
+\end{equation}
+The constant is uniform if any $P_r$ is replaced by any subset,
+independently for each $y,r$. In particular a lower bound of order
+$-\sqrt y/\log y$ holds on this union throughout every logarithmic
+window. All these $d$ lie in $(y/36,y/32]$ and have $d>y^{1/4}$.
+Unique factorization makes the summands disjoint. Page 3 permits an
+arbitrary square part and additional small prime factors.
+
+For each fixed even $r$, the prime number theorem in the class
+$1\bmod3$ shows that there are $\gg_r y/(\log y)^r$ members with
+$c(d)\ne0$ as $y\to\infty$ when the full $P_r$ is used. Indeed the two prime endpoints
+are fixed distinct multiples of $y^{1/r}$, and $c(p)$ is $1$ or $-2$
+for every $p>3$ in this class. The estimate in (1) retains their
+original signs and the sharp interval endpoints.
+
+\textbf{A finite symmetric-polynomial estimate.}
+For $N\ge r$ and any real numbers $|v_i|\le2$, the elementary
+symmetric polynomial $e_r$ satisfies, for even $r$,
+\[
+               e_r(v_1,\ldots,v_N)\ge
+                  -\left(8e\sqrt{N/r}\right)^r.                  \tag{2}
+\]
+As $e_r$ is affine in each coordinate separately, some vertex of
+$[-2,2]^N$ minimizes it. Write $v_i=2\epsilon_i$ there,
+$\epsilon_i\in\{-1,1\}$, and put $S=\sum_i\epsilon_i$.
+The generating polynomial $E(t)=\prod_i(1+\epsilon_it)$ obeys
+$(1-t^2)E'(t)=(S-Nt)E(t)$. Hence $Q_j=j!e_j(\epsilon_1,\ldots,\epsilon_N)$
+satisfies
+\[
+ Q_0=1,\quad Q_1=S,\qquad
+ Q_{j+1}=S Q_j-j(N-j+1)Q_{j-1}.
+\]
+Thus $Q_r=\det(SI-J_r)$, where $J_r$ is real symmetric tridiagonal
+with diagonal zero and off-diagonal $\sqrt{j(N-j+1)}$, $1\le j<r$.
+Its eigenvalues lie in $[-2\sqrt{rN},2\sqrt{rN}]$ by the row-sum bound.
+Outside this interval the determinant is nonnegative since $r$ is even.
+Inside, its magnitude is at most $(4\sqrt{rN})^r$.
+Divide by $r!\ge(r/e)^r$ and restore $2^r$ to obtain (2).
+
+\newpage
+{\Large\bfseries The arithmetic weights and a second prime interval}
+
+On $31\le t<37$ one has
+\[
+ B(t)=b_1=\log R,qquad R=\frac{25\cdot31^2}{7\cdot13\cdot19}
+ =\frac{24025}{1729}>8.
+\]
+The eta product starts
+$q-q^7-q^{13}-q^{19}+q^{25}+2q^{31}-q^{37}+2q^{43}+O(q^{49})$,
+which gives the identity. For $d\in\mathcal E_r$ we have
+$32\le y/d<36$ and $c(d)=\prod_{p\mid d}c(p)$.
+The full sum at this $r$ is exactly $b_1 e_r((c(p))_{p\in P_r})$.
+Since $|c(p)|\le2$, (2) gives a lower bound for every prime subset.
+If $N=|P_r|<r$, the sum is empty. Otherwise putting $t=(y/32)^{1/r}$,
+Chebyshev's prime bound gives
+\[
+ N\le\pi(t)\ll\frac{t}{\log t}
+     =\frac{r(y/32)^{1/r}}{\log(y/32)}.
+\]
+Consequently the negative part of the sum at $r$ is bounded by
+$C\sqrt y(C'/\sqrt{\log(y/32)})^r$ with absolute constants.
+Summing the resulting geometric bound for large $y$ proves (1).
+Increasing $C_m$ covers the remaining bounded $y$.
+
+\textbf{Including negative values of $B$ in the same lower bound.}
+When $m=1$, enlarge $P_2$ by the set $P'_2$ of primes in
+$(\sqrt{y/49},\sqrt{y/46}]$. The lower bound (1) still holds on
+the enlarged union, also with arbitrary subsets of both prime intervals.
+All the added products belong to $(y/49,y/32]$.
+In addition to the original value $b_1$, the pairs within $P'_2$ and
+the mixed pairs give, respectively,
+\[
+ b_2=\log(43^2R/37)>8\log 2,\qquad
+ b_{12}=\log(R/37)\in(-2\log2,0).
+\]
+Indeed the mixed pairs have $\sqrt{32\cdot46}\le y/d<\sqrt{36\cdot49}=42$,
+strictly between $37$ and $43$. The second interval on its own gives
+$46\le y/d<49$. Hence the matrix with diagonal $(b_1,b_2)$
+and off-diagonal $b_{12}$ is positive definite, since
+$b_1>3\log2$ and $b_1b_2>b_{12}^2$.
+
+Let $L_i=\sum_{p\in P_i^*}c(p)$ and $Q_i=\sum_{p\in P_i^*}c(p)^2$,
+where $P_1^*=P_2$ and $P_2^*=P'_2$ denote the two disjoint intervals
+or the specified subsets of them. Twice the enlarged two-prime sum is
+\[
+ b_1L_1^2+2b_{12}L_1L_2+b_2L_2^2-b_1Q_1-b_2Q_2
+ \ \ge\ -4(b_1|P_1^*|+b_2|P_2^*|).
+\]
+Chebyshev's bound makes this $O(\sqrt y/\log y)$ in magnitude on the
+lower side. Higher even degrees are covered by (1). This supplies a
+one-sided estimate for a subset of the original $d>y^{1/4}$ sum at
+every $y$. The complementary cofactors still require a lower estimate
+on an unbounded sequence of windows.
+\newpage
+{\Large\bfseries Allowing arbitrary square parts and small prime factors}
+
+The lower bound at square-root scale extends beyond the squarefree
+products of the preceding pages. Fix $z=(\log y)^2$. For every
+$d$ with $c(d)\ne0$, write uniquely
+\[
+ d=h\ell^2 m,
+\]
+where $h,\ell,m$ are pairwise coprime and squarefree. Here $\ell$ is
+the product of the primes of exponent two in $d$, $h$ is the product
+of its exponent-one primes up to $z$, and $m$ is the product of its
+remaining primes. This uses the quadratic inverse Euler polynomials,
+so no exponent exceeding two has nonzero coefficient.
+
+Put $Y=y/(h\ell^2)$ and $C=c(h)c(\ell^2)$. Define a set
+$\mathcal E(y)$ by taking the following remaining factors $m$.
+\begin{itemize}
+\item If $C>0$, take products of an even number $r\ge2$ of distinct
+primes in $((Y/36)^{1/r},(Y/32)^{1/r}]$. For $r=2$ one may use the
+union with $((Y/49)^{1/2},(Y/46)^{1/2}]$ from the previous page.
+\item If $C<0$, take products of an even number $r\ge2$ of distinct
+primes in $((Y/12)^{1/r},(Y/8)^{1/r}]$. Throughout this range
+$8\le y/d<12$ and $B(y/d)=-\log7$.
+\end{itemize}
+Always remove primes at most $z$ and primes dividing $\ell$ from
+the eligible intervals. The sign of $C$ and the sizes of the remaining
+primes determine membership. Both classes of $C$ are included.
+Every selected index lies between $y/49$ and $y/8$. Uniformly for
+$y\ge49^2$,
+\[
+ \sum_{d\in\mathcal E(y)}c(d)B(y/d)
+   \ge -\sqrt y\,\exp\!\left(O\!\left(
+              \frac{\log y}{\log\log y}\right)\right).            \tag{3}
+\]
+
+Indeed fix $h,\ell$. For $C>0$, the preceding argument at $Y$ gives
+a lower bound $-O(|C|\sqrt Y)$, uniform after removing any of the
+eligible primes. For bounded $Y$, only finitely many integer products
+can occur, and a nonempty sum has $Y\ge1$.
+For $C<0$, the outside coefficient $C(-\log7)$ is positive. Apply
+(2) and the same geometric sum with $32$ replaced by $8$ to get the
+identical bound. These cases include all even $r$ simultaneously.
+Canonical factorization permits summation over the disjoint $h,\ell$.
+Since $|c(\ell^2)|\le1$, their total cost is bounded by a constant times
+\[
+ \sqrt y\sum_{\ell\le\sqrt y}\frac1\ell
+       \prod_{p\le z}\left(1+\frac{2}{\sqrt p}\right)
+ \ll \sqrt y\,(1+\log y)
+     \exp\!\left(O\!\left(\frac{\sqrt z}{\log(2z)}\right)\right).
+\]
+The last bound is partial summation of Chebyshev's estimate. Inserting
+$z=(\log y)^2$ proves (3). Thus this part of the signed sum meets the
+requested lower bound throughout every window. In particular any
+larger negative excursion at a fixed power above the square root must
+already occur in its complement, up to an error of square-root size
+times $y^{o(1)}$ in this one-sided comparison.
+\end{document}

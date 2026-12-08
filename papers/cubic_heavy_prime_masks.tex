@@ -1,0 +1,217 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,hmargin=.83in,vmargin=.7in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Simultaneous removal of repeated small-prime divisors}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+
+Let $A$ be one of the seventeen degree-two cubic Artin functions, including
+the standard factors of the splitting fields of $x^3-x-1$ and $x^3-2$.
+Write $a_p$ for the standard trace at good primes and $\Theta$ for the
+supremum of the real parts of the nontrivial zeros. We use the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_repeated_prime_companions.tex}{repeated-prime criterion}
+with its fixed real weight and scales
+\[
+ b(u)=\frac{1}{2\pi}\int_{\mathbb R}e^{-\cosh t}e^{-itu}dt,
+ \quad L=\log N,\quad V=\log L,\quad W=\log V,\quad h=1/W,\quad
+ M=\lfloor cL/W\rfloor .
+\]
+The integer $k$ is the number of binary digits of $\lfloor\log_2N\rfloor$,
+$H=\lfloor N/k\rfloor$, and $N\le x\le N+H/2$. Put $U=e^{22/c}V^{1/c}$ and
+\[
+ T_U=\sum_{p\le U}\log(U/p),\qquad
+ J=\left\lfloor\frac{L}{2WT_U}\right\rfloor .
+\]
+Here $T_U\asymp U/\log U$ by the prime number theorem, so $J\asymp_c L/V^{1/c}$
+and in particular $J\ge2$ at large $N$. Fix $w=w(N)$ tending to infinity
+with $w=o(W)$, for instance $w=W/\log W$. For $0<\alpha\le1/2$, define
+the weight of each good prime by
+\[
+ u_\alpha(p)=
+ \begin{cases}p^{-2\alpha},&a_p=0,\\ p^{-\alpha},&a_p\ne0.\end{cases}
+\]
+For $n$ supported on good primes let
+\[
+ B(n)=\{p\le U:v_p(n)\ge J\},\qquad
+ m_\alpha(n)=\sum_{\substack{S\subseteq B(n)\\
+                    \sum_{p\in S}u_\alpha(p)\le w}}(-1)^{|S|} .
+\]
+The empty subset contributes one. In particular $m_\alpha(p)=1$ for
+primes. If $B(n)$ is nonempty and its total weight is at most $w$, then
+$m_\alpha(n)=(1-1)^{|B(n)|}=0$.
+
+Write $D(s)$ for $A$ with the ramified Euler factors removed. We use
+two choices of $D$: in the second version below delete also every good
+prime with $a_p=0$. Take
+\[
+ P_M(z)=\sum_{j=1}^M(-1)^{j-1}(z-1)^j/j,\qquad
+ P_M(D(s))=\sum_{n\ge1}d_N(n)n^{-s}\quad(\Re s>1).
+\]
+In the following sum use only integers supported on retained primes:
+\[
+ C_{N,\alpha}(x)=\sum_{\substack{|\log(n/x)|\le20hL\\
+                        \Omega(n)>M,\ \omega(n)\ge2}}
+ m_\alpha(n)d_N(n)\log n\ b(\log(n/x)/h),\qquad
+ R_\alpha(N)=\sup_{N\le x\le N+H/2}|C_{N,\alpha}(x)|.
+\]
+Every nonzero summand satisfies
+\begin{equation}
+             \sum_{\substack{p\le U\\v_p(n)\ge J}}u_\alpha(p)>w.\tag{1}
+\end{equation}
+Indeed $\log n\le L+20L/W+O(1)$, whereas
+$\Omega(n)\log U> (cL/W)(W/c+22/c)$. Thus
+$L/W\le \Omega(n)\log U-\log n\le T_U\max_{p\le U}v_p(n)$,
+which ensures $B(n)\ne\varnothing$. The subset identity then proves (1).
+In particular if $j=|B(n)|$, the bound $\sum_{p\in B(n)}p^{-\alpha}
+\le\sum_{i=1}^{j}i^{-\alpha}\ll j^{1-\alpha}$ gives
+$j\gg w^{1/(1-\alpha)}$ distinct prime divisors with the indicated
+large valuation.
+
+\begin{theorem}
+For $0<c<1/2$, fix $0<\alpha<1/2$ such that
+$\alpha+c(1-\alpha)<1/2$, and remove only the ramified primes from $D$.
+On RH for $A$ one has $R_\alpha(N)\ll_A\sqrt N\log(2/h)$; off RH,
+$R_\alpha(N)=N^{\Theta+o(1)}$. Consequently RH is equivalent to
+$R_\alpha(N)<\sqrt N\log^2(2/h)$ infinitely often on any prescribed
+unbounded sequence of integer cutoffs.
+
+For any $0<c<1$, take $\alpha=1/2$ and additionally remove every transposition
+prime from $D$. Then
+\[
+       \lim_{N\to\infty}\frac{\log\max(\sqrt N,R_{1/2}(N))}{\log N}
+       =\Theta .
+\]
+In this version all the prime divisors in (1) have trace $-1$ or $2$.
+\end{theorem}
+
+\paragraph{Imposing a set of simultaneous valuation cutoffs.}
+Write $P_M(z)=\sum_{i=0}^{M}a_{M,i}z^i$, so
+$\sum_i|a_{M,i}|\le M2^M$. For each retained $p$ its local series
+$D_p(z)=\prod_{j=1}^2(1-\gamma_{p,j}z)^{-1}$ has unit-modulus parameters.
+On any fixed line $\beta>0$ the ratio
+\[
+ Q_{i,p}(z)=D_p(z)^{-i}\sum_{\nu\ge J}[z^\nu]D_p(z)^i\,z^\nu,
+       \qquad z=p^{-s},\quad i\ge1,
+\]
+is holomorphic in $\Re s>0$. Here $[z^\nu]D_p(z)^i$ denotes the scalar
+coefficient. In absolute value it is bounded, for $|z|=p^{-\beta}$, by
+\[
+ \left(\frac{1+p^{-\beta}}{1-p^{-\beta}}\right)^{2i}
+       \le \exp(C_\beta i p^{-\beta}),
+\]
+using the positive majorant $(1-|z|)^{-2i}$ for the tail. At a
+transposition $D_p(z)=(1-z^2)^{-1}$, so the bound improves to
+$\exp(C_\beta i p^{-2\beta})$. Consequently for every set $S$ in the
+mask, when $\beta\ge\alpha$,
+\[
+  \prod_{p\in S}|Q_{i,p}(p^{-s})|\le\exp(C_\beta i w)=N^{o(1)}       \tag{2}
+\]
+uniformly in $i\le M$, $S$, and $\Im s$.
+
+By the Euler product, restricting the Dirichlet coefficients of $D(s)^i$
+to indices with $v_p(n)\ge J$ for every $p\in S$ gives the series
+$D(s)^i\prod_{p\in S}Q_{i,p}(p^{-s})$. For $i=0$ the restricted series
+is zero unless $S$ is empty, and then the coefficient is supported at
+$n=1$. The expression for the full smoothed sum with multiplier $m_\alpha$
+is recovered by summing first over $i$, then over the admissible subsets
+of retained primes $p\le U$ with signs $(-1)^{|S|}$.
+There are at most $2^{\pi(U)}=N^{o(1)}$ such subsets.
+
+\paragraph{Unconditional bound for the auxiliary sums.}
+For every fixed $0<\beta<1$, convexity for the degree-two $A$ gives
+$|A(\beta+it)|\ll_{A,\beta,\epsilon}(2+|t|)^{1-\beta+\epsilon}$.
+This follows by interpolation of the functional equation at $-\delta$
+and absolute convergence at $1+\delta$, then taking $\delta$ small.
+Finite removed factors remain bounded. In the first version shift the
+Mellin integral for each $i,S$ to $\beta=\alpha$. The weight has transform
+$x^sh((\log x)e^{-\cos(hs)}+h\sin(hs)e^{-\cos(hs)})$ for $h|\Re s|<\pi/2$.
+The frequency estimate from the repeated-prime criterion gives for $d\ge1$
+\[
+ \log\int_{\mathbb R}(1+|t|)^d e^{-\cosh(ht)/4}dt
+ \le(d+1)\log(1/h)+d\log\log(d+2)+O(d+1).
+\]
+Using $d=(1-\alpha+\epsilon)M$, $\log\log(d+2)=W+o(1)$ and (2),
+the sum of absolute bounds for all the smoothed transformed terms with
+their polynomial coefficients is $N^{\alpha+c(1-\alpha+\epsilon)+o(1)}$.
+It is $O(N^{1/2-\delta'})$ for some fixed $\delta'>0$, without a zero
+hypothesis. The bound on each vertical strip between the starting line
+and $\beta$ suffices to shift, since the transform decays double
+exponentially in frequency for each fixed large $N$.
+
+For the second version, the product deleting all transposition factors
+is $\prod_{p:a_p=0}(1-p^{-2s})$ over good primes and converges absolutely
+in $\Re s>1/2$. On any fixed line $1/2+\eta$ its absolute value is thus
+bounded by a constant depending only on $\eta$. The
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_many_factor_companions.tex}{zero-edge bound}
+$|A(1/2+it)|\ll_{A,\epsilon}(2+|t|)^{\Theta-1/2+\epsilon}$
+persists on $1/2+\eta$ by interpolation with the line $2$. Shift there
+and use (2) and the frequency integral with $d=(\Theta-1/2+\epsilon)M$.
+For every $\epsilon'>0$ one obtains an upper bound
+$O_{\epsilon'}(N^{1/2+c(\Theta-1/2)+\epsilon'})$ for the full weighted
+sum by choosing $\eta,\epsilon$ sufficiently small.
+
+\paragraph{Recovering the signal from the restricted composites.}
+The finite truncation can be inserted uniformly. Indeed $|m_\alpha(n)|
+\le2^{\pi(U)}=N^{o(1)}$, and at $s=2$ the absolute coefficient norm
+of $P_M(D)$ is $\le M(1+\zeta(2)^2)^M=N^{o(1)}$. The weight bound
+$|b(u)|\ll e^{-|u|}$ makes the tail with $|\log(n/x)|>20hL$
+$O(N^{-6+o(1)})$, as in the repeated-prime criterion.
+
+For $\Omega(n)\le M$ we have $[n^{-s}]P_M(D)=[n^{-s}]\log D$.
+Mixed composites in that range contribute zero. The prime part is
+$F_N(x)=\sum_{p\ {\rm good}}a_p\log p\,b(\log(p/x)/h)$ in both versions,
+since discarded transpositions have $a_p=0$. On a proper prime power
+the mask is either zero or one. The total absolute weight of powers
+with exponent at most $M$ is $O_A(\sqrt N)$ by Chebyshev and exponential
+decay. At exponents exceeding $M$ in the finite interval, the base prime
+is at most $\exp(O(W))$ and the exponent is $j=O(L)$; its coefficient
+is bounded by $M2^M\binom{2M+j}{2M}=N^{o(1)}$. Thus the full weighted
+sum equals $F_N(x)+C_{N,\alpha}(x)+O_A(\sqrt N)$ uniformly. The reduced
+prime signal satisfies $\sup_x|F_N(x)|\ll_A\sqrt N\log(2/h)$ on RH and
+$\sup_x|F_N(x)|=N^{\Theta+o(1)}$ off RH by the explicit formula and
+the short-interval isolator of the repeated-prime criterion. The strong
+assertion follows immediately. In the second version the auxiliary
+exponent $1/2+c(\Theta-1/2)$ is strictly below $\Theta$ off RH, and
+the upper bound on RH holds for every $\epsilon'>0$. This proves the
+exponent assertion. The remaining task is to establish the square-root
+bound for the signed composites satisfying (1) on an unbounded sequence.
+
+\paragraph{A surviving family with both signs.}
+For every large $N$ there is a single $d=N^{o(1)}$ such that the positive
+and absolute negative contributions from $n=dp$ are each at least
+$N^{1-o(1)}$, uniformly for every allowed $x$. This holds in both versions.
+Take $Y=W^A$ with fixed $A>1/(1-\alpha)$. By fixed-field Chebotarev,
+the completely split primes in $[Y/2,Y]$ have total $u_\alpha$-weight
+$\gg Y^{1-\alpha}/\log Y>w$. Choose an inclusion-minimal subset $Q$
+of weight exceeding $w$. Every proper subset passes the cutoff, so its
+alternating sum over all proper subsets is $(-1)^{|Q|+1}$.
+Distribute $M$ prime factors as evenly as possible among $Q$, with
+multiplicities $\nu_q$, and put $d=\prod_{q\in Q}q^{\nu_q}$.
+Since $|Q|\le Y$, we have $\nu_q\ge\lfloor M/Y\rfloor\gg J$ for all
+$q\in Q$. Also $d\le Y^M=N^{o(1)}$, and $Y<U$ for large $N$.
+For $p\asymp x/d$ one has $B(dp)=Q$ and $m_\alpha(dp)=(-1)^{|Q|+1}$.
+At $\Omega(dp)=M+1$ the first omitted logarithm term therefore gives
+\[
+ m_\alpha(dp)d_N(dp)=(-1)^{M+|Q|}\frac{M!}{\prod_{q\in Q}\nu_q!}\,2^M a_p.
+\]
+Choose a fixed interval $[u_1,u_2]$ near zero where $b$ is positive and
+bounded away from zero. Put $t=x/d$ and restrict $p$ to
+$[t e^{hu_1},t e^{hu_2}]$. Both the identity and three-cycle classes
+provide $N^{1-o(1)}$ such primes, since $t=N^{1-o(1)}$ and the relative
+length is $\asymp h$. Their opposite traces prove the two mass lower bounds.
+After removing the common coefficient, the unsigned sum is
+$\asymp th\log N/\log t$; the signed sum has modulus
+$\ll_A t\log N\exp(-c_A\sqrt{\log t})$ by Chebotarev and partial
+summation against the mean-zero trace with weight
+$\log(dp)b(\log(dp/x)/h)$ of total variation $O_b(\log N)$.
+Thus the ratio of absolute signed to unsigned mass in this family is
+$O(\exp(-c'_A\sqrt L))$. The interval and $d$ stay inside the stated
+finite truncation. The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/scripts/check_cubic_heavy_prime_masks.py}{finite arithmetic verifier}
+checks the local coefficient and subset formulas at smaller valuation
+cutoffs and gives explicit surviving indices of both signs.
+\end{document}

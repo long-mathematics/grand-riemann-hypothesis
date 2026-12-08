@@ -1,0 +1,289 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[letterpaper,margin=0.91in,headheight=15pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Zeros of an eta-product deformation at conductor 108}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.44em}
+\setlength{\abovedisplayskip}{0.6em}
+\setlength{\belowdisplayskip}{0.6em}
+\setlength{\abovedisplayshortskip}{0.4em}
+\setlength{\belowdisplayshortskip}{0.4em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small Deformations of the eta kernel}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\ord}{ord}
+\raggedbottom
+\begin{document}
+
+{\LARGE\bfseries Zeros of an eta-product deformation}\\[2pt]
+{\large The splitting field of \(X^3-2\) at aspect ratio three}
+
+Let \(\chi=\chi_{12}\) be the even primitive real character of conductor \(12\).
+On the residue classes \(1,5,7,11\bmod 12\) it has values \(1,-1,-1,1\),
+respectively. For \(a>0\) set
+\[
+ Q_a(m,n)=\frac{m^2+a n^2}{1+a},\qquad
+ A_a(s)=\sum_{m,n\ge1}\chi(mn)Q_a(m,n)^{-s}\qquad(\Re s>1).
+\]
+At \(a=3\), Euler's pentagonal identity
+\(\eta(it)=\sum_{m\ge1}\chi(m)e^{-\pi t m^2/12}\)
+identifies \(A_3\) with the \(L\)-function of
+\(\eta(6z)\eta(18z)\). This is the standard two-dimensional Artin factor
+of \(K=\Q(\sqrt[3]{2},\sqrt{-3})\), so
+\(\zeta_K(s)=\zeta(s)L(s,\chi_{-3})A_3(s)^2\).
+The newform and its Artin field are recorded in
+\href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/108/1/c/a/}{LMFDB, newform 108.1.c.a}.
+
+\textbf{Completion.}
+Put \(k_a(t)=\eta(it/\sqrt a)\eta(it\sqrt a)\). Termwise integration gives
+\[
+ \Lambda_a(s)=\int_0^\infty k_a(t)t^{s-1}\,dt
+ =\Gamma(s)\left(\frac{12\sqrt a}{\pi(1+a)}\right)^s A_a(s).
+\]
+The eta transformation gives \(k_a(1/t)=t\,k_a(t)\). Together with exponential
+decay at infinity this gives an entire integral and
+\(\Lambda_a(s)=\Lambda_a(1-s)\). Since \(k_a(t)>0\), the completed
+function is positive for every real \(s\).
+
+\textbf{Theorem.}
+Let \(\cP=\{(m,n)\in\Z_{>0}^2:(m,n)=1,\ (mn,6)=1\}\) and
+\(\cP'=\cP\setminus\{(1,1)\}\). There is a unique real \(\sigma_*(a)>1\)
+satisfying
+\[
+ \sum_{(m,n)\in\cP'} Q_a(m,n)^{-\sigma_*(a)}=1 .
+\]
+It is continuous in \(a\), with \(\sigma_*(3)>11/10\). For transcendental
+\(a>0\), the supremum of the real parts of the zeros of \(A_a\)
+is \(\sigma_*(a)\), and zeros approach it at unbounded heights.
+
+For each \(\eps>0\), any zero \(\rho\) with \(\Re\rho\ge1+\eps\) at
+\(a\ne3\) sufficiently close to \(3\) satisfies
+\(|\rho|\gg_\eps |a-3|^{-1}\). More strongly, if \(a_j\to3\),
+\(a_j\ne3\), \(A_{a_j}(\sigma_j+it_j)=0\), and
+\(\sigma_j\to\sigma_*(3)\), then
+\[
+ |t_j|\,|a_j-3|^M\longrightarrow\infty
+ \quad\text{for every fixed } M>0.
+\]
+
+\newpage
+\section*{The rightmost abscissa}
+Removing the common divisor of \(m,n\) gives, for \(\Re s>1\),
+\[
+ A_a(s)=\zeta^{(6)}(2s)\,P_a(s),\qquad
+ P_a(s)=1+\sum_{\cP'}\chi(mn)Q_a(m,n)^{-s},
+\]
+where \(\zeta^{(6)}(u)=\zeta(u)(1-2^{-u})(1-3^{-u})\).
+The prefactor is nonzero here. On compact intervals of positive \(a\) the
+quantities \(Q_a(m,n)\) are uniformly comparable to \(m^2+n^2\).
+Thus \(S_a(\sigma)=\sum_{\cP'}Q_a(m,n)^{-\sigma}\) converges locally
+uniformly in \((a,\sigma)\) for \(\sigma>1\). Each \(Q_a\) in this
+sum exceeds \(1\). The function \(S_a\) strictly decreases to \(0\).
+
+The number of pairs of \(\cP\) in \([1,R]^2\) is
+\[
+ \frac{R^2}{9}\prod_{p>3}(1-p^{-2})+O(R\log(2R)).
+\]
+Indeed, insert \(\sum_{d\mid(m,n)}\mu(d)\), use
+\(\#\{h\le R/d:(h,6)=1\}=R/(3d)+O(1)\) for \((d,6)=1\),
+and sum the errors. Successive dyadic square shells therefore contribute
+a positive constant each to \(S_a(1)\) for sufficiently large \(R\).
+This proves existence of the unique crossing, and
+\(S'_a(\sigma_*)=-\sum_{\cP'}(\log Q_a)Q_a^{-\sigma_*}<0\).
+Bracketing the crossing by two nearby exponents gives its continuity in \(a\).
+
+For a finite set of distinct pairs of \(\cP'\), the rational functions
+\(Q_X(m,n)=n^2(X+(m/n)^2)/(1+X)\) have distinct zeros, all different from
+\(-1\). A multiplicative relation at a transcendental \(a\) would be a
+rational-function identity. Orders at those zeros force all exponents to
+vanish. Hence the real frequencies \(\log Q_a(m,n)\) are rationally
+independent. Kronecker's theorem and a diagonal choice give \(t_j\to+\infty\)
+such that \(e^{-it_j\log Q_a(m,n)}\to-\chi(mn)\) for every pair of \(\cP'\).
+Absolute convergence gives
+\[
+ P_a(s+it_j)\longrightarrow 1-\sum_{\cP'}Q_a(m,n)^{-s}
+ \quad\text{locally uniformly for }\Re s>1 .
+\]
+The limit has a simple zero at \(\sigma_*(a)\). Hurwitz's theorem gives
+zeros approaching this abscissa, and \(S_a(\sigma)<1\) excludes zeros to
+its right by the triangle inequality.
+
+\textbf{A finite lower bound at \(a=3\).}
+There are \(39{,}816\) pairs of \(\cP'\) with \(m,n\le625\). For each,
+\(Q=Q_3(m,n)\) is integral. The sum of
+\(\lfloor 10^{10}Q^{-11/10}\rfloor\) over these pairs is
+\(10{,}043{,}283{,}787\). These integers can be reproduced by testing
+\((m,n)=1,\ (mn,6)=1,\ (m,n)\ne(1,1)\) and taking the largest integer
+\(b\ge0\) with \(b^{10}Q^{11}\le10^{100}\) by bisection. The finite sum
+alone gives \(S_3(11/10)\ge1.0043283787\).
+
+\newpage
+\section*{Arithmetic relations at a common norm}
+For each integer \(k\ge1\) we construct finitely many distinct pairs
+\((m_i,n_i)\in\cP'\) and integers \(h_i\) with
+\[
+ L(a):=\sum_i h_i\log Q_a(m_i,n_i)=O_k(|a-3|^k),
+ \qquad \prod_i(-\chi(m_i n_i))^{h_i}=-1.                       \tag{1}
+\]
+Use the ring of Eisenstein integers
+\(\mathcal O=\Z[(1+\sqrt{-3})/2]\). Start from
+\(\xi=(1+3\sqrt{-3})/2\), of norm \(7\). Form products of \(\xi\) with
+one choice from each conjugate pair
+\(1\pm3B_j\sqrt{-3}\), taking \(B_j\) a positive even multiple of
+all previously used norms. The new norm \(1+27B_j^2\) is coprime to
+all earlier ones. Each factor generates an ideal coprime to its conjugate
+because a common prime ideal would divide its trace \(2\) and its odd norm.
+For \(\xi\) its trace \(1\) suffices. Thus every product generates an
+ideal coprime to its conjugate.
+
+Take enough conjugate choices to obtain \(k\) distinct products
+\(\xi_j=(u_j+v_j\sqrt{-3})/2\), \(0\le j<k\), all of the same norm.
+Their signed coordinates remain odd, \(3\nmid u_j\), and \(3\mid v_j\).
+The integers \(v_j^2\) are distinct. Equality at the same norm would give
+equality of the elements up to sign and conjugation. Different choices
+give different ideals by coprimality. Conjugacy is excluded by the fixed
+prime ideal \((\xi)\) above \(7\).
+
+Set \(B=2^\ell D\), where \(D\) is the product of all the earlier norms.
+Multiply \(\xi_0\) by \emph{both} \(1\pm B\sqrt{-3}\), and each remaining
+\(\xi_j\) by \(1+B\sqrt{-3}\). This gives \(k+1\) pairs with signed
+coordinates \(m=u_j\mp3Bv_j,\ n=v_j\pm Bu_j\), all of the same norm
+\(Q_3=N>1\). The new factor has odd norm \(1+3B^2\) coprime to the others,
+and is coprime to its conjugate. An odd prime dividing both coordinates
+would divide the element and its conjugate as ideals. Hence each pair is
+primitive. Its coordinates are odd and prime to \(3\). Take absolute
+coordinates, which preserves \(\chi(mn)\) since \(\chi\) is even.
+
+Let \(x_i=n_i^2\). As \(\ell\) grows, the \(2\)-adic valuations of
+differences across distinct \(j\)'s stabilize at
+\(\ord_2(v_j^2-v_{j'}^2)\). Within the pair from \(j=0\) the difference
+has valuation \(\ord_2(4Bu_0v_0)=\ell+2\).
+For large \(\ell\), all \(x_i\) are distinct. Put
+\(d_i=\prod_{i'\ne i}(x_i-x_{i'})\) and \(h_i=\operatorname{lcm}_j|d_j|/d_i\).
+Only the two special denominators have maximal \(2\)-adic valuation,
+and their valuations coincide. Precisely those two \(h_i\) are odd.
+Their signs \(\chi(m_in_i)\) are opposite because the coordinates agree modulo
+\(4\) and their products have opposite nonzero residues modulo \(3\).
+This proves the sign assertion of (1).
+
+\newpage
+\section*{Heights as the aspect ratio tends to three}
+Lagrange interpolation at the \(k+1\) nodes \(x_i\), comparing leading
+coefficients, gives \(\sum_i h_i x_i^b=0\) for \(0\le b<k\). At the
+common norm the exact identity
+\[
+ \log Q_{3+u}(m_i,n_i)=\log N+
+ \log\!\left(1+\frac{u x_i}{4N}\right)-\log(1+u/4)
+\]
+therefore gives \(L(3+u)=O_k(|u|^k)\) and completes (1).
+
+\textbf{Linear escape.}
+The Euler factors of \(A_3\) have reciprocal roots of modulus at most one
+and degree at most two. For \(\sigma=\Re s\ge1+\eps\),
+\[
+ |A_3(s)|\ \ge\ \prod_p(1+p^{-1-\eps})^{-2}>0 .
+\]
+On a fixed compact neighborhood of \(3\), \(\partial_a\log Q_a\) is
+bounded uniformly in \((m,n)\) since it equals
+\(n^2/(m^2+a n^2)-1/(1+a)\). As \(Q_a\ge1\), absolute convergence
+and termwise differentiation give
+\(|\partial_a A_a(s)|\le C_\eps |s|\) on the same half-plane.
+Integration in \(a\) yields the stated lower bound for \(|s|\) at a zero.
+
+\textbf{Escape near the rightmost abscissa.}
+For the sequence in the theorem, eventually \(\sigma_j>1\). At a zero
+of \(P_{a_j}\), taking real parts gives the exact nonnegative deficit
+\[
+ S_{a_j}(\sigma_j)-1
+ =\frac12\sum_{(m,n)\in\cP'} Q_{a_j}(m,n)^{-\sigma_j}
+ \left|e^{-it_j\log Q_{a_j}(m,n)}+\chi(mn)\right|^2 .
+\]
+The left side tends to \(S_3(\sigma_*(3))-1=0\) by continuity. For
+each fixed pair the weight has a positive limit, so its phase tends
+to \(-\chi(mn)\). Take the product of these phase limits with the
+integer exponents in (1). It gives \(e^{-it_j L(a_j)}\to-1\).
+In particular \(|t_j L(a_j)|\ge1\) eventually. Since
+\(|L(a_j)|\le C_k|a_j-3|^k\), one obtains
+\(|t_j|\ge C_k^{-1}|a_j-3|^{-k}\) for every fixed \(k\).
+Choosing \(k>M\) proves the asserted limit.
+
+\textbf{The first Dirichlet frequency.}
+For \(a>1\) the first term after \(1\) in \(A_a(s)\) comes uniquely
+from \((5,1)\), with coefficient \(-1\) and frequency
+\(Q_a(5,1)=(25+a)/(1+a)\). For \(17/7<a<19/5\) this is strictly
+between \(6\) and \(8\); it equals \(7\) precisely at \(a=3\).
+Uniqueness of a convergent generalized Dirichlet series (successively
+extract its smallest frequency on the positive real axis) shows that
+only \(a=3\) in this interval admits an ordinary Dirichlet series with
+integer indices and leading coefficient \(1\).
+
+\newpage
+\section*{The first derivative at the arithmetic aspect}
+Write \(f=\eta(6z)\eta(18z)\), \(C=\sqrt{108}/(2\pi)\), and let \(g\)
+be the normalized weight-three newform
+\href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/108/3/c/a/}{108.3.c.a}.
+Using the classical normalization \(L(g,w)=\sum_{N\ge1}b_N N^{-w}\),
+there are identities at every complex \(s\),
+\[
+ \left.\partial_a A_a(s)\right|_{3}
+    ={s\over12}\{A_3(s)-L(g,s+1)\},\qquad
+ \left.\partial_a\Lambda_a(s)\right|_{3}
+    =-{C^s\Gamma(s+1)\over12}L(g,s+1).
+\]
+At poles of the gamma function the completed right side is understood
+by continuation. In particular the first variation at a zero of \(A_3\)
+in the critical strip is given by the value of a second modular \(L\)-function.
+
+To verify the formulas, set \(D=q\,d/dq\), \(f_1=\eta(6z)\),
+\(f_2=\eta(18z)\). Differentiating the two unary theta series gives
+\[
+ b_N=\!\!\sum_{\substack{m,n\ge1\\m^2+3n^2=4N}}
+  \chi(mn){3n^2-m^2\over2},\qquad
+ \sum b_Nq^N=2(f_1 Df_2-f_2 Df_1)
+ ={f(z)\over2}\{3E_2(18z)-E_2(6z)\}.
+\]
+The combination of Eisenstein series in braces is holomorphic modular
+of weight two at level \(18\), by the transformation law of \(E_2\).
+Thus the product belongs to \(S_3(108,\chi_{-3})\).
+Through the \href{https://www.lmfdb.org/knowledge/show/cmf.sturm_bound}{Sturm
+bound} \(3[\mathrm{SL}_2(\Z):\Gamma_0(108)]/12=54\), the nonzero
+coefficients are \(1,11,23,-37,25,-46,-73,-22,72\) at
+\(1,7,13,19,25,31,37,43,49\), respectively. They identify the product
+with \(g\). Differentiating \(Q_a(m,n)^{-s}\) in the convergent half-plane
+now gives the first identity coefficientwise. The second follows since
+\(\partial_a\log(\sqrt a/(1+a))|_3=-1/12\). The Mellin integrals
+give continuation of the derivatives.
+
+\textbf{The aspect dependence at a zero.}
+Put \(U_a(s)=(1+a)^{-s}A_a(s)\). The beta integral gives
+\[
+ \Gamma(s)\int_0^\infty U_a(s)a^{w-1}\,da
+ =\Gamma(w)L(2w,\chi)\,\Gamma(s-w)L(2s-2w,\chi).
+\]
+Initially \(1/2<\Re w<\Re s-1/2\). The completed identity extends to
+all \(s,w\): at \(a\le1\), transform the factor \(\eta(it\sqrt a)\) in
+the Mellin integral. The two resulting eta factors have arguments
+\(it/\sqrt a,\ i/(t\sqrt a)\) and their product is bounded by
+\(\exp[-\pi(t+t^{-1})/(12\sqrt a)]\). This gives decay faster than
+any power of \(a\), uniformly for \(s\) in compact sets, even with the
+powers of \(a,t\) in the integral. At \(a\ge1\) use \(A_a=A_{1/a}\).
+The kernel also gives real analyticity in \(a>0\), by local complexification.
+For each \(s\) in the critical strip the right side is nonzero for some
+\(w\), since its factors have isolated zeros. Hence \(a\mapsto A_a(s)\)
+cannot vanish to infinite order at \(3\). A zero can move under this
+deformation whether it lies on or off the critical line. Its location
+at the arithmetic aspect remains unresolved.
+
+\end{document}

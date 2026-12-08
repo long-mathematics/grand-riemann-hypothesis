@@ -1,0 +1,309 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=.88in,headheight=14pt,headsep=15pt,footskip=25pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
+\setlength{\abovedisplayskip}{.48em}\setlength{\belowdisplayskip}{.48em}
+\setlength{\abovedisplayshortskip}{.35em}\setlength{\belowdisplayshortskip}{.35em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small A strip integral for the cubic Artin factor}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\dd}{\,\mathrm dt}\newcommand{\R}{\mathbb R}
+\newcommand{\GH}{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries A positive strip defect for the cubic Artin factor}\\[3pt]
+{\large An arithmetic integral, its certified size, and a discrete sign criterion}
+
+Let $K=\mathbb Q(\sqrt{-3},\sqrt[3]{2})$ and let $A$ be the $L$-function of the
+standard representation of $\operatorname{Gal}(K/\mathbb Q)\simeq S_3$.
+Equivalently $A=L(s,\eta(6z)\eta(18z))$. Its real Dirichlet coefficients,
+the root number $+1$, and the conductor $108$ give the entire completion
+\[
+ \mathcal A(s)=Q^s\Gamma(s)A(s)=\mathcal A(1-s),\qquad
+ Q=\frac{\sqrt{108}}{2\pi}=\frac{3\sqrt3}{\pi}.
+\]
+Write $g(s)=A'(s)/A(s)$ and set $C=\log A(1/2)$,
+$g_0=g(1/2)=\gamma_{\!E}+2\log 2-\log Q$. For every real $a>0$ define
+\begin{align}
+ D(a)={}&\frac{\pi}{2a^2}\int_{\R}
+ \frac{\log|A(1/2+it)|-C}{\cosh(\pi t/a)-1}\dd
+ -2\sum_{j\ge1}g(1/2+2ja)-\frac{C}{a}-g_0.             \tag{1}
+\end{align}
+The quotient at zero is interpreted by continuity. Each zero on the
+integration line gives an integrable logarithmic singularity.
+
+\textbf{The fixed-width theorem.} With multiplicity understood, sum over
+the zeros $\rho=1/2+\delta+i\gamma$ of $\mathcal A$ having $\delta>0$. Then
+\[
+ \boxed{\displaystyle
+ D(1/2)=2\pi\sum_{\delta>0}
+ \frac{\sin(2\pi\delta)}{\cosh(2\pi\gamma)-\cos(2\pi\delta)},
+ \qquad 0\le D(1/2)<10^{-22347}.}                         \tag{2}
+\]
+Every term is positive since $0<\delta<1/2$. Thus $D(1/2)=0$ if and
+only if all nontrivial zeros of $A$ lie on the critical line.
+The upper bound uses the certified zeros through height $8192$.
+
+\textbf{The shrinking widths.} If $A$ has any zero to the right of the
+line, $D(1/n)$ takes both signs for infinitely many positive integers
+$n$. Therefore eventual nonnegativity, or eventual nonpositivity, of
+this explicit sequence suffices for RH for $A$. Page 5 shows that a weak
+sign on a proportion $3/4$ along arbitrarily long blocks also suffices.
+Under RH the entire sequence is zero.
+
+\textbf{Real-axis data.} The eta product gives $A(s)=\mathbb E[G(Z)]$ for $s>0$,
+where $Z$ has gamma density $v^{s-1}e^{-v}/\Gamma(s)$ and
+$G(v)=\prod_{m\ge1}(1-e^{-6mv})(1-e^{-18mv})$. This follows by Mellin
+integration for $s>1$ and continuation. The strictly increasing functions
+$G(v)$ and $\log v$ have strictly positive covariance under this density.
+Differentiation gives $A'(s)=\operatorname{Cov}(G(Z),\log Z)>0$.
+In particular every real-axis logarithmic derivative in (1) is positive.
+Its series converges locally uniformly for real $a>0$ by the Euler product
+at large positive abscissas. Differentiating the functional equation at
+$1/2$ gives the stated value of $g_0$.
+
+\newpage
+{\Large\bfseries From a strip Green function to arithmetic data}
+
+Begin with $a>1/2$. The right edge of the strip $0<x<a$, with
+$s=1/2+x+it$, lies in the region of absolute Euler convergence. Write
+$k=\pi/a$, $\ell(t)=\log|A(1/2+it)|$ and $r(t)=\log|A(1/2+a+it)|$.
+The left and right Poisson kernels at $(x,0)$ are $P_x(t)$ and
+$P_{a-x}(t)$, respectively, where
+\[
+ P_x(t)=\frac{\sin(kx)}{2a(\cosh(kt)-\cos(kx))},\qquad
+ \int_{\R}P_x(t)\dd=1-\frac{x}{a}.
+\]
+For a zero at $(\delta,\gamma)$ the Dirichlet Green function with
+singularity $-\log|s-\rho|$ has inward derivative at $(0,0)$ equal to
+$2\pi P_\delta(\gamma)$. Indeed its value at $(x,0)$ is
+\[
+ \frac12\log
+ \frac{\cosh(k\gamma)-\cos(k(x+\delta))}
+      {\cosh(k\gamma)-\cos(k(x-\delta))}.
+\]
+The harmonic interpolation of the two boundary logs equals $\log|A|$
+plus the sum of these Green functions. Subtract $C$ from both boundary
+values before differentiating in $x$ at $(0,0)$. This gives
+\begin{align}
+ k\sum_{\delta>0}\frac{\sin(k\delta)}{\cosh(k\gamma)-\cos(k\delta)}
+ ={}&\frac{\pi}{2a^2}\int_{\R}\!
+ \left(\frac{\ell(t)-C}{\cosh(kt)-1}
+       +\frac{r(t)-C}{\cosh(kt)+1}\right)\dd-g_0.            \tag{3}
+\end{align}
+
+For convergence, $\ell(t)-C=O(t^2)$ at zero by real coefficients and
+$A(1/2)>0$. On unit segments at height $T\ge2$ the integral of
+$|\ell|$ is $O(\log^2(2+T))$. Apply local factorization
+on a fixed disk centered at $2+iT$. Polynomial growth and the uniform
+lower bound at its center give $O(\log T)$ zeros on a smaller disk.
+After factoring their disk Blaschke factors the logarithm of the
+remaining modulus is $O(\log T)$ on an interior disk by Harnack's
+inequality. Each removed logarithm has bounded absolute integral on
+the unit segment. The same argument gives $|\log|A||=O(\log^2 T)$
+along a horizontal segment of bounded length at a height in $[T,T+1]$
+separated by $\gg1/\log T$ from all nearby zero ordinates. Green's
+formula on rectangles at such heights has exponentially vanishing
+horizontal edge integrals. Indentation handles the logarithms at a
+boundary zero. The Green sum and its derivative near $(0,0)$ converge
+by exponential decay.
+
+With $K_+(t)=\pi/[2a^2(\cosh(kt)+1)]$ a Fourier integral gives
+\[
+ \int_{\R} K_+(t)e^{iut}\dd=\frac{u}{\sinh(au)}
+ \quad\left(\int K_+=1/a\right).
+\]
+Indeed substitute $v=e^{kt}$ and use
+$\int_0^\infty v^{iu/k}(1+v)^{-2}\,dv
+=\Gamma(1+iu/k)\Gamma(1-iu/k)$. Writing
+$-g(s)=\sum\Lambda_A(m)m^{-s}$, Euler expansion on the right edge gives
+\[
+ \int_{\R} K_+(t)r(t)\dd
+ =\sum_{m\ge2}\frac{\Lambda_A(m)m^{-1/2-a}}{\sinh(a\log m)}
+ =-2\sum_{j\ge1}g(1/2+2ja).
+\]
+Substitution in (3) proves (1) equals the displayed zero sum for $a>1/2$.
+\newpage
+{\Large\bfseries Analytic continuation and the two signs}
+
+Both expressions are real analytic in $a$ on $(0,\infty)$. For the integral
+in (1) take a complex neighborhood of any $a_0>0$ with
+$\Re(1/a)>c>0$. There is uniform exponential decay at large $|t|$,
+and the quadratic numerator removes the singularity at $t=0$. In the
+real-axis series, $g$ has no poles on $(0,\infty)$. The finitely many
+initial terms are holomorphic near $a_0$. The terms with large $j$ have
+uniformly convergent Euler series and decrease exponentially with $j$.
+On the zero side all $\gamma\ne0$ by positivity on the real axis.
+The finitely many low ordinates produce no singularity for positive
+real $a$, and a local complex neighborhood works for their terms.
+For the remaining terms $|\cosh(\pi\gamma/a)|\gg e^{\pi c|\gamma|}$
+whereas $|\cos(\pi\delta/a)|$ is uniformly bounded. The ordinary
+zero count $N(T)=O(T\log(2+T))$ gives normal convergence. Consequently
+\[
+ D(a)=\frac{\pi}{a}\sum_{\delta>0}
+ \frac{\sin(\pi\delta/a)}{\cosh(\pi\gamma/a)-\cos(\pi\delta/a)}
+ \qquad(a>0).                                                \tag{4}
+\]
+At widths smaller than some $\delta$, this is the analytic continuation
+of (3), and the summand can change sign. In particular the proof at
+$a=1/2$ follows by continuity from the absolutely convergent Euler region.
+
+Suppose there is a displaced zero. By discreteness and complex
+conjugation there is a least positive ordinate $\gamma_0$ of a
+right-hand zero. Write $m_\delta$ for the multiplicity at
+$1/2+\delta+i\gamma_0$. Grouping the positive and negative ordinates
+in (4) gives
+\[
+ \frac{e^{\pi n\gamma_0}}{4\pi n}D(1/n)
+    =S_n+o(1),\qquad
+ S_n=\sum_{\delta:\,m_\delta>0}m_\delta\sin(\pi n\delta).
+                                                               \tag{5}
+\]
+Indeed the reciprocal denominator for $|\gamma|=\gamma_0$ is
+$2e^{-\pi n\gamma_0}(1+O(e^{-\pi n\gamma_0}))$ uniformly in $\delta$.
+Every larger right-hand ordinate is separated from $\gamma_0$ by a
+fixed gap. Summing the resulting exponential error uses the same zero
+count as in (4).
+
+The distinct frequencies $\pm\delta/2\bmod1$ are nonzero and pairwise
+different, since $0<\delta<1/2$. Finite geometric sums now give
+\[
+ \lim_{N\to\infty}\frac1N\sum_{n\le N} S_n=0,\qquad
+ \lim_{N\to\infty}\frac1N\sum_{n\le N} S_n^2
+       =\tfrac12\sum_\delta m_\delta^2>0 .
+\]
+As $|S_n|\le\sum m_\delta$, the mean of $|S_n|$ stays bounded away from
+zero. Its positive and negative parts both have positive lower mean by
+the first equality, so there are excursions of each sign bounded
+away from zero infinitely often. Equation (5) transfers both signs
+to $D(1/n)$.
+
+In the tower $K/\mathbb Q$ one has
+$\zeta_K(s)=\zeta(s)L(s,\chi_{-3})A(s)^2$. The sign criterion tests
+precisely its cubic Artin factor. The argument supplies neither
+eventual sign in (5) nor a uniform one-sided bound for the original
+sharp cofactor sum.
+
+\newpage
+{\Large\bfseries Certifying the bound through height 8,192}
+
+The \href{\GH/papers/cubic_laguerre_tests.tex}{companion zero count}
+compares an argument-principle count with critical-line sign changes.
+It proves that the $22{,}201$ zeros with $0<\Im\rho\le H=8192$ are
+simple and on the line. Its
+\href{\GH/output/two_cubic_zeros_8192.json}{brackets} have endpoints
+that are rational multiples of $1/64$. At $S=300$, the positive
+logarithmic derivative identity reads
+\[
+ \frac{\mathcal A'}{\mathcal A}(S)=
+ \sum_\rho\frac{S-\Re\rho}{(S-\Re\rho)^2+(\Im\rho)^2}.
+\]
+This follows by pairing reflected zeros in the Hadamard product of the
+even order-one function $\mathcal A(1/2+z)$. Each certified positive
+ordinate and its conjugate contribute $2b/(b^2+\gamma^2)$, with
+$b=S-1/2$. If $u_\gamma$ is the upper bracket endpoint,
+the unknown part of this positive sum is at most
+\[
+ R=\log Q+\psi(S)+E_S
+       -\sum_{0<\gamma\le H}\frac{2b}{b^2+u_\gamma^2}<0.244716,
+ \qquad \psi=\Gamma'/\Gamma .
+\]
+Here $|\Lambda_A(m)|\le2\log m$. Since $(\log v)v^{-S}$ decreases
+for $v\ge2$, the Euler series for $g(S)$ gives $|g(S)|\le E_S$ with
+\[
+ E_S=2\left[\frac{\log2}{2^S}
+       +2^{1-S}\left(\frac{\log2}{S-1}+\frac1{(S-1)^2}\right)\right].
+\]
+For every high zero $0<\Re\rho<1$. Its summand is at least
+$(S-1)/[(1+S^2/H^2)\gamma^2]$, so
+\[
+ \sum_{|\gamma|>H}\frac1{\gamma^2}
+ \le \frac{R}{S-1}\left(1+\frac{S^2}{H^2}\right)<0.000820.        \tag{6}
+\]
+Take $k=2\pi$. For $u\ge H$, $\cosh(ku)-1\ge e^{ku}/4$ and
+$u^2e^{-ku}$ decreases. From (4) and (6),
+\[
+ D(1/2)\le4k\,(0.000820)\,H^2 e^{-kH}<10^{-22347}.
+\]
+The \href{\GH/scripts/verify_level108_strip_defect.py}{interval verifier}
+checks the bracket digest, both intermediate inequalities and the last
+exponent. It reuses the independent zero count as its input.
+
+\textbf{Relation to trace approaches.}
+\href{https://doi.org/10.1155/2015/980728}{Sekatskii, Beltraminelli and
+Merlini} obtained exponentially weighted logarithmic criteria
+for the Riemann zeta function. The present strip calculation uses the
+ordinary scalar $L$-function of the cubic character. Masullo's
+\href{https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf\#page=519}{draft,
+pp.~519--522} compares a centered spectral cutoff with a full zero sum;
+the \href{\GH/papers/level108_masullo_trace.tex}{conductor-$108$ specialization}
+identifies the outstanding comparison. The unreviewed 5 December 2026
+preprint \href{https://hexagonmath.org/pdf/2612.00155v3\#page=3}{\emph{Connes's
+cutoff trace formula over number fields}, Theorems 1.2--1.4}, describes
+a cutoff limit in terms of the harmonic measures of individual zeros,
+including off-line zeros. Formula (2) follows directly from strip
+Poisson--Jensen.
+\newpage
+{\Large\bfseries A sign criterion on arbitrarily long blocks}
+
+Suppose $A$ has a zero off the critical line. Let $d$ be the largest
+rightward displacement $\delta=\Re\rho-1/2$ at the least positive
+ordinate $\gamma_0$ of a right-hand zero. Then each strict sign
+of $D(1/n)$ occurs with lower Banach density at least
+$(1-d)/2>1/4$. More explicitly, for either choice of sign,
+\[
+ \liminf_{N\to\infty}\ \inf_{M\in\mathbb Z_{\ge0}}
+ \frac{\#\{M<n\le M+N:\ \pm D(1/n)>0\}}{N}\ \ge\ \frac{1-d}{2}.
+\]
+Consequently, RH for $A$ follows if there exist intervals of consecutive
+positive integers of lengths tending to infinity on which the proportion
+of values with one fixed weak sign has limit superior at least $3/4$.
+Only the classical strip $0<\Re\rho<1$ is used for this threshold.
+
+\textbf{The rotation.}
+Let $\delta_1,\ldots,\delta_r$ be the distinct displacements at $\gamma_0$
+with multiplicities $m_j$, and put $\alpha=(\delta_j/2)_{j=1}^r$.
+On $H=\overline{\{n\alpha:n\in\mathbb Z\}}\subset(\mathbb R/\mathbb Z)^r$
+set $F(t)=\sum_j m_j\sin(2\pi t_j)$. Thus the leading term $S_n$ in (5)
+is $F(n\alpha)$. The identity component $H^0$ is a torus, possibly a point,
+and $H/H^0$ is a finite cyclic group generated by $\alpha+H^0$. Denote
+its order by $q$. On each component $F$ is real analytic, so its zero
+set has Haar measure zero unless it vanishes identically there. Write
+$p_0$ for the fraction of the $q$ components on which $F$ vanishes
+identically. The inversion $t\mapsto-t$ preserves Haar probability and
+interchanges the strict signs. Each therefore has measure $(1-p_0)/2$.
+When $q=1$, $F(\alpha)>0$ implies $p_0=0$.
+
+\textbf{Bounding the zero components.}
+The entire function $S(z)=\sum_j m_j\sin(\pi\delta_j z)$ has
+$S'(0)=\pi\sum_j m_j\delta_j>0$. Put $J(z)=S(z)/z$ with its removable
+value at zero. The zero components give complete residue classes modulo
+$q$, so at least $p_0 t-O(q)$ positive integers $n\le t$ satisfy $S(n)=0$.
+Oddness supplies their negatives. Jensen's formula, counting zeros
+with multiplicity, gives for radii $R\to\infty$ avoiding their moduli
+\[
+ 2p_0R-O_q(\log R)
+ \ \le\ \int_0^R\frac{n_J(t)}{t}\,dt
+ =\frac1{2\pi}\int_0^{2\pi}\log|J(Re^{i\theta})|\,d\theta-\log|J(0)|
+ \ \le\ 2dR+O(1).
+\]
+Here $n_J(t)$ counts zeros in the disk. The upper bound uses
+$|S(Re^{i\theta})|\le(\sum m_j)e^{\pi dR|\sin\theta|}$ and the mean
+$2/\pi$ of $|\sin\theta|$. Dividing by $2R$ gives $p_0\le d$.
+
+\textbf{Uniformity in the starting point.}
+Block averages of any continuous function on $H$ converge to its Haar
+integral uniformly in $M$. For a nonconstant character $\xi$ this
+follows from the geometric sum bound $2/(N|1-\xi(\alpha)|)$, since
+$\alpha$ generates a dense subgroup. Finite sums of characters
+approximate every continuous function uniformly. Approximation from
+below thus gives a lower block density of at least the Haar measure
+of $\{\pm F>\varepsilon\}$ for visits to that set. By (5) every such
+visit at a sufficiently large index gives the same strict sign for
+$D(1/n)$, and discarding finitely many indices costs $O_\varepsilon(1/N)$.
+Letting $\varepsilon\downarrow0$ proves the bound. If RH fails the
+upper proportion for either weak sign is at most $(1+d)/2<3/4$.
+\end{document}

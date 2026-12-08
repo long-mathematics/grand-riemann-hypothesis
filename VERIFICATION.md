@@ -1,6 +1,29 @@
 # Verification record
 
-Latest update, 5 December 2026.
+Latest update, 7 December 2026.
+
+## December 7 review of the cubic papers
+
+The 15 conductor-108 notes and four companion notes on cubic primes use analytic arguments as well as finite checks. The December 7 [statement archive](SOURCE_STATUS.md#december-7-statement-archive) is independent of these arguments. The checks below do not establish a sign at arbitrarily large cutoffs.
+
+### Proof review
+
+- **Semiprime windows.** In the [sharp interval](papers/level108_semiprime_windows.tex), the open left and closed right endpoints give $8\le y/(pq)<12$. Only the coefficient at seven contributes to the inner sum. Removing the diagonal therefore gives the negative of the difference of a square and its diagonal, times $(\log 7)/2$. The unconditional upper bound controls the positive part only. The lower excursion uses a smoothed first difference, including a derivative bound for its remainder. The extra full-shell statement with prescribed cutoff assumes that the rightmost real part is attained.
+- **Sparse translates.** In the [spline argument](papers/cubic_sparse_translated_pairs.tex), the zero-density exponent is strictly below one for each fixed line to the right of the center. Thus the number of zeros to cancel is eventually smaller than the number of translations. The cost of inversion is subpower even at the prescribed spacing. The interpolation coefficients enter the lower-bound proof only. The actual pair weights remain nonnegative.
+- **Divisor counts and valuation masks.** The [split-product argument](papers/cubic_positive_divisor_counts.tex) needs even truncation order for the sign of the remainder. One more difference than that order kills the pole after differentiation. The two fields cancel the unwanted quadratic contribution. The [mask argument](papers/cubic_heavy_prime_masks.tex) uses a separate local bound at transpositions. The version deleting those primes moves the contour strictly to the right of the center and gives an exponent criterion.
+- **Balanced triples.** The [matching argument](papers/cubic_balanced_prime_packets.tex) uses [Cossaboom, Theorem 1.1 and Lemma 9.1](https://arxiv.org/abs/2609.27715v1), including the separate near-one estimate. For a layer of excess $j$, at least $M-j+1$ small singleton slots remain. The finite cutoff is removed before differencing. For the stated parameters the limiting excess fraction is $1/9$, so the exponent is $1-(8/9)(23/40)=22/45$. The unsigned mass estimate for omitted terms does not give the missing square-root bound.
+- **Conductor 108.** The [signed range](papers/level108_signed_cofactor_range.tex) through $y^{6/17}$ is pointwise. The [energy estimate](papers/level108_cofactor_energy.tex) through the square root is integrated. The [larger blocks](papers/level108_far_cofactor_blocks.tex) use [Aggarwal, Theorem 1.3](https://arxiv.org/abs/1810.10479) for the Weyl estimate. The [parity contrast](papers/level108_far_cofactor_blocks.tex) cancels the linear Euler term. Neither that contrast nor the [opposite leading terms](papers/level108_cofactor_sign_classes.tex) bounds the required full signed sum at square-root scale.
+- **Positivity and zeros.** The [Weil estimate](papers/level108_short_weil_form.tex) restricts the support. The [even-product bound](papers/level108_even_prime_products.tex) restricts the cofactor set. The [strip bound](papers/level108_strip_defect.tex) uses upper bracket endpoints to subtract a lower bound for the known zeros from a positive Hadamard sum. Its very small upper bound still permits a positive defect. The [Mellin truncation estimate](papers/level108_masullo_trace.tex) concerns exact ordinates and gives no allowance for substituting bracket centers.
+
+### Additional finite checks
+
+After recomputing the zeros, `make two-cubic-zero-check` runs the [overlap check](scripts/check_zero_overlaps.py). It decodes both delta lists, recomputes their digests and checks the earlier 4,143, 9,188 and 936 brackets against the height-8,192 tables. All 4,143 brackets at discriminant −23 also agree with the class theta calculation after conversion to denominator 128. These overlapping counts must not be added together.
+
+The optional `make entropy-check` tests both differences against the documented tolerance of `2e-12`. It writes a fresh result under `build/` and leaves the published sample intact. Small floating-point differences in the last digits are expected.
+
+Run `make cubic-centered-check`. The [mask verifier](scripts/check_cubic_heavy_prime_masks.py) compares local expansion with direct Dirichlet convolution on divisor-closed sets, with and without transpositions. It checks 534 indices at conductor 23 and 554 at conductor 108 in each version. The [window verifier](scripts/check_cubic_window_identities.py) tests 162 endpoint and neighboring samples, both signs and zero, two-variable split Euler products of degrees 2 and 6 at orders 2, 4 and 6, and multinomial cancellation through six slots. Its integer translations test the algebra independently of the asymptotic spline estimates.
+
+Run `make level108-check`. The [GP verification](scripts/verify_level108_cm.gp) now also certifies the unramified degree-three extension of the sextic field, checks the degree-18 field's trivial class group, and compares the weight-three theta expansion with the newspace through index 54. The finite aspect-ratio sum consists of 39,816 primitive pairs and has integer numerator 10,043,283,787 over ten billion. Each floor is checked by two integer inequalities. The program also checks the integer tail comparison at height 8,192. The conductor-108 zero target compares the complete regenerated JSON file, including the contour data.
 
 ## Centered prime-pair sums and composite companions
 
@@ -33,6 +56,20 @@ At conductors 23 and 108, the Arb verifier certifies orders 0 through 6 at every
 ## Combined cofactor estimates
 
 Run `make cubic-descent-check` for the calculations and `make cubic-descent-pdfs` for all four papers. The shell verifier encloses both limiting constants and checks the signs of the combined deficits between all successive corners through 100,000, starting at 4602/16 and 100 for the respective conductors. The principal-cofactor script checks the local expansions and encloses the short and long sums at three cutoffs. The unexcised short sum is positive at 100,000, so the eventual negative sign has genuine finite exceptions. The two-prime verifier checks the nonnegative Euler coefficients through degree 36, both dyadic cancellations, and seven cases of the change of variables in the integral formula. [Shell sums](scripts/check_cubic_shell_cofactors.py) · [Squarefree conductor cofactor proof](papers/level23_principal_cofactor_masks.tex) · [Two-prime verifier](scripts/check_level23_one_long_prime.py)
+
+## Conductor 108 and the splitting field of the cube roots of two
+
+Run `make level108-pdfs` for the conductor-108 notes and `make level108-check` for the finite certificates. The cofactor check compares the reciprocal eta coefficients with the local Artin factors through 1,024 and checks both sharp boundaries of the $d>y/13$ identity. The zero check uses interval arithmetic to count and isolate all 936 zeros of positive ordinate through height 512. The CM check uses PARI/GP and FLINT to certify the real cubic and sextic class groups, construct symplectic bases for nine polarized ideals, and distinguish the theta trace from both conjugates. The cofactor and prime-window estimates at unbounded heights are analytic. [Cofactor check](scripts/verify_level108_cofactors.py) · [Zero brackets](output/level108_zeros.json) · [Zero verifier](scripts/verify_level108.py) · [CM verifier](scripts/verify_level108_cm.py)
+
+The even-product lower bound follows from the recurrence for elementary symmetric functions and Chebyshev’s bound for primes. The cofactor verifier checks the constant values of the eta-product sum on each of the three product ranges by exact rational arithmetic. [Even-product proof](papers/level108_even_prime_products.tex) · [Verifier](scripts/verify_level108_cofactors.py)
+
+The pointwise, parity, and rough-cofactor estimates are analytic. The integer check independently reconstructs the elementary squarefree weights and the rational and ideal parity identities through 1,024. The strip verifier reads the height-8,192 certificate, checks its conductor-108 bracket digest, and bounds the tail of the Hadamard sum using 160-bit interval arithmetic. This bounds the nonnegative strip scalar by $10^{-22347}$. [Pointwise cofactor estimates](papers/level108_far_cofactor_blocks.tex) · [Strip identity](papers/level108_strip_defect.tex) · [Strip verifier](scripts/verify_level108_strip_defect.py)
+
+For the sign-class profile, the same integer verifier proves the endpoint inequalities from 9 through 65,536. The analytic tail proves that the unique minimum of the profile on $[8,\infty)$ occurs at 8, with value $(\log 7)/56$. [Cofactor sign classes](papers/level108_cofactor_sign_classes.tex)
+
+The quadratic Riesz verifier uses integer logarithm enclosures and the three Bernstein coefficients on each unit interval from 8 to 65,536. It bounds the quadratic mean below by 0.024 throughout this range and verifies the negative first-order mean at 59. A Bessel estimate covers all larger real arguments. The pointwise-square cofactor average uses Euler factors and analytic mean-value bounds. [Riesz verifier](scripts/verify_level108_riesz.py) · [Positivity proof](papers/level108_prime_cofactors.tex) · [Cofactor average](papers/level108_positive_cofactor_average.tex)
+
+The good-prime witness at norm 25 is an exact translation calculation. The finite Mellin kernel estimate uses the 8,192 height certificate above and the integer comparison in the trace note. The short-support verifier uses 100-bit Arb intervals to certify both lower bounds for the Weil form. The gamma cutoff and cofactor energy estimates at unbounded centers are analytic. [Trace calculation](papers/level108_masullo_trace.tex) · [Weil verifier](scripts/verify_level108_short_weil.py) · [Gamma cutoff](papers/level108_gamma_cofactor_window.tex) · [Energy estimate](papers/level108_cofactor_energy.tex)
 
 ## Local cubic prime inequalities and circle tests
 

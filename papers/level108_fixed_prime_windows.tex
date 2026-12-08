@@ -1,0 +1,597 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=.86in,headheight=14pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.42em}
+\setlength{\abovedisplayskip}{.54em}
+\setlength{\belowdisplayskip}{.54em}
+\setlength{\abovedisplayshortskip}{.35em}
+\setlength{\belowdisplayshortskip}{.35em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small Prime sums in fixed multiplicative windows}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\Th}{\Theta}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries Prime sums in fixed multiplicative windows}\\[2pt]
+{\large The standard Artin factor of the splitting field of \(X^3-2\)}
+
+For \(p>3\), let \(r(p)\) count the roots of \(X^3-2\) in \(\mathbb F_p\). Define
+\[
+ E(y)=1+y^{-1/2}\sum_{3<p\le y}(r(p)-1)\log p,\qquad
+ M_\pm(x,L)=\sup_{x/L\le y\le xL}\bigl(\pm E(y)\bigr).
+\]
+Let \(A=L(s,\eta(6z)\eta(18z))\), the standard two-dimensional Artin factor;
+write \(\Th=\sup_\rho\Re\rho\) over its nontrivial zeros, with
+\(1/2\le\Th\le1\). The values of \(r(p)-1\) at the identity, transpositions and
+three-cycles of \(S_3\) are \(2,0,-1\), respectively.
+The level and representation are recorded in
+\href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/108/1/c/a/}{LMFDB, newform 108.1.c.a}.
+
+\textbf{Fixed-window theorem.} There exist \(C>1\) and \(c>0\), depending
+only on \(A\), such that both \(M_\pm(x,C)\ge c\) for all sufficiently large
+\(x\), and
+\[
+ \lim_{x\to\infty}\frac{\log M_\pm(x,C)}{\log x}=\Th-\tfrac12 .
+ \tag{1}
+\]
+The same statements hold with \(C\) replaced by any \(L(x)\to\infty\)
+with \(\log L(x)=o(\log x)\). If \(\Th>1/2\) and no zero attains \(\Th\),
+(1) holds for every fixed \(C>1\). In each of the indicated windows
+there is also a point with \(|E(y)|\ll_C x^{-1/2}\log x\). For the growing
+windows that point already belongs to \([x/C,Cx]\).
+
+\textbf{Prime powers and the upper bound.}
+Put \(-A'/A(s)=\sum_n b(n)n^{-s}\) and \(\Psi(y)=\sum_{n\le y}b(n)\).
+At good primes \(b(p^k)=\operatorname{tr}V(g_p^k)\log p\), where \(V\) is the
+standard representation and \(g_p\) a Frobenius element. The class average
+of \(g\mapsto\operatorname{tr}V(g^2)\) equals
+\((2+3\cdot2+2\cdot(-1))/6=1\).
+Chebotarev and partial summation give a prime-square contribution
+\(\sqrt y+o(\sqrt y)\). Higher powers contribute
+\(O(y^{1/3}\log^2y)\), and the primes \(2,3\) contribute \(O(\log y)\).
+Thus
+\[
+ E(e^v)=e^{-v/2}\Psi(e^v)+o(1)\qquad(v\to\infty).                 \tag{2}
+\]
+At the half-integer \(Y=\lfloor y\rfloor+1/2\), take a height
+\(T\in[Y,Y+1]\) at distance \(\gg1/\log Y\) from every zero ordinate,
+using the unit-interval zero bound. Truncated Perron with
+\(|b(n)|\le2\Lambda(n)\), followed by a shift to \(\Re s=-1/2\), gives
+\[
+ \Psi(y)=-\sum_{|\gamma|\le T}Y^\rho/\rho+O(\log^2 Y).
+ \tag{3}
+\]
+Indeed \(|Y-n|\ge1/2\) bounds the truncation error by \(O(\log^2 Y)\);
+the local partial-fraction formula bounds \(A'/A\) on the horizontal
+segments by \(O(\log^2 T)\), and the functional equation gives
+\(O(\log(2+|t|))\) on the left edge. The pole at zero contributes
+\(O(\log Y)\). Hence \(\Psi(y)\ll y^\Th\log^2 y\), proving the upper
+bound in (1) for all indicated windows.
+For \(\Th>1/2\) there is also an absolutely convergent expansion
+\[
+ y^{1/2-\Th}E(y)=P(\log y)+o(1),\qquad
+ P(v)=-\!\sum_{\Re\rho=\Th} e^{\ii\gamma v}/\rho .                 \tag{4}
+\]
+Indeed, for \(1/2<\sigma<\Th\), the zeros with \(\beta\le\sigma\)
+contribute \(O(Y^{\sigma-\Th}\log^2Y)\) after division in (3).
+For the others, apply dominated convergence by (5) below. The boundary
+series is uniformly continuous, so \(\log Y\) can be replaced by \(\log y\).
+
+\newpage
+{\Large\bfseries Isolating an off-line zero with a positive weight}
+
+\textbf{Zero density.}
+The completion is \(Q^s\Gamma(s)A(s)\), with \(Q=\sqrt{108}/(2\pi)>1\).
+It is entire and invariant under \(s\mapsto1-s\). Its Mellin kernel
+\(\eta(it/\sqrt3)\eta(it\sqrt3)\) is positive, so it has no real zero.
+The good Euler parameters have modulus one and the bad ones have
+modulus at most one. In Perelli's notation the single gamma factor gives
+\(N=1,\ \alpha_1=1,\ \beta_1=0,\ H=1\).
+His Theorem~4, (7), gives \(\int_{-T}^T|A(1/2+it)|^2\dd t
+\ll_\eps T^{1+\eps}\). His Theorem~5, (10), gives
+\[
+ N_A(\sigma,T)\ll_\eps T^{4(1-\sigma)/(3-2\sigma)+\eps}
+ \qquad (1/2\le\sigma\le3/4).
+\]
+For fixed \(\sigma>1/2\), use monotonicity past \(3/4\) and sum on dyadic
+intervals to obtain
+\[
+ W_\sigma=2\pi\!\sum_{\substack{\rho=\beta+\ii\gamma\\
+                       \beta>\sigma,\ \gamma>0}}\frac1\gamma<\infty .
+ \tag{5}
+\]
+See A. Perelli, \href{https://doi.org/10.1007/BF01761499}{\emph{General
+\(L\)-functions}, Theorems 1, 4 and 5}.
+
+\textbf{A positive kernel.}
+Fix \(1/2<\sigma<\beta_0\) and a zero \(\rho_0=\beta_0+\ii\gamma_0\)
+with \(\gamma_0>0\). For every distinct other pair
+\(\rho,\bar\rho\) with \(\beta>\sigma,\ \gamma>0\) take the probability on
+\([0,2\pi/\gamma]\) with density proportional to
+\(e^{-(\beta-1/2)u}w(u)\).
+Normally \(w=1\). If \(\beta=\beta_0\) and \(\gamma_0=k\gamma\) for an
+integer \(k\ge2\), take \(w=1+\tfrac12\cos(k\gamma u)\).
+For the transform \(H(z)=\int e^{zu}\dd\mu(u)\), integration over a period
+gives \(H(\rho-1/2)=0\). For \(w=1\) this integral at \(\rho_0-1/2\)
+can vanish only if \(\beta_0=\beta\) and \(\gamma_0/\gamma\) is a nonzero
+integer; in precisely this case the cosine gives a nonzero Fourier
+coefficient at \(k\). Thus every factor preserves the target.
+
+The infinite convolution exists as the law of a sum of independent
+variables bounded by the respective support lengths, whose sum is at most
+\(W_\sigma\). On compact subsets of \(z\), each transform differs from one
+by \(O(1/\gamma)\) for large \(\gamma\). Their product therefore remains
+nonzero at the target. Convolve once more with a smooth nonnegative
+bump of mass one supported on \([0,d]\), with \(d\le1\) small enough that
+\(\gamma_0 d<\pi/2\). Denote the resulting smooth probability density by
+\(h\), its transform by \(H\), and its support length bound by
+\(D=W_\sigma+d\).
+
+\textbf{Smoothed explicit formula.}
+For any smooth compactly supported \(h\), uniformly as \(v\to\infty\),
+\[
+ \int h(u)e^{-(v+u)/2}\Psi(e^{v+u})\dd u
+ =-\sum_\rho \frac{H(\rho-1/2)}{\rho}\,e^{(\rho-1/2)v}
+   +O_h((1+v)e^{-v/2}).                                              \tag{6}
+\]
+Indeed, Perron inversion has integrand
+\((-A'/A)(s)H(s-1/2)e^{(s-1/2)v}/s\). Shift to \(\Re s=-1/2\).
+The zero of \(A\) at \(0\) contributes a linear polynomial in \(v\) times
+\(e^{-v/2}\). Repeated integration by parts in \(H\) gives rapid decay
+in vertical strips. With the unit-interval zero bound this gives absolute
+convergence of the zero sum and justifies the shift along heights avoiding zeros.
+
+\newpage
+{\Large\bfseries Both signs at every sufficiently large center}
+
+\textbf{The case \(\Th>1/2\).}
+Fix \(\sigma=(\Th+1/2)/2\). For any \(\rho_0\) as above, its multiplicity
+\(m_0\) and the positive kernel constructed on the preceding page give,
+by (2) and (6),
+\[
+ \int h(u)E(e^{v+u})\dd u
+ =-2m_0 e^{(\beta_0-1/2)v}
+       \Re\!\left(\frac{H(\rho_0-1/2)}{\rho_0}e^{\ii\gamma_0v}\right)
+   +O_h(e^{(\sigma-1/2)v})+o(1).                                     \tag{7}
+\]
+The remaining zeros all have \(\beta\le\sigma\) and their coefficients
+are absolutely summable. In any interval of length \(2\pi/\gamma_0\)
+the main sinusoid takes both extrema. Positivity of \(h\) transfers each
+signed lower bound to some point in its support (or to the supremum).
+Consequently every interval in \(\log y\) of length
+\(W_\sigma+1+2\pi/\gamma_0\), sufficiently far to the right, contains both
+signs with magnitude \(\gg_{\rho_0} y^{\beta_0-1/2}\).
+The least positive zero ordinate is positive by discreteness and the absence
+of real zeros. Thus a single choice of \(2\log C\) suffices for every target
+above \(\sigma\). Taking \(\beta_0\) arbitrarily close to \(\Th\) proves (1).
+When the supremum is unattained, (5) and dominated convergence give
+\(W_\sigma\to0\) as \(\sigma\uparrow\Th\).
+The ordinates of zeros approaching \(\Th\) tend to infinity.
+Taking arbitrarily small \(d\) in the construction proves the assertion
+for each prescribed \(C>1\).
+
+If the supremum is attained, the nonzero boundary series in (4) is
+uniformly almost periodic of mean zero (its frequencies are nonzero).
+It takes both signs: any positive value recurs on intervals of positive
+lower density, ruling out a constant sign by its zero mean. Consequently
+\(P\) is uniformly positive on infinitely many translates of some interval.
+By (4), windows of any sufficiently small fixed log width inside those
+translates have \(M_-(x,C)<0\). If the supremum is unattained, (4)
+instead gives \(E(y)=o(y^{\Th-1/2})\).
+
+\textbf{The case \(\Th=1/2\).}
+Symmetry puts every nontrivial zero on the line. Fix the first positive
+ordinate \(\gamma_1\), put \(\rho_1=1/2+\ii\gamma_1\), and let \(m_1\) be
+its multiplicity. Existence also follows from the zero-counting formula;
+the accompanying certificate \texttt{level108\_zeros.json} isolates
+\(180/64<\gamma_1<181/64\).
+Choose a nonnegative smooth function \(\phi\) of integral one supported in
+\((0,1)\), and put
+\[
+ h_R(u)=R^{-1}\phi(u/R)\bigl(1+\cos(\gamma_1u)\bigr),\qquad R\ge1.
+\]
+At \(\pm\ii\gamma_1\) its transform tends to \(1/2\) as \(R\to\infty\), and
+at every other zero frequency it tends to zero. Away from a fixed bounded
+range of frequencies it is \(O((1+|\gamma|)^{-2})\) uniformly in \(R\),
+by integration by parts. There is no zero at frequency zero. Dominated
+convergence in (6) shows that the zero sum differs from
+\(-m_1\Re(e^{\ii\gamma_1v}/\rho_1)\) by \(o_{R\to\infty}(1)\), uniformly
+in \(v\). Choose \(R\) to make this error less than
+\(m_1/(4|\rho_1|)\), then take \(v\) large in (2) and (6). Since
+\(0<\int h_R\le2\), translating through one period gives both signs bounded
+away from zero in every interval of length \(R+2\pi/\gamma_1\).
+This proves the lower half of (1) also in this case.
+
+\textbf{Crossings and the scope of the result.}
+Between primes \(E(y)\) varies continuously. A jump at \(p\) has magnitude
+at most \(2p^{-1/2}\log p\), so two opposite signed values in
+\([x/C,Cx]\) imply the stated near-zero bound by taking either a continuous
+crossing or the value at the jumping prime. In particular (1) identifies the
+condition \(1+M_-(x_j,\log x_j)=x_j^{o(1)}\) on an unbounded sequence
+with \(\Th=1/2\). Establishing this condition requires an arithmetic lower
+bound throughout those windows. For the splitting field itself one also
+needs the corresponding zero statements for \(\zeta(s)\) and \(L(s,\chi_{-3})\).
+
+\newpage
+{\Large\bfseries The cofactor contribution through \(y^{1/3}\)}
+
+Write \(A(s)=\sum a(n)n^{-s}\), \(1/A(s)=\sum c(d)d^{-s}\), and
+\[
+ S(z)=\sum_{n\le z}a(n),\qquad B(z)=\sum_{n\le z}a(n)\log n,
+ \qquad \Psi(y)=\sum_{d\le y}c(d)B(y/d).
+\]
+The last identity follows from \((-A')(1/A)=-A'/A\).
+The reciprocal Euler polynomials give \(|c(d)|\le\tau(d)\), where
+\(\tau\) is the divisor function. For all real \(y\ge 2\),
+\[
+ \boxed{\quad
+ \sum_{y^{1/4}<d\le y^{1/3}} c(d)B(y/d)\ll_\eps y^{1/2+\eps}.
+ \quad}                                                            \tag{8}
+\]
+The implied bound is two-sided and uniform in \(y\). In fact the same bound
+applies to any subinterval of \([1,y^{1/3}]\).
+
+\textbf{Poisson summation for the sharp ellipse.}
+Let \(U\ge2\), \(z\asymp U\), \(1\le M\le U\).
+Euler's pentagonal identity with the even character \(\chi_{12}\) gives
+\[
+ S(z)=\frac14\sum_{m,n\in\mathbb Z}\chi_{12}(mn)
+             \mathbf1_{m^2+3n^2\le4z}.
+\]
+In the coordinates \(v=(m/2,\sqrt3 n/2)\), the indicator is the disk
+of radius \(\sqrt z\). Convolve it with a radial smooth probability
+density \(M\phi(\sqrt M\,v)\), where \(\phi\) is supported in the unit disk.
+Only points with \(|m^2+3n^2-4z|\ll1+\sqrt{U/M}\) can be affected.
+For \(l\ge1\), the number of representations \(l=m^2+3n^2\) is at most
+\(6\tau(l)\): every representation is an element of norm \(l\) in the full
+Eisenstein order, every principal ideal has six generators of that norm,
+and the number of ideals of norm \(l\) is at most \(\tau(l)\).
+Thus smoothing costs \(O_\eps(U^\eps(1+\sqrt{U/M}))\).
+
+Apply Poisson on each residue class of \((m,n)\bmod12\), with Fourier
+kernel \(e^{-2\pi\ii v\cdot\xi}\). The dual vector is
+\((j/6,k/(6\sqrt3))\), of radius \(r=\kappa\sqrt{3j^2+k^2}\), where
+\(\kappa=1/(6\sqrt3)\). The zero mode vanishes since \(\sum_{a\bmod12}
+\chi_{12}(a)=0\). Each dual coefficient is a bounded finite Fourier sum;
+grouping by \(l=3j^2+k^2\) costs at most \(6\tau(l)\).
+The disk transform equals \(\sqrt z\,J_1(2\pi r\sqrt z)/r\). The large
+argument expansion of \(J_1\) has leading phase \(2\pi r\sqrt z-3\pi/4\),
+with a remainder \(O(z^{-1/4}r^{-5/2})\) in the disk transform, summable
+over the dual lattice. For bounded \(U\) constants may be enlarged. Hence
+\[
+ \begin{split}
+ S(z)&=z^{1/4}\sum_{l\ge1}b_l\,
+  \widehat\phi(\kappa\sqrt{l/M})
+  \cos(2\pi\kappa\sqrt{lz}-3\pi/4)\\[-2pt]
+ &\hspace{1.2cm}{}+O_\eps\bigl(U^\eps(1+\sqrt{U/M})\bigr),\qquad
+ |b_l|\ll_\eps l^{-3/4+\eps}.
+ \end{split}                                                       \tag{9}
+\]
+Here \(\widehat\phi\) denotes the radial Fourier transform, viewed as a
+rapidly decreasing function of the radius. Taking \(M=U\) on a dyadic
+shell, integration by parts gives
+\(\int_a^b z^{-3/4}e^{2\pi\ii\kappa\sqrt{lz}}\dd z
+\ll U^{-1/4}l^{-1/2}\) for any \([a,b]\subset[U,2U]\).
+Consequently \(\int_1^z S(v)\dd v/v\ll_\eps z^\eps\); the oscillatory
+series integrates absolutely after the extra factor \(l^{-1/2}\).
+Partial summation gives \(B(z)=S(z)\log z+O_\eps(z^\eps)\).
+
+\newpage
+{\Large\bfseries Sampling the dual sum at the cofactors}
+
+Let \(D\ge1\), \(U=y/D\), with \(D\le U\), and restrict \(d\) to any
+subset of \((D,2D]\). The points \(t_d=\sqrt{y/d}\) lie in an interval
+of length \(O(\sqrt U)\) with mutual spacing \(\gg\sqrt U/D\).
+On a dual shell \(N\le l<2N\), put
+\[
+ F(t)=\sum_{N\le l<2N} q_l e^{2\pi\ii\kappa\sqrt l\,t},\qquad
+ q_l=b_l\widehat\phi(\kappa\sqrt{l/D}).
+\]
+The frequencies have mutual spacing \(\gg N^{-1/2}\).
+On any interval of length \(O(\sqrt U)\), expansion of the mean square
+and the row-sum bound
+\(
+ \sum_{m\ne l}|\sqrt m-\sqrt l|^{-1}\ll\sqrt N\log(2N)
+\)
+give \(\int |F|^2\ll(\sqrt U+\sqrt N\log(2N))\sum|q_l|^2\).
+The same upper bound times \(O(N)\) holds for \(\int|F'|^2\).
+
+Use disjoint intervals around the sample points, each of length
+\(\asymp\sqrt U/D\). The fundamental theorem of calculus on each interval,
+applied to \(|F|^2\), bounds the value there by its mean plus
+\(2\int|FF'|\). Cauchy--Schwarz on the union yields
+\[
+ \sum_{D<d\le2D}|F(t_d)|^2
+ \ll (D/\sqrt U+\sqrt N)(\sqrt U+\sqrt N\log(2N))\sum |q_l|^2 .
+ \tag{10}
+\]
+For any \(J>0\), rapid decay gives
+\(\sum |q_l|^2\ll_{\eps,J} N^{-1/2+\eps}(1+N/D)^{-J}\).
+For \(D\le\sqrt U\), (10) times the squared prefactor \(O(\sqrt U)\)
+in (9) is \(O_\eps(U^{1+\eps})\) whenever \(N\le U\);
+in the tail \(N>U\) the additional decay is summable, since \(D\le U\).
+The cosine is handled by its two exponentials. Summing the shell norms
+by the triangle inequality (absorbing logarithms) and using \(M=D\) in (9)
+therefore gives
+\[
+ \sum_{D<d\le2D}|B(y/d)|^2\ll_\eps U^{1+\eps}
+ \qquad (D\le\sqrt U).                                            \tag{11}
+\]
+Indeed, the squared smoothing errors sum to
+\(O_\eps(DU^\eps(1+U/D))\), and the partial summation error to
+\(O_\eps(DU^\eps)\). Since \(D\le\sqrt U\) is equivalent to
+\(D\le y^{1/3}\), (11) and
+\(\sum_{d\le2D}|c(d)|^2\ll_\eps D^{1+\eps}\) bound the absolute weighted
+sum on any subset by \(O_\eps((DU)^{1/2+\eps})\).
+Dyadic summation proves (8), including the endpoint by restricting the
+last block.
+
+\textbf{Larger \(d\).}
+For \(y^{1/3}\le D\le\sqrt y\), (10) gives the same contribution
+\(O_\eps(y^{1/2+\eps})\) after weighting for all dual shells
+\(N\ge D^2/U\) together: there \(D/\sqrt U\le\sqrt N\), and the decay
+above \(N>U\) still applies. The errors in (9) and in partial summation
+also satisfy this weighted bound as \(D\le U\).
+For \(D>y^{1/3}\) this leaves the lower dual frequencies, and for
+\(D>\sqrt y\) the argument gives no corresponding reduction.
+There is a further reduction throughout \(d\le y\). The Euler polynomials
+give cube-free support, so write \(d=k\ell^2\) with \(k,\ell\) squarefree
+and coprime. Then \(|c(d)|=|c(k)c(\ell^2)|\le|c(k)|\), since each
+quadratic Euler coefficient has modulus at most one. For each \(\ell\),
+apply (11) and its absolute weighted consequence to \(k\le(y/\ell^2)^{1/3}\)
+at argument \(y/\ell^2\) (the term \(k=1\) obeys the same bound by (9)).
+This gives, after summing \(\ell\le\sqrt y\),
+\[
+ \sum_{\substack{d=k\ell^2\le y,\ c(d)\ne0\\ k^3\ell^2\le y}}
+             |c(d) B(y/d)|
+ \ll_\eps \sum_{\ell\le\sqrt y}(y/\ell^2)^{1/2+\eps}
+ \ll_\eps y^{1/2+\eps}.                                             \tag{12}
+\]
+The signed remainder therefore needs a uniform lower bound only for
+\(d=k\ell^2\) with \(k^3\ell^2>y\), all of which have \(d>y^{1/3}\).
+That estimate on the requested sequence of windows remains open.
+
+\newpage
+{\Large\bfseries Sharpness of the absolute bound}
+
+\textbf{Proposition.} Fix \(1/3<a<1\). Every sufficiently large
+\([Y,2Y]\) contains a point \(y_*\) such that
+\[
+ \sum_{Y^a<p\le 2Y^a}|c(p) B(y_*/p)|
+        \gg_a Y^{1/4+3a/4}.                                      \tag{13}
+\]
+In particular, the exponent \(1/3\) in (8) is the largest possible for
+a uniform bound in absolute values of size \(y^{1/2+o(1)}\).
+Prime cofactors already give the obstruction.
+
+\textbf{A nonzero dual frequency.}
+For the residue classes used in (9), the finite Fourier sum at \((j,k)\)
+is a fixed nonzero multiple of \(\chi_{12}(j)\chi_{12}(k)\), by the
+primitive character Gauss-sum formula. The solutions of \(3j^2+k^2=4\)
+with \(jk\) coprime to \(6\) are precisely \((\pm1,\pm1)\). All four
+terms have the same sign, so \(b_4\ne 0\).
+Fix a nonzero, nonnegative smooth \(w\) supported in \((1,\sqrt2)\);
+write \(e(t)=e^{2\pi\ii t}\). We claim
+\[
+ \frac{1}{U^{5/4}\log U}\int_U^{2U} B(z)w(\sqrt{z/U})
+                e(-2\kappa\sqrt z)\,\dd z
+ \longrightarrow b_4 e^{-3\pi\ii/4}
+       \int_1^{\sqrt2} t^{3/2}w(t)\,\dd t .                       \tag{14}
+\]
+Use \(B(z)=S(z)\log z+O_\eps(U^\eps)\) and put \(M=U\) in (9).
+The normalized total contribution from the error is
+\(O_\eps(U^{-1/4+\eps})\). After \(z=Ut^2\) the amplitudes are smooth
+multiples of \(t^{3/2}w(t)(1+2\log t/\log U)\), uniformly bounded in
+each derivative. Every nonresonant integral is
+\(O_J((1+\sqrt U\,|\pm\sqrt l-2|)^{-J})\) by integration by parts.
+These bounds, times \(|b_l|\), sum to \(o(1)\), since the only resonant
+term is the positive exponential at \(l=4\).
+Its smoothing multiplier tends to \(\widehat\phi(0)=1\).
+The Jacobian factor two cancels the cosine coefficient \(1/2\), proving
+(14). Taking absolute values gives, for all large \(U\),
+\[
+       \int_U^{2U}|B(z)|\,\dd z\gg U^{5/4}\log U .                 \tag{15}
+\]
+Each sign separately has this order as a lower bound: integration by
+parts with \(\int_U^t S(z)\dd z/z\ll_\eps U^\eps\) gives
+\(\int_U^{2U}B(z)\dd z\ll_\eps U^{1+\eps}\).
+
+\textbf{Prime cofactors in each dyadic interval.}
+Set \(D=Y^a\) and \(V=Y/D\). Each prime \(p\equiv1\bmod3\),
+\(p>3\), has even Frobenius in \(S_3\), hence \(|c(p)|\ge1\).
+The prime number theorem for this progression gives \(\gg D/\log D\)
+such primes in \((D,2D]\). For each such \(p\), set \(U=Y/p\asymp V\)
+in (15). Substitution \(z=y/p\) gives
+\[
+ \frac1Y\int_Y^{2Y}|B(y/p)|\,\dd y\gg V^{1/4}\log V .
+\]
+Summing over these primes proves (13), since
+\(D V^{1/4}\log V/\log D\asymp_a Y^{1/4+3a/4}\).
+For any \(\delta>0\), choose \(1/3<a<\min(1,1/3+\delta)\).
+All primes in (13) then lie between \(y_*^{1/3}\) and
+\(y_*^{1/3+\delta}\) for large \(Y\), and the exponent in (13) exceeds
+\(1/2\). Each prescribed window \([x_j/\log x_j,x_j\log x_j]\)
+contains \([x_j,2x_j]\) eventually. Its uniform signed lower bound
+therefore requires information beyond absolute estimates.
+
+\newpage
+{\Large\bfseries Appendix. The extreme cofactor range \(d>y/13\)}
+
+Write \(A(s)=\sum a(n)n^{-s}\) for the \(L\)-function of
+\(\eta(6z)\eta(18z)\) and \(B(t)=\sum_{n\le t}a(n)\log n\).
+Put \(M(t)=\sum_{d\le t}c(d)\), where \(1/A(s)=\sum c(d)d^{-s}\), and set
+\[
+ R(y)=\sum_{y/13<d\le y}c(d)B(y/d),\qquad r(v)=e^{-v/2}R(e^v).
+\]
+The eta product \(q\prod_{n\ge1}(1-q^{6n})(1-q^{18n})\) starts with
+\(q-q^7-q^{13}\). Thus \(B(t)=0\) for \(t<7\) and \(B(t)=-\log 7\)
+for \(7\le t<13\). In particular,
+\[
+ R(y)=-(\log 7)\{M(y/7)-M(y/13)\}.                             \tag{16}
+\]
+
+\textbf{Theorem.} For each nontrivial zero \(\rho=\beta+\ii\gamma\) of
+\(A\) with \(\beta\ge1/2\), let \(m=\operatorname{ord}_{\rho}A\).
+For both choices of sign and all sufficiently large \(x\),
+\[
+ \sup_{x/\log x\le y\le x\log x}\frac{\pm R(y)}{\sqrt y}
+       \gg_\rho x^{\beta-1/2}(\log x)^{m-1}.                     \tag{17}
+\]
+Consequently RH for \(A\) is equivalent to the existence of one
+sequence \(x_j\to\infty\) such that, for each \(\eps>0\), a constant
+\(C_\eps\) satisfies \(R(y)/\sqrt y\ge -C_\eps x_j^\eps\) throughout these
+windows. A constant lower bound there would also force every nontrivial
+zero to be simple. The full sum over \(d>y^{1/4}\) includes the distinct
+range \(y^{1/4}<d\le y/13\), whose signed contribution remains to be controlled.
+
+\textbf{A kernel for a zero of any order.}
+Put \(c_0=2\pi/\sqrt{108}=\pi/(3\sqrt3)>1/2\) and
+\[
+ k(u)=e^{u/2}\eta(\ii e^u/\sqrt3)\eta(\ii\sqrt3 e^u),\qquad
+ \widehat k(z)=\int_{\RR}k(u)e^{zu}\,\dd u .
+\]
+The eta transformation makes \(k\) even. Its product makes it strictly
+positive and gives \(k(u)\asymp e^{|u|/2}\exp(-c_0e^{|u|})\).
+With \(s=z+1/2\), termwise integration for \(\Re s>1\) and continuation give
+\(\widehat k(z)=c_0^{-s}\Gamma(s)A(s)\). Set \(z_0=\rho-1/2\) and \(h_0=k\).
+For \(1\le j\le m\) put
+\[
+ h_j(u)= e^{-z_0u}\int_u^\infty e^{z_0t}h_{j-1}(t)\,\dd t,\qquad
+ \widehat h_j(z)=\frac{\widehat k(z)}{(z-z_0)^j}.                \tag{18}
+\]
+Indeed \(\widehat h_{j-1}(z_0)=0\) at each step. The integral in (18)
+therefore equals the negative of the integral from \(-\infty\) to \(u\).
+Using the right tail for \(u>0\) and the left tail for \(u<0\) yields
+\(|h_j(u)|\ll_\rho k(u)e^{-j|u|}\) by induction. Each integration
+gains \(e^{-|u|}\) by the substitution \(w=e^{|t|}\) and the bound
+\(\int_X^\infty w^a e^{-c_0 w}\dd w\ll_a X^a e^{-c_0X}\) for \(X\ge1\).
+Since \(k\) is positive on compact intervals, \(|h_m|\le C_\rho k\)
+globally. Integration by parts in
+\(-h_j'-z_0h_j=h_{j-1}\) proves the transform identity in (18).
+
+\newpage
+{\Large\bfseries Mellin inversion and the one-sided bound}
+
+Write \(E_7(s)=-(\log7)(7^{-s}-13^{-s})\). It is nonzero for
+\(\Re s>0\), because the two powers have distinct moduli. By (16),
+\(\int_{\RR} r(v)e^{-(s-1/2)v}\dd v=E_7(s)/(sA(s))\) for \(\Re s>1\).
+For \(j=0,m\), Fubini and bilateral inversion on that half-plane give
+\[
+ I_j(v):=\int_{\RR}h_j(u)r(v+u)\,\dd u
+   =\frac1{2\pi\ii}\int_{(2)}
+       \frac{c_0^{-s}\Gamma(s)E_7(s)}{s(s-\rho)^j}
+       e^{(s-1/2)v}\,\dd s .                                     \tag{19}
+\]
+The integral is absolutely convergent by Stirling's formula. Move to
+\(\Re s=1/4\). Then \(I_0(v)=O(e^{-v/4})\), and
+\[
+ I_m(v)=e^{(\rho-1/2)v} P_\rho(v)+O_\rho(e^{-v/4}),\qquad
+ [v^{m-1}]P_\rho=
+ \frac{c_0^{-\rho}\Gamma(\rho)E_7(\rho)}{\rho(m-1)!}\ne0 .      \tag{20}
+\]
+Here \(P_\rho\) has degree \(m-1\). The pole in (19) comes entirely
+from the prescribed division in (18), so (20) applies at every multiplicity.
+
+Choose a unit complex number \(\lambda_v\) with
+\(\lambda_v I_m(v)=|I_m(v)|\). Each weight
+\(k\pm(2C_\rho)^{-1}\Re(\lambda_v h_m)\) lies between \(k/2\)
+and \(3k/2\). Integrating \(r(v+u)\) against these weights gives
+\(I_0(v)\pm |I_m(v)|/(2C_\rho)\). For \(v\to\infty\) these have
+opposite signs and magnitude \(\gg_\rho e^{(\beta-1/2)v}v^{m-1}\).
+
+Take \(v=\log x\). The bound \(|c(d)|\le\tau(d)\) in (16) gives
+\(|r(w)|\ll e^{w/2}(1+w)\) for \(w\ge0\), and \(r(w)=0\) for \(w<0\).
+It follows from the decay of \(k\) that
+\[
+ \int_{|u|>\log v} k(u)|r(v+u)|\,\dd u
+       \ll (1+v)^3 e^{(1/2-c_0)v}=o(1).
+\]
+Indeed \(e^{|u|}\ge v\) on these tails. Truncating each positive weight
+to \(|u|\le\log v\) preserves its signed lower bound for large \(v\).
+Its mass is at most \(3\int k/2\), so taking the supremum of each sign
+on that interval proves (17).
+
+\textbf{Converse.} Under RH for \(A\), on every closed half-plane
+\(\Re s\ge1/2+\delta\) one has \(1/A(s)\ll_{\delta,\eps}(2+|\Im s|)^\eps\).
+For clarity, choose the branch of \(\log A\) from the Euler product.
+Borel--Carath\'eodory on disks centered at \(2+\ii t\), using polynomial
+growth of \(A\), gives \(\log A=O_\delta(\log(2+|t|))\) at
+\(\Re s=1/2+\delta/2\). At \(\Re s=2\) the Euler product bounds it
+uniformly. Three-lines applied to \(e^{(s-\ii t)^2}\log A(s)\) between
+these lines gives \(|\log A(s)|\ll_\delta(\log(2+|t|))^\kappa\) for
+some \(\kappa<1\) at \(1/2+\delta\le\Re s\le2\), \(\Im s=t\).
+Truncated Perron at \(X=\lfloor t\rfloor+1/2\), of height \(X^2\), now
+gives \(M(t)\ll_\eps t^{1/2+\eps}\) by shifting to \(1/2+\delta\);
+the half-integer separation and \(|c(n)|\le\tau(n)\ll_\eps n^\eps\)
+bound the truncation error by \(O_\eps(X^\eps)\).
+Equation (16) gives the asserted bound on every window. Conversely, (17)
+excludes each \(\beta>1/2\) on any sequence satisfying the lower bound,
+and the functional equation gives RH.
+
+\newpage
+{\Large\bfseries Appendix. Long additive intervals for the full signed tail}
+
+Write \(T(y)=\sum_{y^{1/4}<d\le y}c(d)B(y/d)\). By (8) and the exact
+convolution for \(\Psi\), we have \(T(y)=\Psi(y)+O_\eps(y^{1/2+\eps})\)
+uniformly in real \(y\).
+
+\textbf{Theorem.} Suppose \(\Th>1/2\). For each \(0<\delta<1\) there is a
+\(b>1/2\) such that every sufficiently large interval \([X/(2C),2CX]\)
+contains two subintervals of length \(X^{1-\delta}\), where \(C\) is from (1).
+Both \(\Psi(y)\) and \(T(y)\) exceed \(X^b\) on the first and are less
+than \(-X^b\) on the second. For fixed \(\delta\), the exponent \(b\) may be
+taken arbitrarily close to \(\Th\) from below.
+
+\textbf{Variation of the unsmoothed prime sum.}
+Fix \(1/2<\sigma<\Th\). The zero-density estimate preceding (5) gives a
+\(0<\kappa<1\) such that \(N_A(\sigma,U)\ll_\sigma U^{1-\kappa}\) for
+\(U\ge2\), with multiplicities. Splitting at \(1/\eta\) and using dyadic
+intervals above it gives, for \(0<\eta\le1/2\),
+\[
+ \sum_{\Re\rho>\sigma}\min\{\eta,(1+|\Im\rho|)^{-1}\}
+             \ll_\sigma \eta^\kappa .                             \tag{21}
+\]
+For \(y\asymp X\), formula (3) uses \(Y=\lfloor y\rfloor+1/2\) and a
+cutoff of order \(X\). The zeros with \(\Re\rho\le\sigma\) contribute
+\(O(X^\sigma\log^2 X)\) by the unit-interval zero count. In the other
+terms, extending to all heights costs \(O_\sigma(X^{\Th-\kappa})\) by
+dyadic summation. For \(y_1,y_2\asymp X\) at distance at most
+\(X^{1-\delta}\), their half-integers differ by at most \(X^{1-\delta}+1\).
+The derivative and the absolute value of \(Y^\rho/\rho\) give
+\[
+ \left|\frac{Y_2^\rho-Y_1^\rho}{\rho}\right|
+       \ll X^{\Re\rho}\min\{X^{-\delta},(1+|\Im\rho|)^{-1}\}
+       \qquad(\Re\rho>\sigma).
+\]
+Consequently (21) gives the uniform variation bound
+\[
+ |\Psi(y_2)-\Psi(y_1)|\ll_{\sigma,C}
+        X^\sigma\log^2 X+X^{\Th-\kappa\delta}.                    \tag{22}
+\]
+Choose \(\max(\sigma,\Th-\kappa\delta)<b<b'<\Th\). By (1) and (2),
+there are points \(y_+,y_-\in[X/C,CX]\) with
+\(\pm\Psi(y_\pm)\ge X^{b'}\), respectively. Bound (22) preserves each
+sign and a magnitude at least \(X^{b'}/2\) for \(y_\pm\le y\le
+y_\pm+X^{1-\delta}\). Taking \(0<\eps<b-1/2\) in the bound on
+\(T-\Psi\) proves the theorem.
+
+\textbf{Widths along a sequence.} If RH holds, (3) and (8) give
+\(|T(y)|\ll_\eps y^{1/2+\eps}\) at every point. If RH fails, apply the
+positive-interval assertion with \(\delta=1/j\), \(j\ge2\), and choose
+\(X_j\ge e^{j^2}\) beyond each threshold. Thus in either case there are
+unbounded centers \(x_j\asymp X_j\) and intervals of length
+\(X_j^{1-1/j}=x_j^{1-o(1)}\) on which the one-sided square-root bound
+holds throughout. Their endpoint ratios tend to one. The requested
+windows \([x_j/\log x_j,x_j\log x_j]\) have endpoint ratio
+\((\log x_j)^2\to\infty\). Their uniform lower bound remains open.
+\end{document}

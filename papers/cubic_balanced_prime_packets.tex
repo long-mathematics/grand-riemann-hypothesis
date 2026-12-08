@@ -1,0 +1,315 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,hmargin=.82in,vmargin=.71in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Cancellation across the small primes on the first logarithm layer}\\[4pt]
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+
+Let $A$ be the standard degree-two Artin function for one of the sixteen
+class-number-three examples or the splitting field of $x^3-2$.
+At a good prime its trace $a_q$ is $2,0,-1$ on the identity,
+transpositions and three-cycles. At discriminant $-23$, $a_q$ counts the
+roots of $x^3-x-1$ modulo $q$ minus one. Use the parameters of the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_repeated_prime_companions.tex}{repeated-prime criterion}:
+\[
+ L=\log N,\quad V=\log L,\quad W=\log V,\quad h=1/W,\quad
+ M=\lfloor cL/W\rfloor,\qquad
+ b(v)=(2\pi)^{-1}\int_{\mathbb R}e^{-\cosh t-itv}\,dt .
+\]
+Fix $0<c<1/2$, $0<a<1/c$ and $1/a<r<4/5$, and put $U=V^a$.
+The active small primes $\mathcal Q$ are the good $q\in[U/2,U]$ with
+$a_q\ne0$. For clarity let $A_y$ omit the bad primes and primes up to $y=o(W)$,
+and define $d_N(n)$ as the Dirichlet coefficient at $n$ of
+$\sum_{i=1}^M(-1)^{i-1}(A_y-1)^i/i$. All active primes exceed the
+deletion cutoff for large $N$.
+For $N\le x\le2N$ consider the block of integers $n=dp$ with $p>U$ a
+good prime, $d$ a product of exactly $M$ members of $\mathcal Q$ with
+repetitions allowed, and $|\log(n/x)|\le20hL$. At each such index the
+coefficient of the truncated logarithm is
+\[
+ d_N(dp)=(-1)^{M+1}\frac{M!}{\prod_q\nu_q!}\,a_p\prod_qa_q^{\nu_q},
+ \qquad d=\prod_q q^{\nu_q}.
+\]
+Indeed, only the term of degree $M+1$ is missing from the logarithm at
+this mixed index. Its ordered factorizations use $p$ and all the displayed
+small prime slots. Each block element has just one possible $p$.
+In the following, signed and unsigned mass mean the sum and the sum of
+absolute values of $d_N(n)\log n\,b(\log(n/x)/h)$, respectively.
+
+\begin{theorem}
+Write $E=(\log U/\log\log U)^{1/3}$. One can partition all but
+$O_{A,r}(e^{-c_1E}U/\log U)$ active small primes into disjoint triples.
+Each triple has one split prime and two three-cycle primes, with all
+three logarithms within $U^{-r}$ of each other. The triples depend on
+$U$ and the field and are independent of $x$. Retain every block element
+with at most $M/\sqrt E$ small prime slots outside the triples, counting
+multiplicity. Uniformly for $N\le x\le2N$, the following hold.
+\begin{enumerate}
+\item The signed mass of the retained subcollection is
+$O(N^{1-acr+c+o(1)})$. Its positive and absolute negative masses are
+both $N^{1-o(1)}$.
+\item Its complement has unsigned mass at most
+$O(\exp(-c_2M\sqrt E))$ times the unsigned mass of the whole block.
+\item The absolute signed mass of the whole block, and also that of the
+complement, is $O(\exp(-c_3ME))$ times the whole unsigned mass.
+\end{enumerate}
+Here $c_i>0$ may depend on the fixed parameters and the field.
+For $c=1/10$, $a=9$, $r=3/4$, the signed mass in part 1 is
+$O(N^{17/40+o(1)})$. The conclusion is unconditional for each factor.
+\end{theorem}
+
+The bound in part 3 still permits a signed mass $N^{1-o(1)}$, because
+$ME=o(L)$. The sub-square-root estimate in the example applies to a
+subcollection carrying a proportion tending to one of the unsigned
+mass of this block. A square-root bound for the full criterion must
+also handle the remaining configurations of small primes and the
+higher logarithm layers.
+
+\paragraph{A short-interval mean square for the signed trace.}
+Write $\ell=U^{-r}$ and $\Psi_A(z)=\sum_{n\le z}\Lambda_A(n)$, with
+$\Lambda_A$ the coefficients of $-A'/A$. We first show
+\[
+  \int_{\log(U/2)}^{\log U}
+  |\Psi_A(e^{v+\ell})-\Psi_A(e^v)|^2\,dv
+       \ll_{A,r}(U\ell)^2 e^{-c_4E}.                                 \tag{1}
+\]
+Fix $r<r'<4/5$, $T=U^{r'}$. The truncated explicit formula in the
+proof of \href{https://arxiv.org/html/2609.27715v1\#S9}{Cossaboom,
+Proposition~9.2}, expresses the difference as the negative sum of
+$e^{\rho v}(e^{\rho\ell}-1)/\rho$ for $|\Im\rho|\le T$, with
+$O_A(U\log^3 U/T)$ error, which suffices here. The multiplier is
+$O(\ell)$ by its integral representation. For any zero coefficients
+$c_\rho$, on this interval one has
+\[
+ \int\left|\sum_{|\gamma|\le T}c_\rho e^{\rho v}\right|^2dv
+      \ll_A \log(2T)\sum_{|\gamma|\le T}|c_\rho|^2 U^{2\Re\rho}.
+\]
+Indeed majorize by a fixed smooth nonnegative cutoff in $v-\log U$.
+Its integral against $e^{(\rho+\bar\rho')(v-\log U)}$ is
+$O((1+|\gamma-\gamma'|)^{-2})$ uniformly in both real parts, by two
+integrations by parts. The unit-interval zero count $O_A(\log(2T))$
+bounds every row sum, and $2|ab|\le |a|^2+|b|^2$ gives the estimate.
+
+The zero sum $\sum_{|\gamma|\le T}U^{2\Re\rho-2}$ is $O(e^{-c_5E})$.
+For real parts at most $1/2$ this follows from $T\log T/U$.
+For $1/2\le\sigma\le9/10$, Cossaboom's Theorem~1.1 gives
+$N_A(\sigma,T)\ll T^{(5/2)(1-\sigma)+o(1)}$.
+Thus $U^{2\sigma-2}N_A(\sigma,T)\ll U^{-c_6}$, since $5r'/2<2$.
+For $9/10\le\sigma<1$ her Lemma~9.1 bounds this expression by
+$(\log T)^C(T^{2(1+\epsilon)}/U^2)^{1-\sigma}$. Take $\epsilon>0$
+small and use the fixed dihedral Vinogradov--Korobov region
+$1-\sigma\gg_A(\log T)^{-2/3}(\log\log T)^{-1/3}$ on the support of
+the count. The region also follows from the factorization of the sextic
+Dedekind zeta function and
+\href{https://uva.theopenscholar.com/files/ken-ono/files/062.pdf}{Balog--Ono,
+Lemma~3.3}. Partial summation over $\sigma$ costs at most another
+logarithm. This proves (1).
+
+For $P(z)=\sum_{q\le z}a_q$ over good primes, (1) implies
+\[
+ \int_{\log(U/2)}^{\log U}|P(e^{v+\ell})-P(e^v)|\,dv
+      \ll_{A,r}\frac{U\ell}{\log U}e^{-c_7 E}.                       \tag{2}
+\]
+Cauchy--Schwarz first gives the logarithmically weighted $L^1$ bound.
+Each proper prime power occurs in a set of $v$ of length at most $\ell$.
+Their total absolute logarithmic weight up to $2U$ is
+$O_A(\sqrt U\log^2 U)$, so removing them is harmless in the integral;
+the finitely many bad primes give the same conclusion.
+Replacing $\log q$ by $v$ incurs $O(\ell)$ per prime in that interval,
+and the integral of the absolute number of such primes is
+$O(\ell U/\log U)$ by Chebyshev. Division by $v\asymp\log U$ gives (2).
+
+Choose an offset uniformly modulo $\ell$ for a partition of
+$[\log(U/2),\log U]$ into intervals of length $\ell$ and two possible
+end fragments. By (2), the expected sum of the absolute imbalances
+$|2\#\{q\text{ split}\}-\#\{q\text{ three-cycle}\}|$ over the full
+intervals is $O(e^{-c_7 E}U/\log U)$, since one divides the sliding
+integral by $\ell$. Fix an offset attaining this bound.
+The end fragments together contain $O(1+U\ell)$ integers.
+In a full interval with $S$ split primes and $C$ three-cycle primes,
+form $\min(S,\lfloor C/2\rfloor)$ triples. At most
+$|2S-C|+2$ active primes remain. There are $O(1/\ell)$ intervals.
+Both endpoint and rounding costs are absorbed in the stated discarded
+count, as $0<r<1$. Fixed-field Chebotarev gives
+$K:=\#\mathcal Q\asymp_A U/\log U$. Denote the matched set by
+$\mathcal B$ and the unmatched set by $\mathcal D$.
+
+\paragraph{Cancellation from the matched slots.}
+Write $\tau_z f(s)=f(s+z)$, and define the commuting operators
+$B=\sum_{q\in\mathcal B}a_q\tau_{\log q}$ and
+$D=\sum_{q\in\mathcal D}a_q\tau_{\log q}$.
+Each triple with logs $z_0,z_1,z_2$ contributes
+$(\tau_{z_0}-\tau_{z_1})+(\tau_{z_0}-\tau_{z_2})$ to $B$.
+Each difference is an integral of a first derivative over length at
+most $\ell$. For the terms with $j$ unmatched slots this gives an
+upper bound
+\[
+ \binom Mj(CK\ell)^{M-j}(C K e^{-c_1 E})^j
+       \max_s |f^{(M-j)}(s)|,                                        \tag{3}
+\]
+where $s\in[M\log(U/2),M\log U]$. This expands the ordered prime tuples
+with exactly the multinomial weights in $d_N(dp)$, including arbitrary
+repetitions. For each fixed long prime take
+$f(s)=(\log p+s)b((\log(p/x)+s)/h)$.
+
+It is enough to sum over all good $p>U$ in the single interval
+\[
+    x U^{-M}e^{-20hL}\le p\le x(U/2)^{-M}e^{20hL}.                    \tag{4}
+\]
+This contains every $p$ in the original block, and $p=N^{1-ac+o(1)}$
+throughout. Within (4) remove the cutoff $|\log(dp/x)|\le20hL$
+\emph{before} applying (3). The additional terms have $|b|\ll e^{-20L}$
+by shifting the Fourier contour by $\pm i$. There are at most $K^M$
+ordered choices and $N^{1-ac+o(1)}$ choices of $p$, with $|\prod a_q|
+\le2^M$ and $\log(dp)=O(L)$. The total added absolute mass is
+$O(N^{-18})$, also on every subcollection considered here.
+
+Fourier inversion gives $\sup|b^{(m)}|\le(C\log(m+2))^m C$.
+Indeed split the integral of $|t|^m e^{-\cosh t}$ at
+$|t|=2\log(m+2)$. Beyond that point the tail decreases at least
+exponentially, as follows by logarithmic differentiation.
+The product rule and $m\le M\ll L$ now give
+$\max_s|f^{(m)}(s)|\ll L(C h^{-1}\log(M+2))^m$ on (4).
+Put $s_U=\ell h^{-1}\log(M+2)=U^{-r+1/a+o(1)}$ and
+$e_U=e^{-c_1E}$. Up to the negligible truncation error, summing (3)
+over any collection of values of $j$ bounds its absolute signed mass by
+\[
+ C^M L \#\{p\text{ in (4)}\} K^M
+              \sum_{j}\binom Mj s_U^{M-j}e_U^j .                     \tag{5}
+\]
+Here $K^M=N^{ac+o(1)}$. For $j\le M/\sqrt E$, the sum in (5) is at most
+$2^M s_U^{M-o(M)}$ for large $U$. This proves the signed bound in
+part 1, with exponent $1-acr+c$.
+
+\paragraph{Retained unsigned mass.}
+Fix $d$ and put $t=x/d=N^{1-ac+o(1)}$. The sum of
+$|a_p|\log(dp)|b(\log(p/t)/h)|$ over the admissible long primes is
+bounded above and below by positive constants times
+$thL/\log t\asymp_{a,c} th$. For the lower bound use
+$0<u_1<u_2$ with $b$ bounded below by a positive constant on
+$[u_1,u_2]$. Each of the split and three-cycle classes separately gives
+$\gg th/\log t$ primes in $[te^{hu_1},te^{hu_2}]$ by fixed-field
+effective Chebotarev. This supplies both coefficient signs, independently
+of the sign of the small-prime product. For the upper bound split the
+allowed $p$ into intervals $te^{ih}<p\le te^{(i+1)h}$, $|i|\le20L+1$.
+Their left endpoints have log comparable to $\log t$ for all large $N$.
+Brun--Titchmarsh bounds each count by $O(th e^{ih}/\log t)$, and
+$|b|\ll e^{-|i|}$ on that interval. Summing gives the upper bound.
+
+In particular the full unsigned mass $\mathcal A$ satisfies
+\[
+ \mathcal A\asymp_{A,a,c} xh J^M,\qquad
+ J=\sum_{q\in\mathcal Q}|a_q|/q\asymp K/U .
+\]
+It is $N^{1-o(1)}$. The same comparison, with the same constants,
+holds after restricting the ordered small-prime tuples on both sides.
+Under the product probability with slot weights $|a_q|/(qJ)$, the
+unmatched probability is $\ll e_U$. A binomial tail bound at
+$j>M/\sqrt E$ is $O(\exp(-c_2 M\sqrt E))$, using
+$\Pr(j\ge t)\le(eM\Pr(q\in\mathcal D)/t)^t$.
+This proves part 2 and, applying the two long-prime sign lower
+bounds, the remaining assertion of part 1.
+
+Finally (4) contains at most $xU^{-M}\exp(O_c(M))$ integers, since
+$hL=(M+O(1))/c$. In (5), for any collection of $j$, dominate the
+binomial sum by $(s_U+e_U)^M$. Since $r>1/a$, $s_U\le e_U$ for large
+$U$. Divide by $\mathcal A$, use $J\asymp K/U$ and absorb $L/h$ and
+the factors $\exp(O_c(M))$ in the exponential saving. This proves
+part 3. The argument treats the first layer in the specified prime
+ranges. It does not bound the full companion sum by $O(\sqrt N)$.
+
+\paragraph{Higher layers with the same prime ranges.}
+Continue to require exactly one prime $p>U$, with exponent one. Permit
+every other prime factor to be any good prime in $[U/2,U]$, including
+transpositions. Let $j=\Omega(dp)-M\ge1$, so $d$ has
+$k=M+j-1$ prime slots. As above, retain an index if at most $M/\sqrt E$
+of its small prime slots belong to $\mathcal D$. A transposition singleton
+will have zero trace, so transpositions do not count as unmatched.
+
+For every fixed $0<\delta<1$, the signed mass of the retained indices in
+the union of all layers $1\le j\le\delta M$ is
+\[
+              O\!\left(N^{1-(1-\delta)c(ar-1)+o(1)}\right).          \tag{6}
+\]
+In this union the omitted indices have unsigned mass
+$O(\exp(-c_8 M\sqrt E))\mathcal A$, where $\mathcal A$ is the unsigned
+mass of the \emph{first} block above. The signed masses of the full
+union and of its omitted indices are each
+$O(\exp(-c_9 ME))\mathcal A$. Constants here may also depend on
+$\delta$. Since the union contains the first block, the retained
+proportion of its actual unsigned mass tends to one.
+
+To verify (6), mark the total number of prime factors in the formal
+Dirichlet expansion of $A_y$. At a mixed index with $\Omega(n)=M+j$,
+the coefficient of $\log A_y$ vanishes. Hence $d_N(n)$ is the negative
+sum of the omitted logarithm coefficients of degrees
+$M+1\le l\le M+j$. In each term sum over the ordered nonunit indices
+$n_1,\ldots,n_l$ of $(A_y-1)^l$. Fix their positive multiplicities
+$t_i=\Omega(n_i)$ summing to $M+j$ and the unique group containing
+the outer prime $p$. The excess $\sum_i(t_i-1)\le j-1$ implies
+$\sum_{t_i\ge2}t_i\le2(j-1)$. Thus the number $s$ of small
+\emph{singleton} groups is at least $k-2(j-1)=M-j+1$.
+
+For fixed $p$ first enumerate the actual indices in all nonsingleton
+groups. For each such group keep its correct coefficient $a(n_i)$,
+bounded by $\tau(n_i)\le2^{t_i}$. Fixing these groups fixes the
+unmatched count already used and translates the argument of the test.
+The remaining singleton sum is an exact product of independent
+prime sums, with its allowed numbers of unmatched slots. The same
+small prime may still be chosen by any other group. A singleton
+transposition vanishes. This gives the binomial sum in (5) with
+$s$ slots and at most $M/\sqrt E$ of them unmatched. It costs at most
+$2^s s_U^{s-o(M)}$. Only \emph{after} bounding this signed singleton
+sum do we overcount the previously fixed composite groups by ordered
+small prime lists. There are at most $(CK)^{k-s}$ possibilities,
+including all small transpositions, with the product of coefficient
+bounds at most $2^{M+j}$. The factor $1/l$, the choice of the group
+containing $p$, and all ordered compositions $t_1+\cdots+t_l=M+j$
+cost at most $\exp(O(M))$ altogether. No sign depends on an
+overcounted factorization in this argument.
+
+Use (4) with $k$ in place of $M$. Regardless of the size of $p$,
+its number of choices times $K^k$ is at most
+$x(K/U)^k\exp(O(M))$ for all nonempty layers. The cutoff removal is
+valid before differentiating, exactly as above: across all the
+factorizations the additional absolute cost is $O(N^{-18})$, since
+$k=O(M)$, the preceding count is $N^{1+o(1)}$, and
+$|b|\ll e^{-20L}$ outside the finite window. Likewise the derivative
+estimate is uniform, since $\log(dp)=O(L)$ on the enlarged ranges.
+The lower bound for $s$ now gives (6) upon summing the $O(M)$ layers.
+
+For the signed bound on the full or omitted union, the singleton
+binomial sum for any allowed set of unmatched counts is bounded by
+$(s_U+e_U)^s\le\exp(-c_{10} ME)$, as $s\ge(1-\delta)M$.
+For the omitted \emph{unsigned} mass, bound all groups absolutely
+and overcount by ordering their small slots. Among all good primes
+in the band the fraction in $\mathcal D$ is $O(e_U)$. In $k=O(M)$
+slots the fraction of lists with more than $M/\sqrt E$ such primes is
+$O(\exp(-c_{11}M\sqrt E))$ by the same binomial bound. In both
+estimates the remaining factor is at most
+$xL\exp(O(M))(K/U)^k$. Since $k\ge M$, $K/U<1$ eventually and
+$\mathcal A\asymp xh J^M$, all extra factors $\exp(O(M))L/h$ are
+absorbed in the stated savings. Taking absolute values at each index
+in the original union can only reduce the unsigned upper bound from
+the ordered factorizations.
+
+In fact the size restriction $dp\le 2N e^{20hL}$ gives
+$k\log(U/2)\le L+20hL+O(1)$ and hence
+$j/M\le1/(ac)-1+o(1)$. If $ac>1/2$, this last bound is less than
+one by a fixed margin, so all the preceding estimates apply to
+\emph{every} nonempty layer in these prime ranges. In (6) one may then
+replace $1-\delta$ by $2-1/(ac)$, absorbing the $o(1)$ into the
+exponent. At $c=1/10$, $a=9$, $r=3/4$, the bound through $j\le M/10$
+is $N^{193/400+o(1)}$. The bound over all admissible $j$ is
+$N^{22/45+o(1)}$, since $j/M\le1/9+o(1)$.
+The first-layer lower bound supplies near-linear positive and negative
+mass even in the latter union. Other prime ranges in the RH criterion
+and the full signed contribution of the omitted indices still require
+separate bounds.
+\end{document}
