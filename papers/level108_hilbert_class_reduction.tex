@@ -1,0 +1,280 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[letterpaper,margin=0.91in,headheight=15pt,headsep=15pt,footskip=30pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.44em}
+\setlength{\abovedisplayskip}{0.55em}
+\setlength{\belowdisplayskip}{0.55em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small An unramified cubic character}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\raggedbottom
+\begin{document}
+
+{\LARGE\bfseries The conductor-108 factor in a Hilbert class field}\\[3pt]
+{\large An explicit sextic CM base of class number three}
+
+Let \(F=\Q(\sqrt{-3})\), let \(\alpha=\sqrt[3]{2}\) be real, and let
+\(K=F(\alpha)\). Choose the largest real root \(t\) of \(X^3-24X-42\) and set
+\[
+ T=\Q(t),\qquad B=TF,\qquad H=BK=B(\alpha).
+\]
+The cubic extension \(H/B\) is the full Hilbert class field of \(B\).
+For either of its two nontrivial class characters \(\eta\), the entire
+function \(L_B(s,\eta)\) contains the conductor-\(108\) Artin factor
+\(A(s)\) times a second entire factor. Consequently, RH for this single
+unramified Hecke \(L\)-function would imply RH for \(A\).
+
+\section*{Removing ramification at two and three}
+The polynomial of \(t\) is Eisenstein at both \(2\) and \(3\), and its
+discriminant is \(7668=2^2 3^3\cdot71>0\). Thus \(T\) is a totally
+real cubic field. In each completion at \(p=2,3\) there is a unique
+prime above \(p\), and the valuation normalized by \(v(p)=1\) gives
+\(v(t)=1/3\). The field \(B\) is CM and has degree six.
+
+At \(2\), use \(t\) as an approximate root of \(g(X)=X^3-2\).
+The equality \(g(t)=8(3t+5)\) gives \(v(g(t))=3\), whereas
+\(2v(g'(t))=4/3\). At \(3\), put \(u=t^2-t-1\). It is a unit, and
+direct reduction modulo the polynomial of \(t\) gives
+\[
+ g(u)=-1053+405t+450t^2,\qquad v(g(u))=8/3>2v(g'(u))=2.
+\]
+Indeed, the three terms have valuations \(4,13/3,8/3\).
+Hensel's lemma supplies a cube root of \(2\) in both completions of \(T\).
+Since \(B\) contains the cube roots of unity, all places of \(B\) above
+\(2\) or \(3\) split completely in \(H\).
+
+The extension \(K/F\) is unramified away from \(2,3\), as follows from
+the discriminant of \(X^3-2\). Unramified local extensions stay unramified
+under base change. There are no real places of \(B\). Finally \(K\) cannot
+lie in \(B\). In the Galois closure of \(B\), the compositum of the totally
+real Galois closure of \(T\) with \(F\), complex conjugation is central.
+Its restriction to \(K\) is a noncentral transposition in \(S_3\).
+Thus \(K\cap B=F\) and \(H/B\) is cyclic of degree three.
+
+The element \(\pi_2=t+2\) has norm \(2\) over \(\Q\). In particular the
+Kummer radical can be represented by the norm-one unit
+\(\epsilon=2/\pi_2^3=33t^2-72t-635\) of \(T\), and \(H=B(\sqrt[3]{\epsilon})\).
+
+\newpage
+\section*{The class group and its unramified tower}
+The sextic field \(B\) has discriminant \(-176394672\) and class group
+\(C_3\). The following PARI/GP commands reproduce the maximal-order
+calculation, certify its class group, and independently check that the
+relative discriminant of \(H/B\) has norm one.
+
+\begin{verbatim}
+f = y^3 - 24*y - 42;
+P = polredabs(polcompositum(f, y^2+3)[1]);
+b = bnfinit(P, 1);
+[P, b.disc, b.cyc, bnfcertify(b)]
+h = rnfequation(b.nf, x^3-2);
+D = rnfdisc(b.nf, x^3-2)[1];
+[nfdisc(f), poldegree(P), poldegree(h), idealnorm(b.nf,D)]
+g = bnfinit(polredbest(h), 1);
+[g.disc, g.cyc, bnfcertify(g,1)]
+\end{verbatim}
+The first output gives the polynomial
+\[
+ y^6-3y^5+24y^4-43y^3+144y^2-123y+133
+\]
+and the entries \(-176394672,\ [3],\ 1\). The final \(1\) certifies the
+class group unconditionally. The second output is \([7668,6,18,1]\).
+The third gives \([-5488534385533918203752448,\ [\,],\ 1]\), with
+\(|d_H|=176394672^3\). Certification with flag \(1\) proves that the
+actual class group is a quotient of the reported group. Here that group
+is trivial, proving \(h_H=1\).
+\href{https://pari.math.u-bordeaux.fr/dochtml/html-stable/General_number_fields.html\#bnfcertify}{PARI/GP documentation for class-group certification}
+
+By the Hilbert class field theorem, the maximal unramified abelian
+extension of \(B\) has degree \(\#\Cl(B)=3\). The extension \(H/B\)
+already has that degree, which identifies it with the Hilbert class field.
+
+In fact the whole unramified pro-\(3\) extension of \(B\) is \(H\).
+Let \(G\) be its Galois group. Its abelianization is the \(3\)-primary
+class group \(C_3\), so \(G/\Phi(G)=C_3\), where
+\(\Phi(G)=\overline{G^3[G,G]}\) is the Frattini subgroup. Any lift
+of a generator topologically generates \(G\), since otherwise its closed
+generated subgroup would be contained in an open subgroup of index
+three, contrary to generation modulo \(\Phi(G)\). Hence \(G\) is
+procyclic, equals its abelianization, and has order three. In particular,
+\(\Cl(H)[3]\) is trivial. An unramified cyclic cubic extension of \(H\)
+would give, by adjoining its conjugates over \(B\), a larger unramified
+Galois \(3\)-extension of \(B\). The certificate \(h_H=1\) further excludes
+any nontrivial unramified solvable Galois extension of \(H\), since such
+a group would have a nontrivial abelian quotient.
+
+\newpage
+\section*{The induced factors}
+Let \(V\) be the standard representation of \(\Gal(K/\Q)=S_3\), and
+write \(A(s)=L_\Q(s,V)\). Let \(\chi\) be either cubic character of
+\(K/F\) of order three. Then \(V=\Ind_{G_F}^{G_\Q}\chi\), with \(G_E\)
+denoting the absolute Galois group of \(E\). Its restriction
+\(\eta=\chi|_{G_B}\) is the nontrivial unramified character of \(H/B\)
+corresponding to the chosen \(\chi\).
+
+Let \(\widetilde T\) be the Galois closure of \(T\) and \(W\) its
+standard \(S_3\)-representation. The cubic discriminant has square class
+\(213\), so the group is \(S_3\) and its quadratic subfield is
+\(J=\Q(\sqrt{213})\). The normal fields \(K\) and \(\widetilde T\) are
+disjoint because their quadratic subfields differ and the second is totally real.
+Induction from the product of the two Galois groups gives
+\[
+ \Ind_{G_B}^{G_\Q}\eta
+    = V\otimes(\mathbf1\oplus W),\qquad
+ L_B(s,\eta)=A(s)\,L_\Q(s,V\otimes W).
+\]
+Indeed, the subgroup for \(B\) in \(S_3\times S_3\) is
+\(C_3\times C_2\), with character \(\chi\boxtimes\mathbf1\).
+Also \(V\otimes W\) is induced from a nontrivial linear character on
+\(C_3\times C_3\), the subgroup for \(FJ\). Its \(L\)-function is an
+entire Hecke \(L\)-function, so every zero of \(A\) persists in
+\(L_B(s,\eta)\). For the original splitting field,
+\(\zeta_K=\zeta\,L(\,\cdot\,,\chi_{-3})A^2\). With Dirichlet GRH for
+the two degree-one factors, RH for \(L_B(s,\eta)\) therefore implies RH for
+\(\zeta_K\).
+\href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/108/1/c/a/}{LMFDB, newform 108.1.c.a}\enspace
+\href{https://math.mit.edu/~drew/grh/}{Sutherland, verification of Dirichlet GRH}
+
+\textbf{Scope of the known inputs.}
+Complex conjugation acts by inversion on \(\Gal(H/B)\), since it
+acts that way on \(\Gal(K/F)\). Thus \(\eta^c=\eta^{-1}\ne\eta\).
+A character pulled back from \(T=B^+\) by the norm would be invariant.
+In particular, RH for \(\zeta_B\) and the norm-character case of the CM
+theorem leave \(L_B(s,\eta)\) untreated.
+\href{https://arxiv.org/html/2612.00545v2\#S1}{Liu, Theorems 1.1 and 1.2}
+
+Pagano's Part II bounds the sum of \(\#\Cl(E)[3]^2\) by \(O(X)\)
+over quadratic fields \(E\) of either sign and fundamental discriminant
+\(|d_E|\le X\). It also implies a conductor-\(6\) ray-class bound in
+that same family. In the ray exact sequence, the \(3\)-parts of the
+local unit groups at \(2\) and \(3\) each have order at most \(3\) for
+the modulus \(6\mathcal O_E\). At \(2\) the only contribution is
+\(\mathbb F_4^\times\) in the inert
+case, and at \(3\) a contribution of order three occurs in the ramified
+case. Therefore \(\#\Cl_{(6)}(E)[3]\le9\#\Cl(E)[3]\) and its squared
+sum is at most \(81\) times the ordinary squared sum. The estimate
+counts characters over varying quadratic fields. It gives no
+prime-error estimate for this fixed class character of the sextic \(B\).
+\href{https://github.com/google-deepmind/superhuman/blob/main/cohen_lenstra/second_moment_3_torsion.pdf}{Pagano, Part II, Theorem 1.1 and Corollary 1.2}
+
+\newpage
+\section*{Three principally polarized CM points}
+Order the embeddings of \(T\) by increasing value of \(t\), take
+\(\sqrt{-3}=i\sqrt3\), and choose the CM type \(\Phi=(+,+,-)\) of \(B\),
+where the signs specify the embeddings of \(F\).
+It is primitive. Any proper CM subfield of \(B\) would be quadratic,
+and among the quadratic subfields of
+\(\widetilde T F\) only \(F\) is fixed by the transposition fixing \(t\).
+The chosen signs do not restrict to one embedding of \(F\).
+In \(S_3\times\{\pm1\}\), let \(U\le S_3\) stabilize \(t\).
+The extended type consists of \((g,+)\) for \(g\notin U\) and
+\((g,-)\) for \(g\in U\). It is invariant under inversion, and its
+left stabilizer is \(U\times\{+\}\). Thus the reflex field and reflex
+type are \(B,\Phi\) again.
+
+\textbf{Principal polarization.}
+Let \(\pi_3=-t-3\), of norm \(3\). At the unique prime above \(3\),
+\(B/T\) is tamely ramified quadratic, so its different has valuation
+one. The element \(\sqrt{-3}/\pi_3\) has that valuation and is a unit
+elsewhere, hence generates the relative different. Since the polynomial
+and field discriminants of \(T\) coincide, \(\mathcal O_T=\Z[t]\)
+and \(3t^2-24\) generates its different. Consequently the absolute
+different of \(B\) is generated by \(d\sqrt{-3}\), where
+\[
+ d=(3t^2-24)/\pi_3=t^2-6t-6,\qquad \xi=-1/(d\sqrt{-3}).
+\]
+The three roots belong to \((-4,-3),(-3,-2),(5,6)\), so \(d\) has
+signs \((+,+,-)\) and \(\operatorname{Im}\phi(\xi)>0\) for \(\phi\in\Phi\).
+Thus \(\operatorname{Tr}_{B/\Q}(\xi\bar x y)\) is a positive Riemann
+form on \(\Phi(\mathcal O_B)\). The trace-dual ideal is the inverse
+different, generated by \(\xi\), so the form is principal.
+
+\textbf{Level-one reciprocity.}
+For a fractional ideal \(\mathfrak a\) of \(B\) the type norm is
+\[
+ N_\Phi(\mathfrak a)
+   =(N_{B/F}\mathfrak a)\mathcal O_B\,\bar{\mathfrak a}/\mathfrak a .
+\]
+This replaces the distinguished positive embedding in the norm to
+\(F\) by its conjugate. Since \(h_F=1\) and \(c\) acts by inversion on
+\(\Cl(B)\), the induced class is \([\mathfrak a]^{-2}=[\mathfrak a]\).
+For the polarized CM point \(\tau\) above, level-one Siegel modular
+function values regular at \(\tau\), with rational Fourier coefficients,
+generate an unramified abelian extension over \(B\). A class fixing
+all the values must have principal reflex norm, so the stabilizer
+is trivial. The generated field is exactly \(H\). The three conjugate
+polarized points form a regular orbit of \(\Cl(B)\). These conclusions
+use \href{https://arxiv.org/pdf/1201.0020v2}{Streng, Theorem 2.2 (v2)},
+numbered \href{https://arxiv.org/pdf/1201.0020v4}{Theorem 2.5 in v4}.
+
+For example, \((7,t)\) is a degree-one prime of \(T\), splitting in \(B\)
+as \(\mathfrak p_\pm=(7,t,\sqrt{-3}\mp2)\). Since \(2\) is a noncube
+modulo \(7\), these primes act by the two inverse three-cycles.
+In general, an unramified prime of \(B\) splits completely in \(H\)
+exactly when its Frobenius fixes a point of this orbit.
+
+\newpage
+\section*{A theta trace generating the pure cubic field}
+For \(\tau\) in the genus-three Siegel upper half-space, put
+\[
+ S_k(\tau)=\sum_{m\ {\rm even}}\theta_m(0,\tau)^k,\qquad
+ g(\tau)=\frac{S_{48}(\tau)}{S_{24}(\tau)^2}.
+\]
+The sum runs over the \(36\) even half-characteristics. The theta
+transformation permutes them with eighth-root multipliers and the
+common factor \(\det(C\tau+D)^{1/2}\). Thus \(S_{24},S_{48}\) have
+level one and weights \(12,24\). Their Fourier coefficients are rational
+because, for an even characteristic \((a/2,b/2)\),
+the phase is \((-1)^{n\cdot b}i^{a\cdot b}\in\{\pm1\}\).
+This makes \(g\) a level-one rational modular function.
+\href{https://doi.org/10.2307/2373041}{Igusa, On the graded ring of theta-constants}
+
+Let \(\Phi_i\) have its lone negative sign at the \(i\)-th real embedding
+of \(T\). Take \(u=5t^2-17t-61,\ v=4t^2-13t-53\). The units
+\(-1,u,v\) have signatures \((---),(+-+),(+--)\). These generate all
+eight signatures, so Dirichlet's unit theorem gives
+\(\mathcal O_T^{\times,+}=(\mathcal O_T^\times)^2\).
+Polarizations on \(\mathcal O_B\) for \(i=1,2,3\) are given by
+\(-u\xi,v\xi,\xi\), respectively. On any fixed ideal, two compatible
+principal polarizations differ by a totally positive unit, whose square
+root in \(T\) gives an isomorphism. Each conjugate type has a conjugate
+type-norm isomorphism of class groups, hence three polarized
+classes. Write \(x_{i,0}\) for its principal class and \(x_{i,1},x_{i,2}\)
+for the other two. Complex conjugation on the principal lattice carries
+its Riemann form to its negative. Thus \(x_{i,0}\) is real. Conjugation
+inverts the regular cubic action, so it exchanges the other two points.
+
+Put \(E=\Q(\alpha)\) and \(z=g(x_{3,0})\). Reciprocity and reality give
+\(z\in H^{c}=TE\). In \(K\widetilde T\) the second \(S_3\) factor
+fixes \(K\) and commutes with \(c\). Its three embeddings of \(TE/E\)
+permute the position of the negative sign and carry the real principal
+point to the unique real point of the corresponding type. Therefore
+\[
+ h=\operatorname{Tr}_{TE/E}(z)=\sum_{i=1}^3 g(x_{i,0})\in E .
+\]
+Either nonidentity element of \(\Gal(K/F)\) acts by a three-cycle in
+each row, so the real part of its image of \(h\) is
+\(\sum_i\operatorname{Re}g(x_{i,1})\), independently of the labeling
+of the conjugate pair. The companion interval computation
+(\texttt{verify\_level108\_cm.py} and \texttt{verify\_level108\_cm.gp})
+checks all denominators and gives
+\[
+ 0.26674<h<0.26675,\qquad
+ 0.51794<\sum_i\operatorname{Re}g(x_{i,1})<0.51795 .
+\]
+Thus \(h\notin\Q\), and \([E:\Q]=3\) gives \(\Q(h)=\Q(\sqrt[3]{2})\).
+The trace identifies the cubic field detected by the CM orbit.
+The required prime-counting estimate for its splitting field remains open.
+
+\end{document}

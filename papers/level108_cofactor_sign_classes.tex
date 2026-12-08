@@ -1,0 +1,275 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=.86in,headheight=14pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
+\setlength{\abovedisplayskip}{.5em}\setlength{\belowdisplayskip}{.5em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small Positive and negative inverse coefficients}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\eps}{\varepsilon}\newcommand{\dd}{\mathrm d}
+\newcommand{\rad}{\operatorname{rad}}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries Opposite main terms for the two cofactor signs}\\[3pt]
+{\large The conductor-108 Artin factor of the splitting field of $T^3-2$}
+
+Write $A(s)=L(s,\eta(6z)\eta(18z))=\sum a(n)n^{-s}$,
+$1/A(s)=\sum c(d)d^{-s}$, and $B(u)=\sum_{n\le u}a(n)\log n$.
+Fix either $g=c$ or $g=\mu^2c$. Put $f=|g|$ and, for $e\in\{1,-1\}$,
+\[
+ W_e(y;\mathcal D)=
+ \sum_{\substack{d\le y,\ d\in\mathcal D(y)\\e g(d)>0}}g(d)B(y/d).
+\]
+Consider the two moving sets $\mathcal D_1(y)=\{d:d>y^{1/4}\}$ and
+$\mathcal D_2(y)=\{d:\rad(d)>\sqrt y\}$.
+For squarefree $d$, the latter condition is $d>\sqrt y$.
+
+\textbf{Theorem.} There is a constant $K_f>0$ such that, for either range
+and either sign, as $y\to\infty$,
+\begin{equation}
+ W_e(y;\mathcal D)\sim
+ -\frac{e K_f A'(1)}2\frac{y}{(\log y)^{1/3}},\qquad A'(1)>0.
+ \label{main}
+\end{equation}
+In particular the negative inverse coefficients have positive total
+contribution for every sufficiently large $y$. For every $N>0$ one has
+\begin{equation}
+ W_+(y;\mathcal D)+W_-(y;\mathcal D)
+ \ll_N y(\log y)^{-N}.                                           \label{difference}
+\end{equation}
+The two quantities $-W_+$ and $W_-$ have the same expansion to every
+fixed order in inverse powers of $\log y$. With the additional cutoff
+$d>y/T$, the normalized leading term is uniform for $1\le T\le\infty$:
+\begin{equation}
+ \frac{(\log y)^{1/3}}y W_e(y;\mathcal D\cap\{d>y/T\})
+ =\frac{eK_f}{2}\int_1^T B(u)\frac{\dd u}{u^2}
+    +O\big((\log y)^{-1}\big).                                    \label{profile}
+\end{equation}
+
+\textbf{The coefficients and the constant.}
+Let $F=\mathbb Q(\sqrt{-3})$. At $p>3$ the three Frobenius types
+(identity, transposition, three-cycle) give
+$a(p)=(2,0,-1)$ and $g(p)=(-2,0,1)$, with densities $(1,3,2)/6$.
+The coefficient of $p^{-s}$ in the local factor of $\zeta_F$ is
+$(2,0,2)$. Thus $f(p)=(2,0,1)$ agrees with
+$\tfrac23(2,0,2)+\tfrac13(2,0,-1)$. For real $s>1$ it follows that
+\[
+ \sum_{d\ge1}\frac{f(d)}{d^s}
+ =\zeta_F(s)^{2/3}A(s)^{1/3}E_f(s),\qquad
+ K_f=\frac{(\operatorname*{res}_{s=1}\zeta_F(s))^{2/3}
+                    A(1)^{1/3}E_f(1)}{\Gamma(2/3)} .
+\]
+The Euler factors of $E_f$ are $1+O_\sigma(p^{-2\sigma})$ on
+$\Re s\ge\sigma>1/2$ outside $2,3$, by cancellation of the linear term.
+The finitely many remaining factors are regular and positive at $s=1$.
+All factors at $1$ are positive, so $K_f>0$. The local logarithms
+of $\zeta_F$ and $A$ exist near every point of $\Re s=1$ other than
+the pole at $1$, by the prime ideal theorem and Artin factorization
+of the splitting-field zeta function. The nonnegative-coefficient theorem of
+\href{https://archive.numdam.org/articles/10.24033/asens.1023/}{H. Delange}
+therefore gives $F_f(t):=\sum_{d\le t}f(d)\sim K_f t(\log t)^{-1/3}$.
+
+\newpage
+{\Large\bfseries The logarithmic kernel and the common expansion}
+
+The pentagonal identity gives
+$4\sum_{n\le u}a(n)=\sum_{m^2+3v^2\le4u}\chi_{12}(mv)$, with $m,v$
+integers. For fixed $v$ the character sum in $m$ is bounded, by
+periodicity and zero mean. Thus $B(u)\ll\sqrt u\log(2u)$ by partial
+summation. Fix $1/2<\theta<1$, so that $B(u)\ll_\theta u^\theta$.
+Consequently
+\begin{equation}
+ \int_1^\infty B(u)\frac{\dd u}{u^2}
+ =\sum_{n\ge1}\frac{a(n)\log n}{n}=-A'(1).                        \label{moment}
+\end{equation}
+For its sign put
+$G(t)=e^t\sum a(n)e^{-nt}=\prod_{j\ge1}(1-e^{-6jt})(1-e^{-18jt})$.
+It is strictly increasing with $0<G(t)<1$. The gamma integral gives
+$A(s)=\mathbb E G(Z_s)$, where $Z_s$ has gamma density
+$t^{s-1}e^{-t}/\Gamma(s)$ for real $s>0$, by continuation from $s>1$.
+Differentiation under this integral gives
+$A'(s)=\operatorname{Cov}(G(Z_s),\log Z_s)>0$ since both functions are
+strictly increasing. This also proves $A(1)>0$.
+
+For completeness, the unsigned-coefficient sum
+$U(y)=\sum_{d\le y} f(d)B(y/d)$ has a full expansion
+\begin{equation}
+ U(y)=\frac{y}{(\log y)^{1/3}}
+ \left(\sum_{j=0}^{J}\frac{u_j}{(\log y)^j}
+       +O_{J}((\log y)^{-J-1})\right),\qquad u_0=-K_f A'(1).
+ \label{expand}
+\end{equation}
+Indeed, $F_f(t)$ has the same form with constants $v_j$ and $v_0=K_f$.
+This follows from \href{https://tenenb.perso.math.cnrs.fr/PPP/On-SD.pdf}{de la
+Bretèche--Tenenbaum, Theorem 1.2}. The prime mean is $2/3$ with
+$\sum_{p\le t}(f(p)-2/3)\log p\ll_P t/(\log t)^P$ for every $P$ by
+fixed-field effective Chebotarev. The prime values are bounded by $2$,
+$f(p^\nu)=0$ for $\nu>2$, and $f(p^2)\le1$. These bounds give their
+condition (1.11) for every $1/2<\sigma<1$, with a fixed prime majorant.
+The theorem thus applies to any fixed number of terms. An application
+to Frobenian functions appears in
+\href{https://ems.press/content/serial-article-files/48228\#page=12}{Loughran--Matthiesen, Lemma 2.8}.
+
+We prove \eqref{expand} together with its uniform endpoint version.
+Write $U_T(y)=\sum_{y/T<d\le y}f(d)B(y/d)$ and $L=\log y$. For finite $T$,
+\[
+ U_T(y)=\sum_{n\le T}a(n)\log n\,F_f(y/n)-B(T)F_f(y/T).
+\]
+Fix $P=L^R$ with $R$ sufficiently large in terms of $J$. For $T\le P$
+insert $F_f(v)=v Q(\log v)+O_J(v(\log v)^{-J-10/3})$ with
+$Q(w)=\sum_{j=0}^{J+2}v_j w^{-j-1/3}$. The total error is
+$O_J(yL^{-J-4/3})$, since $|B(T)|/T\ll1$ and
+$\sum_{n\le P}|a(n)|\log n/n\ll(\log(2P))^3$ by $|a(n)|\le\tau(n)$.
+Partial summation turns the resulting main term into
+\[
+ y\int_1^T B(u)\{Q(L-\log u)+Q'(L-\log u)\}\frac{\dd u}{u^2}.
+\]
+Expand the braces to order $J$ in $L^{-1}$, using $\log u\le R\log L$.
+The integrated remainder is $O_J(yL^{-J-4/3})$ because every moment
+$\int_1^\infty |B(u)|(1+\log u)^h\,\dd u/u^2$ is finite.
+For $T>P$, replacing $T$ by $P$ in $U_T$ costs at most
+$O_\theta(yP^{\theta-1})$, since $F_f(v)\ll v$ gives
+$\sum_{d\le z}f(d)d^{-\theta}\ll z^{1-\theta}$. Each moment tail is
+$O_h(P^{\theta-1}(1+\log P)^h)$. Taking $R$ large gives the same uniform
+expansion to every order, whose leading coefficient is
+$K_f\int_1^T B(u)\,\dd u/u^2$. At $T=\infty$ this gives \eqref{expand}.
+
+\newpage
+{\Large\bfseries Signed cancellation and the cofactor cutoffs}
+
+Let $G_g(v)=\sum_{d\le v}g(d)$. The same Selberg--Delange theorem
+gives $G_g(v)\ll_N v/(\log(2v))^N$ for each $N>0$. Indeed,
+$g(p)=-a(p)$ has Frobenius mean zero and the same prime-power bounds
+as $f$. The weighted prime error to every logarithmic order follows
+by the fixed-field effective Chebotarev theorem of
+\href{https://www-users.cse.umn.edu/~odlyzko/doc/zeta.html}{Lagarias--Odlyzko}.
+A fixed exceptional real zero $\beta<1$, if present in the field
+theorem, contributes $O(v^\beta)$. In formula (1.10) of
+de la Bretèche--Tenenbaum every coefficient is zero, since
+$1/\Gamma(-j)=0$ for each integer $j\ge0$. The differentiated factor
+there is regular at $1$. For $g=c$ its Dirichlet series is $1/A(s)$.
+For $g=\mu^2c$ it is $H(s)/A(s)$, where, at $p>3$ with $z=p^{-s}$
+and $\chi(p)$ the sign of Frobenius,
+\[
+ H_p(s)=\frac{1-a(p)z}{1-a(p)z+\chi(p)z^2}.
+\]
+The linear term vanishes and the degree-$j$ coefficients are $O(j+1)$
+by the two unit-modulus Satake parameters. The inertia invariants at
+$2,3$ vanish. Thus $H$ converges absolutely on $\Re s>1/2$.
+
+Define $V_T(y)=\sum_{y/T<d\le y} g(d)B(y/d)$. For $T\le P=(\log y)^R$,
+the same finite expansion used for $U_T$ gives
+\[
+ V_T(y)=\sum_{n\le T}a(n)\log n\,G_g(y/n)-B(T)G_g(y/T)
+ \ll_{N,R} y(\log y)^{-N}
+\]
+by applying the bound on $G_g$ with a larger exponent. For $T>P$,
+the absolute estimate $O_\theta(yP^{\theta-1})$ applies again since
+$|g|=f$. Choose $R$ large in terms of $N$ to obtain the signed bound
+uniformly for all $T$, including infinity. For $g=c$ and $T=\infty$,
+this signed sum equals the coefficient sum of $-A'(s)/A(s)$ up to $y$.
+
+Finally, the support of $c$ is cube-free. Write $d=k\ell^2$ with
+$k,\ell$ coprime and squarefree, so $\rad(d)=k\ell$,
+$|c(\ell^2)|\le1$ and $|c(k)|\ll_\eps k^\eps$. For either $g$,
+\[
+ \sum_{\substack{d\le y\\ \rad(d)\le\sqrt y}} |g(d)B(y/d)|
+ \ll_{\theta,\eps} y^\theta
+   \sum_{\ell\le\sqrt y}\ell^{-2\theta}
+         \sum_{k\le\sqrt y/\ell}k^{-\theta+\eps}
+ \ll_{\theta,\eps} y^{(1+\theta)/2+\eps}
+       \sum_{\ell\ge1}\ell^{-1-\theta}.
+\]
+The range $d\le y^{1/4}$ is contained in this complement. Choose
+$\eps<(1-\theta)/2$. Removing either complement from $U_T,V_T$ therefore
+costs $O_N(y/(\log y)^N)$ uniformly in $T$. On either range,
+$2W_e=V_T+eU_T$ with both sums restricted there. This proves
+\eqref{main}--\eqref{profile} and the matching expansions.
+
+Each sign also has limiting proportion $1/2$ among the nonzero
+coefficients in ordinary counts up to $v$. The multiplicative
+functions $\mathbf1_{g\ne0}$ and $\operatorname{sgn}g$ (zero off the
+support) have Frobenius prime means $1/2$ and $1/6$, respectively.
+The mean-value theorem gives a positive constant times
+$v(\log v)^{-1/2}$ asymptotically for the first, and
+$O(v(\log v)^{-5/6})$ for the second.
+
+The estimate \eqref{difference} still allows discrepancies larger than
+$y^{1/2+\eps}$ between the two opposite contributions.
+\newpage
+{\Large\bfseries The sign persists at every endpoint cutoff above seven}
+
+Put $I(T)=-\int_1^T B(u)\,du/u^2$. Then $I(T)>0$ for every $T>7$,
+and its minimum on $[8,\infty)$ is attained only at $8$, with
+\[
+ I(8)=\frac{\log7}{56}.
+\]
+This supplies a common, strictly positive lower bound for the magnitude
+of the limiting sign-class profile on $T\ge8$. In particular, for every
+sufficiently large $y$ the negative-coefficient class gives a nonnegative
+sum and the positive-coefficient class gives a nonpositive sum
+simultaneously at every cutoff $d>y/T$. For $T\ge8$ the uniform
+profile gives strict signs and a common lower bound of order
+$y/(\log y)^{1/3}$ for their magnitudes. For $T<8$ every nonzero term
+has $B(y/d)=-\log7$, so the weak signs hold term by term.
+
+For $7<T\le13$ the first atom $a(7)=-1$ gives
+$I(T)=(\log7)(1/7-1/T)$, which is strictly increasing.
+For the remaining finite interval use $b_n=-a(n)\log n$. The identity
+$I(T)=\sum_{n\le T}b_n(1/n-1/T)$ makes $I$ monotone between
+consecutive integers, regardless of the sign of $B$ there.
+Let $D=10^{16}$ and use the certified integer lower bounds
+$L_n\le Db_n$ from the
+\href{level108_prime_cofactors.pdf}{quadratic Riesz calculation}.
+For $T=h$ or $h+1$ the rigorous endpoint bound is
+\[
+ D I(T)\ge\sum_{n\le h}\lfloor L_n/n\rfloor-
+                               T^{-1}\sum_{n\le h}L_n .
+\]
+The coefficient of the possible atom $n=T$ is zero. The integer
+verifier \texttt{verify\_level108\_riesz.py} gives $I(T)>1/28$
+at every integer $9\le T\le65536$. We have $I(8)<1/28$
+since $e^2>7$.
+
+For completeness the large-$T$ comparison uses explicit constants.
+Let $Q=3\sqrt3/\pi$, $P(t)=\sum_{n\le t}a(n)(t-n)$ and
+$C(t)=-\int_1^t B(u)\,du$. Formula (R1) in the Riesz calculation gives
+$|P(t)|\le75t^{3/4}$ for $t\ge1$. In detail,
+$\sqrt z\,|J_2(z)|\le4$: for $z\le4$ use $|J_2|\le1$;
+for $z\ge4$ the decreasing energy of $w=\sqrt z\,J_2(z)$ is
+$w^2+(w')^2/(1-15/(4z^2))$. At $4$ this is below $16$, since
+$|w(4)|\le2$, $|w'(4)|\le9/4$. Also
+\[
+ \sum|a(n)|n^{-5/4}\le \zeta(5/4)^2(1-2^{-5/4})^2<25(2/3)^2 .
+\]
+Together with $Q<5/3$ these bounds in (R1) give the claimed $75$.
+The integral identity for $C$ on p.\ 6 of the same paper gives
+\[
+ |C(t)-c_0t|\le75t^{3/4}(\log t+4+4/3),\qquad c_0=A'(0)=QA(1)<2 .
+\]
+Here $0<A(1)<1$ follows from its gamma expectation.
+Integrating $C'(t)/t^2$ on $[T,\infty)$ now gives
+\[
+ |A'(1)-I(T)|\le\frac2T+
+ \frac{75}{T^{5/4}}\left[\tfrac{13}{5}(\log T+16/3)+\tfrac{32}{25}\right]
+       <\tfrac1{250}\qquad(T\ge65536).
+\]
+The bound decreases there, and $\log65536<12$.
+
+Finally $A'(1)=3\int_7^\infty R_2(t)t^{-2}\,dt$ with $R_2\ge0$.
+On $14\le t\le25$ only the positive atoms at $7,13,19$ contribute
+before the endpoint, hence $R_2(t)\ge(\log7)/4$.
+Since $e^7<3^7<7^4$ this gives
+$A'(1)>\frac{21}{16}(1/14-1/25)>1/28+1/250$.
+This proves the strict comparison above 65,536 and the minimum claim.
+
+The endpoint signs persist when each cofactor is multiplied by any
+bounded nonnegative nondecreasing function of $d$: on the finite
+cofactor set it is a nonnegative combination of upper-interval
+indicators. The profile sign also gives
+$-\int_1^T B(u)u^{-s-1}\,du>0$ for $s\ge1$, $T>7$,
+by partial summation against the decreasing weight $u^{1-s}$.
+\end{document}

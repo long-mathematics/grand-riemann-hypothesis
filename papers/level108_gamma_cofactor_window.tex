@@ -1,0 +1,304 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=.86in,headheight=14pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.42em}
+\setlength{\abovedisplayskip}{.45em}\setlength{\belowdisplayskip}{.45em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small A prime sum with a gamma weight}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\eps}{\varepsilon}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries Localizing the prime sum to large cofactors}\\[3pt]
+{\large A positive Mellin test for the splitting field of $X^3-2$}
+
+Let $A(s)=L(s,\eta(6z)\eta(18z))$. Write $a,c,\Lambda_A$ for the
+Dirichlet coefficients of $A,1/A,-A'/A$. For large $x$ put
+$m=\lceil 40\log x\rceil$, $W_x=[x/\log x,x\log x]$ and
+\[
+ h_m(t)=\frac{(mt)^m e^{-mt}}{\Gamma(m)},\qquad
+ P_m(y)=\sum_n\Lambda_A(n)h_m(n/y).
+\]
+The measure $h_m(t)\,dt/t$ has mass one, mean one and variance $1/m$.
+In particular the weight is positive and concentrates at $n/y=1$.
+It is used on the arithmetic side of the classical explicit formula.
+Masullo's \href{https://math216.wordpress.com/wp-content/uploads/2026/11/the-music-of-the-primes.pdf\#page=28}{one-sided Mellin tests}
+suggested keeping one test family while varying its scale.
+
+\textbf{The cofactor estimate.}
+There is an absolute constant $C>1$, depending only on this fixed
+form, such that for all sufficiently large $x$ and every $y\in W_x$,
+\begin{equation}
+ P_m(y)=\sum_{y/(Cm^2)<d\le y}c(d)
+           \sum_{n\le 8Cm^2}a(n)\log n\ h_m(nd/y)+O(x^{-10}).
+ \tag{1}
+\end{equation}
+In particular every remaining $d$ exceeds $y/(C'\log^2 x)$, and the
+complementary index is $O(\log^2 x)$. All prime powers and all
+cofactor factorizations enter (1). The bound for the discarded small
+$d$ holds in absolute value after the inner $n$-sum has been formed.
+
+\textbf{The size on an entire window.}
+Let $V_x(y)$ denote the finite sum on the right of (1), and put
+$\Theta=\sup_\rho\Re\rho$ for the nontrivial zeros of $A$. For either
+choice of sign the following two limits equal $\Theta-1/2$:
+\[
+ \frac{\log(1+\sup_{y\in W_x}(\pm V_x(y))_+/\sqrt y)}{\log x},
+ \qquad
+ \frac{\log\!\left(1+
+  \left[\int_{W_x}(\pm V_x(y))_+^2\,dy/y^2\right]^{1/2}\right)}{\log x}
+ \quad (x\to\infty).
+ \tag{2}
+\]
+Thus proving the one-sided square-root estimate for this finite
+cofactor sum along one unbounded sequence would give RH for $A$.
+Formula (1) is unconditional. The cancellation needed among its
+remaining $c(d)$ is open. Although $P_m$ samples a short interval on a
+relative scale, it is a weighted prime-power sum.
+
+\textbf{The gamma transform.}
+For $\Re s>-m$ its Mellin transform is
+$H_m(s)=\Gamma(m+s)/(m^s\Gamma(m))$. Thus $H_m(s)\to1$ for every
+fixed $s$ as $m\to\infty$, and $|H_m(\sigma+it)|\le H_m(\sigma)\ll1$
+uniformly for $-1/2\le\sigma\le2$ and $m\ge1$.
+All constants below may depend on $A$.
+
+\newpage
+{\Large\bfseries The small cofactors have exponentially small weight}
+
+Let $U=y/d$ and $L_m(U)=\sum_n a(n)\log n\,h_m(n/U)$.
+Mellin inversion on $\Re s=2$ gives
+$L_m(U)=(2\pi i)^{-1}\int (-A'(s))H_m(s)U^s\,ds$.
+Take $r$ to be the largest odd integer $\le m$, and shift to
+$\sigma=-r/2$. The transform has no pole in the intervening strip and
+$A'$ is entire. For each fixed $m$, exponential decay of the gamma
+factor justifies the shift, using polynomial vertical growth on this strip.
+
+The resulting bound, uniform in $m\ge3$ and $U>0$, is
+\begin{equation}
+ |L_m(U)|\ll m^4\left(\frac{C_0m^2}{U}\right)^{r/2}              \tag{3}
+\end{equation}
+for an absolute $C_0$. Here are details of the conductor dependence
+in the shift. The functional equation is
+$A(s)=Q^{1-2s}\Gamma(1-s)A(1-s)/\Gamma(s)$ with $Q=3\sqrt3/\pi$.
+As $1-\sigma=\sigma+r+1$, on the integration line we have
+\[
+ \left|\frac{\Gamma(1-s)}{\Gamma(s)}\right|
+       =\prod_{j=0}^r |s+j|\le (m+|t|+2)^{r+1}.
+\]
+The reflection formula for the digamma function, with
+$|\cot(\pi s)|\le1$ on this half-integral line, bounds both
+logarithmic gamma derivatives by $O(\log(2+m+|t|))$. The series for
+$A(1-s)$ and $A'(1-s)$ are absolutely bounded. These bounds control
+the differentiated functional equation even when $A(1-s)$ is small.
+
+For $a=m-r/2$, rotating the defining integral of $\Gamma(a+it)$ by
+$\operatorname{sgn}(t)\pi/4$ gives
+$|\Gamma(a+it)|\le 2^{a/2}\Gamma(a)e^{-\pi|t|/4}$.
+Stirling's bounds give $m^{r/2}\Gamma(a)/\Gamma(m)\le C_1^m$.
+The integral of $(m+|t|+2)^{r+1}\log(2+m+|t|)e^{-\pi|t|/4}$
+is at most $(C_2m)^{r+3}$, by splitting at $|t|=m$ and bounding the
+tail by a gamma integral. This proves (3). In particular choose $C$
+sufficiently large that $|L_m(U)|\le e^{-m}$ for $U\ge Cm^2$ at
+all sufficiently large $m$. Since $|c(d)|\le\tau(d)$ and $y\le x\log x$,
+the contribution of $d\le y/(Cm^2)$ is $O(x^{-10})$.
+
+To handle both outer tails, Stirling gives
+$h_m(t)\ll\sqrt m\,e^{-mI(t)}$, $I(t)=t-1-\log t$.
+For $t\ge7$ we have $I(t)\ge\kappa t$ with $\kappa=I(7)/7>1/2$.
+The first nonzero $a(n)\log n$ occurs at $n=7$.
+Thus $d>y$ implies $dn>7y$ whenever there is a contribution;
+$d>y/(Cm^2)$ and $n>8Cm^2$ likewise imply $dn>8y$.
+After grouping products $k=dn$, the absolute coefficients are
+$O_\eps(k^\eps)$ by the divisor bound. Consequently both tails together
+are at most
+\[
+ O_\eps\!\left(\sqrt m\sum_{k\ge7y} k^\eps e^{-\kappa m k/y}\right)
+ \ll_\eps \sqrt m\,y^\eps(1+y/m)e^{-7\kappa m}.
+\]
+Integral comparison gives the last bound for $m,y\ge1$. Finally
+$\Lambda_A=c*(a\log)$ by logarithmic differentiation on $\Re s>1$,
+and the smoothed convolution is absolutely convergent. This proves (1).
+
+\newpage
+{\Large\bfseries The same positive test detects exterior zeros}
+
+Set $\Psi(y)=\sum_{n\le y}\Lambda_A(n)$. Truncated Perron and the
+explicit formula give $|\Psi(y)|\ll y^\Theta\log^2(2y)$ for $y\ge2$.
+Partial summation with $t h'_m(t)=m(1-t)h_m(t)$ gives
+\[
+ |P_m(y)|\ll \sqrt m\,y^\Theta\log^2(2y) \qquad(y\ge2).
+\]
+Indeed, integrate against $h_m(t)\,dt/t$. Cauchy--Schwarz bounds
+$\mathbb E[|1-t|t^\Theta(1+t)^2]\ll m^{-1/2}$ using its variance
+and its bounded fixed positive moments. This proves the upper bounds
+in (2), including the case $\Theta=1/2$.
+
+For a zero $\rho_0=\beta+i\gamma$ with $\beta>1/2$ and $\gamma>0$,
+take $1/2<\sigma<\beta$. As in
+\href{level108_fixed_prime_windows.pdf}{\emph{Prime sums in fixed multiplicative windows}},
+pp.\ 2--3, there is a fixed nonnegative $h\in C_c^\infty(\mathbb R)$
+of integral one whose transform $H(s)=\int h(u)e^{su}\,du$ vanishes
+at all other centered zeros $\rho-1/2$ with $\Re\rho>\sigma$, except
+$\bar\rho_0-1/2$, and $H(\rho_0-1/2)\ne0$. It uses the zero-density
+estimate for this fixed form. Since $A$ has no real zero in $(0,1)$,
+any hypothetical failure supplies such a pair.
+
+For $v$ real the smoothed explicit formula is
+\[
+ \int h(u)e^{-(v+u)/2}P_m(e^{v+u})\,du
+  =-\sum_\rho H(\rho-1/2)H_m(\rho)e^{(\rho-1/2)v}
+       +O_h(e^{-v/2}) \qquad(v\to+\infty),
+\]
+uniformly in $m\ge1$. Shift the Mellin line for $(-A'/A)(s)H_m(s)$
+after multiplying by $H(s-1/2)$, to $\Re s=-1/2$. The simple
+trivial zero at $s=0$ accounts for the indicated error. The new
+vertical integral is $O_h(e^{-v})$ by the gamma-transform bound and
+the functional equation. On the horizontal segments the rapid decay
+of $H$ permits heights separated from all zeros by $\gg1/\log T$.
+The same uniform gamma bound and the unit-interval zero count give
+absolute convergence of the zero sum.
+
+The surviving conjugate pair contributes
+$e^{(\beta-1/2)v}\Re(c_m e^{i\gamma v})$, where
+$c_m\to-2\,\mathrm{mult}(\rho_0) H(\rho_0-1/2)\ne0$.
+The other zeros contribute $O_h(e^{(\sigma-1/2)v})$.
+For either sign choose $v\in[\log x,\log x+2\pi/\gamma]$ to attain
+the corresponding extremum. The integer $m$ is fixed throughout this
+choice and all $e^{v+u}$ lie in $W_x$ for large $x$.
+Positivity of $h$ gives the signed supremum bound from below;
+Cauchy--Schwarz gives the same bound in the norm $L^2(dy/y)$ for
+$P_m(y)/\sqrt y$. Equation (1) transfers both bounds to $V_x(y)$.
+Taking $\beta$ towards $\Theta$ proves (2).
+
+Replacing $P_m$ by its prime-only sum changes it by $O_\eps(y^{1/2+\eps})$
+on $W_x$. Indeed $\max h_m\ll\sqrt m$ and the prime powers of exponent
+at least two up to $7y$ cost $O(\sqrt y\log^2(2y))$ before weighting;
+the remaining tail satisfies the exponential estimate on page 2.
+\newpage
+{\Large\bfseries Both signs for the uncentered prime sum}
+
+Write $T_m(y)=\sum_{p>3}a(p)\log p\,h_m(p/y)$. There exist fixed
+$C_*>1$ and $c_*>0$ such that, for every sufficiently large $x$ and
+each $S=T_m,P_m,V_x$,
+\[
+ \sup_{x\le y\le C_*x}\frac{(\pm S(y))_+}{\sqrt y}\ \ge\ c_*.
+\]
+Each sign has its own testing point. The same lower bound, with a
+possibly smaller $c_*$, holds for the $L^2(dy/y)$ norm of the function under the
+supremum. These conclusions include the case of RH for $A$.
+
+\textbf{The bias from squares.}
+Fix a nonnegative smooth compactly supported $h$ of integral one.
+Put $d_p=\operatorname{tr}(g_p^2)$ for the standard Frobenius matrix
+at $p>3$. Its class average is $(2+3\cdot2-2)/6=1$, so Chebotarev and
+partial summation give the bounded function
+\[
+ B_h(v)=\sum_{p>3}\frac{d_p\log p}{p}\,h(2\log p-v)
+                 \longrightarrow \tfrac12\qquad(v\to\infty).
+\]
+Indeed $\sum_{p\le Y,\,p>3}d_p\log p=Y+o(Y)$, and the limiting
+integral is $\int h(2\log t-v)\,dt/t=1/2$. Substituting
+$t=2\log p-v-u$ shows that the square contribution to the average
+of $e^{-(v+u)/2}P_m(e^{v+u})$ against $h(u)\,du$ is precisely
+\[
+ \int_{\mathbb R} e^{t/2}h_m(e^t)B_h(v+t)\,dt
+            =\tfrac12 H_m(1/2)+o_h(1).
+\]
+The error is uniform in $m\ge1$. The kernel has mass $H_m(1/2)$ and
+mass at most $2e^{-v/4}$ on $|t|>v/2$ by $H_m(0)=H_m(1)=1$.
+For $m=\lceil40\log x\rceil$ and $v=\log x+O(1)$, the higher powers
+contribute $o(1)$ after normalization. Up to $7y$ their unweighted
+absolute mass is $O(y^{1/3}\log^2(2y))$, and the tail is bounded as
+on page 2. Thus the prime average is the prime-power average minus
+$1/2+o_h(1)$.
+
+\textbf{A critical-line pair.}
+If $\Theta>1/2$, the exterior pair and fixed positive $h$ on page 3
+give extrema of both signs with normalized size tending to infinity.
+The bounded square bias preserves these estimates for $T_m$.
+If $\Theta=1/2$, choose a positive zero ordinate $\gamma$ of multiplicity
+$k\ge1$. Such a pair exists by the zero-counting formula and symmetry.
+For smooth $\phi\ge0$ of integral one supported in $(0,1)$, take
+$h=h_R$ proportional to $R^{-1}\phi(u/R)(1+\cos\gamma u)$,
+normalized to integral one. Its transform at $\pm i\gamma$ tends
+to $1/2$ as $R\to\infty$ and tends to zero at every other zero
+frequency. Repeated integration by parts gives the summable majorant
+$O_{\phi,\gamma}((1+|t|)^{-2})$ at ordinates $|t|>2\gamma+1$,
+uniformly for large $R$.
+
+The pair in the explicit formula on page 3 therefore yields a sinusoid
+of amplitude $2k|H(i\gamma)H_m(1/2+i\gamma)|$, tending to $k$ as
+first $m\to\infty$, then $R\to\infty$. The sum over other ordinates
+is $o_{R\to\infty}(1)$ uniformly in $m,v$. Fix $R$ so that at the
+two extrema the normalized prime-power averages exceed $3/4$ in
+their respective signs for large $x$. The prime averages retain at
+least $1/4-o(1)$. In either case moving $v$ through one period and
+enlarging $C_*$ to contain the fixed support gives the claimed
+suprema by positivity of $h$, and the norm bounds by Cauchy--Schwarz.
+Equation (1) transfers them to $V_x$.
+\newpage
+{\Large\bfseries Recovering sharp values from a shrinking prime window}
+
+The gamma weight gives an exact statement for smoothed increments.
+If $G$ has density $v^{m-1}e^{-v}/\Gamma(m)$ on $v>0$, then for
+$1\le u\le v$ and the same $m$,
+\[
+ \int_u^v P_m(t)\,\frac{dt}{t}
+    =\mathbb E\,[\Psi(vG/m)-\Psi(uG/m)].
+\]
+Indeed $\int_0^v h_m(n/t)\,dt/t=\Pr(G\ge mn/v)$ by substitution.
+For example $P_m(t)\ge-B\sqrt t$ throughout the interval gives
+a lower bound $-2B(\sqrt v-\sqrt u)$ for this expected increment.
+
+\textbf{A test of pointwise recovery using the local prime data alone.}
+There exists a fixed assignment of unramified $S_3$ conjugacy classes
+to the rational primes, respecting the determinant $\chi_{-3}$ and
+the three Chebotarev densities, with the following properties. Both
+signs of its gamma-weighted prime-power sum are
+$O(\sqrt y\log^3(2y))$ throughout $W_X$ at an unbounded sequence of
+centers $X$. Its sharp prime-power sum has magnitude $\gg X^{2/3}$ at
+some point of each window. Its sharp prime sum is $O(\log X)$
+immediately before and after the short interval causing the excursion.
+This example concerns local data. It has no asserted Artin continuation.
+
+To construct it take a rapidly increasing sequence $X$ with the bands
+$[X/\log^2 X,X\log^2 X]$ pairwise disjoint, and put $H=X^{2/3}$.
+The prime number theorem in the class $1\bmod3$ gives an interval
+$I\subset[X,2X]$ of length at most $H$ in which these primes have
+total weight $M=\sum\log p\gg H$, by partitioning $[X,2X]$.
+Divide these primes into consecutive groups of log mass $M_1,M_2$,
+within $O(\log X)$ of $M/2$. Give the first group target trace
+$1/2$ and the second $-M_1/(2M_2)$, both in $[-1,1]$ for large $X$.
+Give every other prime with $p\equiv1\pmod3$ target zero. Every
+completed interval then has target sum zero and its first group
+has sum $\gg H$. The signs can be reversed on any interval.
+
+Realize the traces on these primes by choosing $-1$ when the cumulative
+log-weighted rounding error is positive and $2$ otherwise. At each step
+the increment has the opposite weak sign to the old error and absolute
+size at most $3\log p$. Hence the absolute error through $t$ is
+$O(\log(2t))$. Assign transpositions at $p\equiv2\pmod3$, $p>3$.
+The cumulative target is $o(t)$, since on each incomplete interval it
+is $O(H\log X)$ and vanishes elsewhere. The prime number theorem and
+the trace values $2,-1$ therefore give the required proportions
+$1/6,1/3$ for the identity and three-cycles. Prime powers off the first
+powers have sharp mass $O(\sqrt t\log^2(2t))$.
+
+For $y\in W_X$ other target intervals only affect the filter through
+$n/y\notin[1/\log X,\log X]$. The rate $I(t)$ on page 2 and the
+divisor bound give $O(X^{-10})$ there: below $1/\log X$ use the
+monotonicity of $h_m$ and at most $y$ terms, and above $\log X$ use
+$I(t)>t/2$. On $I$ the constant term of $h_m(p/y)$ cancels exactly.
+Its derivative with respect to $\log p$ is $O(m^{3/2})$ uniformly in
+$p,y$, since $\sup_t(1+t)h_m(t)\ll\sqrt m$. The resulting error is
+$O(m^{3/2}H^2\log X/X)$. Rounding contributes $O(\sqrt m\log X)$
+by partial summation inside the band and the total variation
+$2\max h_m\ll\sqrt m$. Prime powers of exponent at least two have
+filtered mass $O(\sqrt{my}\log^2(2y))$ as on page 3.
+These bounds give the assertions and locate the role of the global
+zero argument in (2).
+\end{document}

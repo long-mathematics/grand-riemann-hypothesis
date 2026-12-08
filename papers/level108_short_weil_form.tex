@@ -1,0 +1,225 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs}
+\usepackage[margin=.85in,headheight=14pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage{fancyhdr,fancyvrb,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em}
+\setlength{\abovedisplayskip}{.48em}
+\setlength{\belowdisplayskip}{.48em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small The short-support Weil form}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newcommand{\dd}{\,\mathrm{d}}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries A positive Weil form on short intervals}\\[3pt]
+{\large The cubic Hecke character for the splitting field of $X^3-2$}
+
+Let $A(s)$ be the Hecke $L$-function of either nontrivial character of
+$\mathbb Q(\sqrt{-3},\sqrt[3]{2})/\mathbb Q(\sqrt{-3})$. Its
+\href{https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/108/1/c/a/}{weight-one newform}
+is $\eta(6z)\eta(18z)$, and its entire completion is
+$\Xi(s)=C^s\Gamma(s)A(s)=\Xi(1-s)$ with $C=3\sqrt3/\pi$.
+For $g\in C_c^\infty(\mathbb R;\mathbb C)$ put
+\[
+ G(z)=\int_{\mathbb R}g(x)e^{zx}\dd x,\qquad
+ W_A(g)=\sum_{\Xi(\rho)=0}G(\rho-\tfrac12)
+                          \overline{G(\tfrac12-\bar\rho)}.
+\]
+Zeros are counted with multiplicity. The sum converges absolutely
+by rapid vertical decay and the degree-two zero count. Under RH
+each summand is $|G(i\,\Im\rho)|^2$.
+
+\textbf{Theorem.} If the support of $g$ lies in an interval of length
+$L$, one has the unconditional bounds
+\[
+ W_A(g)\ge \tfrac{19}{100}\|g\|_2^2\quad(L\le2),\qquad
+ W_A(g)\ge \tfrac1{40}\|g\|_2^2\quad(L\le43/20).
+\]
+The support here is that of $g$ in the logarithm of the idelic norm.
+Both lengths exceed $\log7$, where the first prime enters the form.
+
+\textbf{The explicit formula.}
+Write $N=\|g\|_2^2$ and $h(u)=\int g(x+u)\overline{g(x)}\dd x$, so
+$h(0)=N$ and $h(-u)=\overline{h(u)}$. Define
+\[
+ b=\log C-\gamma_{\!E}-2\log2,\qquad
+ k(u)=\frac1{2\sinh(u/2)},\qquad q(t)=\int_t^\infty k(u)\dd u
+                =-\log\tanh(t/4).
+\]
+If $\Lambda_A(n)$ denotes the coefficient of $n^{-s}$ in $-A'/A$,
+\href{https://doi.org/10.1070/IM1972v006n01ABEH001866}{Weil's explicit formula}
+in this normalization is
+\[
+ \tfrac12W_A(g)=bN+\int_0^\infty k(u)\bigl(N-\Re h(u)\bigr)\dd u
+                 -\sum_{n\ge2}\frac{\Lambda_A(n)}{\sqrt n}\Re h(\log n).
+ \tag{1}
+\]
+Indeed the two vertical sides of the contour for $\Xi'/\Xi$ give
+the density $2(\log C+\Re(\Gamma'/\Gamma)(1/2+it))\dd t/(2\pi)$
+against $|G(it)|^2$. The gamma integral
+\[
+ \Re(\Gamma'/\Gamma)(1/2+it)
+   =-\gamma_{\!E}-2\log2+\int_0^\infty(1-\cos(tu))k(u)\dd u
+\]
+and Fourier inversion give the integral in (1). The two prime terms
+evaluate $h$ at $\log n$ and $-\log n$. The completion has no poles.
+
+The local factors at 2 and 3 are one. At 5 the Frobenius is a
+transposition, of trace zero, and its square first occurs at 25. At 7
+the polynomial $X^3-2$ has no root, giving trace $-1$. Since
+$7<e^2<e^{43/20}<9$, the sole prime term in (1) is
+$+(\log7)/\sqrt7\,\Re h(\log7)$ at either stated length.
+
+\newpage
+{\Large\bfseries Controlling the shift by $\log 7$}
+
+The autocorrelation is translation invariant. Enclose the support in
+$[0,L]$, taking $L=2$ or $43/20$, and extend $g$ by zero.
+Since $N-\Re h(u)=\tfrac12\int_{\mathbb R}|g(x+u)-g(x)|^2\dd x$,
+the integral in (1) is exactly
+\[
+ \int_0^L V(x)|g(x)|^2\dd x+
+ \tfrac12\iint_{0<x<y<L} k(y-x)|g(y)-g(x)|^2\dd x\dd y,
+ \qquad V(x)=\tfrac12\bigl(q(x)+q(L-x)\bigr).                 \tag{2}
+\]
+The two tails with one variable outside $[0,L]$ give $V$. Since $k$
+is decreasing, the second term in (2) is at least
+\[
+ c\left(N-\frac1L\left|\int_0^L g(x)\dd x\right|^2\right),
+ \qquad c=\tfrac L2 k(L).
+\]
+Here the integral of $|g(y)-g(x)|^2$ over $x<y$ equals
+$LN-|\int g|^2$. Put $\ell=\log7$ and
+$E=[0,L-\ell]\cup[\ell,L]$. Since $\ell>L/2$, the two intervals
+are disjoint. Only $0\le x\le L-\ell$ contributes to $h(\ell)$ and
+$2\Re(g(x+\ell)\overline{g(x)})\ge-|g(x+\ell)|^2-|g(x)|^2$.
+The prime term is consequently at least
+$-p\int_E|g|^2$ with $p=\ell/(2\sqrt7)$.
+
+\textbf{A scalar inequality.}
+Fix a target $r$ for $W_A(g)/(2N)$ and let
+$D(x)=b+V(x)-p\mathbf1_E(x)+c-r$.
+The preceding bounds give
+\[
+ \tfrac12 W_A(g)-r N
+ \ \ge\ \int_0^L D(x)|g(x)|^2\dd x
+         -\frac cL\left|\int_0^L g(x)\dd x\right|^2.
+\]
+It suffices by weighted Cauchy--Schwarz that $D>0$ and
+$(c/L)\int_0^L D(x)^{-1}\dd x\le1$.
+The potential $V$ is symmetric about $L/2$ and decreases on
+$(0,L/2)$, since $q'=-k$ is increasing.
+
+Set $n=64$, $d=L/(2n)$, and choose $m$ with
+$(m-1)d<L-\ell<md$. For $1\le j\le n$, each bin $((j-1)d,jd]$
+and its reflection have the lower bound
+\[
+ D(x)\ge D_j=b+\tfrac12\bigl(q(jd)+q(L-jd)\bigr)
+                  -p\mathbf1_{j\le m}+c-r .
+\]
+Bin endpoints can be ignored under integration. The following strict
+rational inequalities verify both sufficient conditions.
+\[
+\begin{array}{ccccc}
+\toprule
+ L&r&m&\min_jD_j&\displaystyle\frac c{64}\sum_{j=1}^{64}\frac1{D_j}\\
+\midrule
+ 2&19/200&4&>27/100&<987/1000\\
+ 43/20&1/80&13&>27/100&<993/1000\\
+\bottomrule
+\end{array}
+\]
+Thus $W_A(g)\ge2rN$ in each case. The certificate on the next page
+includes the bin endpoint comparisons.
+
+\newpage
+{\Large\bfseries Reproducing the bounds}
+
+This Python program uses
+\href{https://flintlib.org/doc/arb.html}{Arb real ball arithmetic}
+through \texttt{python-flint}. Each assertion succeeds only when the
+computed balls prove the strict comparison. They certify the bin
+locations and both rational inequalities in each row. The enclosure
+for Euler's constant enters only in $b$.
+\VerbatimInput[firstline=7,lastline=26]{../scripts/verify_level108_short_weil.py}
+
+\textbf{The admissibility condition in Masullo's trace formula.}
+For $F=\mathbb Q(\sqrt{-3})$, write $C_F^1$ for the norm-one idele
+classes. Masullo's \href{https://raw.githubusercontent.com/mccorvie/riemann-masullo/main/paper/the-music-of-the-primes.pdf}{\emph{The Music of the Primes}},
+\S1.4.1 (p.\ 28) and Theorem 12.5.1.1 (pp.\ 519--520), requires the test
+to vanish on $C_F^1$. For the cubic character $\chi$, the test with
+radial component $h$ is $\overline\chi(a)h(\log|a|_F)$.
+Its value at the identity is $N$, so only $g=0$ in this family
+meets that hypothesis. Masullo discusses this restriction in
+\S1.4.6 (p.\ 30). Formula (1) sums over all zeros of $\Xi$.
+
+The separate common-bound claim for the one-sided cutoff family in
+\S1.4.3 (p.\ 29) concerns the individual archimedean contribution.
+The \href{level108_masullo_trace.pdf}{companion trace note} treats that limit. Here the difference
+$N-\Re h(u)=O_g(u^2)$ makes the archimedean integral in (1)
+converge at the origin for every test in the theorem.
+
+\newpage
+{\Large\bfseries Two narrow intervals at unbounded separation}
+
+\textbf{Theorem.}
+Let $X\to\infty$ and $0<w=w(X)=o(\log X/\sqrt X)$. If
+$g\in C_c^\infty(\mathbb R;\mathbb C)$ has support in
+\[
+ E=[a,a+w]\ \cup\ [a+\log X,a+\log X+w],
+\]
+then, uniformly in $a$ and $g$,
+\[
+ W_A(g)\ \ge\ (1-o(1))\log X\,\|g\|_2^2 .
+\]
+At $w=X^{-1/2}$ one has the sharper lower bound
+$(\log X-O(1))\|g\|_2^2$. Thus the distance between the two
+components of the support can tend to infinity.
+
+\textbf{Contribution from outside the support.}
+In the nonnegative difference integral preceding (2), retain only the
+pairs with exactly one variable in $E$. This gives
+\[
+ \int_0^\infty k(u)(N-\Re h(u))\dd u
+   \ \ge\ \frac12\int_E |g(x)|^2
+                   \int_{\mathbb R\setminus E} k(|x-y|)\dd y\dd x
+   \ \ge\ q(w)N .
+\]
+For the last inequality fix $x$. Since $|E|=2w$ and $k$ decreases,
+replacing $E$ by $[x-w,x+w]$ can only decrease the inner integral.
+Indeed the two set differences have equal measure and $k(|x-y|)$ is
+larger on the part inside the centered interval. Its complement has
+integral $2q(w)$.
+
+\textbf{Prime powers connecting the intervals.}
+For large $X$ the width is less than $\log2$. Hence a nonzero
+$h(\log n)$ with $n\ge2$ requires
+$n\in I_X=[Xe^{-w},Xe^w]$, and $|h(\log n)|\le N$.
+The interval $I_X$ fits in an interval of length
+$Y=4\max(\sqrt X,wX)$ about $X$. The Brun--Titchmarsh inequality
+in \href{https://doi.org/10.1112/S0025579300004708}{Montgomery and Vaughan,
+\emph{The large sieve}, Theorem 2}, with modulus one, bounds its prime
+count by $O(Y/\log Y)$. Since $\log Y\asymp\log X$ and
+$|\Lambda_A(p)|\le2\log p$, this gives
+\[
+ \sum_{p\in I_X}\frac{|\Lambda_A(p)|}{\sqrt p}\ll 1+w\sqrt X.
+\]
+For $n=p^j\in I_X$ with $j\ge2$ we have $j\ll\log X$. The possible
+integer bases lie in an interval of length
+$X^{1/j}(e^{w/j}-e^{-w/j})\ll w X^{1/j}/j$. Counting all integer
+bases gives $O(\log X+w\sqrt X+wX^{1/3}\log X)=O(\log X)$
+pairs, using the bound on $w$. Each contributes at most
+$2\log(2X)/\sqrt{Xe^{-w}}$. Formula (1) now yields
+\[
+ W_A(g)\ge
+ 2N\left(q(w)+b-O\!\left(1+w\sqrt X+
+                                  \frac{\log^2X}{\sqrt X}\right)\right).
+\]
+Finally $q(w)=\log(4/w)+O(w^2)\ge\tfrac12\log X-\log\log X+O(1)$
+and $w\sqrt X=o(\log X)$. This proves both bounds.
+\end{document}
