@@ -1,5 +1,37 @@
 # Scope and source record
 
+## December 7 statement archive
+
+The December 7, 2026 announcement was checked against `statements_only.tar.gz`
+(SHA-256 `8320c39d8c43ba74d4ba5d3b2e3bb87a6340764d1c2e5d923d3f99f848636796`).
+Each of its 41 Lean files contains `theorem statement : Statement := sorry`.
+In `ExtendedRiemannHypothesis.lean` the quantifier ranges over **every**
+number field $F$. The stated entire function agrees with $(s-1)\zeta_F(s)$
+to the right of one. Every zero in the open right half-plane is asserted
+to have real part $1/2$. This inspection establishes the scope of the
+statement. The archive supplies no proof of it.
+
+For the standard factor $A$ of either cubic, let $C$ be the cubic field,
+$K$ the quadratic resolvent and $E$ the splitting field. The permutation
+representation on three roots and the regular representation of $S_3$ give
+
+$$
+\zeta_C(s)=\zeta(s)A(s),\qquad \zeta_E(s)=\zeta_K(s)A(s)^2.
+$$
+
+In the open critical strip the other factors have no poles. Thus a zero
+of $A$ there would be a zero of both Dedekind zeta functions, even if
+another factor vanished at the same point. ERH for just $C$ would suffice.
+More generally, for a nontrivial finite-order Hecke character over a
+number field, take the abelian extension cut out by the character.
+Its Dedekind zeta factors into the base zeta and the nontrivial Hecke
+factors, which are entire. The same implication applies to these dihedral
+inductions. Neither the separate Artin holomorphy announcement nor an
+entire-quotient conjecture is needed. All uses of the announced ERH here
+are conditional. See the [transfer argument](papers/erh_transfer.tex).
+
+## Earlier scope comparisons
+
 The original scope and quasi-RH audit below is dated 29 November 2026.
 The Langlands–Tunnell and Ramanujan–Petersson follow-up at the end is dated
 30 November 2026. The dates identify separate source inspections.
@@ -17,7 +49,7 @@ their Lean developments, and its partial theorems do not assume their RH results
 ## Mathematical primary sources used
 
 - Don Zagier, *Elliptic Modular Forms and Their Applications*, the
-  discriminant-$-23$ weight-one example following Proposition 14:
+  weight-one example of discriminant $-23$ following Proposition 14:
   <https://www.its.caltech.edu/~matilde/Zagier123ModularForms.pdf>.
 - LMFDB field `3.1.23.1` and Artin representation `2.23.3t2.b.a`:
   <https://www.lmfdb.org/NumberField/3.1.23.1> and

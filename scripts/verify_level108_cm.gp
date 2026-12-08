@@ -32,7 +32,37 @@ emit_basis(nf, conjugation, coordinates, ideal, xi, type_index, class_index) = {
   print([type_index, class_index, den, vector(6, i, Vec(den * result[i,]))]);
 }
 
+\\ The Hilbert class extension and the finite checks in the aspect note.
+check_extension() = {
+  my(P = polredabs(polcompositum(y^3-24*y-42, y^2+3)[1]), B = nfinit(P));
+  my(h = rnfequation(B, x^3-2), D = rnfdisc(B, x^3-2)[1]);
+  check(poldegree(h) == 18 && idealnorm(B,D) == 1, "relative discriminant");
+  my(H = bnfinit(polredbest(h), 1));
+  \\ Flag 1 certifies a quotient, sufficient for the trivial group.
+  check(H.disc == B.disc^3 && H.cyc == [] && bnfcertify(H,1), "Hilbert class field");
+}
+
+check_aspect() = {
+  my(count = 0, total = 0, coeff = vector(55), Q, b);
+  for(m=1,625, if(gcd(m,6)==1,
+    for(n=1,625, if(gcd(n,6)==1,
+      Q = (m^2 + 3*n^2)/4;
+      if(Q<=54, coeff[Q+1] += kronecker(12,m*n)*(3*n^2-m^2)/2);
+      if(Q>1 && gcd(m,n)==1,
+        count++;
+        b = sqrtnint(10^100 \ Q^11,10);
+        check(b^10*Q^11 <= 10^100 && (b+1)^10*Q^11 > 10^100, "floor");
+        total += b)))));
+  check(count == 39816 && total == 10043283787, "aspect crossing");
+  my(forms = mfeigenbasis(mfinit([108,3,znchar(-3)],0)));
+  check(#select(g -> mfcoefs(g,54) == coeff, forms) == 1, "weight three Sturm comparison");
+  check(32*4^4*2048^3*10^963 < 3^2049, "Mellin truncation error");
+}
+
+
 main() = {
+  check_extension();
+  check_aspect();
   my(cubic = x^3 - 24*x - 42, real_field = bnfinit(cubic, 1));
   check(bnfcertify(real_field) && real_field.disc == 7668 &&
         bnfnarrow(real_field)[1] == 1, "real cubic narrow class number");

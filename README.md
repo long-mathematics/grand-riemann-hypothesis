@@ -1,12 +1,8 @@
 # Grand Riemann hypothesis: dihedral folding research
 
-**Status: rigorous partial results and explicit obstructions; no RH proof or improved quasi-RH bound.**
+**Status.** The papers give partial bounds, equivalent criteria and explicit obstructions. They do not prove RH or improve the quasi-RH bound.
 
-This repository records an attempt to use Rankin–Selberg self-convolution,
-completely positive folding, and related kernel constructions for a family
-outside the stated scopes of the Alpöge–Anthropic and Swaminathan–Axiom results
-inspected on 29 November 2026. It is a research record, not a Lean formalization.
-The external scope comparison is pinned in [SOURCE_STATUS.md](SOURCE_STATUS.md).
+The standard cubic factors at conductors 23 and 108 are the main examples in this study of dihedral folding. The [December 7 source review](SOURCE_STATUS.md#december-7-statement-archive) explains why the announced all-number-field ERH would cover them. The supplied Lean archive contains statements with proof placeholders. The new results below do not assume that announcement.
 
 ## Current papers
 
@@ -14,6 +10,10 @@ The December notes study the odd cubic class character at discriminant −23, it
 
 | Paper | Main contribution | What remains open |
 |---|---|---|
+| [Closely spaced prime windows](output/cubic_sparse_translated_pairs.pdf) | For each of the 17 cubic factors, the distinct-pair sum divided by its diagonal tends to $-1/2$ on RH. Off RH the sum is eventually positive, using $o(\log N)$ translates. | Negative signs at unbounded cutoffs. |
+| [Positive divisor counts](output/cubic_positive_divisor_counts.pdf) | Either sign of a finite difference of two split-prime counts recovers the supremum of the real parts of the zeros, with a square-root floor. | A one-sided estimate along an unbounded sequence. |
+| [Heavy prime powers](output/cubic_heavy_prime_masks.pdf) | A signed subset sum restricts the composite criterion to integers with many distinct small primes raised to high powers. A surviving family has large contributions of both signs. | Cancellation across the surviving composites. |
+| [Balanced prime triples](output/cubic_balanced_prime_packets.pdf) | Matching traces $2,-1,-1$ gives a signed bound of $N^{22/45+o(1)}$ for the retained terms across all admissible layers in one specified prime range. | The discarded terms and the other prime ranges. |
 | [A two-prime sign at every large cutoff](output/cubic_centered_prime_pairs.pdf) | Averaging over both ends gives an integer count of prime pairs. On RH it is eventually negative at every cutoff. A displaced zero makes it eventually positive at every cutoff. | Proving negativity infinitely often on even one sequence. |
 | [Composite companions with three or more prime factors](output/cubic_semiprime_companions.pdf) | After removing semiprimes and prime powers, the variance of explicit composite coefficients tests RH on any prescribed sequence. The corresponding triangular sum with its prime terms included is negative at a set of cutoffs of density one. | Bounding the variance of the composite terms alone. |
 | [A criterion on integers with many prime factors](output/cubic_many_factor_companions.pdf) | A finite truncation of the logarithm confines a smooth RH test entirely to composites with more than $c\log N/\log\log N$ prime factors, for any fixed $c<1$. On the first squarefree layer alone both signs have total absolute weight at least $N^{1-o(1)}$. | Square-root cancellation for the full signed sum. |
@@ -21,7 +21,8 @@ The December notes study the odd cubic class character at discriminant −23, it
 | [Averaging the upper prime cutoff](output/cubic_regularized_cap.pdf) | On an unbounded sequence of squares, inward averaging in a terminal strip extends the provable negative sign to caps larger than the square-root scale by a stretched exponential. | Controlling the signed contribution of the terminal strip at a common sharp cutoff. |
 | [Prime-pair caps at fixed logarithmic powers](output/cubic_log_cap.pdf) | Infinitely many nonpositive signs with cap $N/(\log N)^{1/10}$ would put every zero in the strip from $5/12$ to $7/12$. A sequence of fixed cap exponents approaching zero tests RH. | Proving the nonpositive signs for these caps at unbounded cutoffs. |
 | [A lower bound for even products of comparable primes](output/level108_even_prime_products.pdf) | The original signed sum over explicit squarefree products in $(y/49,y/32]$ is at least $-C\sqrt y/\log y$ for every $y\ge49^2$. The estimate includes every even number of prime factors and pairs with negative $B(y/d)$. A $y^{1/2+o(1)}$ lower-error bound permits arbitrary square parts and additional small prime factors on specified intervals. | A uniform lower bound for the complementary cofactors in an unbounded sequence of windows. |
-| [Sharp intervals of large conductor-108 cofactors](output/level108_far_cofactor_blocks.pdf) | For either parity, RH for the factor is equivalent to a one-sided bound on squarefree cofactors whose primes exceed any fixed power of $\log x$. The same criterion uses only the elementary weights $c(d)$ over $ye^{-1/\log x}<d\le y$. The original signed sum is $O_\varepsilon(y^{7/12+\varepsilon})$ through $d\le\sqrt y$ or $\operatorname{rad}(d)\le\sqrt y$. | The lower bound for these rough cofactors along an unbounded sequence of windows. |
+| [A window criterion using two prime factors](output/level108_semiprime_windows.pdf) | The negative part of the original sum over distinct primes $p,q\in(\sqrt{y/12},\sqrt{y/8}]$ detects the rightmost conductor-108 zero in every logarithmic window. The same holds for prescribed intervals of shrinking relative width $x^{-o(1)}$. | A square-root lower bound for this single prime interval on an unbounded sequence of windows. |
+| [Sharp intervals of large conductor-108 cofactors](output/level108_far_cofactor_blocks.pdf) | For either parity, RH for the factor is equivalent to a one-sided bound on squarefree cofactors whose primes exceed any fixed power of $\log x$. The same criterion uses only the elementary weights $c(d)$ over $ye^{-1/\log x}<d\le y$. The original signed sum is $O_\varepsilon(y^{7/12+\varepsilon})$ through $d\le\sqrt y$ or $\mathrm{rad}(d)\le\sqrt y$. | The lower bound for these rough cofactors along an unbounded sequence of windows. |
 | [A strip integral for the cubic Artin factor](output/level108_strip_defect.pdf) | A nonnegative scalar vanishes exactly under RH for the conductor-108 factor. The height-8,192 certificate bounds it above by $10^{-22347}$. At widths $1/n$, an off-line zero forces each sign on more than a quarter of every sufficiently long block. | Proving a weak sign on at least three quarters in the limit along arbitrarily long blocks. |
 | [Opposite main terms for the two cofactor signs](output/level108_cofactor_sign_classes.pdf) | The two coefficient signs in the original $d>y^{1/4}$ sum give opposite terms of order $y/(\log y)^{1/3}$. Their logarithmic expansions agree in magnitude to every fixed order. Their individual signs persist for every extra endpoint cutoff $d>y/T$ once $y$ is large. | Square-root cancellation between the two sign classes. |
 | [The cubic character in Masullo’s trace formula](output/level108_masullo_trace.pdf) | At the prime of norm 25, a translation changes the printed spectral sum by a factor of five and preserves the printed orbital sum. The corrected local identity and a radial test satisfying both Mellin moments give an explicit finite-height error bound. | Excluding the exterior zeros in the global trace. |
@@ -46,7 +47,7 @@ The December notes study the odd cubic class character at discriminant −23, it
 | [One-sided cofactor sums for two cubic prime deficits](output/cubic_shell_cofactors.pdf) | A weighted sum of deficits has a positive square-root main term in both fields. For the original prime deficit, RH is also equivalent to eventual positivity at just the square-indexed completely split primes, or at the indices given by any fixed positive integer power. | Proving a power saving in the number of failing centers, even along one unbounded sequence. |
 | [Short cofactors supported on completely split primes](output/level23_principal_cofactor_masks.pdf) | At level 23 the combined signed conductor count over squarefree cofactors up to the square root has a negative main term, even after removing all completely split primes up to the square of the logarithm. | Controlling the individual conductor count at the quarter-power scale. |
 | [Local prime inequalities for two cubic splitting fields](output/local_cubic_prime_deficits.pdf) | A density comparison using only completely split primes in a fixed interval around each split prime is equivalent to RH for each splitting field. It passes at every real center through $10^8$ for $z^3-z-1$ and $10^7$ for $z^3-2$. | Proving the sign in arbitrarily large windows. |
-| [Weng and Duursma phase tests on the level-23 theta kernel](output/level23_circle_phase_tests.pdf) | For both cubic characters, all zeros of the $k$th derivative of the completion through height $e^{k/100}$ are simple and on the line for all sufficiently large $k$. The phase estimate also applies to the sixteen class-number-three fields. | Passing from increasing derivative order to the original function at unbounded heights. |
+| [Weng and Duursma phase tests on the level-23 theta kernel](output/level23_circle_phase_tests.pdf) | For both cubic characters, all zeros of the derivative of order $k$ of the completion through height $e^{k/100}$ are simple and on the line for all sufficiently large $k$. The phase estimate also applies to the sixteen class-number-three fields. | Passing from increasing derivative order to the original function at unbounded heights. |
 | [Crossings of the principal quadratic form](output/level23_prime_product_crossings.pdf) | A normalized product over the primes represented by $u^2+23v^2$ gives an RH test at upward crossings of their weighted log sum. Exactly 14 crossings occur through one billion, and each passes. | Proving the inequality at unbounded scales. Under the stated zero-free inputs, it suffices to find arbitrarily large windows in which every crossing passes. |
 | [A Gaussian bound for the prime-ideal product](output/level23_prime_product_heat.pdf) | The verified zeros through height 4,096 imply a negative upper bound for a Gaussian average at all large centers. A broader average has a classical one-sided bound after an explicit correction. | The matching lower bound on even one unbounded sequence of centers would settle the cubic-field case. |
 | [Sixteen cubic fields and their sextic closures](output/class_three_prime_products.pdf) | Each cubic field has a strict prime-product sign criterion. Fourteen sextic closures violate that sign arbitrarily far out, even if their cubic factors satisfy RH. | The eventual sign for the individual cubic fields. |
@@ -88,7 +89,7 @@ The December notes study the odd cubic class character at discriminant −23, it
 | [Two interval indicators and the cubic Weil pairing](output/level23_weil_intervals.pdf) | Exact critical-coefficient minimum through one hundred million and all-cutoff positivity at a subcritical exponent. | Eventual positivity of the centered prime sum at completely split primes. |
 | [The irreducible primes as two squared periods](output/level23_harmonic_prime_trace.pdf) | Two weight-three Fourier coefficients have normalized squared length exactly one at irreducible primes and zero at the other good odd primes. | A sharp upper estimate for their Petersson periods. |
 | [Standalone proof of Vilela Jato’s Conjecture 3.5](output/level23_mod_four.pdf) | A Sturm certificate proves Vilela Jato’s mod-four conjecture at every relevant prime. | A bound for the cumulative splitting discrepancy. |
-| [The 2-adic image of $J_0(23)$ and its collision factor](output/level23_collision_densities.pdf) | The image contains the full rational-determinant kernel modulo four, and Vilela Jato’s exceptional factor is exactly $23/9$. The signed cubic trace has mean tending to $10/23$ within the growing divisibility tests. | Cancellation between those primes and their complement at square-root precision. |
+| [The 2-adic image and collision factor of the level-23 Jacobian](output/level23_collision_densities.pdf) | The image contains the full rational-determinant kernel modulo four, and Vilela Jato’s exceptional factor is exactly $23/9$. The signed cubic trace has mean tending to $10/23$ within the growing divisibility tests. | Cancellation between those primes and their complement at square-root precision. |
 | [A quartic splitting test for inert primes](output/level23_inert_quartic.pdf) | At every inert prime, $4\mid v_p$ exactly when the unique root of $x^3-x-1$ modulo $p$ is a square. The quartic $x^4-8x+4$ gives an integral norm-form test. | Control of the cumulative signed splitting counts. |
 | [Oriented theta in every even genus](output/level23_oriented_theta.pdf) | Growing multiplicity in one integral coefficient with odd quotient. | A size bound at the original prime-sum scale. |
 | [A squarefree quaternion formula](output/level23_squarefree_quaternion.pdf) and [all integer indices](output/level23_quaternion_prime_powers.pdf) | Strict positivity of a signed rank-four count at every index and explicit local spectral factors. | Cancellation of the parity of the count on primes. |
@@ -107,7 +108,7 @@ The December notes study the odd cubic class character at discriminant −23, it
 | [Cumulative cofactor primes](output/level23_cumulative_prime_pairs.pdf) | Cubic RH is equivalent to eventual positivity with a smooth cutoff on the smaller prime at a power of $\log X$, using the factor-nine window at every allowed center. | An unconditional lower bound on the signed sum at those cutoffs. |
 | [A moving sharp prime cutoff](output/level23_moving_prime_prefix.pdf) | For the narrow box-convolution window and a sharp cofactor cutoff at most logarithmic of the stated form, both signs recur as the center moves, even with the exponent $9/10$. | Control at the original larger cofactor scale. |
 | [A finite spectral range for the unlogged eta prime sum](output/level23_eta_spectral_range.pdf) | The sign holds for every real $0<X\le e^{12750}$ using finite zero certificates and the classical critical strip. Any later failure localizes an off-line zero. | Establishing the sign for unbounded $X$. |
-| [An integer sign test](output/level23_integer_prime_sign.pdf) | Cubic RH is equivalent to eventual nonpositivity of a fixed integer sequence at the $d$th powers, for any fixed positive integer $d$. An exact sieve verifies all fourth prefixes through $10^8$. | Proving the integer inequality on a tail. |
+| [An integer sign test](output/level23_integer_prime_sign.pdf) | Cubic RH is equivalent to eventual nonpositivity of a fixed integer sequence at powers of degree $d$, for any fixed positive integer $d$. An exact sieve verifies all fourth prefixes through $10^8$. | Proving the integer inequality on a tail. |
 | [Counting prime divisors on two quadratic forms](output/level23_additive_norm_counts.pdf) | Counting distinct prime divisors gives an RH criterion for each imaginary quadratic field of class number three. Repeated prime factors have a positive unconditional leading term. | The eventual ordering of the two weighted lattice counts. |
 | [A smooth-norm comparison with six cofactors](output/level23_fixed_smooth_norms.pdf) | With prime divisors restricted to $2N/27$, the complementary prime sum has just six nonzero cofactor coefficients. The eventual ordering of the two weighted ellipse counts is equivalent to cubic RH. | Proving the ordering for all sufficiently large $N$. |
 | [A fixed positive average of the six-cofactor sum](output/level23_positive_average.pdf) | A probability measure with log-scale standard deviation below 0.046 gives an unconditional upper limit below −0.0176. The same measure bounds averages of the original signed companions. | Bounding the positive part of the centered second difference at every sufficiently large center. |
@@ -115,7 +116,7 @@ The December notes study the odd cubic class character at discriminant −23, it
 | [Higher Pell powers in the two-prime sum](output/level23_kummer_information.pdf) | Mixed power tests using primes from the cofactor range replace the original cubic trace with total absolute error tending to zero. Pure higher powers leave a positive density of both splitting types indistinguishable. | A one-sided bound on the signed sum of the mixed power tests. |
 | [Removing real zeros from the Fricke kernel](output/level23_fricke_deconvolution.pdf) | Removing any one real zero pair preserves a positive strictly decreasing density, and removing any two preserves positivity. A model with off-line zeros retains log-concavity after every initial sequence of real-pair removals. | An arithmetic argument excluding the remaining off-line zeros. |
 | [Second differences at sparse integer cutoffs](output/level23_sparse_geometric_mesh.pdf) | For the compact window with $q=2$, one fixed one-sided inequality at consecutive cutoffs $\lfloor\exp(n^{1/3})\rfloor$ is equivalent to cubic RH. There are only $O((\log X)^3)$ such indices up to $X$. | Establishing the bound on the tail of the sequence. |
-| [Curvature on power grids](output/level23_sparse_curvature.pdf) | The signed second difference on fourth powers tends to zero unconditionally. For every fixed $d\ge3$, the exponent of each sign on the $d$th powers equals the supremal zero displacement minus $2/d$. | A one-sided bound after multiplication by $n^2$. |
+| [Curvature on power grids](output/level23_sparse_curvature.pdf) | The signed second difference on fourth powers tends to zero unconditionally. For every fixed $d\ge3$, the exponent of each sign on powers of degree $d$ equals the supremal zero displacement minus $2/d$. | A one-sided bound after multiplication by $n^2$. |
 | [Zeros of the derivative](output/level23_derivative_caps.pdf) | A displaced zero of the cubic function forces a left-half-strip zero of its derivative within an explicit distance. The closed left half-strip is free of derivative zeros through height 4,095.5. | Excluding derivative zeros in the open left half-strip at all greater heights. |
 | [Finite Pick matrices and central Hankel matrices](output/level23_hermite_biehler.pdf) | Pick positivity holds for any 128 distinct points in the upper unit half-disk at −23 and any 112 in each of the sixteen fields. At every fixed moment shift the limiting Hankel negative index counts the distinct zeros left of the line. | Positivity at all ranks for a fixed shift. |
 | [Orders of the cubic unit](output/level23_cubic_unit_orders.pdf) | At irreducible primes the roots of the cubic have a common multiplicative order. Removing all primes of this type with order at most a fixed multiple of the cube root of the prime changes the original compact trace sum by a quantity tending to zero. | Cancellation among the remaining primes of large order. |
@@ -184,7 +185,7 @@ For the original two-prime sum, one can choose actual prime intervals for which 
 
 ## Two-interval tests and oriented theta coefficients
 
-For the standard cubic factor $A$, take $h_{X,c}=\mathbf{1}_{(0,1]}+c\,\mathbf{1}_{(0,1/X]}$. At $c=\sqrt X$, its Weil self-pairing has a unique minimum on the full real interval $1\le X\le10^8$. It occurs at $X=23$ and equals $0.39567728982360868255$ to twenty decimal places. For every $X\ge1$, Hu’s strip gives positivity at $c=X^{1/8}$. We prove that eventual nonnegativity of the centered first-power sum $G(p)$ at the completely split primes alone would give positivity at the critical coefficient for every $X$ and prove RH for this factor. The explicit formula determines both the centering of $G$ and its positive bias from prime squares. [Two-interval proof](papers/level23_weil_intervals.tex) · [Arb certificate](scripts/check_level23_weil_intervals.py) · [Alpöge’s two-interval test](https://alpo.ge/remark.pdf)
+For the standard cubic factor $A$, take $`h_{X,c}=\mathbf{1}_{(0,1]}+c\,\mathbf{1}_{(0,1/X]}`$. At $c=\sqrt X$, its Weil self-pairing has a unique minimum on the full real interval $1\le X\le10^8$. It occurs at $X=23$ and equals $0.39567728982360868255$ to twenty decimal places. For every $X\ge1$, Hu’s strip gives positivity at $c=X^{1/8}$. We prove that eventual nonnegativity of the centered first-power sum $G(p)$ at the completely split primes alone would give positivity at the critical coefficient for every $X$ and prove RH for this factor. The explicit formula determines both the centering of $G$ and its positive bias from prime squares. [Two-interval proof](papers/level23_weil_intervals.tex) · [Arb certificate](scripts/check_level23_weil_intervals.py) · [Alpöge’s two-interval test](https://alpo.ge/remark.pdf)
 
 The negative cubic trace has an exact expression as the sum of two squared weight-three Petersson periods. For an irreducible prime the unique positive odd solution of $u^2+23v^2=8p$ gives the two coefficients $u^2-23v^2$ and $\pm uv$. Their weighted squared sum is exactly $(8p)^2$. At completely split and transposition primes both coefficients vanish. The last one-sided estimate can therefore be stated for a positive operator on a fixed space of cusp forms. [Harmonic prime identity](papers/level23_harmonic_prime_trace.tex) · [Period bound](papers/level23_weil_intervals.tex)
 
@@ -195,10 +196,12 @@ At every rank $2m$, a single integral oriented theta coefficient is divisible by
 ## How many large primes must carry the cofactor sum?
 
 Take $Y=(\log(2x))^{5/2}$. Count primes that divide the large divisor $d$ to exponent one, exceed $Y$, have nonzero cubic trace, and have Pell order exceeding $p^{1/5}$. Write $T_j$ for the contribution to the original short-cofactor sum with exactly $j$ such primes. Hu’s seven-eighths estimate gives
+
 $$
 T_0=O_\varepsilon(x^{-1/40+\varepsilon}),\qquad
 T(x)=2\sum_{j\ge2,\ j\text{ even}} T_j+O_\varepsilon(x^{-1/40+\varepsilon}).
 $$
+
 The bound permits arbitrarily large prime squares. Using the verified Dirichlet zero theorem, a different reweighting forces at least $\lfloor\sqrt{\log(2x)}\rfloor$ distinct irreducible primes above $\log(2x)$. The positive and negative terms that survive each have total magnitude $x^{1/2+o(1)}$, even after the inner sum at each divisor is performed. A fixed-ratio variant requires both splitting types. [Prime-factor proof](papers/level23_rough_prime_factors.tex) · [Two-class window](papers/level23_two_class_windows.tex) · [Hu’s theorem](https://hexagonmath.org/2610.00216v2)
 
 The norm-one unit $(25+3\sqrt{69})/2$ gives the cubic splitting test in both the split and nonsplit rational tori. Orders through $n^{1/4}$ cost $O(\sqrt n)$ in the relevant log-weighted prime sum. The elliptic construction also gives a Zariski-dense line in six factors with the original common denominator and bad-prime density $5/12$. Tang’s inequality gives its leading density. The error in a dyadic index comparison remains open. [Pell-order analysis](papers/level23_pell_ranks.tex) · [Elliptic line](papers/level23_dense_leaf.tex)
@@ -356,8 +359,8 @@ The entropy identity fixes an analytic constant; it does not identify the
 primitive arithmetic metric required by the determinant argument.
 
 For the normalized eigenform $f=\eta(z)\eta(23z)$, set
-$H(z)=y|f(z)|^2$, $\kappa=\int H\,d\mu=3\log\alpha$,
-$d\nu=H\,d\mu/\kappa$, and $d\mu_0=d\mu/(8\pi)$. The resulting identity is
+$H(z)=y|f(z)|^2$, $`\kappa=\int H\,d\mu=3\log\alpha`$,
+$`d\nu=H\,d\mu/\kappa`$, and $d\mu_0=d\mu/(8\pi)$. The resulting identity is
 
 $$
 \frac{L'}L(1,\epsilon_{-23})+\frac{L'}L(1,\rho)
@@ -407,14 +410,16 @@ For the **complete centered Weil form** of $F_D$, including the conductor,
 gamma, finite-prime, and signed endpoint-pole terms, the note proves
 
 $$
-Q_{D,L}(G)\geq\kappa\|G\|_2^2,\qquad\kappa>0.635,
+Q_{D,L}(G)\geq\kappa\Vert G\Vert_2^2,\qquad\kappa>0.635,
 \qquad 0<L\leq\frac{\log3}{2},\quad G\in C_c^\infty(-L,L),
 $$
 
 uniformly for the whole family above. The precise constant is certified by
 exact rational intervals:
 
-$$0.6352426850078<\kappa<0.6352426850079.$$
+$$
+0.6352426850078<\kappa<0.6352426850079.
+$$
 
 The proof uses the exact archimedean kernel, pole cancellation, disjoint
 support estimates for long shifts, and the only nonzero prime correlation
@@ -434,7 +439,7 @@ prove RH for any member of the target family.
 | Actual finite theta insertion | Retaining the three class labels realizes the $S_3$ action in an integral theta block away from $3$; an unfolded Rankin–Selberg period contains $F_{23}$. This does not give the required growing determinant estimate. |
 | Exact eta convolution | With $\phi(t)=e^{t/4}\eta(ie^t)$, its transform is $\Lambda(1/2+2iz,\chi_{12})$. The target transform is that of $\phi(t-a)\phi(t+a)$ at $a=\frac12\log23$. |
 | Failure of general closure | Even the same eta kernel gives nonreal zeros at $a=\frac12\log(19/5)$, using $\eta(5\tau)\eta(19\tau)$ and Booker–Thorne. This form is not a Hecke eigenform; it is not a counterexample to automorphic GRH. |
-| Multiplicity ceiling | For any pointwise nonnegative finite-group character, the multiplicity of an irreducible degree-$d$ target is at most $d$ times the trivial multiplicity. In the $S_3$ setting the target-to-pole ratio cannot exceed two. |
+| Multiplicity ceiling | For any pointwise nonnegative finite-group character, the multiplicity of an irreducible target of degree $d$ is at most $d$ times the trivial multiplicity. In the $S_3$ setting the target-to-pole ratio cannot exceed two. |
 | CM comparison obstruction | The difference between the folded Weil form and that of $\zeta_K^2$ takes both signs, even after both pole moments vanish. |
 | Global base obstruction | The form before restoring the pole term has a negative even direction at large support. Under RH, the odd Schur estimate must approach its threshold exponentially closely. |
 
@@ -530,8 +535,8 @@ $L(s,P)/L(s,P\otimes\eta)$. Applying that construction therefore still needs
 twist separation or denominator control, together with ramified corrections
 and exact centering. None of these transfer estimates is asserted as proved.
 
-A successful eta approach must use the level-$23$ Hecke eigenform structure.
-The original level-$95$ counterexample and the addendum's
+A successful eta approach must use the level-23 Hecke eigenform structure.
+The original level-95 counterexample and the addendum's
 [unbounded sequence of shifted-eta counterexamples](papers/transfer_sections/alternative_kernel.tex)
 exclude closure arguments based only on positivity or large separation.
 

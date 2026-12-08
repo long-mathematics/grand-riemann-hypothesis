@@ -29,7 +29,7 @@ def require(condition, message):
 def ideal_bases():
     program = Path(__file__).with_suffix(".gp")
     result = subprocess.run(
-        ["gp", "-fq", str(program)], capture_output=True, text=True, check=False
+        ["gp", "-fq", "-s", "256M", str(program)], capture_output=True, text=True, check=False
     )
     if result.returncode or result.stderr:
         raise RuntimeError(f"PARI/GP failed\n{result.stderr or result.stdout}")

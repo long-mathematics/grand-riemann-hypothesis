@@ -1,0 +1,206 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.86in,vmargin=.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\DD}{\mathcal D}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A one-sided cubic RH test using positive divisor counts}\\[4pt]
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+Let $E$ be the splitting field of $x^3-x-1$ or $x^3-2$, and $K$ its
+quadratic subfield. The same argument applies to the sixteen class-number-three
+examples. Let $A$ be the standard cubic Artin factor, and let
+$\Theta$ be the supremum of the real parts of its nontrivial zeros.
+We give two counts with nonnegative weights. For the first count all prime
+factors split completely in $E$. For the second they all split in $K$.
+At discriminant $-23$ the first set consists of the unramified primes
+represented by $u^2+uv+6v^2$. Both counts use only unramified primes of $E$.
+
+\paragraph{The finite arithmetic quantities.}
+For $F=K,E$ let $d_F=[F:\mathbb Q]$ and $\mathcal P_F$ be the corresponding
+set of completely split good rational primes. Give an integer $m$ the weight
+\[
+ a_F(m)=\prod_{p^j\parallel m}\binom{d_F+j-1}{j}
+\]
+when all its prime factors belong to $\mathcal P_F$, and weight zero
+otherwise. Let $L=\log N$, $W=\log\log L$, $h=1/W$, and
+$M=2\lfloor L/(2W^2)\rfloor$ for sufficiently large $N$.
+Use the fixed nonnegative weight
+\[
+ b(u)=\left(\frac1{2\pi}\int_{\mathbb R}e^{-\cosh t}e^{-itu}\,dt\right)^2.
+\]
+For $y>0$ define
+\[
+ C_F(y)=\sum d_F\log p\; a_F(m_1)\cdots a_F(m_M)\,
+                b\!\left(\frac{\log(n/y)}h\right).
+\]
+The sum runs over $p\in\mathcal P_F$, $j\ge1$, $m_i\ge2$ in order, and
+$n=p^jm_1\cdots m_M$ with $|\log(n/y)|\le20hL$ and at least two
+distinct prime divisors. The parameters remain fixed when $y$ moves.
+Define the finite difference and its two one-sided maxima by
+\begin{align*}
+ T_N(x)&=\sum_{i=0}^{M+1}\binom{M+1}{i}(-1/2)^i
+               \big(C_E(2^ix)-C_K(2^ix)\big),\\
+ R_\pm(N)&=\max_{N\le x\le N e^W}\max(0,\,\pm T_N(x)).
+\end{align*}
+At truncation boundaries the supremum is understood in the definition of
+the maxima. The dilation $2$ is fixed and independent of the fields.
+The four nonnegative sums obtained by grouping the even and odd terms
+in the two fields give either sign as a difference of positive counts.
+
+\begin{theorem}
+For either choice of sign,
+\[
+             \lim_{N\to\infty}
+  \frac{\log\max(\sqrt N,R_\pm(N))}{\log N}=\Theta .
+\]
+In particular on any prescribed unbounded sequence of integer cutoffs
+a one-sided bound $R_+(N)\ll_\epsilon N^{1/2+\epsilon}$ for every
+$\epsilon>0$ is equivalent to RH for $A$. The negative side also suffices.
+The assertion uses no hypothesis about the zeros of the rational or
+quadratic zeta functions. Every contributing $n$ has a divisor $p^v$
+with $p\le e^{2W^2}$ and $v\gg L e^{-2W^2}$, where $p$ splits completely
+in the field of that count.
+\end{theorem}
+
+\paragraph{Split Euler products and a positive remainder.}
+Set $J_F(s)=\prod_{p\in\mathcal P_F}(1-p^{-s})^{-d_F}$ in $\Re s>1$.
+Since $F$ is Galois, each other good prime has residue degree $f_p\ge2$.
+It follows that
+\[
+ J_F(s)=\zeta_F(s)\prod_{p\ {\rm omitted}}\zeta_{F,p}(s)^{-1}.
+\]
+The unramified correction factors are $(1-p^{-f_ps})^{d_F/f_p}$, and the
+finite bad factors are polynomials in $p^{-s}$. The product converges
+absolutely and locally uniformly in $\Re s>1/2$ and is uniformly bounded
+on every closed vertical strip to its right. In that half-plane $J_F$
+has just one pole, simple at one, and has polynomial vertical growth on
+fixed strips away from the pole by the Dedekind functional equation.
+Its coefficients are the integers $a_F(m)$.
+
+For $P_M(z)=\sum_{i=1}^M(-1)^{i-1}(z-1)^i/i$ write
+$D_F=-J_F'/J_F$. The exact identity
+\begin{equation}
+  -\frac{d}{ds}P_M(J_F(s))= D_F(s)-D_F(s)(J_F(s)-1)^M          \label{positive}
+\end{equation}
+uses even $M$. The last Dirichlet series has nonnegative coefficients.
+Expansion gives precisely the convolution defining $C_F$ before the
+two restrictions on $n$. In particular, any companion has
+$\Omega(n)\ge M+1$, counting prime factors with multiplicity.
+
+Throughout the ranges of $i,x$ we have $\log(2^ix)=L+o(L)$. Each
+retained $n$ also has $\log n=L+o(L)$. With $U=e^{2W^2}$,
+\[
+ (1-o(1))L\le \Omega(n)\log U-\log n
+       \le \max_{p\le U,\ p\mid n}v_p(n)\sum_{p\le U}\log(U/p)
+       \ll U\max_{p\le U,\ p\mid n}v_p(n)
+\]
+by Chebyshev and partial summation. This proves the prime-power assertion.
+At $n=p^j$ in the companion convolution one needs $j\ge M+1$ and
+$p\le e^{O(W^2)}$. Each coefficient is at most
+$d_F j\log p\binom{d_F M+j}{d_F M}$ by summing over the distinguished
+prime power and allowing unit factors elsewhere. Its logarithm is
+$O(M\log(2+L/M)+\log L)=o(L)$. The number of such indices is $N^{o(1)}$,
+so deleting them costs $N^{o(1)}$.
+
+\paragraph{Removing the pole exactly.}
+Write $B(z)=\int b(u)e^{zu}du$ where the integral converges. Shifting the
+Fourier contour in the definition of $b$ by $\pm i$ gives
+$0\le b(u)\ll e^{-2|u|}$. Also $B(0)>0$. On any fixed strip in $s$,
+for sufficiently large $N$,
+\[
+ |B(hs)|\ll \exp\{-c\exp(h|\Im s|/2)\}.
+\]
+Indeed the transform of the unsquared kernel at $z$ is $e^{-\cos z}$
+for $|\Re z|<\pi/2$. The Fourier transform of its square after
+multiplication by $e^{h(\Re s)u}$ is the convolution of two such
+transforms on the half-shifted line. Their absolute values are at most
+$\exp(-\tfrac12\cosh t)$. Splitting the convolution where either
+frequency has magnitude at least $h|\Im s|/2$ proves the bound.
+
+Write $\DD f(x)=f(x)-f(2x)/2$. Applying $\DD^{M+1}$ to a Mellin
+integral multiplies its integrand by $(1-2^{s-1})^{M+1}$, which vanishes
+to order $M+1$ at one. This is at least the order of the pole of the
+left side of \eqref{positive}. Hence its smoothed, differenced sum can
+be shifted to $\sigma=1/2+\delta$ for each fixed $0<\delta<1/4$ with
+no residue. Cauchy's estimate away from the pole and the preceding
+strip bounds give $|\tfrac{d}{ds}P_M(J_F)(\sigma+it)|
+\le (C_{F,\delta}(2+|t|))^{C_{F,\delta}M}$. The finite difference costs
+$e^{O(M)}$ on that line. If $d=O_{F,\delta}(M)$, the integral of
+$(2+|t|)^d\exp(-c\exp(h|t|/2))$ has logarithm
+\[
+ O_{F,\delta}\big((M+1)(1+\log(1/h)+\log\log(M+3))\big)=o(L).
+\]
+For example split in $h|t|$ at a sufficiently large constant times
+$\log(d+3)$, beyond which the double exponential dominates the increasing
+power. Mellin inversion with transform $x^s hB(hs)$ thus bounds this
+whole contribution by $N^{1/2+\delta+o(1)}$ uniformly for $N\le x\le Ne^W$.
+
+The absolute coefficient sum of $D_F(J_F-1)^M$ on the line two is
+$e^{O_F(M)}$. The removed tails $|\log(n/y)|>20hL$ therefore cost
+$O(N^{-6})$ per translate: split the exponential decay into a factor
+$N^{-10}$ and a residual dominating $n^2$ after multiplication by $y^3$.
+Both this error and the deleted pure powers remain negligible after
+differencing, since the absolute binomial weights sum to $(3/2)^{M+1}$.
+
+\paragraph{The one-sided signal.}
+At good primes, the difference of the coefficients of $D_E,D_K$ is
+$(6\boldsymbol{1}_{p\in\mathcal P_E}-2\boldsymbol{1}_{p\in\mathcal P_K})
+\log p=2a_p\log p$, where $a_p$ is the standard cubic trace. The
+difference from twice the coefficients of $-A'/A$ at higher powers and
+bad primes has total variation $O_A(\sqrt t)$ up to $t$. Dyadic summation
+against the decaying $b$ costs $O_A(\sqrt y)$ per center $y$.
+Consequently, writing $\Lambda_A$ for the coefficients of $-A'/A$,
+\[
+ T_N(x)=2\DD^{M+1}\sum_n\Lambda_A(n)b(\log(n/x)/h)
+                         +O_{A,\epsilon}(N^{1/2+\epsilon})
+\]
+for each $\epsilon>0$, uniformly in $x$. The explicit formula gives
+the main term on the right as
+\[
+ -2h\sum_{\rho} x^\rho B(h\rho)(1-2^{\rho-1})^{M+1}.
+\]
+Here the remainder from shifting to $-1/2$ and from zero is $N^{o(1)}$,
+including the binomial variation. The local zero count and transform
+decay give $\sum_\rho h|B(h\rho)|\ll_A\log(2/h)$. This proves the upper
+exponent of the theorem, including on RH.
+
+If $\Theta>1/2$, choose $1/2<b_0<\Theta$. There are no real zeros in
+$(1/2,1)$ for these individual factors, by the class theta comparison
+and the positive eta integral in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_trace_windows.tex}{cubic prime-window proof}.
+Use its fixed compactly supported positive probability measure to
+annihilate all but a single conjugate pair $\rho_0,\bar\rho_0$ of zeros
+to the right of $b_0$, in the variable $v=\log x$, after normalizing by
+$e^{-v/2}$. In detail choose a pair of least positive ordinate $\gamma_0$
+among those zeros. A distinct pair with ordinate $\gamma$ and real part
+$\beta$ is killed by a two-point probability at $0,\pi/\gamma$ with
+mass ratio $e^{-(\beta-1/2)\pi/\gamma}$. Each factor retains the target:
+when $\gamma>\gamma_0$ the phase is strictly between $0$ and $\pi$;
+when the ordinates coincide the real parts differ. The sum of the widths
+is finite by the fixed-function zero-density bound, and the infinite
+product at the target is nonzero. The resulting average is a cosine of
+frequency $\gamma_0$ with amplitudes of order $N^{\Re\rho_0-1/2-o(1)}$
+on our interval. Indeed $B(h\rho_0)\to B(0)>0$, and
+$|1-2^{\rho_0-1}|^{M+1}=N^{o(1)}$ with nonzero base, since
+$\Re\rho_0<1$. All remaining zeros cost $N^{b_0-1/2+o(1)}$ after
+normalization. The arithmetic remainder costs $O(N^{\epsilon+o(1)})$
+and $\epsilon$ can be chosen smaller than $b_0-1/2$. The $v$-interval
+has length $W\to\infty$; for each $N$ it contains both cosine extrema
+with room for the fixed support of the probability. Each sign therefore
+occurs in the original sum with absolute size at least
+$N^{\Re\rho_0-o(1)}$. Letting $b_0$ tend to $\Theta$ proves the theorem.
+
+If RH for $\zeta_K$ is taken as a separate input, the same test can use
+$C_E$ alone. The prime coefficients of $D_K$ agree with those of
+$-\zeta_K'/\zeta_K$ up to higher powers and the finite bad primes.
+The additional simple-pole main term in the explicit formula for
+$\zeta_K$ is proportional to $x$ and is killed by $\DD$. Hence
+$\DD^{M+1} C_K(x)=O_\epsilon(N^{1/2+\epsilon})$ uniformly in the stated
+range. The unconditional comparison in the theorem already isolates $A$.
+In either form an arithmetic upper bound on the positive side at
+unbounded cutoffs remains open.
+\end{document}

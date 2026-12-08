@@ -1,0 +1,419 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=.86in,headheight=14pt,headsep=14pt,footskip=24pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=blue!45!black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.38em}
+\setlength{\abovedisplayskip}{.42em}\setlength{\belowdisplayskip}{.42em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Conductor 108}
+\fancyhead[R]{\small Semiprime cofactors with two large primes}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{.25pt}\raggedbottom
+\newcommand{\R}{\mathbb R}\newcommand{\e}{\mathrm e}
+\newcommand{\GH}{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main}
+\begin{document}
+{\LARGE\bfseries Oscillation among semiprimes with two large factors}\\[3pt]
+{\large A sharp cofactor interval for the splitting field of $X^3-2$}
+
+Let $A(s)=L(s,\eta(6z)\eta(18z))=\sum a(n)n^{-s}$, write
+$1/A(s)=\sum c(d)d^{-s}$, and put $B(t)=\sum_{n\le t}a(n)\log n$.
+The first nonzero term of $B$ occurs at $7$, with $a(7)=-1$;
+therefore $B(y/d)=-\log7$ when $y/13<d\le y/7$.
+For distinct good primes $p<q$, $c(pq)=a(p)a(q)$. At $z>3$ and
+$y/13\le b\le y/7$ set
+\[
+ S(y,z;b)=\sum_{\substack{z<p<q\\ b<pq\le y/7}}c(pq)B(y/(pq)),
+ \qquad S^*(y,z)=\sum_{\substack{z<p<q\\y/13<pq\le y/7}}
+             c(pq)B(y/(pq))\log p\log q.
+\]
+All primes are rational, and each squarefree semiprime occurs once.
+
+\textbf{Theorem.} Suppose that $A$ has a zero
+$\rho=\beta+i\gamma$ with $\beta>1/2$ and $\gamma>0$.
+Fix $0<\lambda<1/2$. There are constants $C>1$, $\kappa>0$
+depending on this zero, the fixed form and $\lambda$ such that for
+all sufficiently large $x$ and for each sign $\epsilon\in\{1,-1\}$:
+\begin{itemize}
+\item Some $C^{-1}x\le y\le Cx$ and $C^{-1}x^\lambda\le z\le x^\lambda$
+satisfy $\epsilon S^*(y,z)\ge\kappa x^\beta\log x$.
+\item For the same $y$, some $z\le z'\le\sqrt{y/7}$ and
+$y/13\le b\le y/7$ satisfy
+$\epsilon S(y,z';b)\ge\kappa x^\beta/\log x$, decreasing $\kappa$
+if necessary.
+\end{itemize}
+The first assertion uses the whole terminal interval. The second uses
+the original unweighted cofactor sum on an upper subinterval with a
+common lower cutoff on both primes. For $\lambda>1/4$ these are all
+the even-parity rough squarefree cofactors there for large $x$, since
+the next even number of factors is four. The displayed $y$ belong
+to the window $[x/\log x,x\log x]$ for all sufficiently large $x$.
+
+If $\Theta=\sup_{\rho'}\Re\rho'>1/2$ is attained, the second conclusion
+strengthens to the \emph{full} unweighted $S(y,x^\lambda;y/13)$,
+with $\beta=\Theta$ and the cutoff $x^\lambda$ prescribed in advance.
+Page 4 proves the extra assertion. Page 5 gives an unconditional
+RH criterion using only semiprimes with both factors exceeding the
+cube root of the window center. Pages 6 and 7 reduce the lower-bound
+test further to one prescribed interval for both primes. These are signed
+subsum estimates; summing over the complementary cofactors can change
+the sign of the full sharp discrepancy.
+
+\textbf{Input for one prime.}
+Choose $1/2<\sigma<\beta$ and define
+$\mu=\sum_pa(p)\log p\,\delta_{\log p}$. There is a smooth nonnegative
+probability density $h$ on $[0,D]$ with
+\[
+ M(s):=(h*\mu)(s)=b_0\e^{\rho s}+\overline{b_0}\e^{\bar\rho s}
+                         +O_h(\e^{\sigma s})\quad(s\ge1),\qquad b_0\ne0 .
+                                                               \tag{1}
+\]
+Here and below $s,t$ in additive convolutions are real logarithms.
+
+\newpage
+{\Large\bfseries Two independently smoothed prime sums}
+
+For details of (1), \href{https://doi.org/10.1007/BF01761499}{Perelli's
+density theorem} gives $\sum_{\Re\rho'>\sigma,\Im\rho'>0}1/\Im\rho'<\infty$
+for this form, as checked in \href{\GH/papers/level108_fixed_prime_windows.tex}
+{\emph{Fixed prime windows}, (5)}. For each other distinct conjugate pair
+$\rho'=b+i\tau,\bar\rho'$ with $b>\sigma$, $\tau>0$, take the probability
+proportional to $\e^{bv}$ on $[0,2\pi/\tau]$. Its transform
+$\widehat h(s)=\int h(v)e^{-sv}dv$ vanishes at $\rho'$.
+If $b=\beta$ and $\gamma=k\tau$ for an integer $k\ge2$, multiply
+the density by $1+\tfrac12\cos(k\tau v)$ before normalizing; this retains
+the zero and preserves the target. The convolution has finite support
+length by summability, and its transform at $\rho$ is nonzero since
+the individual factors are nonzero and $1+O_\rho(1/\tau)$ as $\tau\to\infty$.
+A final narrow smooth positive probability bump preserves $\rho$.
+There are no real zeros in the strip by the positive real Mellin
+integral of the eta product.
+
+Smoothed inversion of $(-A'/A)(w)\widehat h(w)e^{ws}$ and a shift
+to $\Re w=-1/2$ give (1) first for prime powers, with
+$b_0=-m_\rho\widehat h(\rho)$, where $m_\rho$ is the multiplicity.
+The surviving zeros with real part at most $\sigma$ cost $O_h(e^{\sigma s})$
+by rapid decay. The trivial zero at zero costs $O_h(1)$. Horizontal
+sides may be taken away from zero ordinates, since $A'/A$ has logarithmic
+growth there up to powers. For prime powers $p^k\le e^s$, $k\ge2$,
+the absolute logarithmic coefficient is $\le 2\log p$. Their total is
+$O(e^{s/2}(1+s)^2)$ by counting bases separately for each $k\le s/\log2$.
+This proves (1) for primes, also covering the bad primes whose local
+factors here are one.
+
+Put $L=\log x$, $a=\lambda L$, $V=L+w$ and
+$J=\mathbf 1_{[\log7,\log13)}$. For $0\le w\le2\pi/\gamma$ consider
+the real integral
+\[
+ I(V)=\iint_{s,t>a} J(V-s-t)M(s)M(t)\,ds\,dt .
+\]
+On its support $s+t=V-r$ with $r\in[\log7,\log13)$ and
+$s\in(a,V-r-a)$. Both positive and both negative frequencies in (1)
+therefore contribute
+\[
+ 2\Re\!\left(b_0^2e^{\rho V}
+       \int J(r)e^{-\rho r}(V-2a-r)\,dr\right).
+\]
+For opposite frequencies the integral of $e^{2i\gamma s}$ over any
+interval has modulus at most $1/\gamma$, giving $O_\rho(x^\beta)$.
+Each error from (1) saves the factor $e^{-(\beta-\sigma)a}$ against
+$O(x^\beta L)$, uniformly in $w$. Thus
+\[
+ I(V)=2(1-2\lambda)L\,
+       \Re\!\left(b_0^2\widehat J(\rho)e^{\rho V}\right)+O(x^\beta),
+ \qquad \widehat J(\rho)=\frac{7^{-\rho}-13^{-\rho}}{\rho}\ne0 . \tag{2}
+\]
+Over one period in $w$ either sign attains magnitude $\gg x^\beta L$.
+The cutoff $a$ stays fixed during this translation.
+
+\newpage
+{\Large\bfseries A common sieve cutoff and removal of both log weights}
+
+Open the convolutions with displacements $u,v\in[0,D]$. The resulting
+ordered sum has $y=e^{V-u-v}$, and its restrictions are
+\[
+ p>x^\lambda e^{-u}=:z_u,\qquad q>x^\lambda e^{-v}=:z_v,
+ \qquad y/13<pq\le y/7 .
+\]
+For all large $x$, $y/13\ge xe^{-2D}/13>x^{2\lambda}$.
+Thus for $p<q$ in the shell the larger prime exceeds \emph{both}
+thresholds. The sum of the two indicators for its two orderings is
+exactly $\mathbf 1_{p>z_u}+\mathbf 1_{p>z_v}$. This explains why
+each resulting shell has a single common cutoff. The $p=q$ contribution
+to $I(V)$ is $O(\sqrt x\log^2x)$ in absolute value, uniformly, because
+$p^2\ll x$, $|a(p)|\le2$ and $h$ has mass one. Consequently
+\[
+ -(\log7)I(V)=\int_0^D\!\!\int_0^D h(u)h(v)
+   \{S^*(y,z_u)+S^*(y,z_v)\}\,du\,dv+O(\sqrt x\log^2x).          \tag{3}
+\]
+The positive averaging measure, counting its two summands, has mass
+two. Apply (2) for either required sign after multiplication by
+$-\log7$. Some weighted shell has that sign and size $\gg x^\beta L$.
+In the bounds on $y,z$ one can take $C$ to be the maximum of
+$e^{2D}$ and $e^{2\pi/\gamma}$, enlarged if necessary.
+
+Fix such $y,z$ and use logarithmic endpoints
+$a'=\log z$, $b'=\log(y/13)$, $c'=\log(y/7)$. For large $x$,
+$0<2a'<b'<c'$. At a contributing semiprime set $T=\log(pq)$ and
+$m=\log p$ for $p<q$. Its weight is
+\[
+ \log p\log q=m(T-m)
+     =a'(T-a')+\int_{a'}^{c'/2}\!\!
+                       \mathbf1_{m>r}(T-2r)_+\,dr .
+\]
+For $a'\le r\le c'/2$ the precise upper-interval decomposition is
+\[
+ (T-2r)_+\mathbf1_{b'<T\le c'}
+   =(b'-2r)_+\mathbf1_{b'<T\le c'}
+     +\int_{\max(b',2r)}^{c'}\mathbf1_{v<T\le c'}\,dv.
+\]
+The base term has the analogous representation with mass
+$a'(b'-a')$ on the full interval and density $a'$ for
+$v\in[b',c']$. Hence $S^*(y,z)$ is exactly a nonnegative combination
+of $S(y,z';b)$ of the asserted kind, using $z'=z$ in the base
+term and $z'=e^r$ otherwise. Its total coefficient mass is
+\[
+ a'(c'-a')+\int_{a'}^{c'/2}(c'-2r)\,dr=\frac{(c')^2}{4}.
+\]
+This proves the second assertion for each sign. Open lower endpoints
+match the original shell; individual endpoint equalities inside the
+integrals have measure zero. There is no loss from coincident products
+of distinct unordered pairs by unique factorization.
+
+\newpage
+{\Large\bfseries Prescribing the cutoff at an attained rightmost zero}
+
+Suppose now that $\Theta>1/2$ is attained, and choose a boundary
+zero $\rho_0=\Theta+i\gamma_0$, $\gamma_0>0$. The sharp explicit
+formula and the same fixed-form density estimate give
+\[
+ P(s):=\sum_{p\le e^s}a(p)=\frac{e^{\Theta s}}{s}
+       \{F(s)+o(1)\},\quad
+ F(s)=\sum_{\Re\rho=\Theta} d_\gamma e^{i\gamma s},\qquad
+ d_\gamma=-m_\rho/\rho .                                      \tag{4}
+\]
+Indeed truncate the prime-power explicit formula at height comparable
+to $e^s$ at half-integer endpoints. Zeros with $\Re\rho\le\sigma<\Theta$
+contribute $O(e^{\sigma s}(1+s)^2)$, and those with
+$\sigma<\Re\rho<\Theta$ give $o(e^{\Theta s})$ by summability of the
+reciprocals of their ordinates and dominated convergence. The boundary
+series is absolutely and uniformly convergent. Removing prime powers
+as on page 2 and partial summation remove $\log p$, giving (4). See the
+\href{\GH/papers/level108_fixed_prime_windows.tex}{companion sharp formula}.
+In particular $|P(s)|\ll e^{\Theta s}/s$ for $s\ge1$.
+
+Use the cutoff $a=\lambda L$ exactly, and put $W=J*h$ with the
+annihilator $h$ from (1) for $\rho_0$. For clarity first omit the
+factor $-\log7$. With $V=L+w$, the smoothed ordered sum is
+\[
+ U(V)=\iint_{s,t>a} W(V-s-t)\,dP(s)\,dP(t)
+    =\iint_{s,t\ge a}\!
+        (P(s)-P(a))(P(t)-P(a))W''(V-s-t)\,ds\,dt .
+\]
+This is twice the smoothed unordered sum up to $O(\sqrt x)$ from
+the diagonal. Integrating the compact smooth weight by parts twice
+proves the equality even when $e^a$ is prime. Since $r=V-s-t$
+is in a fixed compact interval, terms containing exactly one $P(a)$
+cost $O(e^{\Theta L}/L^2)$ by integration of $e^{\Theta s}/s$ up to
+$V-r-a$ and the bound for $P(a)$. The term with two costs
+$O(e^{2\Theta a}/L)$. Both are $o(e^{\Theta L}/L)$.
+
+Insert (4) in the two surviving factors. After multiplication by
+$Le^{-\Theta V}$ their joint error is $o(1)$, uniformly for bounded
+$w$, since $s,t\ge\lambda L$ and
+$L\int_a^{V-r-a}ds/[s(V-r-s)]=O_\lambda(1)$. In the product of
+the two absolutely summable Fourier series, equal frequencies have limit
+weight
+\[
+ L\int_a^{V-r-a}\frac{ds}{s(V-r-s)}
+    \longrightarrow C_\lambda=
+       \int_\lambda^{1-\lambda}\frac{dv}{v(1-v)}>0 .
+\]
+For each unequal pair the integrand acquires the factor
+$e^{i(\gamma-\gamma')s}$, and integration by parts gives $O_{\gamma,\gamma',\lambda}(1/L)$
+for the rescaled integral. Both statements are uniform for bounded $r,w$.
+Absolute summability dominates the double series. For equal frequencies,
+$\int e^{-\rho r}W''(r)\,dr=\rho^2\widehat J(\rho)\widehat h(\rho)$.
+Thus only the target pair survives, and
+\[
+ Le^{-\Theta V}U(V)
+ =2 C_\lambda m_{\rho_0}^2\,
+       \Re\!\left(e^{i\gamma_0 V}\widehat J(\rho_0)
+                       \widehat h(\rho_0)\right)+o(1).
+\]
+The coefficient is nonzero for every multiplicity. Vary $w$ over a period
+and open only the last smoothing $W=J*h$. Its probability mass is one,
+$y=e^{V-u}\asymp x$, and $z=x^\lambda$ is fixed. Restoring the factor
+$-\log7$ and dividing the ordered sum by two gives the asserted
+unweighted excursions in the full terminal shell.
+\newpage
+{\Large\bfseries An equivalent lower bound using only two prime factors}
+
+Fix $0<\lambda<1/2$, let $W_x=[x/\log x,x\log x]$ and choose one
+sign $e\in\{1,-1\}$. Put
+\[
+ M_e(x)=\sup_{\substack{y\in W_x,\ x^\lambda\le z\le\sqrt{y/7}\\
+              y/13\le b\le y/7}}
+         \frac{(eS(y,z;b))_+}{\sqrt y}.
+\]
+For all sufficiently large $x$ the ranges are nonempty. Then
+\[
+            \lim_{x\to\infty}\frac{\log(1+M_e(x))}{\log x}
+                =\Theta-\tfrac12 .                              \tag{5}
+\]
+In particular one may take $\lambda=1/3$ and $e=-1$. An unbounded
+sequence with the one-sided square-root bound for these semiprime sums
+throughout each window, uniformly in the two endpoints $z,b$, is
+equivalent to RH for $A$. This criterion leaves the two endpoints
+free and uses the original coefficient $c(pq)B(y/(pq))$ on every term.
+
+For the lower bound with $\Theta>1/2$, apply the theorem on page 1
+with any fixed $\lambda'$ strictly between $\lambda$ and $1/2$.
+For each fixed right-hand zero $\rho$, $C^{-1}x^{\lambda'}\ge x^\lambda$
+eventually. The products and cutoffs given by that theorem are then
+among those in $M_e(x)$, with $y\asymp_\rho x$ in $W_x$. This gives
+the lower exponent $\beta-1/2$, and we may let $\beta$ approach $\Theta$.
+
+For the reverse bound first assume $\Theta<1$. Fix
+$\Theta<\theta<\alpha<1$. The twisted prime estimate (9) in
+\href{\GH/papers/level108_far_cofactor_blocks.tex}{\emph{Cancellation
+on dyadic blocks of large cofactors}} implies that, for every real $t$,
+\[
+ \left|\sum_{p\le U}a(p)(\log p)p^{-it}\right|
+       \ll_\theta U^\theta\log(2U)\log(2U+|t|).
+\]
+The constant depends on $A$ and the choice of $\theta$. Partial summation
+against $U^{-\alpha'}/\log U$, for $\alpha\le\alpha'\le2$, gives a
+locally uniformly convergent analytic series
+$P_z(s)=\sum_{p>z}a(p)p^{-s}$ on $\Re s>\Theta$.
+On the displayed strip $|P_z(\alpha'+it)|\ll_{\alpha,\theta}
+1+\log(2+|t|)$ uniformly in $z$. This follows by integrating
+$U^{-1+\theta-\alpha}(1+\log U)(1+\log(2+|t|))$ from $2$ to infinity,
+and bounding the lower endpoint by the same convergent majorant.
+
+The Dirichlet series for $\sum_{z<p<q,\ pq\le t}a(p)a(q)$, understood
+as the series of its jumps, equals
+\[
+ \tfrac12\left(P_z(s)^2-\sum_{p>z}a(p)^2p^{-2s}\right).
+\]
+The diagonal series converges absolutely on $\Re s>1/2$.
+The jump coefficients have magnitude at most four. Truncated Perron
+at $X=\lfloor t\rfloor+1/2$ and height $X^3$, with a shift to
+$\Re s=\alpha$, now bounds the partial sum by
+$O_{\alpha,\theta}(X^\alpha\log^3(2X))$ uniformly in $z$.
+Indeed the horizontal sides cost $O(X\log^2(2X)/X^3)$ and the
+half-integer truncation error is $O(X\log(2X)/X^3)$ up to an
+absolute constant. Take the difference of the two partial sums at
+$t=y/7$ and $b$ and multiply by $-\log7$. This proves the upper
+exponent in (5) on letting $\alpha\downarrow\Theta$. At $\Theta=1$ the
+absolute coefficient bound suffices. At $\Theta=1/2$ nonnegativity of
+$\log(1+M_e)$ supplies the lower half of (5).
+\newpage
+{\Large\bfseries A single interval for both primes}
+
+A single prescribed interval suffices for the one-sided lower bound.
+Take $U=\sqrt{y/8}$, $I(y)=(e^{-h}U,U]$ and
+$0<h=h(x)\le\tfrac12\log(3/2)$, fixed throughout $W_x$, with
+$\log(1/h)=o(\log x)$. In particular one may use
+$I(y)=(\sqrt{y/12},\sqrt{y/8}]$ for all $y$.
+Let $P(y)=\sum_{p\in I(y)}a(p)$ and
+$Q(y)=\sum_{p\in I(y)}a(p)^2$, omitting $2,3$. The original sharp
+sum over products of two distinct such primes is exactly
+\[
+ T_I(y)=\sum_{p<q\,\in I(y)}c(pq)B(y/(pq))
+       =-\frac{\log7}{2}\left(P(y)^2-Q(y)\right).                 \tag{6}
+\]
+Indeed $8\le y/(pq)<8e^{2h}\le12$, and $c(pq)=a(p)a(q)$.
+In particular $(T_I(y))_+\ll\sqrt y/\log y$ for every
+$y$ large, by Chebyshev's estimate. Its negative part satisfies
+\[
+ \lim_{x\to\infty}\frac{1}{\log x}
+ \log\!\left(1+\sup_{y\in W_x}\frac{(-T_I(y))_+}{\sqrt y}\right)
+       =\Theta-\tfrac12 .                                         \tag{7}
+\]
+Thus the existence of an unbounded sequence with a square-root lower
+bound for this one portion of the original cofactor sum is equivalent
+to RH for $A$. By (6) it is also equivalent to
+$|P(y)|\ll_\varepsilon y^{1/4}x^\varepsilon$ throughout such windows
+for every $\varepsilon>0$.
+
+\textbf{Passing from prime logarithms to the fixed interval.}
+In logarithmic prime coordinates, let
+$\nu=\sum_p a(p)\delta_{\log p}$ and
+$\mu=\sum_p a(p)\log p\,\delta_{\log p}$. Define
+$b_h(t)=\mathbf1_{[0,h)}(t)$, $f=b_h*\nu$, $G=b_h*\mu$ and
+$\Delta_h F(v)=F(v)-F(v-h)$. Then $f(\log U)=P(y)$.
+Pointwise, with the same half-open endpoint convention,
+\[
+ \Delta_h G(v)=\Delta_h(v f(v))-
+                  \int_0^h f(v-t)\,dt+h f(v-h).                   \tag{8}
+\]
+Indeed $v f(v)-G(v)=(t b_h(t))*\nu(v)$. Directly on the two half-open
+intervals $[0,h),[h,2h)$, and also at their endpoints, one has
+\[
+ \Delta_h(t b_h(t))=(b_h*b_h)(t)-h b_h(t-h).
+\]
+This proves (8) by convolution. Hence for $v\ge1$ the absolute value of
+$\Delta_h G(v)$ is at most $C(1+v)\sup_{v-h\le w\le v}|f(w)|$
+with an absolute $C$. The identity keeps the length of the prime
+interval fixed at every argument.
+
+\newpage
+{\Large\bfseries The lower excursion in the prescribed interval}
+
+If $\Theta>1/2$, choose a zero $\rho=\beta+i\gamma$ with
+$\beta>1/2$, $\gamma>0$, and fix $1/2<\sigma<\beta$.
+Write $h_0$ for the positive compact averaging density on pages 1
+and 2, with support $[0,D]$ and coefficient $b_0\ne0$ in (1).
+Convolve (1) with $b_h$ and apply $\Delta_h$.
+Uniformly for large $v$ and every $0<h\le\tfrac12\log(3/2)$,
+\[
+ (h_0*\Delta_h G)(v)
+  =2\Re\!\left(b_0\frac{(1-e^{-h\rho})^2}{\rho}e^{\rho v}\right)
+          +O_{\rho,\sigma}(h^2 e^{\sigma v}).
+\]
+Indeed $\int_0^h e^{-\rho t}dt=(1-e^{-h\rho})/\rho$, and differencing
+supplies the second factor. The error $E(v)$ in (1) also satisfies
+$E'(v)=O(e^{\sigma v})$. Apply the same smooth explicit formula to
+$h_0'$: its transform is $s\widehat h_0(s)$ and therefore kills the
+same zeros, and the prime-power error obeys the same bound using
+$\|h_0'\|_\infty$. Integration of $E(v-t)-E(v-t-h)$ over $0\le t\le h$
+now gives the stated uniform error.
+
+The magnitude of the target coefficient is $\gg_\rho h^2$ since
+$|1-e^{-h\rho}|\ge1-e^{-h\beta}$. Vary $v$ over one period starting at
+$v_0=\tfrac12\log(x/8)$. At a phase extremum the absolute value of
+the average is $\gg_\rho h^2 x^{\beta/2}$ for all sufficiently large
+$x$, uniformly in $h$.
+
+Averaging (8) before taking absolute values saves a factor of $h$.
+Indeed $h_0*\Delta_h(vf)=(\Delta_h h_0)*(vf)$ and
+$\|\Delta_h h_0\|_1\le h\|h_0'\|_1$. The other terms in (8)
+cost at most $2h$ times the same local supremum of $|f|$ since $h_0$
+has mass one. Some $w\in[v_0-D-h,v_0+2\pi/\gamma]$ therefore satisfies
+\[
+                |f(w)|\gg_\rho\frac{h x^{\beta/2}}{\log x}.
+\]
+The corresponding $y=8e^{2w}$ belongs to $W_x$ for all sufficiently
+large $x$. For the subpower widths in (7), $P(y)^2\ge x^{\beta-o(1)}$
+there whereas $Q(y)\ll\sqrt y/\log y$. This gives the lower exponent
+$\beta-1/2$. Let $\beta$ approach $\Theta$.
+
+The same argument detects some zeros in still shorter bands. If
+$h=x^{-\eta}$ with $0<\eta<\beta-1/2$, use
+$Q(y)\le4(Uh+1)$ by counting integers. The square dominates
+this diagonal and $-T_I(y)\gg_\rho x^{\beta-2\eta}/\log^2 x$ at
+some $y\asymp_\rho x$ in every sufficiently large window.
+For $\eta<(\beta-1/2)/2$ this exceeds square-root size by a power.
+
+For the upper exponent, if $\Theta<1$ the twisted prime estimate on
+page 5 at $t=0$ and partial summation give
+$\sum_{p\le U}a(p)\ll_\varepsilon U^{\Theta+\varepsilon}$.
+If $\Theta=1$, counting primes suffices. Taking the difference at the
+two band endpoints bounds $|P(y)|\ll_\varepsilon
+y^{(\Theta+\varepsilon)/2}$ for both cases, uniformly in $h$.
+Equation (6) finishes the proof, also when $\Theta=1/2$.
+A lower bound for the full $d>y^{1/4}$ sum and one for $T_I(y)$ are
+equivalent through their common RH criterion. Contributions from
+outside this band can have either sign. The arithmetic estimate for
+$P(y)$ throughout an unbounded sequence of windows remains open.
+\end{document}

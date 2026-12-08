@@ -116,6 +116,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--orders", type=int, nargs="+", default=[72, 108, 144])
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--check", action="store_true", help="require agreement within 2e-12")
     args = parser.parse_args()
     constants = independent_constants()
     checks = [modular_integrals(n) for n in args.orders]
@@ -124,6 +125,9 @@ def main():
     for check in checks:
         check["entropy_difference"] = check["KL_entropy_from_modular_integral"] - target_entropy
         check["norm_difference"] = check["kappa_from_modular_integral"] - target_kappa
+        if args.check and not (abs(check["entropy_difference"]) < 2e-12
+                               and abs(check["norm_difference"]) < 2e-12):
+            raise ArithmeticError(f"Normalization mismatch at order {check['quadrature_order_each_axis']}")
     result = {
         "status": "Floating-point normalization check; not a rigorous certificate or RH proof",
         "independent_constants": constants,

@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,hmargin=.88in,vmargin=.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sinc}{\mathrm{sinc}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A two-prime sign from closely spaced translations}\par\smallskip
+Long Mathematics\quad$\cdot$\quad 5 December 2026
+\end{center}
+
+Let $a_p=\#\{x\bmod p:x^3-x-1=0\}-1$ for $p\ne23$.
+The same formulas apply to the standard Artin trace for $x^3-2$, or
+for any of the imaginary quadratic class-number-three fields in the
+family. Always omit ramified primes. Write $A$ for this entire
+degree-two Artin $L$-function and $\Theta$ for the supremum of the
+real parts of its nontrivial zeros.
+
+For an integer $N$ sufficiently large, let $k$ count the binary digits
+of $\lfloor\log_2 N\rfloor$, and set
+\[
+ H=\lfloor N/k\rfloor,\quad \ell=\log(1+H/N),\quad L=\log N,
+ \quad V=\log L,\quad m=\lceil L\rceil,\quad
+ d=\frac{\ell}{8m},\quad w=d\sqrt m.
+\]
+Let $f$ be the probability density of the sum of $m$ independent
+uniform variables on $[-d/2,d/2]$. Put $W(u)=w f(u)$ and set
+\[
+ J=\lfloor L e^{-2\sqrt V}\rfloor,\qquad
+ \tau=\exp(-e^{\sqrt V}),\qquad
+ x_j=N\exp(\ell/2+j\tau)\quad(0\le j\le J).
+\]
+For each prime write $W_j(p)=W(\log(p/x_j))\log p$.
+Define one signed sum and its diagonal by
+\[
+ G(N)=\sum_{N<p<q\le N+H} a_pa_q\sum_{j=0}^J W_j(p)W_j(q),
+ \qquad
+ D(N)=\sum_{N<p\le N+H} a_p^2\sum_{j=0}^J W_j(p)^2 .
+\]
+Every pair consists of two distinct rational primes and has a
+nonnegative weight. All the windows use the same spline, of support
+width $\ell/8$ in the logarithmic coordinate. The span of their
+centers, $J\tau$, is $o(L^{-B})$ for every fixed $B>0$.
+
+\begin{theorem}
+The diagonal satisfies
+\[
+       D(N)\sim \sqrt{3/\pi}\,(J+1)NLw.
+\]
+On RH for $A$, $G(N)/D(N)\to-1/2$ through all integers. If
+$\Theta>1/2$, then $G(N)>0$ at every sufficiently large cutoff and
+\[
+                  G(N)/D(N)=N^{2\Theta-1+o(1)}.
+\]
+Consequently infinitely many negative signs on any prescribed unbounded
+sequence of integer cutoffs are equivalent to RH for $A$.
+\end{theorem}
+
+The \href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_centered_prime_pairs.tex}{centered prime-pair criterion}
+averages over the endpoints of all subintervals. Here $J+1=o(\log N)$
+fixed weighted prime sums suffice and all their centers lie in the
+single cluster above. The arithmetic sign on an unbounded sequence is
+open.
+
+\paragraph{The window and the diagonal.}
+For $s=\sigma+it$ the bilateral Laplace transform of $W$ is
+\[
+   B(s)=\int_{\mathbb R}W(u)e^{su}du
+       =w\left(\frac{\sinh(ds/2)}{ds/2}\right)^m .
+\]
+Use the continuous value at zero. For $|\sigma|\le2$, uniformly at
+large $N$, the modulus of the factor in parentheses is at most
+$\exp(Cd^2-c(dt)^2)$ if $|dt|\le1$, at most a fixed $r<1$ if
+$1\le|dt|\le4$, and at most $3/|dt|$ if $|dt|\ge4$.
+For the first assertion use the real part of
+$\log(\sinh z/z)=z^2/6+O(z^4)$ near zero, extending by compactness
+on the remainder of $|dt|\le1$. The second follows from
+$|\sinc(v)|<1$ on $1/2\le|v|\le2$, where $\sinc(v)=\sin(v)/v$.
+The third follows from $|\sinh(x+iy)|\le\cosh x$.
+
+Fourier inversion now gives $\|W\|_\infty\ll1$. Plancherel with
+the variable $v=wt$ gives
+\[
+ \frac1w\int_{\mathbb R}W(u)^2du
+   =\frac1{2\pi}\int_{\mathbb R}
+       \left|\sinc\left(\frac{v}{2\sqrt m}\right)\right|^{2m}dv
+   \longrightarrow \frac1{2\pi}\int_{\mathbb R}e^{-v^2/12}dv
+   =\sqrt{3/\pi}.
+\]
+The three preceding bounds give a fixed Gaussian majorant on
+$|v|\le\sqrt m$, and the integral over the complement tends to zero.
+The density $f$ is symmetric and decreasing away from zero. Indeed
+convolution of an even, decreasing-on-the-positive-axis density with
+a symmetric uniform density preserves these properties, by integrating
+over a moving interval. Thus $W^2$ has bounded total variation
+uniformly in $N$. Its support is $[-\ell/16,\ell/16]$. Since
+$J\tau=o(\ell)$, every translated support is contained in $(N,N+H)$
+in the prime variable.
+
+The class average of $a_p^2$ is one. Fixed-field effective Chebotarev
+and partial summation against $W(\log(t/x_j))^2(\log t)^2$ give,
+uniformly in $j$,
+\[
+ \sum_p a_p^2W_j(p)^2
+   =\int W(\log(t/x_j))^2\log t\,dt
+       +O_A(N L^2 e^{-c_A\sqrt L})
+   \sim \sqrt{3/\pi}\,NLw.
+\]
+Here $x_j/N\to1$, $\ell\to0$ and $w\asymp1/(\sqrt L\log L)$.
+Summing proves the diagonal asymptotic.
+
+\paragraph{Truncating the zero sum.}
+Put $F_j=\sum_p a_p W_j(p)$. The smoothed explicit formula gives
+\begin{equation}
+   F_j=-\sum_\rho x_j^\rho B(\rho)+O_A(\sqrt N) .                 \tag{1}
+\end{equation}
+Indeed move the Mellin integral of $-A'/A$ from $2$ to $-1/2$.
+The possible residue at zero is $O(w)$, and on the new line the
+functional equation gives $A'/A\ll_A\log(2+|t|)$. The displayed
+bounds on $B$ allow horizontal edges to tend to infinity along
+heights at distance $\gg 1/\log(2+|t|)$ from the zeros, where the
+logarithmic derivative has at most polynomial growth. The integral
+on the new line is $O_A(N^{-1/2}\log(2/w))$. Prime powers of
+exponent at least two have absolute prime-log mass $O_A(\sqrt N)$
+up to $2N$ by Chebyshev's bound, and $\|W\|_\infty\ll1$. The
+finitely many ramified primes are covered by the same error.
+
+The unit-interval zero count $O_A(\log(2+|t|))$, including
+multiplicities, and the three transform estimates imply
+\begin{equation}
+ \sum_\rho |B(\rho)|\ll_A\log(2/w),\qquad
+ \sum_{|\Im\rho|>T}|B(\rho)|\ll_A N^{-3},
+ \qquad T=1000/d.                                                  \tag{2}
+\end{equation}
+In the central region sum $w\exp(-c w^2t^2)$ against the count,
+using $md^2=w^2=o(1)$. The middle region contributes at most
+$O_A((w/d)r^m\log(2/d))$. Beyond $4/d$ sum the power
+$w(3/(d|t|))^m$ using the same count. Starting this bound at
+$T=1000/d$ costs $O_A(wT(4/1000)^m\log(2T))$, which gives
+the second estimate in (2).
+
+On RH, (1) and (2) give $|F_j|\ll_A\sqrt N\log(2/w)$ for every
+$j$. The exact identity
+\[
+                    2G+D=\sum_{j=0}^J F_j^2
+\]
+and $\log^2(2/w)/(Lw)\to0$ yield $G/D\to-1/2$.
+
+\paragraph{One finite difference for each exterior zero.}
+Suppose $\Theta>1/2$. Fix a zero $\rho_0$ of real part $\beta_0>1/2$
+and choose $1/2<b<\beta_0$. The
+\href{https://arxiv.org/html/2609.27715v1}{fixed-function zero-density
+estimate of Cossaboom, Theorem~4.2}, applies to these unitary cuspidal
+dihedral representations. It gives $O_{A,b}(T^\mu)$ zeros with
+$\Re\rho>b$, $|\Im\rho|\le T$ for some fixed $\mu<1$. An elementary
+estimate with a smaller saving also suffices, as in the
+\href{https://github.com/long-mathematics/grand-riemann-hypothesis/blob/main/papers/cubic_laguerre_density.tex}{Laguerre density paper}.
+List the $M$ distinct such zeros other than $\rho_0$. Then
+$M\ll T^\mu=L^{\mu+o(1)}<J$ for all sufficiently large $N$.
+
+For this proof only, form a polynomial in $e^{\tau s}$ by
+\[
+ U(s)=\sum_{j=0}^M c_j e^{j\tau s}
+      =\prod_\rho\frac{e^{\tau s}-e^{\tau\rho}}
+                           {e^{\tau\rho_0}-e^{\tau\rho}},
+\]
+the product running over the list. Its values are one at $\rho_0$
+and zero at each listed zero. Since $\tau T=o(1)$, each denominator has
+modulus $\gg\tau|\rho-\rho_0|\gg_{\rho_0}\tau$ by discreteness
+of the distinct zero set. In particular
+\[
+ \log\max\left(1,\sum_j |c_j|\right)
+          \ll_{\rho_0} M(1+\log(1/\tau))
+          \ll L^{\mu+o(1)} e^{\sqrt V}=o(L).
+\]
+For $0\le\Re s\le1$ this also gives $|U(s)|\le N^{o(1)}$, since
+$M\tau=o(1)$. Form the combination of (1) with coefficients $c_j$.
+The zeros at $|\Im\rho|>T$ cost $O_A(N^{-2+o(1)})$ by (2).
+The zeros of real part at most $b$ cost $O_A(N^{b+o(1)})$, and the
+prime-power errors cost $O_A(N^{1/2+o(1)})$. The surviving term has
+modulus
+\[
+   m(\rho_0)x_0^{\beta_0}|B(\rho_0)|
+       =(1+o(1))m(\rho_0)x_0^{\beta_0}w .
+\]
+Indeed $m d^2\to0$, and $m(\rho_0)$ denotes the zero multiplicity.
+Hence $\max_{j\le J}|F_j|\ge N^{\beta_0-o(1)}$ at every large $N$.
+The reverse upper exponent is immediate from (1)--(2). Taking
+$\beta_0$ arbitrarily close to $\Theta$ gives
+$\sum_{j\le J}F_j^2=N^{2\Theta+o(1)}$.
+The diagonal is $N^{1+o(1)}$, proving the off-line conclusion.
+The polynomial above serves only to prove that the prescribed samples
+detect the zero. Its coefficients do not enter the prime weights.
+\end{document}

@@ -1,6 +1,25 @@
 # Verification record
 
-Latest update, 5 December 2026.
+Latest update, 7 December 2026.
+
+## December 7 review of the cubic papers
+
+The 15 conductor-108 notes and four companion notes on cubic primes use analytic arguments as well as finite checks. The December 7 [statement archive](SOURCE_STATUS.md#december-7-statement-archive) is independent of these arguments. The checks below do not establish a sign at arbitrarily large cutoffs.
+
+### Proof review
+
+- **Semiprime windows.** In the [sharp interval](papers/level108_semiprime_windows.tex), the open left and closed right endpoints give $8\le y/(pq)<12$. Only the coefficient at seven contributes to the inner sum. Removing the diagonal therefore gives the negative of the difference of a square and its diagonal, times $(\log 7)/2$. The unconditional upper bound controls the positive part only. The lower excursion uses a smoothed first difference, including a derivative bound for its remainder. The extra full-shell statement with prescribed cutoff assumes that the rightmost real part is attained.
+- **Sparse translates.** In the [spline argument](papers/cubic_sparse_translated_pairs.tex), the zero-density exponent is strictly below one for each fixed line to the right of the center. Thus the number of zeros to cancel is eventually smaller than the number of translations. The cost of inversion is subpower even at the prescribed spacing. The interpolation coefficients enter the lower-bound proof only. The actual pair weights remain nonnegative.
+- **Divisor counts and valuation masks.** The [split-product argument](papers/cubic_positive_divisor_counts.tex) needs even truncation order for the sign of the remainder. One more difference than that order kills the pole after differentiation. The two fields cancel the unwanted quadratic contribution. The [mask argument](papers/cubic_heavy_prime_masks.tex) uses a separate local bound at transpositions. The version deleting those primes moves the contour strictly to the right of the center and gives an exponent criterion.
+- **Balanced triples.** The [matching argument](papers/cubic_balanced_prime_packets.tex) uses [Cossaboom, Theorem 1.1 and Lemma 9.1](https://arxiv.org/abs/2609.27715v1), including the separate near-one estimate. For a layer of excess $j$, at least $M-j+1$ small singleton slots remain. The finite cutoff is removed before differencing. For the stated parameters the limiting excess fraction is $1/9$, so the exponent is $1-(8/9)(23/40)=22/45$. The unsigned mass estimate for omitted terms does not give the missing square-root bound.
+- **Conductor 108.** The [signed range](papers/level108_signed_cofactor_range.tex) through $y^{6/17}$ is pointwise. The [energy estimate](papers/level108_cofactor_energy.tex) through the square root is integrated. The [larger blocks](papers/level108_far_cofactor_blocks.tex) use [Aggarwal, Theorem 1.3](https://arxiv.org/abs/1810.10479) for the Weyl estimate. The [parity contrast](papers/level108_far_cofactor_blocks.tex) cancels the linear Euler term. Neither that contrast nor the [opposite leading terms](papers/level108_cofactor_sign_classes.tex) bounds the required full signed sum at square-root scale.
+- **Positivity and zeros.** The [Weil estimate](papers/level108_short_weil_form.tex) restricts the support. The [even-product bound](papers/level108_even_prime_products.tex) restricts the cofactor set. The [strip bound](papers/level108_strip_defect.tex) uses upper bracket endpoints to subtract a lower bound for the known zeros from a positive Hadamard sum. Its very small upper bound still permits a positive defect. The [Mellin truncation estimate](papers/level108_masullo_trace.tex) concerns exact ordinates and gives no allowance for substituting bracket centers.
+
+### Additional finite checks
+
+Run `make cubic-centered-check`. The [mask verifier](scripts/check_cubic_heavy_prime_masks.py) compares local expansion with direct Dirichlet convolution on divisor-closed sets, with and without transpositions. It checks 534 indices at conductor 23 and 554 at conductor 108 in each version. The [window verifier](scripts/check_cubic_window_identities.py) tests 162 endpoint and neighboring samples, both signs and zero, two-variable split Euler products of degrees 2 and 6 at orders 2, 4 and 6, and multinomial cancellation through six slots. Its integer translations test the algebra independently of the asymptotic spline estimates.
+
+Run `make level108-check`. The [GP verification](scripts/verify_level108_cm.gp) now also certifies the unramified degree-three extension of the sextic field, checks the degree-18 field's trivial class group, and compares the weight-three theta expansion with the newspace through index 54. The finite aspect-ratio sum consists of 39,816 primitive pairs and has integer numerator 10,043,283,787 over ten billion. Each floor is checked by two integer inequalities. The program also checks the integer tail comparison at height 8,192. The conductor-108 zero target compares the complete regenerated JSON file, including the contour data.
 
 ## Centered prime-pair sums and composite companions
 
