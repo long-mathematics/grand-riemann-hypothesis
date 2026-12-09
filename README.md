@@ -555,3 +555,7 @@ original discoveries. The purpose is to preserve a fully normalized attempt,
 proved bounds, and the precise places where attractive shortcuts fail.
 
 [November trace comparisons, polarized periods and Gaussian-model proof notes](research/november/). Each draft states its consistency inputs and the unresolved arithmetic comparisons.
+
+## Research cited in October 2026
+
+The [July folding manuscript](research/2026-07/rankin-selberg-folding/) gives the tempered archimedean kernels and restricted base-form argument. The [October trace note](research/2026-10/positive-trace/) reduces a zero-free region for a finite family of cusp forms to a continuation hypothesis and includes an exact Hecke-trace check.
