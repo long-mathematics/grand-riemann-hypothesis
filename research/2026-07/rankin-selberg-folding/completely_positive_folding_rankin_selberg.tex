@@ -1,0 +1,1179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{question}[theorem]{Question}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\E}{\mathcal E}
+\newcommand{\K}{\mathcal K}
+\newcommand{\G}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Dom}{\operatorname{Dom}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\wtPi}{\widetilde\Pi}
+\newcommand{\wtpi}{\widetilde\pi}
+
+\title{Completely Positive Archimedean Folding and\\
+Restricted Rankin--Selberg Base Operators}
+\author{}
+\date{Research draft, July 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We isolate a completely positive mechanism behind the archimedean factors of
+Rankin--Selberg self-convolutions.  For a tempered semisimple Weil parameter
+$\rho$, the scalar-free Gamma contribution of $\rho\otimes\rho^\vee$ is represented
+by a nonnegative jump density.  At a complex place the density is a Poisson average
+on $S^1$ of $|\tr\rho(a_tk)|^2$; at a real place it is a Poisson average on the
+compact Weil group $S^1\sqcup jS^1$.  Equivalently, it is the superoperator trace,
+and also the identity-channel Choi compression, of an explicit completely positive
+map.  The density has the universal singularity $d^2/t$ at a complex place and
+$d^2/(2t)$ at a real place, where $d=\dim\rho$.
+
+Combining this local theorem with the known nonnegativity of the logarithmic
+coefficients of $L(s,\Pi\times\widetilde\Pi)$ gives a restricted Weil base form for
+an isobaric automorphic representation $\Pi$ with tempered archimedean parameters.
+The form is a closed irreducible Dirichlet form on a bounded logarithmic interval;
+its domain is the zero-exterior logarithmic Fourier--Sobolev space, its resolvent is
+compact, and its lowest eigenvalue is simple with a strictly positive even
+eigenfunction.  Endpoint poles give the same signed rank-two perturbation as for the
+Riemann zeta function, with coupling equal to the pole order.  Consequently every
+such self-convolution has a nontrivial small-support range in which the full
+restricted operator also has a simple positive even ground state.
+
+We also discuss target-containing Gram envelopes, non-tempered parameters,
+matrix-valued jump forms, and applications to broader Grand-Riemann-hypothesis
+families.  The local folding theorems and the scalar global base theorem are proved
+here under the stated temperedness hypotheses; extensions beyond them are labeled
+as conjectures or research problems.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction}
+
+The restricted Weil form for the Riemann zeta function admits a decomposition
+\[
+\begin{aligned}
+  &\text{explicit scalar}
+  +\text{positive continuous jump energy}\\
+  &\qquad
+  +\text{positive prime-power jump energy}
+  +\text{finite-rank pole term}.
+\end{aligned}
+\]
+On a bounded logarithmic interval the scalar-free base operator is an irreducible
+nonlocal Dirichlet operator with logarithmic Fourier symbol.  It therefore has
+compact resolvent and a simple strictly positive even ground state.  The pole term
+is a signed rank-two perturbation and can be handled separately; see the companion
+manuscript~\cite{BaseOperator2026}.
+
+The purpose of the present paper is to identify the local operation that extends the
+positive base structure beyond $\zeta$.  At finite unramified places, the relevant
+identity is familiar.  If $A_v$ is the local parameter of $\pi_v$, then
+\[
+ \tr\bigl((A_v\otimes A_v^\vee)^m\bigr)
+ =\bigl|\tr(A_v^m)\bigr|^2.
+\]
+For $L(s,\pi\times\widetilde\pi)$ this turns the generalized von Mangoldt
+coefficients into nonnegative jump weights.  More generally, for every isobaric
+$\Pi$, the Dirichlet coefficients of
+$L(s,\Pi\times\widetilde\Pi)$, of its logarithm, and of its logarithmic derivative
+are nonnegative~\cite[Lemma~3.1]{HarcosThorner2025}; see also
+\cite{Brumley2006,Humphries2017}.
+
+The archimedean analogue is subtler because local $L$-factors involve both absolute
+values and angular weights.  The main observation is that the factors
+$e^{-|m|t/2}$ are precisely the Fourier coefficients of the Poisson kernel on the
+circle.  At a real place the correct compact group is
+\[
+ K_{\R}=S^1\sqcup jS^1\subset W_{\R},
+\]
+the compact subgroup of the real Weil group.  A positive measure on its two
+components simultaneously reproduces the $\Gamma_{\R}$ and $\Gamma_{\C}$ kernels.
+Tensor-dualization then converts the character into an absolute square.
+
+This gives a local theorem of the form
+\[
+ k_{\rho\otimes\rho^\vee}(t)
+ =\int_{K_F}|\tr\rho(a_tk)|^2\,d\mu_{F,t}(k)\geq0,
+ \qquad F\in\{\R,\C\}.
+\]
+The same formula has a completely positive lift
+\[
+ \Phi_{\rho,t}(X)
+ =\int_{K_F}\rho(a_tk)X\rho(a_tk)^*\,d\mu_{F,t}(k).
+\]
+The scalar density is $\Tr_{\End(V)}\Phi_{\rho,t}$, or equivalently the compression
+of the Choi matrix of $\Phi_{\rho,t}$ to the vectorized identity.  Thus the scalar
+Rankin--Selberg kernel is the visible channel of a richer matrix-valued positive
+object.
+
+\subsection*{Main consequences}
+
+Let $F$ be a number field and let $\Pi$ be an isobaric automorphic representation of
+$\mathrm{GL}_n(\mathbb A_F)$ with unitary cuspidal constituents and tempered
+archimedean parameters.  The scalar-free restricted base form attached to
+$L(s,\Pi\times\widetilde\Pi)$ is a positive jump form.  Its continuous density
+satisfies
+\[
+ k_{\Pi,\infty}(t)
+ =\frac{n^2[F:\mathbb Q]}{2t}+O_{\Pi}(1),
+ \qquad t\downarrow0,
+\]
+so its Fourier symbol is
+\[
+ \psi_{\Pi,L}(\xi)
+ =n^2[F:\mathbb Q]\log|\xi|+O_{\Pi,L}(1).
+\]
+The base-operator argument therefore transfers essentially verbatim: the exact form
+domain is logarithmic, the embedding is compact, the semigroup is positivity
+improving, and the ground state is simple, positive, and even.
+
+If $r_{\Pi}$ is the pole order at $s=1$, then the completed function has the endpoint
+pole form
+\[
+ r_{\Pi}\bigl(
+ |\langle G,h_e\rangle|^2-|\langle G,h_o\rangle|^2
+ \bigr).
+\]
+Since the continuous density has a $1/t$ singularity, it dominates this bounded
+negative jump kernel for sufficiently small support.  Hence the full operator has a
+simple positive even ground state on some nonzero interval of support.  For arbitrary
+support the problem reduces to the same two scalar rank-one secular equations as in
+the zeta case, with coupling $r_{\Pi}$.
+
+\subsection*{Status and scope}
+
+The local theorems below are proved for tempered semisimple archimedean Weil
+parameters.  This covers the natural bounded-parameter setting and suffices to show
+the mechanism without hidden sign assumptions.  At nonarchimedean places we use the
+known scalar nonnegativity of the logarithmic coefficients; a Kraus realization of
+every ramified local factor is left open.  For non-tempered archimedean parameters we
+formulate a Hermitian-folding conjecture in Section~\ref{sec:nontempered}.
+
+\section{Gamma factors and scalar-free difference kernels}
+\label{sec:gamma}
+
+We use
+\[
+ \Gamma_{\R}(s)=\pi^{-s/2}\Gamma(s/2),
+ \qquad
+ \Gamma_{\C}(s)=2(2\pi)^{-s}\Gamma(s).
+\]
+The standard archimedean local-factor conventions and the classification of
+archimedean Weil parameters may be found in
+\cite{Tate1979,Knapp1994,Borel1979}.
+
+Fix $L>0$, put $I=(-L,L)$, and let $\widetilde G$ denote the zero extension of
+$G\in L^2(I)$ to $\R$.  For $t>0$, let
+\[
+ (S_t\phi)(u)=\phi(u-t),
+ \qquad
+ q_t(G)=\|\widetilde G-S_t\widetilde G\|_{L^2(\R)}^2.
+\]
+The elementary identity
+\[
+ 2\Re\langle h,S_th\rangle
+ =2\|h\|_2^2-q_t(h)
+\]
+turns every symmetric translation term in the explicit formula into a difference
+energy plus a scalar.
+
+For $\epsilon\in\{0,1\}$ and $m\in\N_0$, define
+\begin{align}
+ w_{\epsilon}(t)
+ &=\frac{e^{-(1/2+\epsilon)t}}{1-e^{-2t}},
+ \label{eq:w-eps}\\
+ c_m(t)
+ &=\frac{e^{-(1/2+m/2)t}}{1-e^{-t}}.
+ \label{eq:c-m}
+\end{align}
+In particular,
+\[
+ c_0(t)=\frac{e^{-t/2}}{1-e^{-t}}=\frac1{2\sinh(t/2)}.
+\]
+
+\begin{lemma}[Gamma difference kernels]
+\label{lem:gamma-kernels}
+In the centered Weil explicit formula, after removing the scalar multiple of
+$\|G\|_2^2$, the factor
+\[
+ \Gamma_{\R}(s+\epsilon+i\tau)
+\]
+contributes the kernel
+\[
+ e^{-i\tau t}w_{\epsilon}(t),
+\]
+and the factor
+\[
+ \Gamma_{\C}(s+m/2+i\tau)
+\]
+contributes
+\[
+ e^{-i\tau t}c_m(t).
+\]
+For a self-dual collection of Gamma factors, the sum of these kernels is real and the
+scalar-free contribution is
+\[
+ \int_0^{2L}k(t)q_t(G)\,dt.
+\]
+\end{lemma}
+
+\begin{proof}
+The digamma representation
+\[
+ \psi(z)=\int_0^\infty
+ \left(\frac{e^{-u}}u-\frac{e^{-zu}}{1-e^{-u}}\right)du,
+ \qquad \Re z>0,
+\]
+is standard; see, for example, DLMF~\S5.9 or
+\cite[\S5.9]{DLMF}.  Applying it to
+$\Gamma_{\R}(s+\epsilon+i\tau)$ and substituting $u=2t$ produces the factor
+\[
+ \frac{e^{-(1/2+\epsilon+i\tau)t}}{1-e^{-2t}}.
+\]
+For $\Gamma_{\C}(s+m/2+i\tau)$ there is no rescaling and one obtains
+\[
+ \frac{e^{-(1/2+m/2+i\tau)t}}{1-e^{-t}}.
+\]
+The remaining terms in the digamma integral are independent of the translation
+frequency and therefore contribute only to the scalar.  Applying the unitary identity
+above gives the asserted difference energies.  In a self-dual collection the shifts
+occur with the necessary conjugate symmetry, so the total kernel is real.
+\end{proof}
+
+\begin{remark}
+For the trivial real character, $w_0(t)=e^{-t/2}/(1-e^{-2t})$, which is exactly the
+archimedean jump density in the companion zeta manuscript~\cite{BaseOperator2026}.
+\end{remark}
+
+\section{Poisson measures and completely positive maps}
+\label{sec:cp-prelim}
+
+Let $V$ be a finite-dimensional Hermitian space.  If $\mu$ is a finite positive
+measure and $A_\omega\in\End(V)$ is measurable, then
+\[
+ \Phi(X)=\int A_\omega X A_\omega^*\,d\mu(\omega)
+\]
+is completely positive.  This is the integral form of the Kraus representation;
+see \cite{Kraus1971,Choi1975,Paulsen2002}.
+
+\begin{lemma}[Superoperator trace and Choi compression]
+\label{lem:supertrace}
+Let
+\[
+ \Phi(X)=\int A_\omega X A_\omega^*\,d\mu(\omega)
+\]
+on $\End(V)$.  Then, as a linear operator on the Hilbert--Schmidt space,
+\[
+ \Tr_{\End(V)}\Phi
+ =\int|\tr_VA_\omega|^2\,d\mu(\omega).
+\]
+If $C_\Phi$ is the Choi matrix and
+$\Omega_V=\operatorname{vec}(I_V)$, then
+\[
+ C_\Phi=\int|\operatorname{vec}A_\omega\rangle
+ \langle\operatorname{vec}A_\omega|\,d\mu(\omega)\geq0
+\]
+and
+\[
+ \langle\Omega_V,C_\Phi\Omega_V\rangle
+ =\Tr_{\End(V)}\Phi.
+\]
+\end{lemma}
+
+\begin{proof}
+For one Kraus operator, vectorization identifies $X\mapsto AXA^*$ with
+$A\otimes\overline A$.  Its trace is
+$\tr A\,\overline{\tr A}=|\tr A|^2$.  Integrating proves the first identity.
+The Choi formula follows from the definition, and its compression to
+$\operatorname{vec}(I_V)$ equals
+$|\langle\operatorname{vec}(I_V),\operatorname{vec}(A)\rangle|^2=|\tr A|^2$.
+\end{proof}
+
+Let $0<r<1$.  The Poisson probability measure on $S^1$ is
+\[
+ d\nu_r(\theta)
+ =\frac{1-r^2}{1-2r\cos\theta+r^2}\frac{d\theta}{2\pi}.
+\]
+Its Fourier coefficients are
+\begin{equation}
+ \int_{S^1}e^{im\theta}\,d\nu_r(\theta)=r^{|m|}.
+ \label{eq:poisson-fourier}
+\end{equation}
+For $t>0$, set
+\[
+ r_t=e^{-t/2},
+ \qquad
+ c(t)=c_0(t)=\frac{e^{-t/2}}{1-e^{-t}}.
+\]
+
+\section{Complex-place folding}
+\label{sec:complex}
+
+Every irreducible tempered representation of $W_{\C}=\C^\times$ is a character
+\[
+ \chi_{m,\tau}(re^{i\theta})
+ =e^{im\theta}r^{2i\tau},
+ \qquad m\in\mathbb Z,\quad \tau\in\R,
+\]
+with local factor
+\[
+ L(s,\chi_{m,\tau})
+ =\Gamma_{\C}(s+i\tau+|m|/2).
+\]
+Let
+\[
+ \rho=\bigoplus_{j=1}^d\chi_{m_j,\tau_j}
+\]
+be a tempered semisimple parameter.  Put
+\[
+ a_t=e^{-t/2}\in\C^\times,
+ \qquad
+ U_{t,\theta}=\rho(a_te^{i\theta}).
+\]
+Thus $U_{t,\theta}$ is unitary.
+
+\begin{theorem}[Complex Poisson--Kraus folding]
+\label{thm:complex-fold}
+Define
+\begin{equation}
+ \Phi_{\C,\rho,t}(X)
+ =c(t)\int_{S^1}U_{t,\theta}XU_{t,\theta}^*\,d\nu_{r_t}(\theta).
+ \label{eq:complex-cp}
+\end{equation}
+Then $\Phi_{\C,\rho,t}$ is completely positive and the scalar-free Gamma density of
+$\rho\otimes\rho^\vee$ is
+\begin{align}
+ k_{\C,\rho}(t)
+ &=\Tr_{\End(V)}\Phi_{\C,\rho,t}
+ \label{eq:complex-kernel-cp}\\
+ &=c(t)\int_{S^1}|\tr U_{t,\theta}|^2\,d\nu_{r_t}(\theta)
+ \label{eq:complex-kernel-integral}\\
+ &=c(t)\sum_{j,k=1}^d
+ e^{-i(\tau_j-\tau_k)t}e^{-|m_j-m_k|t/2}.
+ \label{eq:complex-kernel-sum}
+\end{align}
+In particular, $k_{\C,\rho}(t)\geq0$ for every $t>0$ and
+\begin{equation}
+ k_{\C,\rho}(t)=\frac{d^2}{t}+O_\rho(1)
+ \qquad(t\downarrow0).
+ \label{eq:complex-asymp}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The tensor-dual parameter decomposes as
+\[
+ \rho\otimes\rho^\vee
+ =\bigoplus_{j,k}\chi_{m_j-m_k,\tau_j-\tau_k}.
+\]
+By Lemma~\ref{lem:gamma-kernels}, its scalar-free density is the right-hand side of
+\eqref{eq:complex-kernel-sum}.  On the other hand,
+\[
+ |\tr U_{t,\theta}|^2
+ =\sum_{j,k}e^{-i(\tau_j-\tau_k)t}e^{i(m_j-m_k)\theta}.
+\]
+Equation~\eqref{eq:poisson-fourier} gives
+\eqref{eq:complex-kernel-integral}--\eqref{eq:complex-kernel-sum}.
+Complete positivity is immediate from \eqref{eq:complex-cp}, and
+Lemma~\ref{lem:supertrace} gives \eqref{eq:complex-kernel-cp}.
+
+Finally, $c(t)=t^{-1}+O(t)$, $a_t\to1$, and the Poisson measures converge weakly
+to the point mass at $1\in S^1$.  Hence the integral in
+\eqref{eq:complex-kernel-integral} tends to $|\tr I_V|^2=d^2$, proving
+\eqref{eq:complex-asymp}.
+\end{proof}
+
+\begin{remark}[Schur-multiplier form]
+In the basis diagonalizing $\rho$, the map $\Phi_{\C,\rho,t}$ is the Schur multiplier
+with positive semidefinite coefficient matrix
+\[
+ Q_{jk}(t)=c(t)e^{-i(\tau_j-\tau_k)t}e^{-|m_j-m_k|t/2}.
+\]
+Indeed,
+\[
+ Q(t)=c(t)\int v_{t,\theta}v_{t,\theta}^*\,d\nu_{r_t}(\theta),
+ \qquad
+ (v_{t,\theta})_j=e^{-i\tau_jt}e^{im_j\theta}.
+\]
+\end{remark}
+
+\section{Real-place folding}
+\label{sec:real}
+
+Let $W_{\R}=\C^\times\sqcup j\C^\times$, with
+$j^2=-1$ and $jzj^{-1}=\overline z$.  Its compact subgroup is
+\[
+ K_{\R}=S^1\sqcup jS^1.
+\]
+Let $m_j$ denote normalized Haar probability measure on the component $jS^1$.
+The irreducible tempered representations of $W_{\R}$ are:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item the one-dimensional characters $\chi_{\epsilon,\tau}$,
+$\epsilon\in\{0,1\}$, with
+\[
+ L(s,\chi_{\epsilon,\tau})
+ =\Gamma_{\R}(s+i\tau+\epsilon);
+\]
+\item the two-dimensional representations $\sigma_{m,\tau}$, $m\geq1$, induced
+from $\chi_{m,\tau}$ on $W_{\C}$, with
+\[
+ L(s,\sigma_{m,\tau})
+ =\Gamma_{\C}(s+i\tau+m/2).
+\]
+\end{enumerate}
+Their characters on $a_tK_{\R}$ satisfy
+\begin{align*}
+ \tr\chi_{\epsilon,\tau}(a_te^{i\theta})&=e^{-i\tau t},
+ &\tr\chi_{\epsilon,\tau}(a_tje^{i\theta})&=(-1)^\epsilon e^{-i\tau t},\\
+ \tr\sigma_{m,\tau}(a_te^{i\theta})&=2e^{-i\tau t}\cos(m\theta),
+ &\tr\sigma_{m,\tau}(a_tje^{i\theta})&=0.
+\end{align*}
+
+Define the finite positive measure on $K_{\R}$
+\begin{equation}
+ d\mu_{\R,t}
+ =\frac{c(t)}2\,d\nu_{r_t}
+ +\frac1{4\cosh(t/2)}\,dm_j.
+ \label{eq:real-measure}
+\end{equation}
+The first summand is supported on $S^1$ and the second on $jS^1$.
+
+\begin{lemma}[Fourier transform of the real folding measure]
+\label{lem:real-fourier}
+For the irreducible tempered characters above,
+\begin{align}
+ \int_{K_{\R}}\tr\chi_{\epsilon,\tau}(a_tk)\,d\mu_{\R,t}(k)
+ &=e^{-i\tau t}w_\epsilon(t),
+ \label{eq:real-1d-fourier}\\
+ \int_{K_{\R}}\tr\sigma_{m,\tau}(a_tk)\,d\mu_{\R,t}(k)
+ &=e^{-i\tau t}c_m(t).
+ \label{eq:real-2d-fourier}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For the two-dimensional representation, the $jS^1$ character vanishes and
+\eqref{eq:poisson-fourier} gives
+\[
+ \frac{c(t)}2\int 2e^{-i\tau t}\cos(m\theta)\,d\nu_{r_t}(\theta)
+ =e^{-i\tau t}c(t)r_t^m=e^{-i\tau t}c_m(t).
+\]
+For a one-dimensional character, the integral is
+\[
+ e^{-i\tau t}
+ \left(\frac{c(t)}2+\frac{(-1)^\epsilon}{4\cosh(t/2)}\right).
+\]
+The elementary identities
+\begin{align*}
+ \frac{c(t)}2+\frac1{4\cosh(t/2)}
+ &=\frac{e^{-t/2}}{1-e^{-2t}}=w_0(t),\\
+ \frac{c(t)}2-\frac1{4\cosh(t/2)}
+ &=\frac{e^{-3t/2}}{1-e^{-2t}}=w_1(t)
+\end{align*}
+prove \eqref{eq:real-1d-fourier}.
+\end{proof}
+
+\begin{theorem}[Real Poisson--Kraus folding]
+\label{thm:real-fold}
+Let $\rho:W_{\R}\to U(V)$ be a tempered semisimple parameter of dimension $d$.
+Define
+\begin{equation}
+ \Phi_{\R,\rho,t}(X)
+ =\int_{K_{\R}}\rho(a_tk)X\rho(a_tk)^*\,d\mu_{\R,t}(k).
+ \label{eq:real-cp}
+\end{equation}
+Then $\Phi_{\R,\rho,t}$ is completely positive and the scalar-free Gamma density of
+$\rho\otimes\rho^\vee$ is
+\begin{align}
+ k_{\R,\rho}(t)
+ &=\Tr_{\End(V)}\Phi_{\R,\rho,t}
+ \label{eq:real-kernel-cp}\\
+ &=\int_{K_{\R}}|\tr\rho(a_tk)|^2\,d\mu_{\R,t}(k)
+ \geq0.
+ \label{eq:real-kernel-integral}
+\end{align}
+Moreover,
+\begin{equation}
+ k_{\R,\rho}(t)=\frac{d^2}{2t}+O_\rho(1)
+ \qquad(t\downarrow0).
+ \label{eq:real-asymp}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Let $\eta=\rho\otimes\rho^\vee$.  Since $\rho$ is unitary,
+\[
+ \tr\eta(w)=|\tr\rho(w)|^2.
+\]
+Decompose $\eta$ into irreducible tempered representations of $W_{\R}$.
+Lemma~\ref{lem:real-fourier}, together with
+Lemma~\ref{lem:gamma-kernels}, shows that integration of $\tr\eta(a_tk)$ against
+$\mu_{\R,t}$ gives exactly the sum of the scalar-free Gamma kernels of the
+irreducible constituents of $\eta$.  This proves
+\eqref{eq:real-kernel-integral}.  Complete positivity and
+\eqref{eq:real-kernel-cp} follow from Lemma~\ref{lem:supertrace}.
+
+The identity-component part of $\mu_{\R,t}$ has mass $c(t)/2=1/(2t)+O(t)$ and
+concentrates at the identity.  The $jS^1$ part has bounded mass.  Therefore
+\[
+ k_{\R,\rho}(t)
+ =\frac1{2t}|\tr I_V|^2+O_\rho(1)
+ =\frac{d^2}{2t}+O_\rho(1).
+\]
+\end{proof}
+
+\begin{corollary}[The zeta kernel]
+For the trivial one-dimensional parameter of $W_{\R}$,
+\[
+ k_{\R,\1}(t)
+ =\frac{e^{-t/2}}{1-e^{-2t}}
+ =\frac{e^{t/2}}{2\sinh t}.
+\]
+\end{corollary}
+
+\begin{proof}
+The trace equals $1$ on both components, so
+\[
+ k_{\R,\1}(t)
+ =\frac{c(t)}2+\frac1{4\cosh(t/2)}=w_0(t).
+\]
+\end{proof}
+
+\section{The Choi-valued jump form}
+\label{sec:choi}
+
+Let $C_{F,\rho}(t)$ be the Choi matrix of $\Phi_{F,\rho,t}$, where
+$F\in\{\R,\C\}$.  Then
+\[
+ C_{F,\rho}(t)\geq0,
+ \qquad
+ k_{F,\rho}(t)
+ =\langle\Omega_V,C_{F,\rho}(t)\Omega_V\rangle.
+\]
+This gives a matrix-valued positive lift of the scalar Rankin--Selberg energy.
+For a smooth compactly supported function
+$F:I\to V\otimes\overline V$, define
+\begin{equation}
+ \mathfrak E_{F,\rho,L}(F)
+ =\int_0^{2L}\int_{\R}
+ \left\langle
+ \widetilde F(u)-\widetilde F(u-t),
+ C_{F,\rho}(t)
+ [\widetilde F(u)-\widetilde F(u-t)]
+ \right\rangle du\,dt.
+ \label{eq:choi-energy}
+\end{equation}
+It is nonnegative.  On the identity channel
+$F(u)=G(u)\Omega_V$, it reduces to
+\[
+ \mathfrak E_{F,\rho,L}(G\Omega_V)
+ =\int_0^{2L}k_{F,\rho}(t)q_t(G)\,dt.
+\]
+
+\begin{remark}
+Complete positivity of $\Phi_{F,\rho,t}$ and positivity of the Choi quadratic form
+are distinct statements from positivity of $\Phi_{F,\rho,t}$ as a selfadjoint
+operator on Hilbert--Schmidt space.  Formula~\eqref{eq:choi-energy} uses the Choi
+matrix and is therefore an ordinary nonnegative quadratic form without any such
+extra assumption.
+\end{remark}
+
+The matrix-valued form retains information discarded by the scalar trace, including
+the commutant of the parameter and the full tensor-dual action.  Establishing a
+Perron theorem on the positive-semidefinite cone for the corresponding nonlocal
+operator is an important open problem; see Section~\ref{sec:open}.
+
+\section{Global Rankin--Selberg base operators}
+\label{sec:global}
+
+Let $F$ be a number field with $r_1$ real places and $r_2$ complex places.  Let
+$\Pi$ be an isobaric automorphic representation of
+$\mathrm{GL}_n(\mathbb A_F)$ with unitary cuspidal constituents.  Assume in this
+section that every archimedean Langlands parameter $\rho_v$ is tempered.
+
+Write
+\[
+ -\frac{L'}{L}(s,\Pi\times\widetilde\Pi)
+ =\sum_{\mathfrak a\neq0}
+ \frac{\Lambda_{\Pi\times\widetilde\Pi}(\mathfrak a)}{(N\mathfrak a)^s},
+ \qquad \Re s>1.
+\]
+The coefficients are nonnegative; this includes ramified places and follows from the
+positive Rankin--Selberg structure
+\cite[Lemma~3.1]{HarcosThorner2025}; see also
+\cite[Lemma~a]{Brumley2006}.
+
+Set
+\[
+ k_{\Pi,\infty}(t)=\sum_{v\mid\infty}k_{F_v,\rho_v}(t).
+\]
+For $G\in L^2(I)$ define
+\begin{align}
+ \E_{\Pi,\infty,L}(G)
+ &=\int_0^{2L}k_{\Pi,\infty}(t)q_t(G)\,dt,
+ \label{eq:global-arch-form}\\
+ \E_{\Pi,\mathrm{fin},L}(G)
+ &=\sum_{\substack{\mathfrak p,m\geq1\\m\log N\mathfrak p\leq2L}}
+ \Lambda_{\Pi\times\widetilde\Pi}(\mathfrak p^m)
+ (N\mathfrak p)^{-m/2}
+ q_{m\log N\mathfrak p}(G),
+ \label{eq:global-fin-form}\\
+ \E_{\Pi,L}(G)
+ &=\E_{\Pi,\infty,L}(G)+\E_{\Pi,\mathrm{fin},L}(G).
+ \label{eq:global-form}
+\end{align}
+The finite sum is bounded on $L^2(I)$.
+
+\begin{proposition}[Global energy decomposition]
+\label{prop:global-decomp}
+In the centered explicit-formula normalization, the local/base restricted Weil form
+of $L(s,\Pi\times\widetilde\Pi)$ has the form
+\[
+ Q^{\mathrm{base}}_{\Pi,L}(G)
+ =\E_{\Pi,L}(G)+C_{\Pi,L}\|G\|_2^2,
+\]
+where $C_{\Pi,L}$ is an explicit scalar determined by the conductor, the
+archimedean regularization constants, and the truncated finite-place coefficients.
+The scalar does not affect eigenfunctions.
+\end{proposition}
+
+\begin{proof}
+At finite places, evaluate the explicit formula on $f=g*g^*$ and use
+\[
+ 2\Re\langle G,S_tG\rangle
+ =2\|G\|_2^2-q_t(G).
+\]
+The support restriction removes all prime powers with shift greater than $2L$ and
+gives \eqref{eq:global-fin-form} plus a scalar.  At infinity,
+Lemma~\ref{lem:gamma-kernels} and Theorems~\ref{thm:complex-fold} and
+\ref{thm:real-fold} give \eqref{eq:global-arch-form}, again up to a scalar.
+The conductor is itself scalar.  This is the same local calculation as for the zeta
+base operator, with the aggregate folded density in place of the single real Gamma
+kernel.  General automorphic explicit-formula normalizations are discussed in
+\cite{Lagarias2007}.
+\end{proof}
+
+\begin{theorem}[Rankin--Selberg base operator]
+\label{thm:global-base}
+For every $L>0$, the form $\E_{\Pi,L}$ has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Its restriction to real-valued functions is a densely defined closed
+Dirichlet form; its complexification satisfies
+$\E_{\Pi,L}(|G|)\leq\E_{\Pi,L}(G)$.
+\item Its form domain is
+\[
+ \Dom(\E_{\Pi,L})
+ =\left\{G\in L^2(I):
+ \int_{\R}\log(2+|\xi|)
+ |\widehat{\widetilde G}(\xi)|^2\,d\xi<\infty\right\}.
+\]
+\item The associated selfadjoint operator has compact resolvent and is bounded
+below by a positive constant depending on $\Pi$ and $L$.
+\item Its semigroup is positivity improving.  The lowest eigenvalue is simple and
+has a strictly positive even eigenfunction.  In particular, the bottom of the even
+sector is strictly below the bottom of the odd sector.
+\item The exact local/base operator
+$A^{\mathrm{base}}_{\Pi,L}=L_{\Pi,L}+C_{\Pi,L}I$
+has the same eigenfunctions and the same simple positive even ground state.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The local folding theorems give $k_{\Pi,\infty}(t)\geq0$.  Moreover,
+\begin{align*}
+ k_{\Pi,\infty}(t)
+ &=\frac{n^2}{2t}r_1+\frac{n^2}{t}r_2+O_\Pi(1)\\
+ &=\frac{n^2[F:\mathbb Q]}{2t}+O_\Pi(1).
+\end{align*}
+The finite-place coefficients are nonnegative.  Hence the real form is Markovian
+term by term, and the complex modulus inequality follows from
+$||z|-|w||\leq|z-w|$.
+
+Plancherel gives the multiplier
+\begin{align}
+ \psi_{\Pi,L}(\xi)
+ &=2\int_0^{2L}k_{\Pi,\infty}(t)(1-\cos\xi t)\,dt
+ \notag\\
+ &\quad+2\sum_{\substack{\mathfrak p,m\geq1\\m\log N\mathfrak p\leq2L}}
+ \Lambda_{\Pi\times\widetilde\Pi}(\mathfrak p^m)
+ (N\mathfrak p)^{-m/2}
+ \bigl(1-\cos(\xi m\log N\mathfrak p)\bigr).
+ \label{eq:global-symbol}
+\end{align}
+The finite sum is bounded.  The $1/t$ singularity gives
+\begin{equation}
+ \psi_{\Pi,L}(\xi)
+ =n^2[F:\mathbb Q]\log|\xi|+O_{\Pi,L}(1),
+ \qquad |\xi|\to\infty.
+ \label{eq:global-symbol-asymp}
+\end{equation}
+Thus the multiplier form on $L^2(\R)$ is closed, and its restriction to zero
+extensions supported in $\overline I$ has the stated domain.  The same Fourier-tail
+and translation argument as in the zeta case gives compact embedding by the
+Kolmogorov--Riesz theorem; compare \cite{Brezis2011,BaseOperator2026}.
+
+The zero extension yields a killed-jump representation
+\begin{align*}
+ \E_{\Pi,\infty,L}(G)
+ &=\frac12\int_I\int_I
+ k_{\Pi,\infty}(|u-v|)|G(u)-G(v)|^2\,du\,dv\\
+ &\quad+\int_I\kappa_{\Pi,L}(u)|G(u)|^2\,du,
+\end{align*}
+where
+\[
+ \kappa_{\Pi,L}(u)
+ =\int_{L-u}^{2L}k_{\Pi,\infty}(t)\,dt
+ +\int_{L+u}^{2L}k_{\Pi,\infty}(t)\,dt.
+\]
+The density is positive for all sufficiently small $t$ by its asymptotic, and it is
+real analytic away from $0$ and not identically zero on any interval.  Therefore
+$\kappa_{\Pi,L}(u)>0$ for every $u\in I$ and its infimum is positive.  This gives
+coercivity.
+
+If an invariant measurable set $B\subset I$ had both $B$ and $I\setminus B$ of
+positive measure, the cross jump energy would vanish.  Since the kernel is positive
+for all sufficiently small distances, this would force $\mathbf1_B$ to be invariant
+under almost every sufficiently small translation, hence constant almost everywhere
+on the connected interval.  Thus the form is irreducible.  Standard Dirichlet-form
+and compact-resolvent Perron theory now gives positivity improvement and a simple
+positive ground state; see \cite{FukushimaOshimaTakeda2011,ArendtTerElstGluck2020}.
+Reflection preserves every term, so simplicity forces the positive ground state to
+be even.  Adding the scalar $C_{\Pi,L}$ does not change eigenfunctions.
+\end{proof}
+
+\begin{remark}[Degree of the logarithmic symbol]
+The coefficient $n^2[F:\mathbb Q]$ in
+\eqref{eq:global-symbol-asymp} is the archimedean degree of the Rankin--Selberg
+self-convolution.  In particular, the logarithmic form space is universal across
+finite degree; the degree changes the equivalent norm, not the underlying space.
+\end{remark}
+
+\section{Endpoint poles and the full operator}
+\label{sec:poles}
+
+Let
+\[
+ r_\Pi=-\ord_{s=1}L(s,\Pi\times\widetilde\Pi).
+\]
+For a cuspidal $\pi$, one has $r_\pi=1$.  More generally, if
+$\Pi=\boxplus_j\pi_j^{\boxplus m_j}$ with pairwise inequivalent cuspidal
+constituents, then $r_\Pi=\sum_jm_j^2$.
+
+In the centered normalization of the companion zeta paper, a pole pair of
+multiplicity $r_\Pi$ contributes
+\begin{equation}
+ \mathcal P_{\Pi,L}(G)
+ =r_\Pi\,2\Re\left(
+ \widehat G(i/2)\overline{\widehat G(-i/2)}
+ \right).
+ \label{eq:general-pole}
+\end{equation}
+Let
+\[
+ h_e(u)=\sqrt2\cosh(u/2),
+ \qquad
+ h_o(u)=\sqrt2\sinh(u/2).
+\]
+Then
+\begin{equation}
+ \mathcal P_{\Pi,L}(G)
+ =r_\Pi\left(
+ |\langle G,h_e\rangle|^2-|\langle G,h_o\rangle|^2
+ \right).
+ \label{eq:general-ranktwo}
+\end{equation}
+Thus the pole perturbation remains rank two; only its coupling changes.
+
+\begin{theorem}[Existence of a small-support full range]
+\label{thm:small-full}
+There exists $T_\Pi>0$ such that, whenever $2L\leq T_\Pi$, the full restricted
+operator for $L(s,\Pi\times\widetilde\Pi)$ has compact resolvent and a simple
+strictly positive even ground state.
+
+More precisely, one may take any $T_\Pi>0$ for which
+\begin{equation}
+ k_{\Pi,\infty}(t)-2r_\Pi\cosh(t/2)\geq0,
+ \qquad 0<t\leq T_\Pi.
+ \label{eq:small-threshold}
+\end{equation}
+Such a $T_\Pi$ always exists.
+\end{theorem}
+
+\begin{proof}
+The pole form has the kernel decomposition
+\begin{align*}
+ \mathcal P_{\Pi,L}(G)
+ &=r_\Pi\int_I8\sinh(L/2)\cosh(u/2)|G(u)|^2\,du\\
+ &\quad-\frac{r_\Pi}{2}\int_I\int_I
+ 2\cosh\left(\frac{u-v}{2}\right)|G(u)-G(v)|^2\,du\,dv.
+\end{align*}
+Therefore the combined continuous interior jump density is
+\[
+ j_{\Pi}(t)=k_{\Pi,\infty}(t)-2r_\Pi\cosh(t/2).
+\]
+Since
+\[
+ k_{\Pi,\infty}(t)
+ =\frac{n^2[F:\mathbb Q]}{2t}+O_\Pi(1),
+\]
+while the pole kernel is bounded at $0$, condition
+\eqref{eq:small-threshold} holds on some nontrivial interval.  If $2L$ lies in that
+interval, the scalar-free full form is again an irreducible Dirichlet form with the
+same logarithmic domain and compact embedding.  Its ground state is therefore
+simple, positive, and even.  The explicit scalar translates the spectrum only.
+\end{proof}
+
+For arbitrary support, let $B_\pm$ denote the even and odd restrictions of the base
+operator, and put
+\[
+ m_+(z)=\langle(B_+-z)^{-1}h_e,h_e\rangle,
+ \qquad
+ m_-(z)=\langle(B_--z)^{-1}h_o,h_o\rangle.
+\]
+Away from the base spectra, the full eigenvalues satisfy
+\begin{equation}
+ 1+r_\Pi m_+(z)=0
+ \quad\text{in the even sector},
+ \qquad
+ 1-r_\Pi m_-(z)=0
+ \quad\text{in the odd sector}.
+ \label{eq:general-secular}
+\end{equation}
+Thus all-support simple-evenness is again a comparison of two scalar rank-one
+problems.
+
+\section{Gram envelopes and target inclusion}
+\label{sec:gram}
+
+Self-convolution creates positivity but usually does not contain the original target
+$L$-function as a factor.  A universal target-containing operation is
+\[
+ V\longmapsto\End(\1\oplus V)
+ =(\1\oplus V)\otimes(\1\oplus V^\vee).
+\]
+At an unramified place its logarithmic coefficient is
+\[
+ \left|1+\tr(A_v^m)\right|^2\geq0.
+\]
+
+For a cuspidal automorphic representation $\pi$, set
+\[
+ \Sigma=\1\boxplus\pi.
+\]
+Then
+\begin{equation}
+ L(s,\Sigma\times\widetilde\Sigma)
+ =\zeta_F(s)L(s,\pi)L(s,\widetilde\pi)
+ L(s,\pi\times\widetilde\pi).
+ \label{eq:unital-envelope}
+\end{equation}
+The local folding theorems apply to the parameter of $\Sigma$, while
+Theorem~\ref{thm:global-base} applies to the resulting positive base form whenever
+the archimedean parameters are tempered.  If $\pi$ is nontrivial cuspidal, the
+endpoint pole order is normally $2$, one contribution from $\zeta_F$ and one from
+the self-convolution.
+
+For a cross Rankin--Selberg target $L(s,\pi\times\pi')$, take
+\[
+ \Sigma=\pi\boxplus\widetilde{\pi'}.
+\]
+Then $L(s,\Sigma\times\widetilde\Sigma)$ contains the target and its dual as the
+off-diagonal Gram factors, together with the two self-convolutions.
+
+\begin{proposition}[Zero inheritance]
+Suppose the standard automorphic factors in
+\eqref{eq:unital-envelope} have no poles in the open critical strip.  Then every
+nontrivial zero of $L(s,\pi)$ is a zero of the Gram envelope.  Consequently RH for
+the envelope implies RH for $L(s,\pi)$.
+\end{proposition}
+
+\begin{proof}
+The envelope is a product containing $L(s,\pi)$.  In the open critical strip none
+of the companion factors has a pole, so a target zero cannot be canceled.
+\end{proof}
+
+This does not prove RH for the target: it replaces it by a positive-envelope Weil
+problem whose full lowest eigenvalue must still be shown nonnegative for every
+support.  What it does provide is a universal locally positive base operator and a
+finite-rank pole obstruction.
+
+\section{Beyond the tempered case}
+\label{sec:nontempered}
+
+For a unitary automorphic representation, the local Langlands parameter need not be
+bounded.  The scalar folding mechanism is nevertheless expected to survive because
+unitarity imposes a Hermitian symmetry between the parameter and its conjugate dual.
+At a complex place, this can already be seen explicitly.
+
+Let a semisimple complex parameter have characters
+\[
+ \chi_{m_j,\nu_j}(re^{i\theta})
+ =e^{im_j\theta}r^{2\nu_j},
+\]
+and assume the multiset is Hermitian:
+\begin{equation}
+ \{(m_j,\nu_j)\}_j
+ =\{(m_j,-\overline{\nu_j})\}_j.
+ \label{eq:hermitian-multiset}
+\end{equation}
+Define
+\[
+ A_{t,\theta}
+ =\operatorname{diag}\left(e^{-\nu_jt}e^{im_j\theta}\right)_j.
+\]
+Then the tensor-dual Gamma density is
+\[
+ c(t)\int_{S^1}|\tr A_{t,\theta}|^2\,d\nu_{r_t}(\theta)\geq0.
+\]
+Thus the complex-place theorem extends from tempered to Hermitian semisimple
+parameters, although the Kraus operators are no longer unitary.
+
+At a real place, the analogous statement requires a careful treatment of complementary
+series and the real Weil-group decomposition.
+
+\begin{conjecture}[Hermitian real-place folding]
+\label{conj:real-hermitian}
+Let $\rho$ be a semisimple real Weil parameter satisfying
+$\rho^\vee\simeq\overline\rho$.  Then the scalar-free Gamma density of
+$\rho\otimes\rho^\vee$ is the superoperator trace of a completely positive map,
+with a positive measure on $K_{\R}$ and possibly nonunitary Kraus operators.  Its
+small-$t$ behavior is
+\[
+ k_{\R,\rho}(t)=\frac{(\dim\rho)^2}{2t}+O_\rho(1).
+\]
+\end{conjecture}
+
+A proof would remove the archimedean temperedness hypothesis from
+Theorem~\ref{thm:global-base} for unitary automorphic representations.
+
+\section{Other zeta and \texorpdfstring{$L$}{L}-function classes}
+\label{sec:classes}
+
+The folding theorem clarifies which portions of the zeta argument are direct and
+which require an envelope.
+
+\begin{center}
+\begin{tabular}{p{0.24\textwidth}p{0.28\textwidth}p{0.36\textwidth}}
+\toprule
+Class & Suggested operation & Expected conclusion \\
+\midrule
+Riemann and Dedekind zeta functions & None & Direct positive base; endpoint pole analysis \\
+Dirichlet and Hecke $L$-functions & Dual completion or Gram envelope & Signed/magnetic direct form; positive envelope \\
+Artin $L$-functions & Permutation envelope or $\End(\1\oplus\rho)$ & Positive finite data; analytic continuation may be conditional \\
+Standard automorphic $L(s,\pi)$ & $\End(\1\boxplus\pi)$ & Target-containing positive base \\
+$L(s,\pi\times\widetilde\pi)$ & Already tensor-dual & Direct Rankin--Selberg theorem \\
+$L(s,\pi\times\pi')$ & $\Sigma=\pi\boxplus\widetilde{\pi'}$ then self-convolve & Target as off-diagonal Gram factor \\
+Functorial $L(s,\pi,r)$ & Apply folding to $r(\pi)$ & Exterior, symmetric, adjoint, Asai, spin, and related cases \\
+Pure motives & $M\otimes M^\vee$ or $\End(\1\oplus M)$ & Conditional motivic analogue \\
+Function fields & Tensor-dual sheaf & Discrete rather than archimedean jump operator \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For Dedekind zeta functions, the archimedean parameter is a sum of trivial real and
+complex parameters, so Theorems~\ref{thm:complex-fold} and
+\ref{thm:real-fold} directly give a positive aggregate density.  For abstract
+Selberg-class or Booker $L$-data, coefficientwise Gram squaring is formally
+available, but there need not be a genuine analytic $L$-function realizing the
+squared data; compare \cite{Booker2013}.
+
+\section{Open problems and possible applications}
+\label{sec:open}
+
+\subsection{Ramified local Kraus models}
+The scalar generalized von Mangoldt coefficients of
+$L(s,\Pi\times\widetilde\Pi)$ are nonnegative, including at ramified places.  A
+stronger result would construct a local completely positive map whose supertrace is
+each ramified coefficient.  Such a result would make the finite and archimedean
+folding mechanisms literally parallel.
+
+\subsection{Matrix-cone Perron theory}
+The Choi-valued form~\eqref{eq:choi-energy} acts on a vector bundle whose natural
+cone is the positive-semidefinite cone.  One expects an irreducibility criterion in
+terms of the commutant of the parameter and a principal eigenspace reflecting the
+invariant endomorphism algebra.  Unlike the scalar theorem, simplicity need not hold:
+the expected multiplicity is connected with $\dim\End_G(V)$.
+
+\subsection{Explicit full-support thresholds}
+Theorem~\ref{thm:small-full} gives existence but not a sharp value.  For each
+archimedean parameter one may define
+\[
+ T_\Pi^{\mathrm{Dir}}
+ =\sup\left\{T>0:
+ k_{\Pi,\infty}(t)\geq2r_\Pi\cosh(t/2)
+ \text{ for }0<t\leq T\right\}.
+\]
+Determining or bounding this number is an explicit local problem.  For the Riemann
+zeta function it yields the plastic-constant threshold in
+\cite{BaseOperator2026}.
+
+\subsection{All-support parity comparison}
+For general support the pole problem is encoded by
+\eqref{eq:general-secular}.  Monotonicity, Herglotz, or comparison estimates for the
+two scalar resolvent functions could settle simple-evenness beyond the Dirichlet
+range.
+
+\subsection{Spectral asymptotics}
+The logarithmic symbol suggests
+\[
+ \mu_j(L_{\Pi,L})
+ =n^2[F:\mathbb Q]\log j+O_{\Pi,L}(1),
+\]
+possibly with a more precise constant term.  Proving a Weyl law for these
+zero-exterior logarithmic operators would sharpen the compactness theorem and support
+certified Galerkin analysis.
+
+\subsection{Grand-RH operator envelopes}
+For a broad automorphic or motivic class, the Gram envelope gives a locally positive
+base and a finite-dimensional pole sector.  A universal RH program would seek
+uniform control of the lowest full eigenvalue for every support.  The present paper
+identifies the positive local operator but does not establish the required global
+spectral nonnegativity.
+
+\section{Concluding perspective}
+
+The finite-place square
+\[
+ \tr(A_v^m\otimes A_v^{\vee m})=|\tr A_v^m|^2
+\]
+and the archimedean Poisson formula
+\[
+ k_{\rho\otimes\rho^\vee}(t)
+ =\int|\tr\rho(a_tk)|^2\,d\mu_t(k)
+\]
+are the same tensor-dual operation in discrete and continuous form.  The restricted
+Weil base operator is therefore naturally attached not merely to a positive scalar
+kernel, but to a family of completely positive local maps.  The scalar Perron theorem
+is the identity-channel shadow of this structure.
+
+For Rankin--Selberg self-convolutions with tempered archimedean parameters, this
+folding removes the principal local obstacle to extending the zeta base-operator
+theory.  The remaining full problem is finite rank.  For general targets, the
+unitalized Gram envelope preserves the target while importing the same positive base
+mechanism.  This provides a concrete operator architecture across a substantial part
+of the automorphic Grand-RH landscape.
+
+\small
+\begin{thebibliography}{99}
+
+\bibitem{ArendtTerElstGluck2020}
+W.~Arendt, A.~F.~M. ter Elst, and J.~Gl\"uck,
+\newblock Strict positivity for the principal eigenfunction of elliptic operators with various boundary conditions,
+\newblock \emph{Adv. Nonlinear Stud.} \textbf{20} (2020), 633--650.
+
+\bibitem{BaseOperator2026}
+The authors,
+\newblock The restricted Weil base operator and its pole perturbation: jump-kernel structure and simple even ground states,
+\newblock companion research draft, 2026.
+
+\bibitem{Booker2013}
+A.~R. Booker,
+\newblock L-functions as distributions,
+\newblock \emph{Math. Ann.} \textbf{363} (2015), 423--454;
+\newblock arXiv:1308.3067.
+
+\bibitem{Borel1979}
+A.~Borel,
+\newblock Automorphic $L$-functions,
+\newblock in \emph{Automorphic Forms, Representations and $L$-Functions}, Part~2,
+Proc. Sympos. Pure Math. \textbf{33}, Amer. Math. Soc., 1979, 27--61.
+
+\bibitem{Brezis2011}
+H.~Brezis,
+\newblock \emph{Functional Analysis, Sobolev Spaces and Partial Differential Equations},
+\newblock Springer, 2011.
+
+\bibitem{Brumley2006}
+F.~Brumley,
+\newblock Effective multiplicity one on $\mathrm{GL}_n$ and narrow zero-free regions for Rankin--Selberg $L$-functions,
+\newblock \emph{Amer. J. Math.} \textbf{128} (2006), 1455--1474.
+
+\bibitem{Choi1975}
+M.-D. Choi,
+\newblock Completely positive linear maps on complex matrices,
+\newblock \emph{Linear Algebra Appl.} \textbf{10} (1975), 285--290.
+
+\bibitem{FukushimaOshimaTakeda2011}
+M.~Fukushima, Y.~Oshima, and M.~Takeda,
+\newblock \emph{Dirichlet Forms and Symmetric Markov Processes}, 2nd ed.,
+\newblock De Gruyter, 2011.
+
+\bibitem{HarcosThorner2025}
+G.~Harcos and J.~Thorner,
+\newblock A new zero-free region for Rankin--Selberg $L$-functions,
+\newblock arXiv:2303.16889v6, 2025.
+
+\bibitem{Humphries2017}
+P.~Humphries, with an appendix by F.~Brumley,
+\newblock Standard zero-free regions for Rankin--Selberg $L$-functions via sieve theory,
+\newblock \emph{Math. Z.} \textbf{292} (2019), 1105--1122;
+\newblock arXiv:1703.05450.
+
+\bibitem{Knapp1994}
+A.~W. Knapp,
+\newblock Local Langlands correspondence: the Archimedean case,
+\newblock in \emph{Motives}, Proc. Sympos. Pure Math. \textbf{55}, Part~2,
+Amer. Math. Soc., 1994, 393--410.
+
+\bibitem{Kraus1971}
+K.~Kraus,
+\newblock General state changes in quantum theory,
+\newblock \emph{Ann. Physics} \textbf{64} (1971), 311--335.
+
+\bibitem{Lagarias2007}
+J.~C. Lagarias,
+\newblock Li coefficients for automorphic $L$-functions,
+\newblock \emph{Ann. Inst. Fourier} \textbf{57} (2007), 1689--1740.
+
+\bibitem{Paulsen2002}
+V.~Paulsen,
+\newblock \emph{Completely Bounded Maps and Operator Algebras},
+\newblock Cambridge University Press, 2002.
+
+\bibitem{Tate1979}
+J.~Tate,
+\newblock Number theoretic background,
+\newblock in \emph{Automorphic Forms, Representations and $L$-Functions}, Part~2,
+Proc. Sympos. Pure Math. \textbf{33}, Amer. Math. Soc., 1979, 3--26.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\newblock Chapter~5: Gamma Function, especially \S5.9,
+\newblock \url{https://dlmf.nist.gov/5.9}.
+
+\end{thebibliography}
+
+\end{document}
