@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Polarized arithmetic theta traces}
+\fancyhead[R]{\small 27 November 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{target}[theorem]{Unproved arithmetic target}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Id}{\mathrm I}
+\newcommand{\dd}{\,d}\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Polarized Arithmetic Theta Traces\\[5pt]
+\large Exact finite identities, local Euler kernels, and source deformations of determinants}
+\author{Research addendum to \emph{Toward a Direct Period Identity}}
+\date{27 November 2026}
+\begin{document}
+\maketitle\thispagestyle{empty}
+\begin{abstract}
+We derive an exact operator identity for finite theta correspondences resolved by an abelian arithmetic invariant. Frobenius shifts turn their mixed pair correlations into a character-weighted logarithmic Euler derivative. A second identity polarizes each local Euler resolvent and makes the divergent subtraction in a global positivity argument explicit. We also show that four rank-one source deformations of a Hermitian determinant recover its polarized resolvent kernel, and prove a sharp local divisibility bound for these deformations. These are finite algebraic and analytic results under stated hypotheses. They do not establish that the original arithmetic theta chain realizes the completed Riemann resolvent. The missing local matching, archimedean completion, and limiting estimate are isolated precisely.
+\end{abstract}
+
+\section{Scope and the information that must be retained}
+
+The earlier note already contains an abstract finite period Gram identity, a common-seed resolvent criterion, a conditional analytic realization, and an exact finite arithmetic identity with an unresolved defect. We do not count those reductions as new results here. The present calculation retains arithmetic invariant displacements before taking a scalar norm or determinant.
+
+There are relevant concrete starting points. Slijep\v{c}evi\'{c}'s Definition 6.8 gives finite column kernels, inverse-stabilizer weights, and a terminal bilinear period; its interpretation as a chain of theta lifts is expressly not resolved in that exposition \cite{Slijepcevic}. Rubinstein's reconstruction, Lemma T3, proves a finite character-averaging model and labels it an illustration rather than the full Bessel-period argument \cite{Rubinstein}. The classical doubled theta integral already retains two independent inputs in the polarized Rallis framework \cite{GQT}. We use their algebraic structure, without assuming an unproved identification of these expositions with every operator needed below.
+
+The coefficient and correspondence spaces in Sections 2--4 are finite dimensional; the explicit $L^2$ feature spaces introduced later need not be. Adjoint and trace refer to the specified Hermitian metrics. Scalar kernels are written in the order
+\[
+K(z,w)=\Tr\bigl(P(w)^*P(z)\bigr),
+\]
+so that they are holomorphic in $z$ and antiholomorphic in $w$. A formula called positive is positive as a Gram kernel; no positivity is inferred merely from nonnegative matrix entries.
+
+\section{The exact arithmetic operator identity}
+
+\subsection{Weighted theta maps and bilinear periods}
+
+At stage $i$ let $C_i$ be a finite class set with weights
+$w_i(c)=|\Gamma_{i,c}|^{-1}>0$, and attach a Hermitian coefficient space $V_{i,c}$ to each class. For
+\[
+(B_i u)(c')=\sum_{c\in C_i}w_i(c)K_i(c,c')u(c),
+\quad
+\norm{u}_i^2=\sum_c w_i(c)\norm{u(c)}^2,
+\]
+direct expansion gives
+\begin{equation}\label{eq:adjoint}
+(B_i^*v)(c)=\sum_{c'\in C_{i+1}}w_{i+1}(c')K_i(c,c')^*v(c').
+\end{equation}
+The input mass cancels in the adjoint calculation. Omitting the remaining output mass changes the resulting trace identity.
+
+For a bilinear terminal period $\operatorname{Pe}(u,F)$, fix a finite Hermitian test space $\mathcal F$ and regard
+\[
+u\longmapsto [F\longmapsto\operatorname{Pe}(u,F)]\in\mathcal F^*
+\]
+as a linear map into its dual, equipped with the dual Hermitian metric. This map may be composed with the final column map. The period itself is not thereby reclassified as a Hermitian form. Common target spaces, metrics, and period normalizations are required across the family.
+
+\subsection{Character resolution and polarization}
+
+Let $A$ be a finite abelian group. Let $T_a(f):V\to W$, $a\in A$, be the pieces of a finite correspondence with invariant $a$; $f$ denotes an admissible test input. Every mass and terminal normalization is included in these maps. Define
+\begin{equation}\label{eq:Fourier}
+B_\chi(f)=\sum_{a\in A}\chi(a)T_a(f),\qquad \chi\in\widehat A.
+\end{equation}
+For two inputs define the relative correlation
+\begin{equation}\label{eq:Cb}
+C_b(f,g)=\sum_{a\in A}T_a(g)^*T_{ab}(f)\in\operatorname{End}(V).
+\end{equation}
+
+\begin{theorem}[Polarized character identity]\label{thm:char}
+For every $b\in A$ and every two admissible inputs,
+\begin{equation}\label{eq:char}
+\boxed{C_b(f,g)=\frac1{|A|}\sum_{\chi\in\widehat A}
+\overline{\chi(b)}\,B_\chi(g)^*B_\chi(f).}
+\end{equation}
+Let $J_f:V\to\ell^2(A)\otimes W$ and $U_b$ be given by
+\[
+(J_fv)(a)=T_a(f)v,\qquad (U_bF)(a)=F(ab).
+\]
+Then $U_b$ is unitary and
+\begin{equation}\label{eq:compression}
+C_b(f,g)=J_g^*U_bJ_f.
+\end{equation}
+In particular $C_e(f,f)=J_f^*J_f\ge0$, and $b\mapsto C_b(f,f)$ is an operator-valued positive-definite function on $A$.
+\end{theorem}
+\begin{proof}
+Expand the right side of \eqref{eq:char}. The coefficient of $T_a(g)^*T_d(f)$ is
+\[
+\frac1{|A|}\sum_\chi\overline{\chi(b)}\overline{\chi(a)}\chi(d)
+=\mathbf1_{d=ab}.
+\]
+This proves \eqref{eq:char}; \eqref{eq:compression} is its direct block interpretation. Positive definiteness follows from $C_{b_i^{-1}b_j}=J_f^*U_{b_i}^*U_{b_j}J_f$.
+\end{proof}
+
+The identity is operator-valued. One may take $\Tr(S\,\cdot)$ with any source endomorphism $S$. Choosing $S=vv^*$ retains a specified source vector, whereas $S=\Id$ gives a Hilbert--Schmidt average. Those are different mathematical assertions when estimates, rather than identities, are used.
+
+Diagonal character data recover the relative sums \eqref{eq:Cb}. To recover each individual block, inverse Fourier transformation instead gives
+\begin{equation}\label{eq:fullblocks}
+T_a(g)^*T_b(f)=\frac1{|A|^2}
+\sum_{\chi,\psi}\chi(a)\overline{\psi(b)}
+B_\chi(g)^*B_\psi(f).
+\end{equation}
+Thus the full mixed character blocks carry information absent from their separate norms.
+
+\subsection{Prime powers and logarithmic Euler derivatives}
+
+Suppose good rational primes have actual invariant labels $a_p\in A$, with a finite exceptional set $S$. Define
+\begin{align}
+L_S(s,\chi)&=\prod_{p\notin S}(1-\chi(a_p)p^{-s})^{-1},\label{eq:L}\\
+\mathcal L_S(s)&=\sum_{p\notin S}\sum_{k\ge1}
+(\log p)p^{-ks}U_{a_p^k},\qquad \Re s>1.\label{eq:primeop}
+\end{align}
+These definitions require no analytic continuation. The series for $\mathcal L_S$ converges in operator norm because its norm is bounded by
+$\sum_p(\log p)p^{-\Re s}/(1-p^{-\Re s})$.
+
+\begin{theorem}[Polarized arithmetic trace]\label{thm:prime}
+In the half-plane $\Re s>1$,
+\begin{equation}\label{eq:primetrace}
+\boxed{\begin{aligned}
+J_g^*\mathcal L_S(s)J_f
+&=\sum_{p\notin S}\sum_{k\ge1}(\log p)p^{-ks}C_{a_p^k}(f,g)\\
+&=-\frac1{|A|}\sum_{\chi\in\widehat A}
+\frac{L_S'}{L_S}(s,\overline\chi)B_\chi(g)^*B_\chi(f).
+\end{aligned}}
+\end{equation}
+The same identity holds after applying $\Tr(S_0\,\cdot)$ for any source insertion $S_0$.
+\end{theorem}
+\begin{proof}
+Substitute \eqref{eq:char} into the absolutely convergent first series and use
+\[
+-\frac{L_S'}{L_S}(s,\overline\chi)
+=\sum_{p\notin S}\sum_{k\ge1}
+(\log p)\overline{\chi(a_p)}^{\,k}p^{-ks}.
+\]
+The conjugated character is forced by the chosen Fourier convention.
+\end{proof}
+
+For $A=(\mathbb Z/Q\mathbb Z)^\times$, $a_p=p\bmod Q$ and $S=\{p:p\mid Q\}$, the first sum is
+\[
+\sum_{\substack{n\ge2\\(n,Q)=1}}\frac{\Lambda(n)}{n^s}C_{n\bmod Q}(f,g).
+\]
+The principal character contributes
+\[
+-\frac{L_S'}{L_S}(s,\mathbf1)
+=-\frac{\zeta'}{\zeta}(s)-\sum_{p\mid Q}\frac{\log p}{p^s-1}.
+\]
+The omitted factors and all nonprincipal terms must therefore be tracked when comparing with a zeta identity.
+
+\textbf{Arithmetic scope.} If the maps $T_a$ come from the actual theta chain and $U_{a_p}$ models its genuine local correspondence, \eqref{eq:primetrace} is a trace calculation for that arithmetic system. Attaching prime labels externally still proves the displayed finite-group identity, but does not prove the missing local matching for the original periods. Also, positive Gram operators on the last line have generally complex or signed scalar coefficients. No positivity of that line is asserted.
+
+\subsection{A controlled finite cutoff}
+
+Let $\mathcal L_{S,X}$ retain primes $p\le X$. For $\Re s\ge1+\delta$, $\delta>0$, and integer $X\ge3$,
+\begin{equation}\label{eq:tail}
+\norm{\mathcal L_S(s)-\mathcal L_{S,X}(s)}
+\le \frac{X^{-\delta}}{1-2^{-1-\delta}}
+\left(\frac{\log X}{\delta}+\frac1{\delta^2}\right).
+\end{equation}
+Indeed, bound the prime sum by the sum over integers $n>X$, then by the integral of $\log t\,t^{-1-\delta}$, which is decreasing for $t\ge3$. Compression multiplies this bound by $\norm{J_g}\norm{J_f}$; a trace insertion adds its trace norm. This justifies finite numerical checks in a safe half-plane and supplies no convergence across the critical strip.
+
+\section{Repeated lifts: the averaging rule matters}
+
+Write a step as $B_{i,\chi}=\sum_{a\in A_i}\chi(a)B_{i,a}$. For independent characters and independent test data $f_i,g_i$, put
+\[
+\mathcal E_i^{f_i,g_i}(X)=\sum_{a\in A_i}B_{i,a}(g_i)^*XB_{i,a}(f_i).
+\]
+Let $T_{\boldsymbol\chi}(f)=B_{m-1,\chi_{m-1}}(f_{m-1})\cdots B_{0,\chi_0}(f_0)$. Iterated character orthogonality gives
+\begin{equation}\label{eq:chain}
+\frac1{\prod_i|A_i|}\sum_{\boldsymbol\chi}
+T_{\boldsymbol\chi}(g)^*OT_{\boldsymbol\chi}(f)
+=\mathcal E_0^{f_0,g_0}\circ\cdots\circ
+\mathcal E_{m-1}^{f_{m-1},g_{m-1}}(O).
+\end{equation}
+For $f_i=g_i$, these transfer maps are completely positive. Equation \eqref{eq:chain} follows by averaging the final character first and continuing backwards.
+
+If one character $\chi\in\widehat A$ is reused at every stage, the path expansion instead has the form
+\[
+T_\chi=\sum_{a\in A}\chi(a)T_a,\qquad
+T_a=\sum_{a_0\cdots a_{m-1}=a}
+B_{m-1,a_{m-1}}\cdots B_{0,a_0}.
+\]
+The character average then matches the total product of two path invariants, not the invariant at each individual stage. For a subgroup $\mathcal X\le\widehat A$, the exact selection rule is $a^{-1}b\in\mathcal X^\perp$, since
+\[
+\frac1{|\mathcal X|}\sum_{\chi\in\mathcal X}\overline{\chi(a)}\chi(b)
+=\mathbf1_{a^{-1}b\in\mathcal X^\perp}.
+\]
+An arbitrary prescribed family or nonuniform weight must be retained as its actual Fourier multiplier. Replacing it by an independent full average changes the identity and may erase the arithmetic correlation one is trying to compute.
+
+\section{Local Euler polarization and the global subtraction}
+
+\subsection{An exact two-variable identity}
+
+Fix a unitary $U_p=U_{a_p}$ and set, for $\Re s>0$,
+\[
+R_p(s)=(\Id-p^{-s}U_p)^{-1},\qquad E_p(s)=R_p(s)-\Id.
+\]
+\begin{proposition}[Local Euler resolvent identity]\label{prop:local}
+For $\Re s,\Re w>0$,
+\begin{equation}\label{eq:local}
+\boxed{E_p(s)+E_p(w)^*
+=(1-p^{-(s+\bar w)})R_p(w)^*R_p(s)-\Id.}
+\end{equation}
+\end{proposition}
+\begin{proof}
+All factors are functions of the same unitary and commute. Multiplying by $\Id-p^{-\bar w}U_p^*$ and $\Id-p^{-s}U_p$ reduces both sides to
+$p^{-s}U_p+p^{-\bar w}U_p^*-2p^{-(s+\bar w)}\Id$.
+\end{proof}
+
+For a fixed theta input $f$ and source covariance $S_0\ge0$, replace $J_f$ by $J=J_fS_0^{1/2}$ and define
+\[
+q=\Tr(J^*J),\qquad
+F_X(s)=\Tr\bigl(J^*\mathcal L_{S,X}(s)J\bigr).
+\]
+Compression and trace yield the exact finite mixed identity
+\begin{equation}\label{eq:cutofflocal}
+\begin{split}
+F_X(s)+\overline{F_X(w)}
+={}&\sum_{\substack{p\le X\\p\notin S}}(\log p)(1-p^{-(s+\bar w)})
+\Tr\bigl(J^*R_p(w)^*R_p(s)J\bigr)\\
+&-\vartheta_S(X)q,\qquad
+\vartheta_S(X)=\sum_{\substack{p\le X\\p\notin S}}\log p.
+\end{split}
+\end{equation}
+For mixed inputs put $F_{f,g,X}(s)=\Tr(J_g^*\mathcal L_{S,X}(s)J_f)$. The left side becomes $F_{f,g,X}(s)+\overline{F_{g,f,X}(w)}$, with the inputs swapped in the conjugated term; use $J_g^*(\cdot)J_f$ on the right.
+
+\subsection{At the critical shift}
+
+Put $s=\frac12+u$, $w=\frac12+v$, with $\Re u,\Re v>0$, and write $\widetilde R_p(u)=R_p(\frac12+u)$. Define
+\begin{align}
+k_p(u,v)&=\frac{1-p^{-1}e^{-(u+\bar v)\log p}}{u+\bar v}\label{eq:kp}\\
+&=(1-p^{-1})\int_0^\infty e^{-(u+\bar v)t}\dd t
++p^{-1}\int_0^{\log p}e^{-(u+\bar v)t}\dd t.\nonumber
+\end{align}
+This is a positive scalar kernel. Consequently
+\[
+\mathcal G_X(u,v)=\sum_{\substack{p\le X\\p\notin S}}
+(\log p)k_p(u,v)
+\Tr\bigl(J^*\widetilde R_p(v)^*\widetilde R_p(u)J\bigr)
+\]
+is a positive Gram kernel: its features are $e^{-ut}\widetilde R_p(u)J$ in the indicated direct sums of weighted $L^2$ spaces with Hilbert--Schmidt values. Equation \eqref{eq:cutofflocal} becomes
+\begin{equation}\label{eq:subtraction}
+\boxed{\frac{F_X(\frac12+u)+\overline{F_X(\frac12+v)}}{u+\bar v}
+=\mathcal G_X(u,v)-\frac{\vartheta_S(X)q}{u+\bar v}.}
+\end{equation}
+For nonzero $J$, both positive terms on the right grow without bound on the diagonal as $X\to\infty$. Their difference has a limit in the region of absolute convergence. Continuing it to $\Re u>0$, adding the archimedean and pole terms, and proving the sign of the completed form are further questions. Positivity of $\mathcal G_X$ alone answers none of them.
+
+This is the specific loss hidden by scalar main-term cancellation. A sufficient positive mechanism for a proposed completed subtraction would be an actual common-space projection. If $\Phi_X(u)$ and nuisance vectors $Z_X$ have Gram blocks
+\[
+A_X(u,v)=\Phi_X(v)^*\Phi_X(u),\quad
+B_X(u)=Z_X^*\Phi_X(u),\quad D_X=Z_X^*Z_X>0,
+\]
+then
+\begin{equation}\label{eq:Schur}
+A_X(u,v)-B_X(v)^*D_X^{-1}B_X(u)
+=\Phi_X(v)^*(\Id-Z_XD_X^{-1}Z_X^*)\Phi_X(u)
+\end{equation}
+gives a positive scalar residual Gram kernel after taking its trace or applying a fixed positive source insertion. Identifying the \emph{full completed} zeta correction with such a term is unproved; \eqref{eq:subtraction} is not already that identification.
+
+\subsection{Elementary obstruction tests}
+
+Even an entrywise nonnegative geometric remainder need not be positive:
+\[
+\begin{pmatrix}1&1\\1&1\end{pmatrix}\ge0,
+\qquad
+\begin{pmatrix}1&1\\1&1\end{pmatrix}-\Id
+=\begin{pmatrix}0&1\\1&0\end{pmatrix}
+\]
+has eigenvalues $1,-1$. Similarly, positive character Gram operators in \eqref{eq:primetrace} do not make the sum positive. For the real character modulo $4$, its logarithmic derivative begins
+\[
+-L'/L(\sigma,\chi_4)=-(\log3)3^{-\sigma}+o(3^{-\sigma})<0
+\]
+for sufficiently large real $\sigma$.
+
+Finally, unweighted average data cannot determine the displaced correlations: in $A=C_2=\{e,a\}$ take scalar maps $T_e=1/\sqrt2$, $T_a=\pm1/\sqrt2$. Both choices have $C_e=1$, but $C_a=\pm1$. Exact control at $b=e$ alone does not recover the Euler insertion at nonidentity Frobenius labels.
+
+\section{Recovering a polarized resolvent from determinant magnitudes}
+
+\subsection{Four rank-one sources}
+
+\begin{theorem}[Four determinant reconstruction]\label{thm:four}
+Let $A=A^*$, $B=B^*>0$, and $v\in\C^r$. For $z$ in the upper half-plane put
+\[
+R(z)=(A-zB)^{-1},\quad m(z)=v^*R(z)v,\quad
+D_\alpha(z)=\det(A-zB+\alpha vv^*).
+\]
+For any fixed real $t\ne0$ define $Q_\alpha=|D_\alpha/D_0|^2$. Then
+\begin{equation}\label{eq:four}
+\boxed{m(z)=\frac{Q_t(z)-Q_{-t}(z)-i[Q_{it}(z)-Q_{-it}(z)]}{4t}.}
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:pencil}
+\boxed{\frac{m(z)-\overline{m(w)}}{z-\bar w}
+=v^*R(w)^*BR(z)v
+=\Tr\bigl(R(w)^*BR(z)vv^*\bigr).}
+\end{equation}
+Thus the full polarized Gram kernel is determined by four absolute determinant ratios at each argument.
+\end{theorem}
+\begin{proof}
+The imaginary part of $x^*(A-zB)x$ is negative for nonzero $x$, proving invertibility. The determinant lemma gives $D_\alpha/D_0=1+\alpha m$. Therefore
+$Q_t-Q_{-t}=4t\Re m$ and $Q_{it}-Q_{-it}=-4t\Im m$. This proves \eqref{eq:four}. The inverse identity
+\[
+R(z)-R(w)^*=(z-\bar w)R(w)^*BR(z)
+\]
+proves \eqref{eq:pencil}, whose features are $B^{1/2}R(z)v$.
+\end{proof}
+
+If each of four squared ratios is known within $\varepsilon$, the reconstruction error is at most $\varepsilon/|t|$ (in fact $\varepsilon/(\sqrt2|t|)$). Uniformly on $\Im z,\Im w\ge\eta>0$, the resulting kernel error is at most $\varepsilon/(|t|\eta)$. These are estimates on the ratios themselves; two-sided bounds on only their leading logarithmic growth do not imply them.
+
+This route is more precise than differentiating a scalar determinant inequality. It demands actual source deformations whose arithmetic and archimedean estimates remain controlled. The original determinant need not be the determinant of any such Hermitian pencil.
+
+\subsection{A canonical finite candidate, without a spectral identification}
+
+For an actual normalized period matrix $T:V\to W$, its Hermitian dilation
+\[
+H_T=\begin{pmatrix}0&T^*\\T&0\end{pmatrix}
+\]
+is self-adjoint on $V\oplus W$. For a specified seed $v=(u,0)$, direct block inversion gives
+\begin{equation}\label{eq:dilation}
+v^*(H_T-z\Id)^{-1}v
+=z\,u^*(T^*T-z^2\Id)^{-1}u.
+\end{equation}
+At $z=iy$ this is $iy\,u^*(T^*T+y^2\Id)^{-1}u$. This construction is finite and intrinsic to the chosen map and metric; its spectrum consists of signed singular values and possible zeros. No identification with zeta ordinates follows. For example, if $T_N^*T_N\to\lambda\Id$ and $\norm{u_N}^2\to d$, then off the limiting real spectrum the coefficient tends to $dz/(\lambda-z^2)$, a rational function, not the required Riemann resolvent. A nearly scalar theta norm on one retained component is therefore not by itself the desired spectral construction.
+
+\section{Arithmetic stability of source deformations}
+
+\begin{theorem}[Sharp elementary-divisor bound]\label{thm:Smith}
+Let $\mathcal O$ be a discrete valuation ring and $A\in M_r(\mathcal O)$ have nonzero determinant. Let $0\le e_1\le\cdots\le e_r$ be its Smith exponents and $E=\sum_j e_j$. For integral $u,v$ and $\alpha\in\mathcal O$,
+\begin{equation}\label{eq:rankone}
+v_\pi\det(A+\alpha uv^T)
+\ge\min\{E,\,v_\pi(\alpha)+E-e_r\}.
+\end{equation}
+In particular the valuation is at least $E-e_r$. For integral $U,V$ with $k$ columns, $0\le k\le r$,
+\begin{equation}\label{eq:rankk}
+v_\pi\det(A+UV^T)\ge e_1+\cdots+e_{r-k}.
+\end{equation}
+The bounds for arbitrary rank-one or rank-$k$ perturbations are sharp in general.
+\end{theorem}
+\begin{proof}
+Every $(r-1)$-minor of $A$ lies in the ideal generated by $\pi^{E-e_r}$. Apply
+\[
+\det(A+\alpha uv^T)=\det A+\alpha v^T\operatorname{adj}(A)u
+\]
+to obtain \eqref{eq:rankone}. For \eqref{eq:rankk}, expand the determinant in columns from $A$ and $UV^T$. Terms using more than $k$ columns from the latter vanish. Each remaining term contains a minor of $A$ of size at least $r-k$, hence is divisible by $\pi^{e_1+\cdots+e_{r-k}}$. In Smith coordinates, a rank-$k$ integral perturbation can replace the largest $k$ diagonal entries by units, attaining the bound.
+\end{proof}
+
+The transpose here is algebraic. To apply the lemma to a complex Hermitian source $vv^*$, the chosen coefficient ring, conjugation, and local integrality of both source factors must be verified, including places not fixed by conjugation.
+
+If divisibility gain is spread across many invariant factors, a rank-one source can preserve most of it. If it is concentrated in $e_r$, all of it can disappear. Across varying primes, the loss to control is the sum $\sum_{\mathfrak p}e_{r,\mathfrak p}\log N\mathfrak p$, not merely its value at each fixed place.
+
+\textbf{Two further limitations.} First, this lemma controls deformations of the matrix to which it is applied, not the passage to a spectral pencil. If $A=\pi^m\Id$ and $z$ is a local unit, $A-z\Id$ has unit determinant: a spectral shift can erase the original divisibility. Second, preservation of a leading logarithmic slope of size $m$ does not identify an order-one ratio $D_\alpha/D_0$. Both issues must be addressed in an arithmetic use of Theorem~\ref{thm:four}.
+
+\section{The precise completed target and the remaining theorem}
+
+Retain the normalization from the earlier note:
+\begin{gather}
+\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),\quad
+\Xi(z)=\xi(\tfrac12+iz),\nonumber\\
+c=2+\gamma_E-\log(4\pi),\quad
+h(z)=-\Xi'(z)/\Xi(z),\quad
+M(z)=\frac{h(z)-cz}{z^2+1/4}.\label{eq:M}
+\end{gather}
+For $s_z=\frac12-iz$ with $\Im z>\frac12$, define
+\[
+\mathcal A(s)=\frac1s+\frac1{s-1}-\frac12\log\pi
++\frac12\frac{\Gamma'}{\Gamma}(s/2).
+\]
+The functional equation and logarithmic differentiation give, unconditionally in this safe half-plane,
+\begin{equation}\label{eq:Msafe}
+\boxed{M(z)=\frac{i\mathcal A(s_z)-i\sum_{n\ge2}\Lambda(n)n^{-s_z}-cz}{z^2+1/4}.}
+\end{equation}
+In particular, for $y>\frac12$,
+\begin{equation}\label{eq:scalar}
+(y^2-\tfrac14)\Im M(iy)
+=cy-\mathcal A(\tfrac12+y)
++\sum_{n\ge2}\Lambda(n)n^{-1/2-y}.
+\end{equation}
+The apparent singularities at $z=\pm i/2$ are removable; $h(i/2)=ic/2$ and $h$ is odd.
+
+Our target remains
+\begin{equation}\label{eq:target}
+\lim_N\Tr\bigl(\mathcal P_N(w)^*\mathcal P_N(z)\bigr)
+=\frac{M(z)-\overline{M(w)}}{z-\bar w},
+\end{equation}
+with a common arithmetic construction for every $z,w$ and locally uniform convergence. Under RH the right side has the known zero-measure realization
+\[
+\sum_\gamma\frac{m_\gamma}
+{(\gamma^2+1/4)(\gamma-z)(\gamma-\bar w)}.
+\]
+That conditional representation cannot be used as the input to an independent arithmetic derivation. Conversely, a positive identity \eqref{eq:target} on the regular part of the upper half-plane excludes every pole of $M$ there and hence forces RH: the imaginary part of a nonconstant polar principal part changes sign around a small circle.
+
+\begin{target}[Frobenius matching and completed residual]
+For a specified common family of normalized theta columns, establish that its actual local Frobenius action induces the displacement operators in \eqref{eq:primetrace}. Evaluate the mixed local integrals, including nonprincipal characters and exceptional primes. Identify the archimedean, pole, and normalization terms in \eqref{eq:Msafe}, and prove that the completed kernel has an arithmetic residual Gram representation, for example of the form \eqref{eq:Schur}, with a locally uniform remainder tending to zero.
+\end{target}
+
+An equivalent sufficient route through Theorem~\ref{thm:four} is to construct an intrinsic Hermitian pencil and source, then prove that the four source ratios recover $m_N\to M$ locally uniformly in a safe half-plane, with the boundedness needed for normal-family continuation. The earlier scalar resolvent criterion supplies the continuation step; what remains is the source-dependent arithmetic comparison.
+
+The Connes connection is specific. Andrews--Connes--La Gatta give, on their test space with both pole functionals removed, a trace expression involving $1-P-\widehat P$ and reduce a positivity question to a Schur complement under stated hypotheses \cite{Connes}. That middle operator is not positive on the full ambient space. A new theta construction must reproduce that completed form or \eqref{eq:target}, not merely an arbitrary positive trace.
+
+\textbf{Established here:} the weighted adjoint; the character and Frobenius identities; the repeated-lift averaging rule; the local polarized Euler identity and its subtraction; the four-source determinant reconstruction; and the elementary-divisor bound. \textbf{Still unproved:} the arithmetic matching and completed limiting identity for the original theta chain. No claim of a new proof of RH, or of novelty of elementary Fourier and determinant identities, is made.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{GQT} W. T. Gan, Y. Qiu, and S. Takeda,
+\emph{The regularized Siegel--Weil formula (the second term identity) and the Rallis inner product formula},
+\href{https://arxiv.org/abs/1207.4709}{arXiv:1207.4709}, especially (1.1) and Section 11.
+\bibitem{Slijepcevic} S. Slijep\v{c}evi\'{c},
+\emph{Outline of Alp\"oge's proof of the generalised Riemann hypothesis},
+21 November 2026, Definition 6.8.
+\href{https://hexagonmath.org/pdf/2611.00812}{Hexagon 2611.00812}.
+\bibitem{Rubinstein} M. O. Rubinstein, project editor,
+\emph{The Alp\"oge--Claude proof of the Riemann hypothesis explained for the Riemann zeta function},
+version 2, working reconstruction, 22 November 2026, Section III.8.3, Lemma T3.
+\href{https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf}{Online PDF}.
+\bibitem{Connes} R. Andrews, A. Connes, and A. La Gatta,
+\emph{The uncertainty operator, the Weil ground state and the zeros of zeta: a numerical study and conditional positivity of the Weil quadratic form},
+\href{https://arxiv.org/abs/2611.13129}{arXiv:2611.13129}, Section 8.
+\end{thebibliography}
+}
+\end{document}

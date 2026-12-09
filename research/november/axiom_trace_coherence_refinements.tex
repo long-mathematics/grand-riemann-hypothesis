@@ -1,0 +1,543 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\pdfmapfile{+symbols.map}\fi
+\usepackage[margin=0.94in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{enumitem}
+\setlist{nosep}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\dd}{\,d}
+\title{Trace Comparison and Local Coherence\\\large Concrete refinements for the Ramanujan--Petersson,\\abelian-degree, and dihedral GRH programs}
+\author{Research memorandum prepared for Christopher D. Long\\\small With AI-assisted derivations and parallel mathematical checks}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We isolate two rigorous refinements arising from comparison of Axiom's
+Ramanujan--Petersson development with the existing abelian-degree and
+dihedral GRH notes. First, the attached local-coherence criterion extends
+to any fixed boundary $\theta\geq\tfrac12$. For the discriminant-$-23$
+weight-one form, a subexponential mean-square bound for an explicit
+Laguerre sum over ordinary good primes alone is equivalent to the desired
+zero-free half-plane. Gamma factors and finitely many primes are bounded;
+higher prime powers have at most polynomial growth in general and are
+uniformly bounded for this $S_3$ family by an Adams-operation identity.
+Second, the paired
+singular-value identity gives optimal constants for every exterior-power
+trace of an abelian endomorphism and for its Frobenius insertions. These
+are sharpened reductions and quantitative corollaries, not a proof of a
+new number-field RH or an improved zero-free boundary. Historical
+priority is not asserted.
+\end{abstract}
+
+\section{What is actually transferred from Axiom}
+
+Axiom's report and source~\cite{axiom,poly} compare arithmetic Hecke
+traces with geometric Frobenius traces. For the discriminant form the
+comparison is
+\[
+ \alpha^n+\beta^n+\sum_{\lambda\in B}\lambda^n
+ =R(n)+\sum_{\mu\in M}\mu^n,
+ \qquad |\mu|\leq p^{11/2},\quad R(n)=O(p^{5n}).
+\]
+The multisets retain positive multiplicities. The previously uncontrolled
+degree-zero and degree-two eigenvalues can stay on the left. Their
+noncancellation is essential. The general source explicitly permits
+$|R(n)|\leq C(n+1)^dr^n$; polynomial error tolerance is already Axiom's
+theorem, not a new contribution of this memorandum.
+
+The geometric sheaf is
+$\operatorname{Sym}^{k-2}(R^1\pi_*\mathbf Q_\ell)\otimes\pi_N$,
+where $\pi_N$ is a finite permutation local system. Weil II supplies the
+$H_c^1$ weight bound. This is a genuine deep input. At $k=2$, only the
+finite-monodromy factor remains, so a finite cover, its compactification,
+and its Jacobian give an alternative route through curve RH. At higher
+weights the symmetric-power factor generally has infinite monodromy.
+Pointwise Hasse bounds and $O(q)$ base points give only $O(q^{k/2})$;
+the required scale is $O(q^{(k-1)/2})$. The missing factor $q^{1/2}$
+cannot be supplied by applying an abelian bound separately to each fiber.
+
+The $S_3$ target of the GRH repository is already locally tempered:
+its good-prime eigenvalues are roots of unity. Axiom's new formal proof
+therefore does not improve this target's local coefficient bounds.
+Its useful lesson is to seek a correctly normalized arithmetic trace
+comparison and a uniform growth estimate, without first insisting on a
+full identification of the underlying spaces.
+
+\section{The local-coherence criterion and a variable boundary}
+
+Let $\mathcal X$ be an entire function of order one whose zeros
+$\varrho=\beta+i\gamma$ lie in $0\leq\beta\leq1$, with positive integer
+multiplicities $m_\varrho$. Suppose the usual Hadamard expansion applies;
+in particular $\sum_\varrho m_\varrho/(1+|\varrho|^2)<\infty$.
+For the RH conclusion also assume reflection symmetry about
+$\Rea s=\tfrac12$. Fix $a>1$, a compact interval $I$ of positive length,
+and $\tfrac12\leq\theta<1$. Set
+\[
+ A=a+i\tau,\qquad d=2(a-\theta),\qquad
+ w_\varrho(\tau)=1-\frac d{A-\varrho},
+\]
+\begin{equation}
+ C_{n,\theta}(\tau)
+ =-d^2\sum_\varrho\frac{m_\varrho}{(A-\varrho)^2}
+                 w_\varrho(\tau)^{n-1},
+ \qquad E_{n,\theta}(I)=\int_I|C_{n,\theta}(\tau)|^2\dd\tau.
+ \label{eq:coherence}
+\end{equation}
+Each series converges absolutely and locally uniformly in $\tau$.
+The elementary identity governing the construction is
+\begin{equation}
+ |w_\varrho(\tau)|^2
+ =1+\frac{2d(\beta-\theta)}{(a-\beta)^2+(\tau-\gamma)^2}.
+ \label{eq:modulus}
+\end{equation}
+
+\begin{theorem}[Boundary detection]
+The following are equivalent:
+\begin{enumerate}
+ \item $\mathcal X$ has no zero with $\beta>\theta$;
+ \item $E_{n,\theta}(I)=O(1)$;
+ \item $\limsup_{n\to\infty}E_{n,\theta}(I)^{1/n}\leq1$.
+\end{enumerate}
+One fixed interval $I$ suffices. If some zero satisfies $\beta>\theta$,
+then the actual limit exists and is
+\begin{equation}
+ \lim_{n\to\infty}E_{n,\theta}(I)^{1/n}
+ =1+\sup_{\beta>\theta}
+ \frac{2d(\beta-\theta)}{(a-\beta)^2+\dist(\gamma,I)^2}>1.
+ \label{eq:rate}
+\end{equation}
+If no zero satisfies $\beta>\theta$, then
+\begin{equation}
+ \lim_{n\to\infty}E_{n,\theta}(I)
+ =d^4\sum_{\beta=\theta}m_\varrho^2
+                     \int_I|a+i\tau-\varrho|^{-4}\dd\tau.
+ \label{eq:boundarylimit}
+\end{equation}
+The last limit may be zero if there are no boundary zeros. For an
+automorphic completion at $\theta=\tfrac12$, reflection and its
+infinitely many zeros make it finite and strictly positive under RH.
+\end{theorem}
+
+\begin{proof}
+If $\beta\leq\theta$, equation~\eqref{eq:modulus} bounds each power
+by one. The summable uniform majorant proves boundedness. Terms with
+$\beta<\theta$ tend uniformly to zero after summing, by dominated
+convergence. For boundary zeros write $w_\varrho=e^{i\phi_\varrho}$.
+Then
+\[
+ \phi_\varrho'(\tau)
+ =-\frac d{(a-\theta)^2+(\tau-\gamma)^2}.
+\]
+For distinct boundary zeros, the derivative of the phase difference
+vanishes only at the midpoint of their ordinates. Delete a small
+neighborhood of that midpoint and integrate by parts on the complement.
+Every off-diagonal integral tends to zero. The square of the summable
+majorant permits passage through the double sum, proving
+\eqref{eq:boundarylimit}.
+
+If some $\beta>\theta$, put $R=\sup_{\varrho,\tau\in I}|w_\varrho(\tau)|>1$.
+Uniform summability gives $E_n=O(R^{2(n-1)})$. Fix $1<r<R$.
+Only finitely many zeros have $\sup_I|w_\varrho|>r$, because
+$w_\varrho\to1$ uniformly as $|\varrho|\to\infty$.
+For distinct growing zeros, equality of their squared moduli is an
+equality between distinct rational functions of $\tau$, so it occurs
+at finitely many points. A smaller interval $J\subset I$ therefore
+has one uniquely dominant zero $\varrho_0$, with
+$|w_{\varrho_0}|>r$ and all other ratios bounded by $\eta<1$.
+Uniform absolute summability gives
+\[
+ C_n=-\frac{d^2m_{\varrho_0}}{(A-\varrho_0)^2}
+           w_{\varrho_0}^{n-1}
+       +O(\eta^{n-1}|w_{\varrho_0}|^{n-1})\quad\hbox{on }J.
+\]
+Thus $E_n\geq c r^{2(n-1)}$ for sufficiently large $n$.
+Let $r\uparrow R$ and use~\eqref{eq:modulus}.
+\end{proof}
+
+\subsection{Generating function and the Li connection}
+Put $g=\mathcal X'/\mathcal X$. Differentiating the Hadamard expansion gives
+\[
+ C_{n,\theta}(\tau)
+ =d^2\sum_{j=0}^{n-1}\binom{n-1}{j}
+                   \frac{d^j}{(j+1)!}g^{(j+1)}(A).
+\]
+In a neighborhood of $z=0$,
+\begin{equation}
+ \sum_{n\geq1}C_{n,\theta}(\tau)z^{n-1}
+ =\frac d z\left[g\left(A+\frac{dz}{1-z}\right)-g(A)\right].
+ \label{eq:generating}
+\end{equation}
+Indeed
+\[
+ A+\frac{dz}{1-z}
+ =\theta+i\tau+(a-\theta)\frac{1+z}{1-z},
+\]
+which maps the unit disk onto $\Rea s>\theta$. The difference cancels
+the affine terms in $\log\mathcal X$. Hence multiplying $\mathcal X$
+by $e^{u+vs}$ does not change any $C_n$.
+
+If $\lambda_n$ denotes the appropriately regularized shifted Li sum
+$\sum_\varrho m_\varrho(1-w_\varrho^n)$, then
+\[
+ C_{n,\theta}=\lambda_{n+1}-2\lambda_n+\lambda_{n-1}.
+\]
+This identity is already absolutely convergent after taking the
+second difference. Li-type criteria and their Laguerre arithmetic
+expressions have substantial prior literature~\cite{lagarias,li}.
+The attached note's useful additional formulation is its interval
+mean square, dephasing limit, and explicit off-line growth rate.
+
+\section{A prime-only arithmetic criterion}
+
+Suppose a primitive completed $L$-function has the form
+\[
+ \mathcal X(s)=B^s\Gamma(s+\kappa)L(s),\qquad B>0,\quad\kappa\geq0,
+\]
+is entire as above, and, for $\Rea s>1$,
+\[
+ -\frac{L'}L(s)=\sum_p\sum_{r\geq1}c(p,r)\log p\,p^{-rs},
+ \qquad |c(p,r)|\leq M.
+\]
+For any fixed finite set $S$ define
+\begin{equation}
+ \cP_{n,\theta}^{S}(\tau)
+ =\frac{d^2}{n}\sum_{p\notin S}c(p,1)(\log p)^2p^{-a-i\tau}
+                   L_{n-1}^{(1)}(d\log p).
+ \label{eq:primeonly}
+\end{equation}
+The prime sum converges absolutely for each fixed $n$.
+
+\begin{theorem}[Ordinary primes suffice]
+Under these hypotheses, absence of zeros in $\Rea s>\theta$ is equivalent to
+\begin{equation}
+ \text{for every }\varepsilon>0,\quad
+ \|\cP_{n,\theta}^{S}\|_{L^2(I)}\leq K_\varepsilon e^{\varepsilon n}
+ \quad(n\geq1).
+ \label{eq:primecriterion}
+\end{equation}
+At $\theta=\tfrac12$ this is equivalent to RH. The corrections omitted
+from~\eqref{eq:primeonly} are $O(n)$ uniformly in $\tau$ when
+$\theta=\tfrac12$, and $O_\theta(1)$ when $\theta>\tfrac12$.
+The original completed energy has the finite limit stated earlier;
+that finite-limit assertion is not asserted for the prime-only energy.
+\end{theorem}
+
+\begin{proof}
+Logarithmic differentiation and the binomial theorem give
+\begin{align}
+ C_{n,\theta}(\tau)
+ =d^2\bigg[&\sum_{j\geq0}
+ \frac{(1-d/(A+\kappa+j))^{n-1}}{(A+\kappa+j)^2}\notag\\
+ &+\frac1n\sum_{p,r\geq1}c(p,r)r(\log p)^2p^{-rA}
+                  L_{n-1}^{(1)}(dr\log p)\bigg].
+ \label{eq:arithmetic}
+\end{align}
+Since $\theta+\kappa+j>0$, the powers in the gamma sum have modulus
+at most one, and its absolute value is bounded by
+$d^2\sum_{j\geq0}(a+\kappa+j)^{-2}$, independently of $n$ and $\tau$.
+
+The classical Laguerre bound~\cite{dlmf}
+\[
+ \frac{|L_{n-1}^{(1)}(x)|}{n}\leq e^{x/2}\quad(x\geq0)
+\]
+bounds the contribution of a fixed prime by
+\[
+ Md^2(\log p)^2\sum_{r\geq1}r p^{-r\theta}
+ =Md^2(\log p)^2\frac{p^{-\theta}}{(1-p^{-\theta})^2}.
+\]
+Thus finitely many primes contribute $O(1)$. The same inequality
+handles all $r\geq2$ when $\theta>\tfrac12$.
+
+At the endpoint put
+\[
+ H_2(s)=\sum_p\sum_{r\geq2}c(p,r)\log p\,p^{-rs}.
+\]
+This is holomorphic for $\Rea s>\tfrac12$, and Chebyshev's bound followed
+by partial summation gives, for $\sigma>\tfrac12$,
+\[
+ |H_2(\sigma+it)|
+ \leq\frac{M}{1-2^{-1/2}}\sum_p\log p\,p^{-2\sigma}
+ \ll_M\frac1{\sigma-\tfrac12}.
+\]
+If $K_{n,2}$ is the higher-power contribution in~\eqref{eq:arithmetic},
+its generating function is
+\[
+ \sum_{n\geq1}K_{n,2}(\tau)z^{n-1}
+ =\frac d z\left[H_2(A)-H_2\left(A+\frac{dz}{1-z}\right)\right].
+\]
+On $|z|=R=n/(n+1)$ the argument on the right has real part at least
+$\tfrac12+d/(4n+2)$. Cauchy's coefficient bound and
+$R^{-(n-1)}\leq e$ imply $K_{n,2}=O(n)$, uniformly in $\tau$.
+Consequently $C_n-\cP_n^S=O(n)$. Subexponential $L^2$ growth is
+unchanged by such an error, and the preceding theorem applies.
+\end{proof}
+
+\subsection{The discriminant-$-23$ target}
+For the existing target
+\[
+ f(z)=\eta(z)\eta(23z),\quad L_\rho(s)=L(s,f),\quad
+ \Lambda_\rho(s)=\left(\frac{\sqrt{23}}{2\pi}\right)^s\Gamma(s)L_\rho(s),
+\]
+the completion is entire, and $|c(p,r)|\leq2$ at every prime~\cite{grh}.
+At good primes its first coefficient is
+\[
+ c(p,1)=\begin{cases}
+ 2,&p\text{ split principal in }\mathbf Q(\sqrt{-23}),\\
+ -1,&p\text{ split nonprincipal},\\
+ 0,&p\text{ inert}.
+ \end{cases}
+\]
+Thus the precise remaining estimate is subexponential local $L^2$ growth of
+\begin{equation}
+ \boxed{\quad
+ \frac{d^2}{n}\left(2\sum_{p\text{ split principal}}
+       -\sum_{p\text{ split nonprincipal}}\right)
+ (\log p)^2p^{-a-i\tau}L_{n-1}^{(1)}(d\log p).
+ \quad}\label{eq:target}
+\end{equation}
+The prime $23$, or any other fixed finite set, may be omitted.
+For $a=2$, the choices $d=3$ and $d=2.26$ target RH and the boundary
+$\theta=0.87$, respectively. The latter is the concrete improvement target
+already recorded in the repository, not a new certification of the
+current external record.
+
+\begin{proposition}[The $S_3$ higher-power correction is bounded]
+For the target above and every $\tfrac12\leq\theta<1$,
+\[
+ \sup_{n\geq1}\sup_{\tau\in I}
+ |C_{n,\theta}(\tau)-\cP_{n,\theta}^{S}(\tau)|<\infty.
+\]
+Consequently the following conditions are equivalent: no target zero
+has $\Rea s>\theta$; the prime-only energy
+$\int_I|\cP_{n,\theta}^{S}|^2\dd\tau$ is bounded; and that energy has
+subexponential growth. This does not identify its limiting value with
+the completed energy's limiting value.
+\end{proposition}
+
+\begin{proof}
+The second Adams operation obeys
+\[
+ \Tr\rho(g^2)=1-\epsilon(g)+\Tr\rho(g),\qquad g\in S_3.
+\]
+This differs from the tensor-square identity
+$\End\rho=1\oplus\epsilon\oplus\rho$ by the sign of $\epsilon$.
+Set $Q(w)=\zeta(w)L_\rho(w)/L(w,\epsilon)$. Up to fixed bad-prime
+corrections, the entire even-power portion of the logarithmic Euler sum is
+\[
+ H_{\rm even}(s)
+ :=\sum_{p\notin S}\sum_{r\geq1}c(p,2r)\log p\,p^{-2rs}
+ =-\frac{Q'}Q(2s).
+\]
+The zeros and poles of $Q$ all have real part at most $1$, by the
+classical Euler-product nonvanishing in $\Rea w>1$. After clearing the
+zeta pole it is a quotient of entire functions of order at most one.
+Its differentiated logarithm thus has an absolutely convergent expansion
+over zeros and poles with signed multiplicities.
+
+For any meromorphic function $Q$ with that property, denote by
+$\mathcal T_n[Q;A,d]$ the derivative transform in
+equation~\eqref{eq:generating}. The Laguerre contribution of
+$H_{\rm even}$ is
+\[
+ \tfrac12\mathcal T_n[Q;2A,2d].
+\]
+Its transformed boundary is $\Rea w=2\theta\geq1$. Every divisor
+point is on or to the left of that boundary, so each corresponding
+Cayley multiplier has modulus at most one. Absolute summation of the
+squared-resolvent weights, now using absolute multiplicities, gives a
+uniform bound. The odd powers $r\geq3$ are bounded directly by the
+Laguerre inequality and
+$\sum_{p,r\geq3}r(\log p)^2p^{-r\theta}<\infty$.
+Gamma and finite-prime corrections were bounded above. The energy
+equivalences follow from the boundary-detection theorem and the
+$L^2$ triangle inequality.
+\end{proof}
+
+The same proof applies throughout the repository's family of nontrivial
+order-three class characters of imaginary quadratic fields; the bound
+may depend on the field, $a$, $\theta$, and $I$.
+This formulation needs no separate value of $L_\rho'(1)/L_\rho(1)$.
+It also avoids the pole introduced by the fold
+$F=\zeta_K L_\rho$. The fold remains valuable for Rankin--Selberg periods
+and nonnegative local coefficients, but those coefficients alone do not
+bound the oscillatory Laguerre sum. Taking absolute values in the
+Laguerre inequality leaves a divergent majorant at $\theta\leq1$.
+
+For unitary-normalized holomorphic newforms, Axiom's bound supplies
+$|c(p,r)|\leq2$ at good primes. Thus the same ordinary-prime reduction
+applies once their standard finite bad factors and gamma completion are
+included or bounded. This is a concrete use of local Ramanujan bounds
+inside a global zero-detection criterion, not an implication of GRH.
+
+\section{A sharp all-degree trace bound from abelian degrees}
+
+Let $X$ be an abelian variety of dimension $g$, with ample symmetric
+class $H$. For an endomorphism $u$ write
+\[
+ \delta_k(u)=\frac{(u^*H)^kH^{g-k}}{H^g},\qquad0\leq k\leq g.
+\]
+Use the Rosati-compatible complex realization $U$ of the current
+abelian comparison note~\cite{abelian}. Its singular values are
+$s_1,s_1,\ldots,s_g,s_g$, and, with $t_i=s_i^2$,
+\[
+ e_k(t_1,\ldots,t_g)=\binom gk\delta_k(u).
+\]
+
+\begin{theorem}[Optimal exterior-trace constants]
+For $0\leq m\leq2g$,
+\begin{equation}
+ \boxed{\quad
+ |\Tr(\wedge^m U)|
+ \leq\binom{2g}{m}
+ \sqrt{\delta_{\lfloor m/2\rfloor}(u)
+       \delta_{\lceil m/2\rceil}(u)}.
+ \quad}\label{eq:sharp}
+\end{equation}
+The constant is optimal in every degree. Non-isogenies are included.
+\end{theorem}
+
+\begin{proof}
+The trace is bounded by the nuclear norm
+$e_m(s_1,s_1,\ldots,s_g,s_g)$. Set $a_0=\lfloor m/2\rfloor$ and
+$b_0=\lceil m/2\rceil$. Choose uniformly an $m$-subset of the $2g$
+labeled copies $(i,1),(i,2)$. Let $D$ consist of indices selected twice
+and $B$ those selected once. Split $B$ uniformly into parts of sizes
+$a_0-|D|$ and $b_0-|D|$, and adjoin $D$ to each part to obtain $S,T$.
+Both sizes are nonnegative; the marginal distributions of $S,T$ are
+uniform on the subsets of sizes $a_0,b_0$ by permutation symmetry.
+Independence is not needed. With $t_S=\prod_{i\in S}t_i$, the selected
+singular-value product is $\sqrt{t_St_T}$. Therefore
+\[
+ \frac{e_m(s_1,s_1,\ldots,s_g,s_g)}{\binom{2g}{m}}
+ =\mathbb E\sqrt{t_St_T}
+ \leq\sqrt{\mathbb E t_S\,\mathbb E t_T}
+ =\sqrt{\delta_{a_0}(u)\delta_{b_0}(u)}.
+\]
+Multiplication-by-an-integer endomorphisms attain equality.
+\end{proof}
+
+The first-degree case already appears in the existing elementary note.
+The refinement is the optimal constants in all degrees. It uses the
+stronger paper's Rosati apparatus, rather than improving the
+prerequisite-light interpolation proof for free. No claim of historical
+novelty is made for this elementary corollary.
+
+\begin{proposition}[Frobenius insertions]
+If $X/\mathbb F_q$ and the polarization is defined over $\mathbb F_q$,
+then for every $n\geq0$ and every endomorphism $u$,
+\[
+ |\Tr(\wedge^m(UF^n))|
+ \leq\binom{2g}{m}q^{nm/2}
+ \sqrt{\delta_{\lfloor m/2\rfloor}(u)
+       \delta_{\lceil m/2\rceil}(u)}.
+\]
+No commutation assumption on $u$ and $F$ is required.
+\end{proposition}
+\begin{proof}
+$F^\dagger F=q$ makes $q^{-n/2}F^n$ unitary in the same Hermitian form.
+Right multiplication by it preserves singular values. Apply the preceding
+proof after scaling by $q^{n/2}$.
+\end{proof}
+
+For a finite group acting over $\mathbb F_q$ on a smooth projective curve, choose an
+invariant polarization on its Jacobian. The Frobenius action on each
+character multiplicity space $M_\chi$ then satisfies
+$|\Tr(F^n\mid M_\chi)|\leq\dim(M_\chi)q^{n/2}$.
+Removing a finite stable boundary adds only a bounded term: the exact
+sequence from $H^0$ of the boundary to $H_c^1$ shows that these extra
+eigenvalues are roots of unity. This supplies the finite-monodromy
+geometric estimate needed in Axiom's weight-two branch. These facts
+are classical consequences of curve RH; their value here is the
+explicit quantitative interface.
+
+\section{The next arithmetic comparison and its limits}
+
+The earlier level-$23$ theta construction~\cite{theta} already provides an isometric
+intertwiner $J_0$ retaining the three class labels. Its compressed
+prime-ideal shift series gives the exact logarithmic Euler derivative.
+Differentiation therefore also produces the Laguerre coefficients in
+the safe half-plane. A finite-dimensional unitary class representation
+does not bound the norm of the resulting infinite oscillatory prime sum.
+
+A sufficient next result is an independently constructed arithmetic
+quantity $T_n(\tau)$ such that, for fixed $a,\theta,I$,
+\[
+ \|T_n\|_{L^2(I)}+\|\cP_{n,\theta}^S-T_n\|_{L^2(I)}
+ \leq e^{o(n)}.
+\]
+For example, a trace of a contraction power with trace-norm cost
+$e^{o(n)}$, plus an $L^2$ error of that size, would suffice.
+This scalar growth comparison is less information than a full
+two-variable completed resolvent Gram identity. Neither comparison has
+been constructed here. Assigning the zeros themselves to a formal
+operator would not provide independent arithmetic evidence.
+
+Axiom's use of a larger permutation module also supports retaining
+$\End\rho\oplus1=P_3\oplus P_2$ during an integral construction.
+This may simplify early projection bookkeeping. Its extra zeta factor
+introduces a pole that must be accounted for; it does not supply the
+missing class-sensitive jet divisibility or lower-covolume estimate.
+
+The coherence transform removes only genuine affine logarithmic
+normalizations. It does not prove that an arbitrary arithmetic metric
+discrepancy is such a normalization. Bounded support Weil positivity,
+one entropy identity at $s=1$, and finitely many checked indices do not
+give the uniform-in-$n$ estimate above. Likewise, a high zero far from
+$I$ has a positive but very small growth exponent in~\eqref{eq:rate};
+a short computation on one interval cannot certify RH.
+
+\paragraph{Verification status.}
+The full Axiom technical report and the core source were inspected;
+the Lean development and comparator were not independently rebuilt.
+The proofs above received parallel AI-assisted mathematical checks and
+small exact algebraic normalization checks. They are ordinary
+mathematical derivations, not Lean-certified results or independent
+human peer review. No new RH estimate is asserted.
+
+\clearpage
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{axiom} Axiom Math, \emph{A proof of the Ramanujan--Petersson
+conjecture, formalized in Lean}, technical report, pp.~5--7.
+\url{https://github.com/AxiomMath/RamanujanPetersson/blob/main/TechnicalReport.pdf}.
+Source revision inspected: \texttt{dd91d581966c5c49e9b1221afe2530e326718dba}.
+\bibitem{poly} Axiom Math, \href{https://github.com/AxiomMath/RamanujanPetersson/blob/dd91d581966c5c49e9b1221afe2530e326718dba/RamanujanPetersson/Gamma0/Analysis/PowerSumPoly.lean}{\texttt{PowerSumPoly.lean}},
+theorem \texttt{norm\_le\_of\_powerSum\_poly}, in the same repository,
+under \texttt{RamanujanPetersson/Gamma0/Analysis/}.
+\bibitem{abelian} C.~D.~Long research program, \emph{Finite-time spectral
+comparison on abelian varieties}, current Paper III, 27 November 2026.
+\url{https://github.com/long-mathematics/abelian-degree-polynomials}.
+\bibitem{grh} C.~D.~Long research program, \emph{Grand Riemann hypothesis:
+dihedral folding research}, current transfer note, especially
+\texttt{landau.tex}, \texttt{archimedean.tex}, and \texttt{arithmetic.tex}.
+\url{https://github.com/long-mathematics/grand-riemann-hypothesis}.
+\bibitem{lagarias} J.~C.~Lagarias, Li coefficients for automorphic
+$L$-functions, \emph{Ann. Inst. Fourier} \textbf{57} (2007), 1689--1740.
+\url{https://doi.org/10.5802/aif.2311}.
+\bibitem{li} A.-M.~Ernvall-Hyt\"onen, A.~Od\v zak, L.~Smajlovi\'c,
+and M.~Su\v si\'c, \emph{On generalized Li criterion for a certain
+class of $L$-functions}, 2014. \url{https://arxiv.org/abs/1410.4384}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions,
+equation 18.14.8. \url{https://dlmf.nist.gov/18.14.E8}.
+\bibitem{attached} \emph{The Local Coherence Energy of Automorphic
+$L$-Functions}, one-page note supplied in the conversation.
+The theorem in Section~2 extends its boundary parameter and retains
+its interval-energy proof.
+\bibitem{theta} Earlier project notes,
+\texttt{polarized\_theta\_trace\_addendum.pdf} and
+\texttt{cm\_theta\_frobenius\_trace.pdf}; supplied research documents
+inspected for the class-label intertwiner, prime-ideal trace, and
+completed-kernel comparison.
+\end{thebibliography}
+\end{document}

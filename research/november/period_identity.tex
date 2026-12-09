@@ -1,0 +1,1779 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem,booktabs,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black,citecolor=blue!45!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small A direct period identity: precise targets}
+\fancyhead[R]{\small 22 November 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlist{itemsep=3pt,topsep=5pt}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}\newtheorem{target}[theorem]{Target statement}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\newcommand{\Cp}{\mathbb C_+}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\newcommand{\RH}{\mathrm{RH}}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calH}{\mathcal H}
+\title{Toward a Direct Period Identity\\[5pt]
+\large An exact analytic model for the Riesz kernel, a quantitative transfer theorem, and the remaining automorphic comparison}
+\author{Working mathematical note}
+\date{22 November 2026}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\begin{abstract}
+The prime-power smoothing in the supplied note of Robin Zhang determines a continuous kernel with spectral weight $(\gamma^2+1/4)^{-1}$. We give an explicit, exactly normalized Gram representation of this kernel in a Hardy model space, with formulas requiring no enumeration of zeta zeros. Its proof uses RH. We also give an exponential filter that transfers a uniform approximation to a screw kernel into the desired stationary Gram identity, with error at most $4\delta+c(2e^{-R/2}+e^{-R})$. The remaining arithmetic task is stated as a polarized identity for actual normalized theta periods. A resolvent version is particularly natural: its target is an explicit Pick kernel formed from $\xi'/\xi$. The analytic constructions below do not identify these features with the higher-rank theta periods in Zhang's note and make no claim of a new proof of RH or of novelty of the underlying Clark theory.
+\end{abstract}
+
+\textbf{Further results.} Appendix~\ref{sec:finitecriterion} reduces the polarized target to a finite scalar comparison. Appendix~\ref{sec:comparisonaudit} computes an explicit global theta model and an unconditional obstruction. Appendix~\ref{sec:inputrule} gives an integer-input norm identity and a phase-based comparison under RH. Appendix~\ref{sec:arithmeticfinite} replaces critical-line phase evaluations in the input rule by finite arithmetic sums and Gaussian integrals. It proves an exact finite period identity with a displayed unitarity defect, and isolates a single arithmetic energy bound that would make the remainder vanish. That bound has not been derived here from the original theta chain.
+
+\section{The theorem to seek}
+
+The arithmetic target is a \emph{mixed} period identity with common auxiliary data at each stage. Separate norm estimates do not determine arbitrary mixed pairings; Appendix~\ref{sec:finitecriterion} shows how resolvent structure makes the scalar comparison sufficient.
+
+Put
+\begin{equation}\label{eq:xiM}
+\begin{gathered}
+\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad
+\Xi(z)=\xi(\tfrac12+iz),\\
+c=2+\gamma_E-\log(4\pi),\qquad
+h(z)=-\frac{\Xi'(z)}{\Xi(z)},\qquad
+M(z)=\frac{h(z)-cz}{z^2+1/4}.
+\end{gathered}
+\end{equation}
+Here $\gamma_E$ is Euler's constant. The apparent singularities of $M$ at $\pm i/2$ are removable, independently of RH; the calculation appears below. Elsewhere $M$ is initially meromorphic.
+
+\newpage
+\begin{target}[Direct polarized resolvent-period identity]\label{target:resolvent}
+Construct, from normalized theta-lift or Bessel/Fourier--Jacobi periods, positive Hilbert spaces $\calH_N$ and holomorphic families $\mathcal P_N(z)\in\calH_N$ such that
+\begin{equation}\label{eq:targetpick}
+\boxed{\displaystyle
+\lim_{N\to\infty}\ip{\mathcal P_N(z)}{\mathcal P_N(w)}_{\calH_N}
+=\frac{M(z)-\overline{M(w)}}{z-\bar w}.}
+\end{equation}
+Require locally uniform convergence for $z,w\in\Cp$ away from any initially possible poles. The period data, normalizing constants, and test vectors must be prescribed arithmetically, without taking the desired kernel or a list of zeta zeros as input. They must be common to all $z,w$ in each compact set.
+\end{target}
+
+This is a target, not a proved consequence of Zhang's note. Its right side is an explicit two-variable function. Its diagonal is
+\begin{equation}\label{eq:pickdiag}
+\frac{\operatorname{Im}M(z)}{\operatorname{Im}z}.
+\end{equation}
+Thus a proof directly from periods would establish that $M$ is a Herglotz function. A meromorphic function with nonnegative imaginary part on every punctured neighborhood of an interior pole cannot have such a pole: the imaginary part of its leading Laurent term takes both signs around a small circle. Every nonreal zero of $\Xi$ gives a nonremovable pole of $M$, and the symmetries of $\Xi$ place a nonreal zero in $\Cp$ if there is one anywhere. Consequently even the diagonal positivity in \eqref{eq:pickdiag}, proved on the whole regular part of $\Cp$, forces RH.
+
+The full polarized identity contains more structure: it identifies an arithmetic Hilbert-space model for the resolvent kernel. The established analytic realization under RH is
+\begin{equation}\label{eq:pickmeasure}
+\frac{M(z)-\overline{M(w)}}{z-\bar w}
+=\int_\R\frac{\dd\mu(\lambda)}{(\lambda-z)(\lambda-\bar w)},\qquad
+\mu=\sum_\gamma\frac{m_\gamma}{\gamma^2+1/4}\delta_\gamma.
+\end{equation}
+Here and below $\gamma$ runs over distinct ordinates, with multiplicity $m_\gamma$ recorded in the weight. Formula \eqref{eq:pickmeasure} is proved in Section~\ref{sec:clark}.
+
+The equivalent time-domain objective is to construct actual period vectors $V_N(t)$ with
+\begin{equation}\label{eq:timetarget}
+\ip{V_N(t)}{V_N(s)}\longrightarrow K(t-s)
+\end{equation}
+locally uniformly in $s,t\in\R$, where $K$ is defined entirely by prime powers in the next section. The resolvent formulation smooths the rough time orbit and is therefore a useful first target for a period calculation.
+
+\section{Exact arithmetic normalization}\label{sec:kernel}
+
+For $x\ge1$ define
+\begin{equation}\label{eq:G}
+G(x)=\sum_{n\le x}\Lambda(n)\left(\frac{x}{n}-1\right)
+-x\log x+(1+\gamma_E)x.
+\end{equation}
+The factor $x/n-1$ makes the value at prime-power endpoints unambiguous. Set $u=|t|$ and
+\begin{equation}\label{eq:K}
+\boxed{\displaystyle
+K(t)=e^{-u/2}\left[G(e^u)-\log(2\pi)
++\sum_{n\ge1}\frac{e^{-2nu}}{2n(2n+1)}\right].}
+\end{equation}
+In particular,
+\begin{equation}\label{eq:c}
+K(0)=c=2+\gamma_E-\log(4\pi)
+=0.046191417932242067628620495813\ldots.
+\end{equation}
+The last series in \eqref{eq:K} is elementary. For $0<r<1$,
+\begin{equation}\label{eq:T}
+T(r):=\sum_{n\ge1}\frac{r^{2n}}{2n(2n+1)}
+=1-\tfrac12\log(1-r^2)-\frac{\operatorname{artanh}r}{r},
+\end{equation}
+with $T(1)=1-\log2$. Thus $K$ on $[-T_0,T_0]$ requires only prime powers at most $e^{T_0}$, together with elementary functions.
+
+\begin{proposition}[Explicit formula and positivity]\label{prop:explicit}
+For $x>1$,
+\begin{equation}\label{eq:explicit}
+G(x)=\sum_\rho\frac{m_\rho x^\rho}{\rho(1-\rho)}
++\log(2\pi)-\sum_{n\ge1}\frac{x^{-2n}}{2n(2n+1)}.
+\end{equation}
+The sum runs over distinct nontrivial zeros and converges absolutely, locally uniformly in $x$. Under RH,
+\begin{equation}\label{eq:Kzero}
+K(t)=\sum_\gamma\frac{m_\gamma e^{i\gamma t}}{\gamma^2+1/4}
+=\int_\R e^{it\lambda}\dd\mu(\lambda).
+\end{equation}
+In particular $K$ is positive definite, $|K(t)|\le c$, and $\mu(\R)=c$.
+\end{proposition}
+
+\begin{proof}
+The Mellin transform used in Zhang's Section~2.1 is
+\[
+\int_1^\infty G(x)x^{-s-1}\dd x
+=-\frac{\zeta'(s)}{s(s-1)\zeta(s)}
+-\frac1{(s-1)^2}+\frac{1+\gamma_E}{s-1}.
+\]
+Equivalently one applies the integrated explicit formula to the first sum in \eqref{eq:G}. At a nontrivial zero $\rho$, the residue is $m_\rho/[\rho(1-\rho)]$. The double pole at $1$ contributes $x\log x-(1+\gamma_E)x$ before the subtraction in \eqref{eq:G}. The pole at $0$ contributes $\log(2\pi)$, and the trivial zero $-2n$ contributes $-x^{-2n}/[2n(2n+1)]$. This gives \eqref{eq:explicit}. The usual zero-counting bound and the quadratic denominator give absolute local uniform convergence. Under RH, substitution of $\rho=1/2+i\gamma$ gives \eqref{eq:Kzero}; symmetry supplies the even extension. Finally $T(1)=1-\log2$ gives \eqref{eq:c}.
+\end{proof}
+
+Conversely, positive definiteness of the prime-defined $K$ implies $|K(t)|\le K(0)$. Equation~\eqref{eq:K} then gives $G(x)=O(\sqrt x)$. Its Mellin transform is holomorphic on $\operatorname{Re}s>1/2$, excluding the noncanceling poles from any zero there. The functional equation gives RH. Thus positivity of this particular kernel is an exact RH criterion, not an arbitrary choice of a spectral weight.
+
+\section{An explicit analytic Gram identity}\label{sec:clark}
+
+The following theorem is proved under RH. Its formulas do not take a zero list as input; RH enters the proof of positivity. This distinction is essential when comparing it with a direct automorphic argument.
+
+\begin{theorem}[Normalized Clark realization]\label{thm:clark}
+Assume RH. With $M$ as in \eqref{eq:xiM}, put
+\[
+\Theta(z)=\frac{M(z)-i}{M(z)+i},\qquad
+\calK_\Theta=H^2(\Cp)\ominus\Theta H^2(\Cp),
+\]
+where the Hardy norm is $(2\pi)^{-1}\int_\R |F(x)|^2\dd x$ and inner products are linear in the first variable. For $t\in\R$, define
+\begin{equation}\label{eq:Phi}
+\boxed{\displaystyle
+\Phi_t(z)=\frac{\sqrt2\,e^{izt}}{M(z)+i}
+\left[M(z)+i\int_0^t e^{-izu}K(u)\dd u\right].}
+\end{equation}
+Negative $t$ uses oriented integration. Then $\Phi_t\in\calK_\Theta$ and
+\begin{equation}\label{eq:gram}
+\boxed{\displaystyle
+\frac1{2\pi}\int_\R\Phi_t(x)\overline{\Phi_s(x)}\dd x=K(t-s).}
+\end{equation}
+Boundary values are interpreted in $L^2$. The integral is absolutely convergent, the map $t\mapsto\Phi_t$ is norm continuous, and its linear span is dense in $\calK_\Theta$.
+\end{theorem}
+
+\begin{proof}
+First, the elementary expansions of $\xi$ at zero give
+\[
+\xi(0)=\tfrac12,\qquad
+\frac{\xi'(0)}{\xi(0)}=\tfrac12\log(4\pi)-1-\tfrac12\gamma_E=-\tfrac c2.
+\]
+Hence $h(i/2)=ic/2$. Evenness of $\Xi$ makes $h$ odd, giving the corresponding value at $-i/2$. Both apparent singularities in \eqref{eq:xiM} are removable. For example
+\[
+M(i/2)=\frac{h'(i/2)-c}{i}.
+\]
+
+Under RH the even Hadamard product, paired in $\pm\gamma$, gives
+\[
+h(z)=\sum_{\gamma>0}\frac{2m_\gamma z}{\gamma^2-z^2}.
+\]
+Using $c=\sum_\gamma m_\gamma/(\gamma^2+1/4)$, partial fractions yield
+\begin{equation}\label{eq:CauchyM}
+M(z)=\int_\R\frac{\dd\mu(\lambda)}{\lambda-z}.
+\end{equation}
+It follows that $\operatorname{Im}M(z)>0$ in $\Cp$. Thus $\Theta$ is analytic there, has modulus one on the real line away from its discrete exceptional set, and is inner. Finiteness of $\mu$ gives $M(iy)\to0$, so there is no extra Clark mass at infinity for this parameter.
+
+For $f\in L^2(\mu)$ define
+\begin{equation}\label{eq:J}
+(Jf)(z)=\frac{\sqrt2}{M(z)+i}
+\int_\R\frac{f(\lambda)}{\lambda-z}\dd\mu(\lambda).
+\end{equation}
+We verify its normalization directly. For $w\in\Cp$ let
+\[
+v_w(\lambda)=\frac1{\lambda-\bar w},\qquad
+k_w(z)=\frac{i[1-\Theta(z)\overline{\Theta(w)}]}{z-\bar w}.
+\]
+The second function is the reproducing kernel of $\calK_\Theta$ with the stated Hardy norm. The elementary identity
+\[
+\int_\R\frac{\dd\mu(\lambda)}{(\lambda-z)(\lambda-\bar w)}
+=\frac{M(z)-\overline{M(w)}}{z-\bar w}
+\]
+gives
+\[
+Jv_w=\frac{\overline{M(w)}-i}{\sqrt2}\,k_w.
+\]
+The reproducing-kernel inner products therefore give
+\[
+\ip{Jv_w}{Jv_v}
+=\frac{M(v)-\overline{M(w)}}{v-\bar w}
+=\ip{v_w}{v_v}_{L^2(\mu)}.
+\]
+These vectors are dense in $L^2(\mu)$. Indeed, an orthogonal vector is in $L^1(\mu)$ and has a zero Cauchy transform on $\Cp$. That transform extends meromorphically through the gaps between the discrete atoms; its residues then force every coordinate to vanish. The images contain all reproducing kernels up to nonzero factors. Thus $J$ extends to a unitary map onto $\calK_\Theta$. This is the normalized Cauchy-transform mechanism of Clark theory \cite{Clark,BL}.
+
+Set
+\[
+C_t(z)=\int_\R\frac{e^{it\lambda}}{\lambda-z}\dd\mu(\lambda).
+\]
+For fixed $z\in\Cp$, the function $\lambda/(\lambda-z)$ is bounded on $\R$, so differentiation under the finite measure is legitimate:
+\[
+\frac{\partial C_t}{\partial t}=izC_t+iK(t),\qquad C_0=M.
+\]
+Solving this scalar equation gives
+\[
+C_t(z)=e^{izt}\left[M(z)+i\int_0^t e^{-izu}K(u)\dd u\right].
+\]
+Consequently $\Phi_t=J(e^{it\lambda})$, and unitarity gives \eqref{eq:gram}. Dominated convergence gives norm continuity. If a vector is orthogonal to all $e^{it\lambda}$, the Fourier transform of the finite measure $f\mu$ vanishes identically; uniqueness gives $f=0$. This proves density.
+\end{proof}
+
+\subsection{The simpler resolvent feature}
+
+The analytic feature for Target~\ref{target:resolvent} has a shorter formula than the time-domain vector. For $z,\zeta\in\Cp$ put
+\begin{equation}\label{eq:resolventfeature}
+\boxed{\displaystyle
+\Psi_z(\zeta)=\sqrt2\,
+\frac{M(\zeta)-M(z)}{(\zeta-z)(M(\zeta)+i)}.}
+\end{equation}
+At $\zeta=z$ use the derivative limit. Under RH, \eqref{eq:J} gives $\Psi_z=J((\lambda-z)^{-1})$, and consequently
+\begin{equation}\label{eq:resolventgram}
+\frac1{2\pi}\int_\R\Psi_z(x)\overline{\Psi_w(x)}\dd x
+=\frac{M(z)-\overline{M(w)}}{z-\bar w}.
+\end{equation}
+For the self-adjoint operator of Section~\ref{sec:operator}, $\Psi_z=(A-z)^{-1}\Phi_0\in D(A)$. These holomorphic resolvent vectors are a convenient exact benchmark for the automorphic comparison.
+
+The total mass is also fixed without an undetermined affine term. Stirling's formula and the functional equation give, independently of RH,
+\[
+M(iy)=\frac{ic}{y}+O\!\left(\frac{\log y}{y^2}\right).
+\]
+If period positivity establishes the Herglotz property directly, this asymptotic supplies a finite representing measure of mass $c$ and no affine term. Meromorphic continuation through the real line identifies its atomic masses by the residues in \eqref{eq:pickmeasure}.
+
+\subsection{What is already expressible by classical theta integrals}
+
+Let $\vartheta(x)=\sum_{n\in\mathbb Z}e^{-\pi n^2x}$ and $\psi(x)=(\vartheta(x)-1)/2$. The standard split Mellin integral \cite{DLMF} gives
+\begin{equation}\label{eq:theta}
+\xi(s)=\frac12+\frac{s(s-1)}2
+\int_1^\infty\psi(x)\left(x^{s/2}+x^{(1-s)/2}\right)\frac{\dd x}{x}.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:thetaXi}
+\Xi(z)=\frac12-(z^2+\tfrac14)
+\int_1^\infty\psi(x)x^{-3/4}\cos\left(\frac z2\log x\right)\dd x.
+\end{equation}
+The integral and its derivatives converge locally uniformly in $z$. Therefore every occurrence of $\Xi$ and $\Xi'$ above can be supplied by classical theta Mellin integrals. The nonlinear quotient $M$ and its Herglotz property remain substantive. This rewriting does not identify $\Phi_t$ with Zhang's higher-rank theta-lift periods.
+
+\section{A quantitative route from period kernels to \texorpdfstring{$K$}{K}}\label{sec:filter}
+
+An alternative target is the continuous screw kernel. Define it directly from the prime-defined $K$, without a zero list:
+\begin{equation}\label{eq:g}
+g(t)=K(t)-c-\frac14\int_0^{|t|}(|t|-u)K(u)\dd u,
+\qquad B(u,v)=g(u-v)-g(u)-g(v).
+\end{equation}
+Under RH, termwise integration of the uniformly convergent series for $K$ gives
+\begin{equation}\label{eq:gzero}
+g(t)=\sum_\gamma m_\gamma\frac{\cos(\gamma t)-1}{\gamma^2}.
+\end{equation}
+There is no zero at $\gamma=0$ for the Riemann zeta function. This argument is restricted to zeta; central zeros require extra terms in other families.
+
+On $\ell^2$ of the distinct ordinates set
+\[
+b_t(\gamma)=\sqrt{m_\gamma}\,\frac{e^{-i\gamma t}-1}{\gamma}.
+\]
+Then $b_t$ is bounded and norm continuous and
+\[
+\ip{b_u}{b_v}=B(u,v).
+\]
+These coordinates are only a proof device. Suzuki provides an explicit $L^2(\R)$ realization of the same screw line from prime/gamma formulas \cite{Suzuki25,Suzuki26}. His November 2026 paper, Section~7.7, records corrections to the sign and negative-time continuation in the earlier displayed formulas. We avoid depending on those printed normalizations by defining $B$ through \eqref{eq:g}.
+
+\begin{theorem}[Finite exponential filter]\label{thm:filter}
+Assume RH. For $R>0$, define
+\begin{align}
+F_t&=i\left[\frac12\int_0^\infty e^{-r/2}b_{t+r}\dd r-b_t\right],\label{eq:infinitefilter}\\
+F_{t,R}&=i\left[e^{-R/2}b_{t+R}-b_t
++\frac12\int_0^R e^{-r/2}b_{t+r}\dd r\right].\label{eq:finitefilter}
+\end{align}
+These are Bochner integrals. Then
+\begin{equation}\label{eq:filterexact}
+\ip{F_t}{F_s}=K(t-s),\qquad
+F_t-F_{t,R}=e^{-R/2}F_{t+R},\qquad
+\norm{F_t-F_{t,R}}^2=e^{-R}c.
+\end{equation}
+Writing $d=t-s$ and $q=e^{-R/2}$, one has the exact identity
+\begin{equation}\label{eq:filtergram}
+\ip{F_{t,R}}{F_{s,R}}
+=(1+q^2)K(d)-q[K(d+R)+K(d-R)].
+\end{equation}
+In particular the uniform Gram error is at most $c(2e^{-R/2}+e^{-R})$.
+\end{theorem}
+
+\begin{proof}
+Boundedness of $b_t$ justifies the Bochner integrals. Coordinate evaluation gives
+\[
+F_t(\gamma)=\frac{\sqrt{m_\gamma}e^{-i\gamma t}}{1/2+i\gamma},\qquad
+F_{t,R}(\gamma)=F_t(\gamma)(1-e^{-(1/2+i\gamma)R}).
+\]
+This proves \eqref{eq:filterexact}. Expanding the inner product using the exact vector tail proves \eqref{eq:filtergram}. Finally $|K|\le c$ gives the claimed error. No Hilbert-valued derivative $b_t'$ is assumed or used.
+\end{proof}
+
+\begin{theorem}[Quantitative period comparison]\label{thm:bridge}
+Assume RH and fix $T,R>0$. Suppose continuous vectors $p_N(u)$ in a positive Hilbert space $\calH_N$ satisfy
+\begin{equation}\label{eq:Bapprox}
+\sup_{u,v\in[-T,T+R]}
+\left|\ip{p_N(u)}{p_N(v)}-B(u,v)\right|\le\delta_N.
+\end{equation}
+Define
+\begin{equation}\label{eq:periodfilter}
+\mathcal F_{N,R}(t)=i\left[e^{-R/2}p_N(t+R)-p_N(t)
++\frac12\int_0^R e^{-r/2}p_N(t+r)\dd r\right].
+\end{equation}
+Then
+\begin{equation}\label{eq:bridge}
+\boxed{\displaystyle
+\sup_{|t|,|s|\le T}
+\left|\ip{\mathcal F_{N,R}(t)}{\mathcal F_{N,R}(s)}-K(t-s)\right|
+\le4\delta_N+c(2e^{-R/2}+e^{-R}).}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The signed scalar measure defining the filter is
+\[
+\nu_R=e^{-R/2}\delta_R-\delta_0
++\tfrac12 e^{-r/2}\mathbf 1_{[0,R]}(r)\dd r.
+\]
+Its total variation is exactly
+\[
+\norm{\nu_R}_{\mathrm{TV}}=e^{-R/2}+1+(1-e^{-R/2})=2.
+\]
+Writing each filtered Gram product as a double integral against $\nu_R$ shows that replacing $B$ by the approximate Gram kernel costs at most $\delta_N\norm{\nu_R}_{\mathrm{TV}}^2=4\delta_N$. Combine this with Theorem~\ref{thm:filter}.
+\end{proof}
+
+For example, to make the right side at most $\varepsilon$, it suffices to choose $\delta_N\le\varepsilon/8$ and $R$ large enough that $e^{-R/2}\le\min(1,\varepsilon/(6c))$. Convergence on each fixed compact square permits a diagonal choice of $N$ after $T$ and $R$. One must not set $R=R_N\to\infty$ without controlling \eqref{eq:Bapprox} on the resulting growing window. The spaces $\calH_N$ need not be nested.
+
+Thus an arithmetic proof of \eqref{eq:Bapprox} is already sufficient. The resolvent weight and stationary limit are supplied by a bounded, explicit filter, with all constants known.
+
+\section{What the existing period identities provide}\label{sec:periods}
+
+We now return to the supplied note \cite{Zhang}. These statements concern the actual period constructions, rather than the analytic model.
+
+\subsection{The exact theta norm identity}
+
+On page~30 the note gives, on a retained Hecke eigenspace $W[B]$,
+\begin{equation}\label{eq:rallis}
+\Theta_\mu\Theta_\mu^*\big|_{W[B]}
+=\kappa_0\prod_{j=1}^{m}
+L^{S_\mu}\!\left(\frac{h+1}{2},B\otimes\mu_j^{-1}\right)I_{W[B]}.
+\end{equation}
+The operator order matters: this is $\Theta_\mu\Theta_\mu^*$ on $W[B]$. The note places the displayed $L$-values in their region of absolute convergence. Polarization gives the corresponding mixed pairing for $\Theta_\mu^*v$ and $\Theta_\mu^*w$ in this fixed eigenspace. It gives a scalar multiple of the original pairing. There is no parameter in \eqref{eq:rallis} that is already identified with the variable of the target kernel.
+
+\subsection{The simplest translated family factors locally}
+
+The construction on pages~28--29 fixes an irreducible archimedean representation $\pi_\infty$ and one unit vector $v_\infty$ in it. On its isotypic component write the unitary representation as $\mathcal M\widehat\otimes\pi_\infty$. A vector obtained by evaluating an intertwiner at $v_\infty$ has the form $m\otimes v_\infty$.
+
+For a one-parameter subgroup $a_t$ and $g=m\otimes v_\infty$, invariance and Schur's lemma give the exact finite-data identity
+\begin{equation}\label{eq:localfactor}
+\ip{R(a_t)g}{R(a_s)g}_{\mathrm{Pet}}
+=\norm{g}_{\mathrm{Pet}}^2\,
+\ip{\pi_\infty(a_t)v_\infty}{\pi_\infty(a_s)v_\infty}.
+\end{equation}
+The orbit is taken in the full automorphic Hilbert space; it need not remain in $W$. Within these fixed archimedean choices, changing finite theta data only changes the scalar norm. To obtain the required spectral shape one must also prescribe and analyze the archimedean family, or a family of such representations, in the arithmetic limit.
+
+\subsection{A finite polarized identity before taking estimates}
+
+At a fixed complex place, let $B_{N,\alpha}:U_{N,\alpha}\to H_N$ be the normalized period maps of Section~4.4 and let $w_{N,\alpha}>0$ be their weights. Define
+\[
+Q_N=\sum_\alpha w_{N,\alpha}B_{N,\alpha}B_{N,\alpha}^*.
+\]
+For a common family of test vectors $v_N(z)\in H_N$ set
+\[
+\mathcal P_N(z)=\bigoplus_\alpha
+\sqrt{w_{N,\alpha}}B_{N,\alpha}^*v_N(z).
+\]
+Then, exactly,
+\begin{equation}\label{eq:finiteperiod}
+\ip{\mathcal P_N(z)}{\mathcal P_N(w)}
+=\ip{Q_Nv_N(z)}{v_N(w)}.
+\end{equation}
+In orthonormal source bases this is a sum of products of normalized period values. It is the finite positive identity to retain while applying seesaw and Rallis formulas. The unproved part is the arithmetic specification of $v_N(z)$ and the identification of the limit of \eqref{eq:finiteperiod} with \eqref{eq:targetpick}; similarly for real-parameter vectors and \eqref{eq:Bapprox}.
+
+The note bounds mixed period maps through Hilbert--Schmidt and trace estimates to control spans and slopes. Such averaged control does not by itself bound a chosen test vector. For instance
+\[
+Q_D=\operatorname{diag}(0,1,\ldots,1)
+\]
+has $D^{-1}\norm{Q_D-I}_{\mathrm{HS}}^2=1/D$ and
+\[
+\frac{\operatorname{Tr}(Q_D^2)}{\operatorname{Tr}(Q_D)^2/D}
+=\frac D{D-1}\longrightarrow1,
+\]
+but $Q_D-I$ still has eigenvalue $-1$. The target requires estimates on the specified test families, or sufficiently strong operator control, not solely a small average error.
+
+Likewise, the main-term identity in Section~4.5 cancels quantities arising in logarithms of norms, covolumes, and valuations. Subtracting its scalar main term from a positive kernel does not automatically preserve positivity. A stronger possible mechanism would be a projection inside a larger Gram space. If $C$ is the Gram matrix of proposed main-term vectors and $B$ their cross Gram matrix with the period vectors, then, when $C$ is invertible,
+\[
+A-BC^{-1}B^*
+\]
+is the Gram matrix of the orthogonal residuals. Identifying the exact main-term correction in such a Schur complement would be substantive new work. No such identification is supplied here.
+
+\section{A necessary regularity constraint}\label{sec:roughness}
+
+The prime formula already imposes a useful restriction on any period model. For $0<u<\log2$ the prime-power sum in \eqref{eq:G} is empty. Substituting \eqref{eq:T} gives the elementary expression
+\begin{align*}
+K(u)={}&e^{u/2}(1+\gamma_E-u)+e^{-u/2}(1-\log(2\pi))\\
+&+\sinh(u/2)\log(1-e^{-u})-\cosh(u/2)\log(1+e^{-u}).
+\end{align*}
+Expansion at zero yields
+\begin{equation}\label{eq:cusp}
+c-K(t)=\frac{|t|}{2}
+\left[\log\frac1{|t|}+1-\gamma_E-\log(2\pi)\right]+O(t^2).
+\end{equation}
+The constant term inside the brackets and the coefficient $1/2$ are fixed by the gamma and pole corrections.
+
+Every exact feature realization $\ip{V(t)}{V(s)}=K(t-s)$ consequently satisfies
+\begin{equation}\label{eq:roughnorm}
+\norm{V(t)-V(0)}^2
+=2(c-K(t))\sim |t|\log\frac1{|t|}.
+\end{equation}
+Its orbit is not norm differentiable at zero. It cannot be a stationary finite-dimensional continuous unitary orbit: such an orbit is generated by a bounded matrix and has squared displacement $O(t^2)$.
+
+There is also a quantitative restriction on smooth approximations. If
+\[
+\sup_{s,t\in[-T,T]}\left|\ip{V_N(t)}{V_N(s)}-K(t-s)\right|\le\varepsilon_N
+\]
+and $\sup_{|t|\le T}\norm{V_N'(t)}\le L_N$, then
+\[
+L_N^2h^2\ge2(c-K(h))-4\varepsilon_N.
+\]
+Taking $h$ of order $\varepsilon_N/\log(1/\varepsilon_N)$ in \eqref{eq:cusp} gives, for sufficiently small $\varepsilon_N$,
+\begin{equation}\label{eq:derivativecost}
+L_N\gtrsim\frac{\log(1/\varepsilon_N)}{\sqrt{\varepsilon_N}}.
+\end{equation}
+Thus smooth finite theta approximations must develop unbounded derivative energy. This supports using resolvents or smooth time averages for the first period identity. It does not rule out locally uniform convergence of smooth Gram kernels.
+
+\section{The self-adjoint operator supplied by the analytic identity}\label{sec:operator}
+
+The operator is explicit once the analytic Gram identity has been established. In the Hardy model of Theorem~\ref{thm:clark}, put $\Phi_0=\sqrt2M/(M+i)$ and define
+\begin{equation}\label{eq:operator}
+(AF)(z)=zF(z)+\frac{\sqrt2\,\ip{F}{\Phi_0}}{M(z)+i},
+\end{equation}
+with domain consisting of $F\in\calK_\Theta$ for which the displayed expression belongs to $\calK_\Theta$. Its two terms need not belong to $H^2$ separately; cancellation is part of the domain condition.
+
+\begin{proposition}
+The operator $A$ is self-adjoint, has compact resolvent, and satisfies
+\[
+A=J(\lambda\cdot)J^{-1},\qquad
+\Phi_t=e^{itA}\Phi_0,\qquad
+K(t)=\ip{e^{itA}\Phi_0}{\Phi_0}.
+\]
+Each distinct zero ordinate is a simple eigenvalue of $A$. Its multiplicity as a zero is recorded by the spectral mass of $\Phi_0$.
+\end{proposition}
+
+\begin{proof}
+If $F=Jf$ and $\lambda f\in L^2(\mu)$, then
+\[
+\int\frac{\lambda f(\lambda)}{\lambda-z}\dd\mu
+=z\int\frac{f(\lambda)}{\lambda-z}\dd\mu+\int f\dd\mu,
+\qquad \int f\dd\mu=\ip{F}{\Phi_0}.
+\]
+This gives \eqref{eq:operator}. Conversely, at an atom $\gamma$, cancellation of the simple Cauchy poles gives
+\[
+(Jf)(\gamma)=\sqrt2f(\gamma).
+\]
+If the right side of \eqref{eq:operator} is $Jg\in\calK_\Theta$, its correction term vanishes at every atom, so $g(\gamma)=\gamma f(\gamma)$. Hence $\lambda f\in L^2(\mu)$, proving equality of the domains. Multiplication by the real coordinate on its maximal domain is self-adjoint. Its eigenvalues form a discrete set escaping to infinity, so its resolvent is compact.
+\end{proof}
+
+One also has, for every $F\in\calK_\Theta$,
+\[
+\lim_{y\to\infty}yF(iy)=\sqrt2\ip{F}{\Phi_0},
+\]
+by dominated convergence in \eqref{eq:J}. Thus the correction functional can be specified at infinity without a zero list.
+
+The cyclic vector is not in $D(A)$ because
+\[
+\int\lambda^2\dd\mu(\lambda)
+=\sum_\gamma\frac{m_\gamma\gamma^2}{\gamma^2+1/4}=\infty.
+\]
+This agrees with Section~\ref{sec:roughness}. Smooth compactly supported time averages are in every $D(A^n)$ because their spectral coefficients decay faster than any power.
+
+Finally, eigenspace dimension and zero multiplicity must be distinguished. If $E_A$ denotes the spectral projection measure, then
+\[
+\norm{E_A(\{\gamma\})\Phi_0}^2=\frac{m_\gamma}{\gamma^2+1/4}.
+\]
+The pair $(A,\Phi_0)$ recovers $m_\gamma$ exactly, even though this scalar cyclic model has one-dimensional eigenspaces. An ordinary unweighted trace of $A$ does not by itself count repeated zeros with their analytic multiplicities. Suzuki discusses the same issue in his Hilbert--P\'olya model \cite[Section~6]{Suzuki25}.
+
+\section{A concrete next calculation}
+
+The available results reduce the research task to the following calculation. Fix one theta chain and retain two independent archimedean test inputs. Expand the mixed Petersson pairing before passing to logarithmic norms, traces, or absolute-value bounds. The mixed doubling/Rallis formula already provides a framework retaining both Schwartz inputs and both cusp forms; see Gan--Qiu--Takeda \cite[Proposition~11.2 and Theorem~11.4]{GQT}, with the relevant range and cuspidality hypotheses checked for the chosen chain. Track the seesaw identities, local factors, CM-period normalization, and denominator corrections on that common family. Then test whether the resulting two-variable expression is the Pick kernel in \eqref{eq:targetpick}, or the screw kernel in \eqref{eq:Bapprox}, with a uniform error tending to zero.
+
+The first time-domain check can be made on $|t-s|<\log2$, where the target contains no prime-power sum and is the elementary expression in Section~\ref{sec:roughness}. Beyond that interval the finite-place normalization must reproduce the exact jumps
+\[
+K'(\log n+)-K'(\log n-)=\frac{\Lambda(n)}{\sqrt n},\qquad n\ge2.
+\]
+These follow directly by differentiating the newly entering summand in \eqref{eq:G} and give a separate arithmetic check.
+
+The first family must be specified by an actual period integral or by an explicit test input to the existing period maps. Defining it by a square root of the target Gram matrix would establish abstract existence but would not answer the arithmetic question. Likewise, the classical theta integral \eqref{eq:theta} alone does not identify the higher-rank periods.
+
+What has been proved here is the complete analytic normalization, an explicit Gram family and operator, the bounded transfer from a screw-period approximation, and necessary regularity constraints. What remains unproved is the identification of the actual automorphic mixed periods with either explicit target kernel. That identification is the next theorem with mathematical content beyond the RH-dependent spectral construction.
+
+\appendix
+\section{Verification notes}
+
+The identities above are proved algebraically and analytically. As independent checks on signs and constants, finite symmetric atomic measures with repeated spectral weights were used to verify the normalized Clark integral and the finite-filter identities at 40-digit precision. Errors were below $3\cdot10^{-41}$. The theta Mellin formula for $\Xi$ was compared with its zeta/gamma definition at a nonreal point, with discrepancy below $10^{-41}$. The small-time remainder in \eqref{eq:cusp}, divided by $t^2$, was checked for $t=10^{-3},10^{-5},10^{-7}$ and approaches a finite limit. These checks do not verify a limiting automorphic identity; that remains the stated research target.
+
+\clearpage
+\section{Finite theta resolvents and a scalar arithmetic criterion}\label{sec:finitecriterion}
+
+This appendix strengthens Target~\ref{target:resolvent}. The exact polarized identity can be obtained at each finite automorphic stage by using resolvents of an actual unitary group action. The new arithmetic assertion is then a scalar limit in the region of absolute convergence of the Dirichlet series. The propositions below are proved; Target~\ref{target:finitegrid}, which specifies the required arithmetic comparison, remains unproved.
+
+\subsection{An exact polarized identity from a unitary action}
+
+Let $\mathcal L_N$ be a Petersson Hilbert space, let $U_N(t)=e^{itH_N}$ be a strongly continuous unitary action coming from a specified real one-parameter subgroup, and let $v_N\in\mathcal L_N$ be an actual square-integrable theta vector. Work in the invariant automorphic Hilbert space, not only in the finite slice obtained by fixing an archimedean vector. Stone's theorem makes $H_N$ self-adjoint without any assertion about zeta zeros.
+
+For $\operatorname{Im}z>0$ define
+\begin{equation}\label{eq:actualresolvent}
+p_N(z)=(H_N-z)^{-1}v_N
+=i\int_0^\infty e^{izt}U_N(-t)v_N\dd t,
+\qquad
+m_N(z)=\ip{p_N(z)}{v_N}.
+\end{equation}
+The sign is $+i$. The integral converges in Hilbert norm, since its integrand has norm $e^{-t\operatorname{Im}z}\norm{v_N}$. Every $p_N(z)$ belongs to $D(H_N)$, regardless of whether $v_N$ does.
+
+\begin{proposition}[Exact finite-stage polarization]\label{prop:finitepolarization}
+With the inner product linear in the first variable,
+\begin{equation}\label{eq:actualpolarization}
+\boxed{\displaystyle
+\ip{p_N(z)}{p_N(w)}
+=\frac{m_N(z)-\overline{m_N(w)}}{z-\bar w}.}
+\end{equation}
+In particular, for $y>0$,
+\begin{equation}\label{eq:actualdiagonal}
+q_N(y):=y\norm{p_N(iy)}^2
+=\operatorname{Im}m_N(iy)
+=\int_0^\infty e^{-yt}\operatorname{Re}\ip{U_N(t)v_N}{v_N}\dd t.
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $\nu_N$ is the spectral measure of $(H_N,v_N)$, then
+\[
+m_N(z)=\int\frac{\dd\nu_N(\lambda)}{\lambda-z},\qquad
+\ip{p_N(z)}{p_N(w)}
+=\int\frac{\dd\nu_N(\lambda)}{(\lambda-z)(\lambda-\bar w)}.
+\]
+Partial fractions prove \eqref{eq:actualpolarization}. Taking $z=w=iy$ proves the first equality in \eqref{eq:actualdiagonal}; the half-line integral in \eqref{eq:actualresolvent} proves the last one.
+\end{proof}
+
+\subsection{Symmetrization removes the undetermined odd part}
+
+Diagonal norms on the imaginary axis only see the even part of a spectral measure. Specify that part at the construction stage by setting
+\begin{equation}\label{eq:evenization}
+\widetilde H_N=H_N\oplus(-H_N),\qquad
+\widetilde v_N=\frac1{\sqrt2}(v_N,v_N).
+\end{equation}
+Let $\widetilde p_N,\widetilde m_N$ denote the corresponding resolvent vectors and scalar functions. Then
+\begin{equation}\label{eq:evenM}
+\widetilde m_N(z)=\frac{m_N(z)-m_N(-z)}2
+=\int\frac{z}{\lambda^2-z^2}\dd\nu_N(\lambda),\qquad
+\widetilde m_N(iy)=iq_N(y).
+\end{equation}
+The original and doubled diagonal resolvent norms agree. The doubling consists of two copies of the same automorphic vector with opposite group actions; it adds no unknown arithmetic data.
+
+For $y>1/2$, the target $M$ is already holomorphic at $iy$, independently of RH. Put $s=y+1/2$ and
+\begin{equation}\label{eq:scalarF}
+\boxed{\displaystyle
+F(y):=-iM(iy)
+=\frac{cy-\xi'(y+1/2)/\xi(y+1/2)}{y^2-1/4}.}
+\end{equation}
+The sign follows from the functional equation: $h(iy)=i\xi'(y+1/2)/\xi(y+1/2)$.
+
+\begin{theorem}[Scalar convergence determines the polarized kernel]\label{thm:scalarcriterion}
+Let $E\subset(1,2)$ have an accumulation point in $(1,2)$. If
+\begin{equation}\label{eq:scalarhyp}
+q_N(y)=y\norm{(H_N-iy)^{-1}v_N}^2\longrightarrow F(y)
+\qquad\text{for every }y\in E,
+\end{equation}
+then $\widetilde m_N\to M$ locally uniformly throughout $\Cp$. All possible poles of $M$ in $\Cp$ are removable, and
+\begin{equation}\label{eq:scalartopolarized}
+\ip{\widetilde p_N(z)}{\widetilde p_N(w)}
+\longrightarrow\frac{M(z)-\overline{M(w)}}{z-\bar w}
+\end{equation}
+locally uniformly on $\Cp\times\Cp$. In particular, the hypothesis implies RH. No uniform bound on $\norm{v_N}$ is required for these conclusions.
+\end{theorem}
+
+\begin{proof}
+Choose $y_0\in E$. For each compact set $B\subset\Cp$,
+\[
+C_B:=\sup_{z\in B,\lambda\in\R}
+\frac{|z|(\lambda^2+y_0^2)}{|\lambda^2-z^2|}<\infty.
+\]
+For example, if $|z|\le R$ and $\operatorname{Im}z\ge\eta>0$ on $B$, then
+\[
+C_B\le R\left(1+\frac{R^2+y_0^2}{\eta^2}\right).
+\]
+Indeed, $|\lambda-z||\lambda+z|\ge\eta^2$ and
+$\lambda^2+y_0^2=(\lambda^2-z^2)+(z^2+y_0^2)$.
+Equation~\eqref{eq:evenM} therefore gives
+\[
+|\widetilde m_N(z)|
+\le C_B\int\frac{\dd\nu_N(\lambda)}{\lambda^2+y_0^2}
+=\frac{C_B}{y_0}q_N(y_0).
+\]
+The last quantity is bounded by the scalar convergence hypothesis. Thus the functions form a normal family on the entire upper half-plane, even if their total spectral masses grow.
+
+Every subsequential holomorphic limit agrees with $M$ on $iE$. The identity theorem first identifies it with $M$ in $\operatorname{Im}z>1/2$, where the Dirichlet series is regular. Meromorphic uniqueness then identifies it with $M$ throughout $\Cp$ and makes every possible pole removable. The argument following \eqref{eq:pickdiag} gives RH. All subsequential limits are identical, so the whole sequence converges. Finally apply the exact polarization identity.
+\end{proof}
+
+This use of the safe region is stronger than asserting positivity of $M$ only high in the half-plane. The approximating self-adjoint resolvents already exist on all of $\Cp$, and their global normal-family bound propagates the scalar identification. The conclusion is qualitative: an explicit rate of continuation towards the real axis does not follow from the sampling hypothesis alone.
+
+If $\sup_{z\in B}|\widetilde m_N(z)-M(z)|\le\epsilon$ and $\operatorname{Im}z\ge\eta$ on $B$, exact polarization gives the useful conditional error bound
+\begin{equation}\label{eq:polarizederror}
+\sup_{z,w\in B}
+\left|\ip{\widetilde p_N(z)}{\widetilde p_N(w)}
+-\frac{M(z)-\overline{M(w)}}{z-\bar w}\right|
+\le\frac{\epsilon}{\eta}.
+\end{equation}
+
+\subsection{Actual Schwartz inputs at finite cutoff}
+
+Suppose $v_N=\mathcal T_N(\phi_N)$ for an admissible theta map with its other cusp-form and finite-place data fixed. Assume the theta map is continuous into the relevant Petersson Hilbert space for these Schwartz inputs; in a regularized construction this continuity must be checked in the prescribed topology. Theta equivariance gives
+\[
+U_N(-t)v_N=\mathcal T_N(\omega_N(a_{N,-t})\phi_N).
+\]
+For finite $T$, set
+\begin{equation}\label{eq:schwartzcutoff}
+\phi_{N,z,T}=i\int_0^T e^{izt}
+\omega_N(a_{N,-t})\phi_N\dd t,\qquad
+p_{N,T}(z)=\mathcal T_N(\phi_{N,z,T}).
+\end{equation}
+Compact integration preserves the Schwartz class. Thus every cutoff is a genuine theta vector, and
+\[
+p_{N,T}(z)=i\int_0^T e^{izt}U_N(-t)v_N\dd t.
+\]
+Writing $C_N=\norm{v_N}^2$ and $y=\operatorname{Im}z$, the exact tail and a useful bound are
+\begin{equation}\label{eq:thetacutofftail}
+p_N(z)-p_{N,T}(z)=e^{izT}U_N(-T)p_N(z),\qquad
+\norm{p_N(z)-p_{N,T}(z)}\le\frac{\sqrt{C_N}}{y}e^{-yT}.
+\end{equation}
+The doubled cutoff vectors are obtained by applying \eqref{eq:schwartzcutoff} to the two opposite group actions. For $\operatorname{Im}z,\operatorname{Im}w\ge\eta>0$,
+\begin{equation}\label{eq:thetacutoffgram}
+\left|\ip{\widetilde p_{N,T}(z)}{\widetilde p_{N,T}(w)}
+-\ip{\widetilde p_N(z)}{\widetilde p_N(w)}\right|
+\le\frac{3C_N}{\eta^2}e^{-\eta T}.
+\end{equation}
+This follows by expanding both entries using \eqref{eq:thetacutofftail}. In particular, choosing
+\begin{equation}\label{eq:Tchoice}
+T_N=N[1+\log(1+C_N)]
+\end{equation}
+removes the cutoff uniformly on every compact subset of $\Cp\times\Cp$.
+
+The infinite Schwartz-input integral must not be used without justification. For instance, with $D_t\phi(x)=e^{t/2}\phi(e^t x)$ and $\phi(x)=e^{-x^2}$,
+\[
+i\int_0^\infty e^{-yt}D_{-t}\phi(x)\dd t
+=ix^{-y-1/2}\int_0^x r^{y-1/2}e^{-r^2}\dd r,\qquad x>0.
+\]
+It has a nonzero polynomial tail for every finite $y>0$, and is not Schwartz. The correct infinite limit is in the completion for the theta-image seminorm $\norm{\phi}_\theta=\norm{\mathcal T_N\phi}_{\mathrm{Pet}}$, after quotienting its nullspace. The classical mixed Rallis theorem can be applied to the finite-cutoff inputs, under its actual hypotheses, before taking that Hilbert-space limit.
+
+\subsection{The arithmetic target uses an absolutely convergent prime series}
+
+With $s=y+1/2>1$ and $\psi=\Gamma'/\Gamma$, logarithmic differentiation gives
+\begin{equation}\label{eq:Fprime}
+F(y)=\frac{1}{y^2-1/4}\left[
+cy-\frac1s-\frac1{s-1}+\frac12\log\pi
+-\frac12\psi(s/2)+\sum_{n\ge2}\frac{\Lambda(n)}{n^s}
+\right].
+\end{equation}
+No zero locations or RH are used in this identity. Equivalently, direct integration of the prime-defined kernel gives
+\[
+M(z)=i\int_0^\infty e^{izt}K(t)\dd t,
+\qquad \operatorname{Im}z>1/2.
+\]
+The latter integral converges absolutely because the elementary prime formula gives $K(t)=O(e^{t/2}(1+t)^2)$.
+
+For integer $X\ge2$, let $F_X$ be the right side of \eqref{eq:Fprime} with the prime-power sum truncated at $n\le X$. Since $\Lambda(n)\le\log n$, the integral test gives
+\begin{align}
+0\le F(y)-F_X(y)
+&\le\frac{X^{1/2-y}}{y^2-1/4}
+\left[\frac{\log X}{y-1/2}+\frac1{(y-1/2)^2}\right]\notag\\
+&\le\frac{\log X+1}{2X},\qquad y\ge3/2.\label{eq:primetailsharp}
+\end{align}
+
+\begin{target}[Finite scalar period comparison]\label{target:finitegrid}
+Prescribe an arithmetic sequence of theta data, real one-parameter subgroups, and genuine vectors $v_N$. Put $C_N=\norm{v_N}^2$, choose $T_N$ as in \eqref{eq:Tchoice}, and set
+\[
+y_j=\frac32+\frac1{4j},\qquad j\ge1.
+\]
+Construct integers $X_N\to\infty$ and numbers $\varepsilon_N\to0$ such that, with one common choice of data for all $1\le j\le N$,
+\begin{equation}\label{eq:finitegridtarget}
+\boxed{\displaystyle
+\max_{1\le j\le N}
+\left|y_j\norm{p_{N,T_N}(iy_j)}_{\mathrm{Pet}}^2-F_{X_N}(y_j)\right|
+\le\varepsilon_N.}
+\end{equation}
+The inputs and their arithmetic normalization must be defined independently of the zero ordinates and of a factorization of the desired Gram matrix.
+\end{target}
+
+\begin{theorem}[The finite comparison implies the period identity]\label{thm:finitegrid}
+If Target~\ref{target:finitegrid} is established, then the actual doubled finite-cutoff theta vectors satisfy
+\begin{equation}\label{eq:finalperiodlimit}
+\boxed{\displaystyle
+\ip{\widetilde p_{N,T_N}(z)}{\widetilde p_{N,T_N}(w)}_{\mathrm{Pet}}
+\longrightarrow\frac{M(z)-\overline{M(w)}}{z-\bar w}}
+\end{equation}
+locally uniformly throughout $\Cp\times\Cp$.
+\end{theorem}
+\begin{proof}
+A real cutoff has an even spectral squared modulus on $z=iy$, so the original and doubled diagonal cutoff norms agree. On the sampling set $y_j\ge3/2$, \eqref{eq:thetacutofftail} gives
+\[
+\left|q_N(y_j)-y_j\norm{p_{N,T_N}(iy_j)}^2\right|
+\le2C_Ne^{-3T_N/2}.
+\]
+Combining the target estimate with \eqref{eq:primetailsharp}, for each fixed $j$ and $N\ge j$ one obtains
+\begin{equation}\label{eq:totaldiagerror}
+|q_N(y_j)-F(y_j)|
+\le\varepsilon_N+\frac{\log X_N+1}{2X_N}
++2C_Ne^{-3T_N/2}\longrightarrow0.
+\end{equation}
+The sampling set accumulates at $3/2$, so Theorem~\ref{thm:scalarcriterion} supplies the full resolvent Gram limit. The cutoff estimate \eqref{eq:thetacutoffgram} then supplies the same limit for the actual finite-cutoff theta vectors. The choice \eqref{eq:Tchoice} makes this last step valid for every fixed $\eta>0$, without a uniform mass bound.
+\end{proof}
+
+\subsection{What the new arithmetic calculation must establish}
+
+The mixed Rallis formula \cite[Section~11]{GQT} applies to the finite Schwartz inputs in \eqref{eq:schwartzcutoff}, with the relevant cuspidality and range conditions. Its special-value parameter is determined by dimensions and weights; the variable $y$ here belongs to the Schwartz input. The known formula does not identify its fixed $L$-value with $\xi'(y+1/2)/\xi(y+1/2)$. Target~\ref{target:finitegrid} requires a new evaluation and limiting estimate for these parameter-dependent local integrals, including the CM-period and finite-place normalizations used in the original note.
+
+Within a fixed archimedean representation, vector, and subgroup, Schur's lemma still factors $m_N(z)$ into a scalar norm times a fixed local resolvent coefficient. The archimedean configuration must therefore be part of the specified varying data. One diagnostic is
+\[
+F(y)=\frac cy-\frac{\log(y/(2\pi))}{2y^2}+O(y^{-3}),
+\qquad y\to\infty.
+\]
+For a fixed $v\in D(H)$, spectral calculus instead gives
+\[
+y\norm{(H-iy)^{-1}v}^2
+=\frac{\norm v^2}{y}-\frac{\norm{Hv}^2}{y^3}+o(y^{-3}).
+\]
+Thus a fixed smooth theta vector cannot have the target norm function. The construction requires a limit with unbounded derivative energy, consistent with Section~\ref{sec:roughness}.
+
+The additional condition $\norm{v_N}^2\to c$ is needed only if one also wants convergence of the original unfiltered time coefficients to $K$. It prevents spectral mass from escaping to infinity: the scalar resolvents alone do not see an extra mass $d/2$ at each of $\pm N$, whose transform $dz/(N^2-z^2)$ tends to zero while its time coefficient is $d\cos Nt$. With mass calibration, the spectral measures are tight and converge weakly, giving locally uniform convergence of the time kernels. The polarized resolvent theorem itself needs no such extra assumption.
+
+\clearpage
+\section{An arithmetic comparison audit and an explicit global theta model}\label{sec:comparisonaudit}
+
+This appendix carries out a concrete period calculation. It proves that a natural class of lowest-vector hyperbolic models cannot satisfy Target~\ref{target:finitegrid}, exhibits genuine cuspidal theta derivatives that escape that obstruction, and evaluates all their resolvent norms explicitly. The construction of an arithmetic sequence achieving the prime-side comparison is still missing. None of the proofs in this appendix assumes RH.
+
+\subsection{An unconditional shape theorem for the target}
+
+\begin{theorem}\label{thm:Fshape}
+The real function $F$ in \eqref{eq:scalarF}, continued through its removable singularity at $y=1/2$, satisfies
+\[
+F(y)>0,\qquad F'(y)>0,\qquad F''(y)<0,
+\qquad 0<y\le2.
+\]
+\end{theorem}
+\begin{proof}
+The positive theta representation, with the normalization of P\'olya~\cite[equations (2)--(3)]{Polya}, is
+\begin{align}
+\xi(\tfrac12+z)&=2\int_0^\infty\Phi(u)\cosh(zu)\dd u,\label{eq:positivePhi}\\
+\Phi(u)&=2\pi e^{5u/2}\sum_{n\ge1}n^2
+ (2\pi n^2e^{2u}-3)e^{-\pi n^2e^{2u}}>0\quad(u\ge0).\notag
+\end{align}
+Superexponential decay justifies the differentiations below. Since $u^2\le2(\cosh u-1)$,
+\[
+0<\xi''(2)\le\xi(3)-2\xi(2)+\xi(1)
+=\frac{3\zeta(3)}{2\pi}-\frac\pi3+\frac12<\frac3{100}.
+\]
+For the last bound, integral comparison gives
+$\zeta(3)<\sum_{n=1}^{10}n^{-3}+1/200<1203/1000$; using $\pi>157/50$ bounds the displayed expression by $2639/94200<3/100$.
+
+For $0\le\sigma\le1$, positivity of $\Phi$ gives
+\[
+\xi(\sigma)\ge\xi(\tfrac12)\ge\tfrac12-\tfrac18\xi''(2),
+\qquad 0<\xi''(\sigma)\le\xi''(2).
+\]
+The second inequality in the first assertion is Taylor's formula between $1/2$ and $1$, using $\xi'(1/2)=0$. Applying $\cos(tu)\ge1-t^2u^2/2$ in \eqref{eq:positivePhi},
+\begin{equation}\label{eq:lowzerofree}
+\operatorname{Re}\xi(\sigma+it)
+\ge\frac12-\left(\frac18+\frac{t^2}{2}\right)\xi''(2)
+>\frac{97}{800}>0
+\end{equation}
+whenever $0\le\sigma\le1$ and $|t|\le5$. Thus a small zero-free rectangle has been proved directly, with no numerical zero list.
+
+Let $\lambda=(\rho-1/2)/i$ run over all distinct zero parameters of $\Xi$, including both signs, with multiplicities $m_\lambda$. They need not be real. The classical critical strip and \eqref{eq:lowzerofree} give
+\[
+\lambda=\gamma+i\delta,\qquad |\gamma|>5,\quad |\delta|<1/2.
+\]
+The even Hadamard product gives
+$h(z)=\sum_\lambda m_\lambda z/(\lambda^2-z^2)$.
+Evaluating at $z=i/2$ gives $c=\sum_\lambda m_\lambda/(\lambda^2+1/4)$. Substitution in the definition of $M$ yields
+\begin{align}
+F(y)&=\sum_\lambda\frac{m_\lambda y}
+ {(\lambda^2+1/4)(\lambda^2+y^2)},\label{eq:complexzerosF}\\
+F'(y)&=\sum_\lambda
+ \frac{m_\lambda(\lambda^2-y^2)}
+ {(\lambda^2+1/4)(\lambda^2+y^2)^2},\notag\\
+F''(y)&=-2y\sum_\lambda
+ \frac{m_\lambda(3\lambda^2-y^2)}
+ {(\lambda^2+1/4)(\lambda^2+y^2)^3}.\notag
+\end{align}
+All these sums converge absolutely and locally uniformly on the stated real interval. The first two have summands $O(|\lambda|^{-4})$ and the third has summands $O(|\lambda|^{-6})$.
+
+Write $\lambda^2=A+iB$. For $0<y\le2$, $A-y^2>\gamma^2-17/4>0$ and $|B|\le|\gamma|$. Each of the four quantities
+\[
+\lambda^2-y^2,\quad \lambda^2+1/4,\quad
+\lambda^2+y^2,\quad 3\lambda^2-y^2
+\]
+has argument of absolute value less than
+\[
+\arctan\frac{|\gamma|}{\gamma^2-17/4}
+<\frac{20}{83}<\frac14.
+\]
+For the last quantity, dividing by $3$ improves the same bound. Therefore each summand of $F$, of $F'$, and inside the sum multiplied by $-2y$ in $F''$ has argument of absolute value respectively less than $1/2$, $1$, and $5/4$, all below $\pi/2$. Every real part is positive. Conjugate zero parameters cancel imaginary parts, proving the three signs.
+\end{proof}
+
+\subsection{A quantitative obstruction and necessary negative correlations}
+
+Put $a=13/8=y_2$, $b=7/4=y_1$, and $\delta_*=F(b)-F(a)>0$. Explicit enclosures are
+\begin{align}
+0.00011947287429656415138816
+&<F(a)<0.00011947287429656415138881,\notag\\
+0.00012845592099982368293586
+&<F(b)<0.00012845592099982368293636.\label{eq:Fcert}
+\end{align}
+In particular $\delta_*>8.97\cdot10^{-6}$; more accurately,
+\[
+\delta_*=0.000008983046703259531547\ldots.
+\]
+The numerical enclosures are separately certified below; strict positivity also follows from Theorem~\ref{thm:Fshape} without numerical calculation.
+
+\begin{proposition}[Nonnegative time coefficients cannot give the comparison]\label{prop:positivetimeobstruction}
+Suppose $U_N(t)=e^{itH_N}$ is unitary and
+$k_N(t)=\ip{U_N(t)v_N}{v_N}$ has $\operatorname{Re}k_N(t)\ge0$ for $t\ge0$.
+Then every $q_N$ in \eqref{eq:actualdiagonal} is completely monotone, and
+\begin{equation}\label{eq:twoerrorbound}
+\max\{|q_N(a)-F(a)|,|q_N(b)-F(b)|\}
+\ge\frac{\delta_*}{2}>4.485\cdot10^{-6}.
+\end{equation}
+The precise lower bound is $\delta_*/2=4.491523351629765773\ldots\cdot10^{-6}$. No bound on $\norm{v_N}$ is needed.
+\end{proposition}
+\begin{proof}
+Boundedness of $k_N$ permits differentiation of its Laplace integral:
+\[
+(-1)^r q_N^{(r)}(y)
+=\int_0^\infty t^r e^{-yt}\operatorname{Re}k_N(t)\dd t\ge0.
+\]
+In particular $q_N(b)\le q_N(a)$. If both errors in \eqref{eq:twoerrorbound} were smaller than $\delta_*/2$, their difference would force $q_N(b)>q_N(a)$.
+\end{proof}
+
+This rules out arbitrary positive sums and tensor products of nonnegative time coefficients, with arbitrary positive arithmetic norm factors. It is a statement about the selected vectors and subgroup; it is not a statement that all theta or all spherical coefficients are nonnegative.
+
+The same obstruction applies to the actual finite-cutoff comparison. If its maximum error at $y_1,y_2$ is $A_N$, then \eqref{eq:totaldiagerror} gives
+\begin{equation}\label{eq:finiteobstruction}
+A_N\ge\frac{\delta_*}{2}-\frac{\log X_N+1}{2X_N}
+-2C_Ne^{-3T_N/2}.
+\end{equation}
+The last two terms tend to zero for the choices in Appendix~\ref{sec:finitecriterion}.
+
+More generally, write $x_-:=\max\{-x,0\}$. If the two full resolvent scalar errors are at most $r_N$, then every successful family must satisfy
+\begin{equation}\label{eq:negativecorrelation}
+\boxed{\displaystyle
+\int_0^\infty (e^{-at}-e^{-bt})
+ (\operatorname{Re}k_N(t))_-\dd t\ge\delta_*-2r_N.}
+\end{equation}
+Indeed, $q_N(b)-q_N(a)=-\int_0^\infty(e^{-at}-e^{-bt})\operatorname{Re}k_N(t)\dd t$. For finite-cutoff data, take $r_N$ to include all three errors in \eqref{eq:totaldiagerror}. Thus negative correlations must persist quantitatively in the proposed arithmetic family.
+
+\paragraph{Certificate for \eqref{eq:Fcert}.}
+Use Euler--Maclaurin with $N=32$, $m=8$:
+\[
+\zeta(s)=\sum_{n=1}^{N-1}n^{-s}+\frac{N^{1-s}}{s-1}
++\frac12N^{-s}
++\sum_{j=1}^m\frac{B_{2j}}{(2j)!}(s)_{2j-1}N^{1-s-2j}+R(s).
+\]
+The periodic Bernoulli remainder and its derivative satisfy
+\begin{align*}
+|R(s)|&\le r_0(s):=
+\frac{|B_{2m}|}{(2m)!}\frac{(s)_{2m}N^{1-s-2m}}{s+2m-1},\\
+|R'(s)|&\le r_0(s)\left(\sum_{j=0}^{2m-1}\frac1{s+j}
++\log N+\frac1{s+2m-1}\right).
+\end{align*}
+At $s=17/8,9/4$ these bounds are below $1.6\cdot10^{-25}$ and $9.4\cdot10^{-25}$. Shift the digamma argument by $16$ using its recurrence and use its positive-real expansion through $B_{20}$. The first omitted term bounds its error by $|B_{22}|/[22(s/2+16)^{22}]<2.3\cdot10^{-25}$; see \cite[Sections 25.2(iii), 5.11(ii)]{DLMF}. Outward-rounded elementary interval arithmetic in these finite expressions, inserted into \eqref{eq:scalarF}, gives \eqref{eq:Fcert}. This numerical certificate is independent of the qualitative proof above.
+
+\subsection{An explicit global cuspidal theta seed}
+
+Let $\theta_L(\tau)=\sum_{x\in L}e^{\pi i\tau(x,x)}$. For the $E_8$ lattice and the Leech lattice $\Lambda_{24}$,
+\[
+\theta_{E_8}=E_4,\qquad
+\theta_{\Lambda_{24}}=E_4^3-720\Delta;
+\]
+see \cite[Appendix D.7]{Okounkov} and \cite[Example 2.2]{NT}. Multiplicativity under orthogonal sums gives the concrete identity
+\begin{equation}\label{eq:globalthetaseed}
+\boxed{\displaystyle
+f:=\Delta E_4^4
+=\frac{\theta_{E_8^{\oplus7}}
+-\theta_{\Lambda_{24}\oplus E_8^{\oplus4}}}{720}
+\in S_{28}(\mathrm{SL}_2(\mathbb Z)).}
+\end{equation}
+The two lattices have rank $56$. The form is nonzero and cuspidal, with leading Fourier coefficient $1$. This is a classical global theta-series combination; no identification with the unitary chain in the supplied note is asserted.
+
+Let $\Gamma=\mathrm{SL}_2(\mathbb Z)$, $j(g,\tau)=c_g\tau+d_g$, and lift $f$ to
+\[
+\widetilde f(g)=j(g,i)^{-28}f(g\cdot i)
+\in L^2_{\mathrm{cusp}}(\Gamma\backslash\mathrm{SL}_2(\R)).
+\]
+Fix any compatible Haar normalization and set $v_0=\widetilde f/\norm{\widetilde f}$, so harmless compact-fiber factors disappear. Put
+\[
+a_t=\operatorname{diag}(e^t,e^{-t}),\qquad
+U(t)=R(a_t)=e^{itH}.
+\]
+The real-group cyclic representation generated by $v_0$ is the holomorphic discrete series of lowest weight $28$; Hecke eigenform status is not needed. The normalized lowest-vector coefficient is
+\begin{equation}\label{eq:globalcoherent}
+\ip{U(t)v_0}{v_0}=(\cosh t)^{-28},\qquad
+\norm{Hv_0}^2=28.
+\end{equation}
+These normalizations follow directly from the disk action in \cite[Section 1]{Nakahama}; the automorphic realization and matrix-coefficient comparison are also described in \cite[Section 2]{Muic}. Cayley conjugation sends the stated $a_t$ to the boost with entries $\cosh t,\sinh t$. Using $\operatorname{diag}(e^{t/2},e^{-t/2})$ would change both constants.
+
+For any integer $\kappa\ge2$, the corresponding exact lowest-vector scalar is
+\begin{equation}\label{eq:betaprofile}
+Q_\kappa(y):=\int_0^\infty e^{-yt}(\cosh t)^{-\kappa}\dd t
+=2^{\kappa-1}B_{1/2}\left(\frac{\kappa+y}{2},\frac{\kappa-y}{2}\right),
+\end{equation}
+where $B_{1/2}(A,B)=\int_0^{1/2}u^{A-1}(1-u)^{B-1}\dd u$. Substituting $r=e^{-2t}$ and then $u=r/(1+r)$ proves the formula. A negative second beta parameter is harmless at the endpoint $1/2$. Thus the actual period norm for \eqref{eq:globalthetaseed} is
+\[
+y\norm{(H-iy)^{-1}v_0}_{\mathrm{Pet}}^2=Q_{28}(y).
+\]
+This exact global candidate has nonnegative time coefficient and is excluded by Proposition~\ref{prop:positivetimeobstruction}, even after arbitrary positive rescaling.
+
+\subsection{A genuine theta derivative removes the sign obstruction}
+
+For any $v\in D(H)$ with $Hv\ne0$, spectral calculus gives the exact identity
+\begin{equation}\label{eq:derivativeprofile}
+\boxed{\displaystyle
+q_{Hv/\norm{Hv}}(y)
+=\frac{y}{\norm{Hv}^2}
+\left(\norm v^2-yq_v(y)\right).}
+\end{equation}
+For the global seed take $v_1=Hv_0/\sqrt{28}$. Differentiating \eqref{eq:globalcoherent} twice yields
+\begin{align}
+\ip{U(t)v_1}{v_1}
+&=29(\cosh t)^{-30}-28(\cosh t)^{-28},\label{eq:firstexcitation}\\
+q_{v_1}(y)&=\frac y{28}\bigl(1-yQ_{28}(y)\bigr).\notag
+\end{align}
+The first coefficient changes sign. The scalar is strictly increasing for $0<y\le2$: $Q'_{28}<0$, $Q_{28}(y)\le Q_{28}(0)=8388608/35102025<1/4$, and hence
+\[
+28q'_{v_1}(y)
+=1-2yQ_{28}(y)-y^2Q'_{28}(y)
+>1-4Q_{28}(0)>0.
+\]
+This is a concrete global cuspidal period family with the required direction of monotonicity. It does not establish equality or convergence to $F$. The vector $v_1$ has compact weight $30$ inside the same representation of lowest weight $28$; it is a raised automorphic vector, and is not asserted to lie in the holomorphic space $S_{30}$.
+
+The theta input is explicit at infinity as well. For a normalized Gaussian $\phi_0(x)\propto e^{-|x|^2/2}$ on $\R^{56}$, the unitary dilation $D_t\phi(x)=e^{28t}\phi(e^tx)$ has coefficient $(\cosh t)^{-28}$. Its normalized first Lie derivative, up to phase, is
+\[
+\phi_1(x)=\frac{28-|x|^2}{\sqrt{28}}\,\phi_0(x).
+\]
+In the usual theta normalization one rescales $x$ to replace $|x|^2$ by $2\pi|x|^2$. Both are polynomial Gaussians. Output-group theta equivariance gives $Hv=-i\mathcal T(d\omega(X)\phi)$ and preserves the Schwartz class for every finite Lie derivative. This uses the group acting on the theta output; translating the group integrated out in a theta lift does not give the same unitary orbit.
+
+\subsection{Exact polynomial period norms and the remaining comparison}
+
+The Fourier transform of $(\cosh t)^{-28}$ gives an explicit probability measure:
+\begin{equation}\label{eq:gammaweight}
+\boxed{\displaystyle
+\dd\nu_{28}(\lambda)=
+\frac{2^{26}}{\pi\Gamma(28)}
+\left|\Gamma\left(14+\frac{i\lambda}{2}\right)\right|^2\dd\lambda.}
+\end{equation}
+Indeed, substituting $r=e^{2t}$ in the Fourier integral yields, for $\kappa>0$,
+\[
+\int_\R(\cosh t)^{-\kappa}e^{-i\lambda t}\dd t
+=\frac{2^{\kappa-1}}{\Gamma(\kappa)}
+\Gamma\left(\frac{\kappa+i\lambda}{2}\right)
+\Gamma\left(\frac{\kappa-i\lambda}{2}\right).
+\]
+Fourier inversion accounts for the factor $1/(2\pi)$ in \eqref{eq:gammaweight}. This is the spectral measure of $(H,v_0)$ and has all polynomial moments.
+
+\begin{proposition}[An exact global polynomial-period formula]\label{prop:polynomialperiod}
+For every nonzero real polynomial $P$, put
+\[
+Z(P)=\int_\R P(\lambda)^2\dd\nu_{28}(\lambda),
+\qquad v_P=\sqrt{\frac c{Z(P)}}\,P(H)v_0.
+\]
+Then $v_P$ is a smooth cuspidal theta derivative, $\norm{v_P}^2=c$, and
+\begin{equation}\label{eq:polynomialperiod}
+\boxed{\displaystyle
+y\norm{(H-iy)^{-1}v_P}_{\mathrm{Pet}}^2
+=c y\,
+\frac{\displaystyle\int_\R\frac{P(\lambda)^2}{\lambda^2+y^2}
+\dd\nu_{28}(\lambda)}
+{\displaystyle\int_\R P(\lambda)^2\dd\nu_{28}(\lambda)}.}
+\end{equation}
+The mixed period pairing is exactly
+\[
+\ip{(H-z)^{-1}v_P}{(H-w)^{-1}v_P}
+=\frac c{Z(P)}\int_\R
+\frac{P(\lambda)^2\dd\nu_{28}(\lambda)}
+{(\lambda-z)(\lambda-\bar w)}.
+\]
+\end{proposition}
+\begin{proof}
+Finite Lie derivatives of the classical theta series are actual Schwartz-input theta derivatives and remain cuspidal. The spectral measure \eqref{eq:gammaweight} proves that all displayed vectors and integrals exist. Multiplication by $P(H)$ replaces the measure by $P(\lambda)^2\dd\nu_{28}(\lambda)$; its normalization and the resolvent formulas follow from the spectral theorem.
+\end{proof}
+
+If $P$ mixes parities, its spectral measure need not be even. The doubled construction \eqref{eq:evenization} leaves \eqref{eq:polynomialperiod} unchanged and removes the odd part, exactly as before. A polynomial of a single parity already gives an even measure.
+
+There is also an evenization within this same automorphic representation. Write $P=P_{\mathrm e}+P_{\mathrm o}$ for its even and odd parts and replace $v_P$ by
+\[
+v_P^{\mathrm{ev}}=\sqrt{\frac c{Z(P)}}
+\bigl(P_{\mathrm e}(H)+iP_{\mathrm o}(H)\bigr)v_0.
+\]
+Its spectral density is $c(P_{\mathrm e}^2+P_{\mathrm o}^2)\dd\nu_{28}/Z(P)$, which is even. The omitted cross term $2P_{\mathrm e}P_{\mathrm o}$ is odd and contributes neither to the norm nor to \eqref{eq:polynomialperiod}. Thus this genuine theta derivative has exactly the same scalar target and needs no doubled Hilbert space. In the mixed formula, its numerator weight is $P_{\mathrm e}^2+P_{\mathrm o}^2$.
+
+The integrals in \eqref{eq:polynomialperiod} reduce to finite exact arithmetic once $P$ is given. Put
+\[
+\mu_{2r}:=\int\lambda^{2r}\dd\nu_{28}(\lambda)
+=(-1)^r\left.\frac{d^{2r}}{dt^{2r}}(\cosh t)^{-28}\right|_{t=0};
+\qquad \mu_0=1,\ \mu_2=28,\ \mu_4=2408.
+\]
+Write the even part of $P(\lambda)^2$ as $\sum_{k=0}^d w_k\lambda^{2k}$, and define
+\[
+A_0(y)=Q_{28}(y),\qquad
+A_k(y)=y\mu_{2k-2}-y^2A_{k-1}(y)\quad(k\ge1).
+\]
+Polynomial division under the integral gives
+\begin{equation}\label{eq:finitepolyevaluation}
+Z(P)=\sum_{k=0}^d w_k\mu_{2k},\qquad
+q_{v_P}(y)=\frac c{Z(P)}\sum_{k=0}^d w_kA_k(y).
+\end{equation}
+Thus every candidate scalar is a polynomial in $y$ plus a polynomial times the explicit beta function $Q_{28}(y)$, with rational coefficients before multiplication by $c$ when $P$ is rational.
+
+\clearpage
+\subsection{The arithmetic comparison for these explicit periods}
+
+The preceding calculation yields a particularly concrete sufficient version of the next arithmetic assertion. Prescribe polynomials $P_N$ by an arithmetic construction, independently of the desired spectral measure, and prove, for $X_N\to\infty$ and $\varepsilon_N\to0$,
+\begin{equation}\label{eq:polynomialtarget}
+\boxed{\displaystyle
+\max_{1\le j\le N}\left|
+c y_j\frac{\displaystyle\int_\R
+ P_N(\lambda)^2(\lambda^2+y_j^2)^{-1}\dd\nu_{28}(\lambda)}
+{\displaystyle\int_\R P_N(\lambda)^2\dd\nu_{28}(\lambda)}
+-F_{X_N}(y_j)\right|\le\varepsilon_N.}
+\end{equation}
+This is an unproved arithmetic target in a fixed global theta model, not an assertion that this model is selected by the construction in Zhang's note. Its period side is now fully evaluated. Theorem~\ref{thm:scalarcriterion}, the prime tail, and finite Schwartz cutoffs would turn \eqref{eq:polynomialtarget} into the desired polarized identity. Since every $v_{P_N}$ has mass $c$, the choice $T_N=N[1+\log(1+c)]$ suffices for the cutoff.
+
+The remaining arithmetic content is a prescription for $P_N$ and a proof of the uniform comparison with the von Mangoldt sum from that prescription. Fitting $P_N$ to values of $F$, or manufacturing them from the limiting zeta spectral measure, does not supply an independent arithmetic derivation. Appendix~\ref{sec:inputrule} makes this distinction concrete: an elementary theta norm rule produces the prime expression unconditionally, whereas an explicit shifted-$\xi$ phase rule achieves \eqref{eq:polynomialtarget} with RH as an input. Neither calculation identifies the required vectors in the original higher-rank theta chain.
+
+Each finite cyclic spectral measure in this model is absolutely continuous, with density proportional to $P_N^2\dd\nu_{28}$. The desired atomic measure would arise only through a limiting concentration. The fixed split generator itself has not thereby been identified as the Hilbert--P\'olya operator.
+
+The degrees would necessarily tend to infinity in any successful sequence of this form. Otherwise an infinite subsequence of mass-$c$ vectors would lie in a fixed finite-dimensional span of $v_0,Hv_0,\ldots,H^dv_0$ and have a norm-convergent subsequence. Its smooth limit would have scalar resolvent expansion $c/y-\norm{Hv}^2/y^3+o(y^{-3})$, incompatible with the logarithmic $y^{-2}$ term of $F$. This agrees with the earlier roughness requirement and identifies a concrete source of the needed growing derivative energy.
+
+\clearpage
+\section{Input rules and the arithmetic comparison}\label{sec:inputrule}
+
+This appendix gives two proved results with different logical strengths. An integer-indexed rule in the fixed global theta model produces the von Mangoldt series as a logarithmic norm derivative, unconditionally. A second, analytic rule gives explicit polynomial theta vectors with the required resolvent comparison, assuming RH. The latter rule uses the shifted-$\xi$ phase and supplies a constructive benchmark; its proof does not derive the comparison from arithmetic theta-lift identities.
+
+\subsection{A canonical orthonormal family of polynomial theta inputs}
+
+Retain the global seed $v_0$, split generator $H$, and probability measure $\nu_{28}$ from Appendix~\ref{sec:comparisonaudit}. Define real polynomials by
+\begin{equation}\label{eq:canonicalpolys}
+\begin{gathered}
+p_0(x)=1,\qquad p_1(x)=\frac{x}{\sqrt{28}},\\
+p_{j+1}(x)=\frac{x p_j(x)-\sqrt{j(j+27)}\,p_{j-1}(x)}
+{\sqrt{(j+1)(j+28)}}\qquad(j\ge1).
+\end{gathered}
+\end{equation}
+Then $u_j=p_j(H)v_0$ are orthonormal theta derivatives. Indeed, in the disk realization of $D_{28}$ the normalized compact types are
+\[
+e_j(z)=\sqrt{(28)_j/j!}\,z^j.
+\]
+The split infinitesimal action, followed by the phase choice $u_j=(-i)^je_j$, gives
+\[
+H u_j=\sqrt{(j+1)(j+28)}\,u_{j+1}
++\sqrt{j(j+27)}\,u_{j-1}.
+\]
+This proves the recurrence and the orthonormality. The representation formulas are the same disk formulas used in \cite{Nakahama}.
+
+For the original Schwartz Gaussian $\phi_0$, the input giving $u_j$ is the corresponding finite Lie derivative $p_j(-i\,d\omega(X_0))\phi_0$, with $X_0=\operatorname{diag}(1,-1)$ and the original finite-place factors retained. It is a polynomial Gaussian. Thus these vectors are genuine theta inputs; their definition uses no zeta-zero data.
+
+The polynomials are complete in $L^2(\nu_{28})$. One direct proof uses the exponential tails of \eqref{eq:gammaweight}: if $g$ is orthogonal to every polynomial, the Fourier transform of the finite measure $g\dd\nu_{28}$ is analytic in a strip around the real axis and all of its derivatives at zero vanish. It therefore vanishes identically, and Fourier uniqueness gives $g=0$. Cauchy--Schwarz and the exponential moments justify the analyticity. In particular, the map $P\mapsto P(H)v_0$ identifies this $L^2$ space with the cyclic cuspidal Hilbert space.
+
+\begin{theorem}[An unconditional integer-input norm identity]\label{thm:integerinput}
+For an integer $X\ge2$ and real $s\ge2$, set
+\[
+\widehat V_X(s)=\sum_{n=1}^X n^{-s/2}p_{n-1}(H)v_0,
+\qquad
+\widehat W_X(s)=\sum_{n=1}^X\sqrt{\log n}\,n^{-s/2}p_{n-1}(H)v_0.
+\]
+These are finite theta-polynomial vectors of degree at most $X-1$. Writing $\zeta_X(s)=\sum_{n\le X}n^{-s}$, one has exactly
+\begin{equation}\label{eq:integernorm}
+\boxed{\displaystyle
+-\partial_s\log\norm{\widehat V_X(s)}^2
+=\frac{\norm{\widehat W_X(s)}^2}{\norm{\widehat V_X(s)}^2}
+=-\frac{\zeta_X'(s)}{\zeta_X(s)}.}
+\end{equation}
+Moreover, uniformly for real $s\ge2$,
+\begin{equation}\label{eq:integerprimeerror}
+\left|\frac{\norm{\widehat W_X(s)}^2}{\norm{\widehat V_X(s)}^2}
+-\sum_{n\ge2}\frac{\Lambda(n)}{n^s}\right|
+\le\frac{\log X+3}{X}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Orthogonality gives $\norm{\widehat V_X(s)}^2=\zeta_X(s)$ and $\norm{\widehat W_X(s)}^2=-\zeta_X'(s)$, proving \eqref{eq:integernorm}. The integral test gives
+\[
+0\le\zeta(s)-\zeta_X(s)\le X^{-1},\qquad
+0\le-\zeta'(s)+\zeta_X'(s)\le\frac{\log X+1}{X}.
+\]
+Since $\zeta_X\ge1$ and $-\zeta'(s)\le-\zeta'(2)<2$, the difference of the two ratios is at most $(\log X+3)/X$. Finally the absolutely convergent Euler product gives
+\[
+-\frac{\zeta'}{\zeta}(s)
+=\sum_p\sum_{r\ge1}(\log p)p^{-rs}
+=\sum_{n\ge2}\Lambda(n)n^{-s};
+\]
+see \cite[Section 27.4]{DLMF}. No $\Lambda(n)$ was inserted in the input coefficients.
+\end{proof}
+
+The finite identity involves $-\zeta_X'/\zeta_X$, not the truncated von Mangoldt series. Its limiting Euler product is essential. There is also a polarized identity
+\[
+\ip{\widehat V_X(z)}{\widehat V_X(w)}
+=\zeta_X\!\left(\frac{z+\bar w}{2}\right),
+\]
+locally uniformly convergent for $\Re z,\Re w>1$. It is a Dirichlet-series Gram kernel, not yet the resolvent Pick kernel.
+
+The rule is canonical once the ordered compact types and their phases are fixed. Its norm calculation is nevertheless available in any Hilbert space with an ordered orthonormal basis. Accordingly, it supplies an explicit arithmetic encoding in actual theta inputs, but does not show that the original theta chain selects those inputs. Nor may one set $s=y+1/2$ and regard these parameter-varying vectors as a single vector acted on by $(H-iy)^{-1}$.
+
+There is a concrete obstruction to simply freezing $s$: for fixed $s\ge2$, $\widehat V_X(s)$ converges in Hilbert norm because its squared tail is at most $1/X$. Its spectral measure for the fixed $H$ is absolutely continuous with respect to $\nu_{28}$. If its normalized resolvent equalled $M$ on a set with an interior accumulation point, the scalar criterion would give RH and the atomic measure \eqref{eq:pickmeasure}, contradicting that absolute continuity. The required resolvent comparison therefore needs additional concentration, not just the integer norm identity.
+
+\subsection{An explicit phase rule, with its hypothesis separated}
+
+Write $a=1/2$ and $\dd\nu_{28}(x)=w_{28}(x)\dd x$. For $\epsilon>0$, define
+\begin{equation}\label{eq:shiftedphase}
+\Theta_\epsilon(z)=\frac{\Xi(z-i\epsilon)}{\Xi(z+i\epsilon)}
+=\frac{\xi(1/2-\epsilon-iz)}{\xi(1/2+\epsilon-iz)}.
+\end{equation}
+This is the shifted-$\xi$ function studied in \cite[Section 1.4]{Suzuki12}. Unconditionally, the functional equations give
+\[
+|\Theta_\epsilon(x)|=1,\qquad
+\Theta_\epsilon(-x)=\overline{\Theta_\epsilon(x)}\quad(x\in\R).
+\]
+Any common numerator and denominator zeros on this boundary have equal orders and cancel. Define
+\begin{equation}\label{eq:phaseamplitude}
+h_\epsilon(x)=
+\frac{1-\Theta_\epsilon(x)}
+{2\sqrt{\pi\epsilon}\sqrt{x^2+a^2}\sqrt{w_{28}(x)}},
+\qquad
+\dd\rho_\epsilon(x)=|h_\epsilon(x)|^2\dd\nu_{28}(x).
+\end{equation}
+Equivalently,
+\[
+\dd\rho_\epsilon(x)=
+\frac{|1-\Theta_\epsilon(x)|^2}{4\pi\epsilon(x^2+a^2)}\dd x.
+\]
+This is an even positive measure with finite, nonzero mass
+\begin{equation}\label{eq:phasemassdefinition}
+Z_\epsilon:=\int_\R|h_\epsilon|^2\dd\nu_{28}
+\le\frac1{a\epsilon}.
+\end{equation}
+Its nonzero mass follows because $\Theta_\epsilon$ is not identically one, as is also seen from the positive-real growth of $\xi$. These definitions require neither RH nor a list of zeros. They give a vector $h_\epsilon(H)v_0$ in the cuspidal Hilbert completion; smoothness is supplied by finite polynomial projection below.
+
+\textbf{Logical input.} Under RH, $\Theta_\epsilon$ is inner in $\Cp$. Conversely, innerness for every $\epsilon>0$ is equivalent to RH; this is \cite[Proposition 1.2]{Suzuki12} with $\omega_0=0$. Boundary unimodularity alone does not justify the Poisson step in the next theorem.
+
+\begin{theorem}[Exact phase-resolvent identity under RH]\label{thm:phaseexact}
+Assume RH and retain \eqref{eq:phaseamplitude}. Put
+\begin{equation}\label{eq:phaseCG}
+C_\epsilon=\frac{1-\xi(1-\epsilon)/\xi(1+\epsilon)}{\epsilon},
+\qquad
+G_\epsilon(z)=\frac{i(1-\Theta_\epsilon(z))}{2\epsilon}.
+\end{equation}
+Then $Z_\epsilon=C_\epsilon$ and the scalar resolvent is exactly
+\begin{equation}\label{eq:phaseexact}
+\boxed{\displaystyle
+m_\epsilon(z):=\int_\R\frac{\dd\rho_\epsilon(x)}{x-z}
+=\frac{G_\epsilon(z)-C_\epsilon z}{z^2+1/4},
+\qquad z\in\Cp.}
+\end{equation}
+The singularity at $z=i/2$ is removable. In particular, for $y>0$ away from $1/2$, and by continuity there as well,
+\begin{equation}\label{eq:phaseq}
+\boxed{\displaystyle
+q_\epsilon(y):=y\norm{(H-iy)^{-1}h_\epsilon(H)v_0}^2
+=\frac{C_\epsilon y-A_\epsilon(y+1/2)}{y^2-1/4},
+\qquad
+A_\epsilon(s)=\frac{1-\xi(s-\epsilon)/\xi(s+\epsilon)}{2\epsilon}.}
+\end{equation}
+The mixed Petersson resolvent pairing is the divided-difference kernel of $m_\epsilon$.
+\end{theorem}
+\begin{proof}
+The even paired Hadamard product of $\Xi$ under RH expresses $\Theta_\epsilon$ as a locally convergent product of upper-half-plane Blaschke factors, proving its innerness directly as well. For $b>0$, the Poisson formula therefore gives
+\[
+I_\epsilon(b):=\int_\R\frac{1-\Re\Theta_\epsilon(x)}{x^2+b^2}\dd x
+=\frac\pi b(1-\Theta_\epsilon(ib)).
+\]
+The value on the imaginary axis is real by the functional equations. Since $|1-\Theta|^2=2(1-\Re\Theta)$ on the boundary, the case $b=a$ gives
+\[
+Z_\epsilon=\frac{1-\Theta_\epsilon(ia)}{2a\epsilon}=C_\epsilon.
+\]
+Partial fractions then give
+\[
+q_\epsilon(y)
+=\frac{y\{I_\epsilon(a)-I_\epsilon(y)\}}{2\pi\epsilon(y^2-a^2)}
+=\frac{C_\epsilon y-(1-\Theta_\epsilon(iy))/(2\epsilon)}{y^2-a^2},
+\]
+which is \eqref{eq:phaseq}. Evenness implies $m_\epsilon(iy)=iq_\epsilon(y)$. Moreover $G_\epsilon(ia)=iaC_\epsilon$, so the right side of \eqref{eq:phaseexact} is holomorphic on $\Cp$, including at $ia$. The identity theorem proves \eqref{eq:phaseexact}. The mixed pairing follows from the elementary resolvent identity.
+\end{proof}
+
+The phase ratio handles multiple zeros correctly. At a real zero $\gamma$ of order $m$ its local profile, under $x=\gamma+\epsilon u$, is $((u-i)/(u+i))^m$. The elementary Fej\'er-kernel identity
+\[
+\int_\R\left|1-\left(\frac{u-i}{u+i}\right)^m\right|^2\dd u=4\pi m
+\]
+therefore gives limiting mass $m/(\gamma^2+1/4)$. No simplicity assumption is present. The proof of Theorem~\ref{thm:phaseexact} avoids enumerating these zeros altogether.
+
+\subsection{The arithmetic expression and a uniform error}
+
+For $s-\epsilon>1$, the ratio in \eqref{eq:phaseq} has the absolutely convergent Euler-product expression
+\begin{equation}\label{eq:phaseratioeuler}
+\frac{\xi(s-\epsilon)}{\xi(s+\epsilon)}
+=\frac{(s-\epsilon)(s-\epsilon-1)}{(s+\epsilon)(s+\epsilon-1)}
+\pi^\epsilon\frac{\Gamma((s-\epsilon)/2)}{\Gamma((s+\epsilon)/2)}
+\prod_p\frac{1-p^{-s-\epsilon}}{1-p^{-s+\epsilon}}.
+\end{equation}
+Its prime logarithm is
+\[
+\log\zeta(s-\epsilon)-\log\zeta(s+\epsilon)
+=2\sum_{n\ge2}\frac{\Lambda(n)}{\log n}\,n^{-s}\sinh(\epsilon\log n).
+\]
+Hence $A_\epsilon(s)\to J(s):=\xi'(s)/\xi(s)$, where
+\begin{equation}\label{eq:completedlogderivativeD}
+J(s)=\frac1s+\frac1{s-1}-\frac12\log\pi
++\frac12\psi(s/2)-\sum_{n\ge2}\Lambda(n)n^{-s}.
+\end{equation}
+Also $C_\epsilon\to2J(1)=c$. Thus the exact formula \eqref{eq:phaseq} tends to the required $F(y)$, with every completion factor accounted for.
+
+Here is an explicit error estimate. It uses only positive-real theta bounds after Theorem~\ref{thm:phaseexact} has supplied the realization. The positive theta representation from Appendix~\ref{sec:comparisonaudit} gives
+\[
+\xi''(3)\le\xi(4)-2\xi(3)+\xi(2)
+=\frac{\pi^2}{15}-\frac{3\zeta(3)}\pi+\frac\pi6
+<\frac{298}{8085}<\frac1{25}.
+\]
+The strict bound follows from $\pi<22/7$ and $\zeta(3)>6/5$; for the latter, the sum through $6$ plus $\int_7^\infty t^{-3}\dd t$ already exceeds $6/5$. Together with $\xi(1/2)>49/100$, monotonicity of $\xi''$ to the right of $1/2$ and log-convexity give on $[3/4,5/2]$
+\[
+0\le J(s)\le\frac16,\qquad 0\le J'(s)\le\frac1{12}.
+\]
+For $s\in\{1\}\cup[2,9/4]$ and $0<\epsilon\le1/4$, put
+\[
+\overline J_\epsilon(s)=\frac1{2\epsilon}\int_{s-\epsilon}^{s+\epsilon}J(u)\dd u.
+\]
+Its difference from $J(s)$ is at most $\epsilon/24$. Since
+\[
+A_\epsilon(s)=\frac{1-e^{-2\epsilon\overline J_\epsilon(s)}}{2\epsilon},
+\qquad
+0\le\overline J_\epsilon(s)-A_\epsilon(s)
+\le\epsilon\overline J_\epsilon(s)^2\le\frac\epsilon{36},
+\]
+we obtain
+\begin{equation}\label{eq:phaseerrors}
+|A_\epsilon(s)-J(s)|\le\frac{5\epsilon}{72},\qquad
+|C_\epsilon-c|\le\frac{5\epsilon}{36},\qquad
+\sup_{3/2\le y\le7/4}|q_\epsilon(y)-F(y)|\le\frac{5\epsilon}{36}.
+\end{equation}
+The last estimate uses the cancellation
+$(y/36+1/72)/(y^2-1/4)=1/[36(y-1/2)]$.
+
+For $0<\epsilon\le c/4$, one has $C_\epsilon\ge139c/144$. The elementary bound $|F(y)|\le3c/4$ on this interval follows either from Appendix~\ref{sec:comparisonaudit}, or directly from $J\ge0$, $J(1)=c/2$, $J'\le1/12$, and $c>1/30$. Consequently the mass-calibrated profile satisfies
+\begin{equation}\label{eq:normalizedphaseerror}
+\boxed{\displaystyle
+\sup_{3/2\le y\le7/4}
+\left|\frac c{C_\epsilon}q_\epsilon(y)-F(y)\right|
+\le\frac{35}{139}\epsilon<\frac\epsilon3.}
+\end{equation}
+
+\subsection{A completely prescribed polynomial sequence}
+
+The following rule uses neither sample values of $F$ nor a spectral zero list. It is defined even without RH; RH is the hypothesis used to prove that its periods have the required limiting value.
+
+For $N\ge1$ set
+\begin{equation}\label{eq:phaseschedule}
+\epsilon_N=\frac{c}{4(N+1)},\qquad
+\delta_N=\frac{\epsilon_N}{8\sqrt c},\qquad X_N=(N+1)^2.
+\end{equation}
+Normalize using the boundary integral in \eqref{eq:phasemassdefinition}, not its conditional evaluation:
+\[
+g_N(x)=\sqrt{\frac c{Z_{\epsilon_N}}}\,h_{\epsilon_N}(x),
+\qquad
+b_{N,j}=\int_\R g_N(x)p_j(x)\dd\nu_{28}(x).
+\]
+Thus $\norm{g_N}_{L^2(\nu_{28})}^2=c$. Define $d_N$ as the least nonnegative integer such that
+\begin{equation}\label{eq:degreecriterion}
+c-\sum_{j=0}^{d_N}|b_{N,j}|^2<\frac{\delta_N^2}{4}.
+\end{equation}
+Completeness of the polynomials proves that this integer exists. The phase symmetry implies that $b_{N,j}$ is real for even $j$ and purely imaginary for odd $j$.
+
+One may take the exact coefficients, or make the polynomial inputs algebraic by the following fixed rounding rule. Choose the least integer $L_N\ge0$ such that
+\[
+\sqrt{d_N+1}\,2^{-L_N-1}\le\delta_N/2.
+\]
+Round each real $b_{N,j}$, or the real number $b_{N,j}/i$ for odd $j$, to the nearest multiple of $2^{-L_N}$, with ties rounded to the even integer. Restore the factor $i$ for odd $j$, calling the result $r_{N,j}$. Put
+\begin{equation}\label{eq:explicitphasepolys}
+R_N(x)=\sum_{j=0}^{d_N}r_{N,j}p_j(x),
+\qquad
+v_N=\sqrt c\,\frac{R_N(H)v_0}{\norm{R_N(H)v_0}}.
+\end{equation}
+Then $R_N$ has algebraic monomial coefficients, with real even and imaginary odd coefficients. The external mass normalization is explicit and need not be algebraic. The selection rule depends on $\xi$, the fixed theta spectral density, and a norm deficit, and is independent of all resolvent sample points.
+
+\begin{theorem}[Quantitative polynomial resolvent comparison under RH]\label{thm:phasepolynomial}
+Assume RH. The prescribed finite theta inputs \eqref{eq:explicitphasepolys} have mass $c$, even spectral measures, and satisfy
+\begin{equation}\label{eq:phasepolynomialF}
+\boxed{\displaystyle
+\sup_{3/2\le y\le7/4}
+\left|y\norm{(H-iy)^{-1}v_N}_{\mathrm{Pet}}^2-F(y)\right|
+\le\frac{2\epsilon_N}{3}=\frac{c}{6(N+1)}.}
+\end{equation}
+For the finite von Mangoldt expression $F_{X_N}$, this gives
+\begin{equation}\label{eq:phasepolynomialFX}
+\sup_{3/2\le y\le7/4}
+\left|y\norm{(H-iy)^{-1}v_N}_{\mathrm{Pet}}^2-F_{X_N}(y)\right|
+\le\frac{c}{6(N+1)}
++\frac{2\log(N+1)+1}{2(N+1)^2}.
+\end{equation}
+The mixed resolvent pairings converge locally uniformly on $\Cp\times\Cp$ to the kernel in Target~\ref{target:resolvent}.
+\end{theorem}
+\begin{proof}
+The projection and rounding bounds imply
+\[
+\norm{R_N-g_N}_{L^2(\nu_{28})}\le\delta_N.
+\]
+Since $\delta_N\le\sqrt c/32$, the projected and rounded vector is nonzero. Normalizing it to mass $c$ changes the distance from $g_N$ to at most $2\delta_N$. For $Q_y=y(H^2+y^2)^{-1}$, one has $\norm{Q_y}\le1/y\le2/3$ on the stated interval. Hence
+\[
+\left|\ip{Q_yv_N}{v_N}
+-\ip{Q_yg_N(H)v_0}{g_N(H)v_0}\right|
+\le\frac83\sqrt c\,\delta_N=\frac{\epsilon_N}{3}.
+\]
+Under RH, $Z_{\epsilon_N}=C_{\epsilon_N}$, so \eqref{eq:normalizedphaseerror} supplies the other $\epsilon_N/3$. This proves \eqref{eq:phasepolynomialF}. Adding the prime-tail bound $(\log X+1)/(2X)$ proves \eqref{eq:phasepolynomialFX}. Parity gives $R_N(-x)=\overline{R_N(x)}$, so the spectral measure is even. The scalar criterion in Theorem~\ref{thm:scalarcriterion} proves the polarized assertion. Alternatively, it follows directly from \eqref{eq:phaseexact} and the norm approximation.
+\end{proof}
+
+To express this in the real-polynomial convention of \eqref{eq:polynomialtarget}, write $R_N=E_N+iO_N$ with real even $E_N$ and real odd $O_N$, and use $P_N=E_N+O_N$. The odd cross term integrates to zero against both $\nu_{28}$ and $(x^2+y^2)^{-1}\nu_{28}$. Thus its scalar norm ratio is unchanged; the actual vector is its within-representation evenization from Appendix~\ref{sec:comparisonaudit}.
+
+For finite Schwartz-input resolvent periods use
+\[
+\mathcal P_{N,T}(z)=i\int_0^T e^{izt}U(-t)v_N\dd t.
+\]
+These are actual finite-interval Schwartz theta inputs by equivariance. Their diagonal comparison acquires an error at most $2c e^{-3T/2}$ on the sampling interval. Taking $T=T_N=N[1+\log(1+c)]$ makes this error tend to zero and preserves the full polarized limit. No assertion that the infinite-time source is Schwartz is needed.
+
+\clearpage
+\subsection{The precise arithmetic step still needed}
+
+Theorem~\ref{thm:integerinput} proves a norm identity whose limit is the prime expression. Theorem~\ref{thm:phasepolynomial} proves the correct resolvent comparison from an explicit analytic input rule, with RH as a hypothesis. Its phase factor encodes the zero divisor even though its formula never enumerates zeros. These statements do not provide an independent proof from the original theta chain.
+
+The direct arithmetic theorem still to seek is therefore the following: prescribe the vectors or polynomial inputs from the theta chain's arithmetic data, and derive \eqref{eq:polynomialtarget}, or its original-chain analogue, by evaluating those same period norms. The same input must work for every resolvent parameter at each stage; the completed rational and gamma terms and a uniform vanishing error must all appear in that calculation. The bound in \eqref{eq:phasepolynomialFX} is an explicit benchmark for such a theorem, not an assumption to impose by fitting inputs.
+
+The unconditional norm identity makes one possible form especially concrete. Put
+\[
+\mathcal A(s)=\frac1s+\frac1{s-1}-\frac12\log\pi+\frac12\psi(s/2),
+\qquad \mathcal N_X(s)=\norm{\widehat V_X(s)}^2.
+\]
+For an arithmetically prescribed sequence of fixed inputs $v_N$, the needed compatibility statement is
+\begin{equation}\label{eq:arithmeticcompatibility}
+\begin{aligned}
+&(y^2-1/4)\,y\norm{(H-iy)^{-1}v_N}^2\\
+&\hspace{12pt}=cy-\mathcal A(y+1/2)
+-\left.\partial_s\log\mathcal N_{X_N}(s)\right|_{s=y+1/2}
++r_N(y),
+\end{aligned}
+\end{equation}
+with $\sup_{3/2\le y\le7/4}|r_N(y)|\to0$ and $X_N\to\infty$. Theorem~\ref{thm:integerinput} then supplies the von Mangoldt term, and the scalar criterion supplies the polarized limit. Equation~\eqref{eq:arithmeticcompatibility} is a target for an arithmetic intertwining or period calculation; it does not follow merely from the existence of the two norm constructions.
+
+There is a structural reason that finite Hecke filtering by itself is insufficient in the fixed model. On an archimedean isotypic component $D_{28}\widehat\otimes\mathcal M$, the split generator acts as $H_{28}\otimes I$ while the finite Hecke algebra acts on $\mathcal M$. For a separable input and a fixed archimedean polynomial $P$, a finite Hecke operator $T$ gives
+\[
+\norm{(H-iy)^{-1}\{P(H_{28})e_0\otimes Tm\}}^2
+=\norm{Tm}^2\,
+\norm{(H_{28}-iy)^{-1}P(H_{28})e_0}^2.
+\]
+After norm normalization the arithmetic factor cancels. Consequently a proof in this model must explain how the arithmetic construction selects changing archimedean inputs or couples them with multiplicity data. The Rallis norm identities in the supplied note do not by themselves identify that coupling or replace their fixed $L$-value parameters by the variable $y$.
+
+\clearpage
+\section{Finite arithmetic theta inputs and the exact compatibility defect}\label{sec:arithmeticfinite}
+
+This appendix replaces critical-line phase evaluations in the input prescription by finite arithmetic sums and Gaussian integrals. It proves an unconditional finite period identity with an explicit quadratic defect. It also proves a quantitative compatibility theorem under a single arithmetic energy bound. That bound is equivalent to RH along shifts tending to zero; it has not been derived here from the original theta chain.
+
+\subsection{Arithmetic coefficients and an explicit Mellin kernel}
+
+For $0<\epsilon<1$ define
+\begin{equation}\label{eq:jordancoefficient}
+a_\epsilon(n)=n^\epsilon\sum_{d\mid n}\frac{\mu(d)}{d^{2\epsilon}}
+=n^\epsilon\prod_{p\mid n}(1-p^{-2\epsilon}).
+\end{equation}
+Then $a_\epsilon(1)=1$, and absolute convergence of the Euler product gives
+\[
+\sum_{n\ge1}\frac{a_\epsilon(n)}{n^s}
+=\frac{\zeta(s-\epsilon)}{\zeta(s+\epsilon)}
+\qquad(\Re s>1+\epsilon).
+\]
+For $n\ge2$,
+\begin{equation}\label{eq:jordanMangoldt}
+\boxed{\displaystyle
+\lim_{\epsilon\downarrow0}\frac{a_\epsilon(n)}{2\epsilon}=\Lambda(n).}
+\end{equation}
+A prime power contributes one factor $1-p^{-2\epsilon}\sim2\epsilon\log p$, whereas two distinct prime factors give $O_n(\epsilon^2)$. The identity term $n=1$ is separate. These coefficients and an unsmoothed Mellin kernel occur in \cite[Section 2]{Suzuki12}. The additional smoothing below matches our resolvent denominator.
+
+Write $\beta(u^2;p,q)=\int_{u^2}^1 t^{p-1}(1-t)^{q-1}\dd t$. For $0<u<1$, put
+\begin{equation}\label{eq:arithmeticG}
+\begin{aligned}
+\mathcal G_\epsilon(u)
+=\frac{\pi^\epsilon}{(1-\epsilon)\Gamma(\epsilon)}
+\big[&(1+\epsilon)\beta(u^2;1-\epsilon/2,\epsilon)\\
+&-2\epsilon u^{\epsilon-1}
+\beta(u^2;3/2-\epsilon,\epsilon)\big],
+\end{aligned}
+\end{equation}
+and set $\mathcal G_\epsilon(1)=0$. Define
+\begin{equation}\label{eq:arithmeticPsi}
+\Psi_\epsilon(x)=1-\sum_{n\le x}a_\epsilon(n)\mathcal G_\epsilon(n/x),
+\qquad b_\epsilon(t)=e^{-t/2}\Psi_\epsilon(e^t)\quad(t\ge0).
+\end{equation}
+Every value uses finitely many integers. The endpoint convention makes $b_\epsilon$ continuous and locally absolutely continuous, with $b_\epsilon(0)=1$. Its derivative has integrable singularities at some $\log n$. The beta kernel changes sign, so positivity of $a_\epsilon(n)$ cannot be used to discard cancellation.
+
+\begin{proposition}[Exact arithmetic Laplace transform]\label{prop:arithLaplace}
+With $a=1/2$,
+\begin{equation}\label{eq:arithLaplace}
+\int_0^\infty b_\epsilon(t)e^{izt}\dd t
+=\frac{1-\Theta_\epsilon(z)}{a-iz}
+\qquad(\Im z>1/2+\epsilon),
+\end{equation}
+with absolute convergence, without RH.
+\end{proposition}
+\begin{proof}
+Put $\gamma(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)$. Interchanging beta integrals gives
+\[
+\int_0^1\mathcal G_\epsilon(u)u^s\frac{\dd u}{u}
+=\frac{\pi^\epsilon}{1-\epsilon}
+\frac{\Gamma(1+(s-\epsilon)/2)}{\Gamma(1+(s+\epsilon)/2)}
+\left(\frac{1+\epsilon}{s}-\frac{2\epsilon}{s+\epsilon-1}\right)
+=\frac{\gamma(s-\epsilon)}{s\gamma(s+\epsilon)}.
+\]
+For $\Re s>1+\epsilon$, Fubini and the Euler product therefore give
+\[
+\int_1^\infty\Psi_\epsilon(x)x^{-s}\frac{\dd x}{x}
+=\frac1s\left(1-\frac{\xi(s-\epsilon)}{\xi(s+\epsilon)}\right).
+\]
+Use $s=1/2-iz$ and $x=e^t$.
+\end{proof}
+
+The first-order arithmetic content is also explicit. For fixed $x>1$,
+\[
+\frac{\Psi_\epsilon(x)}{2\epsilon}\longrightarrow
+x-1-\frac{\gamma_E+\log\pi}{2}
+-\frac12\log(1-x^{-2})-\sum_{n<x}\Lambda(n).
+\]
+This follows by expanding
+$\mathcal G_\epsilon(u)=1+\epsilon[2+\gamma_E+\log\pi-2/u+\log(1-u^2)]+O_u(\epsilon^2)$.
+The strict endpoint $n<x$ is necessary because $\mathcal G_\epsilon(1)=0$. This pointwise limit supplies no uniform energy estimate at large $x$.
+
+Define $k_\epsilon=-b_\epsilon'-ab_\epsilon$. Then $k_\epsilon$ is locally integrable and
+\[
+b_\epsilon(t)=e^{-at}-\int_0^t k_\epsilon(u)e^{-a(t-u)}\dd u.
+\]
+It is the additive form of Suzuki's arithmetic kernel: $k_\epsilon(t)=e^{t/2}h_\epsilon(e^t)$.
+
+\subsection{Actual polynomial theta inputs}
+
+Let $p_j$ be the canonical polynomials \eqref{eq:canonicalpolys}. For $T>0$, prescribe
+\begin{equation}\label{eq:arithmeticcoefficients}
+\boxed{\displaystyle
+\beta_j(\epsilon,T)=\frac{2^{14}}{\sqrt{\epsilon\Gamma(28)}}
+\int_0^T b_\epsilon(t)\,
+p_j\left(i\frac{d}{dt}\right)e^{28t-e^{2t}}\dd t.}
+\end{equation}
+Only $a_\epsilon(n)$ for $n\le e^T$, beta integrals, and Gaussian derivatives occur. The polynomials
+\begin{equation}\label{eq:arithmeticpoly}
+P_{\epsilon,T,d}(x)=\sum_{j=0}^d\beta_j(\epsilon,T)p_j(x)
+\end{equation}
+thus specify actual finite Schwartz theta inputs independently of the resolvent parameter.
+
+Here is the normalization. In radial dimension $56$, choose $t=\log(\sqrt\pi r)$ for the standard normalized Gaussian $2^{14}e^{-\pi r^2}$. The unitary radial map sends it to
+\[
+f_0(t)=\frac{2^{29/2}}{\sqrt{\Gamma(28)}}e^{28t-e^{2t}}.
+\]
+Dilation becomes $f(t)\mapsto f(t+u)$; with $U(u)=e^{iuH}$, this gives $H=-i\partial_t$. The inner product with $p_j(H)f_0$ uses $p_j(+i\partial_t)f_0$, proving \eqref{eq:arithmeticcoefficients} for the radial input $b_\epsilon\mathbf1_{[0,T]}/\sqrt{2\epsilon}$.
+
+The normalized nonzero theta map on this Gaussian-generated irreducible $D_{28}$ module is unitary onto the cyclic space of $v_0$, as in Appendix~\ref{sec:comparisonaudit}. The raw annular radial input need not be Schwartz; its finite projections \eqref{eq:arithmeticpoly} are Schwartz. This argument is confined to the indicated irreducible module, not arbitrary Weil vectors.
+
+For a spectral check, the unitary Fourier transform with minus sign sends $f_0$ to
+\[
+W_-(x)=\frac{2^{13}}{\sqrt{\pi\Gamma(28)}}\Gamma(14-ix/2),
+\qquad |W_-(x)|^2=w_{28}(x).
+\]
+Writing $B_{\epsilon,T}(z)=\int_0^T b_\epsilon(t)e^{izt}\dd t$, the cyclic multiplier is
+\[
+\frac{B_{\epsilon,T}(-x)}{2\sqrt{\pi\epsilon}\,W_-(x)}.
+\]
+Fourier inversion of the gamma factor gives \eqref{eq:arithmeticcoefficients}. Reality of $b_\epsilon$ makes $|B_{\epsilon,T}(-x)|^2=|B_{\epsilon,T}(x)|^2$.
+
+\begin{proposition}[Exact arithmetic theta norms]\label{prop:arithnorms}
+The completed theta vector $w_{\epsilon,T}$ with coefficients \eqref{eq:arithmeticcoefficients} has
+\begin{align}
+Z_{\epsilon,T}:=\norm{w_{\epsilon,T}}^2
+&=\frac1{2\epsilon}\int_0^T b_\epsilon(t)^2\dd t,\label{eq:arithenergy}\\
+q_{\epsilon,T}(y):=y\norm{(H-iy)^{-1}w_{\epsilon,T}}^2
+&=\frac1{4\epsilon}\int_0^T\int_0^T
+b_\epsilon(t)b_\epsilon(u)e^{-y|t-u|}\dd t\dd u.\label{eq:arithperiod}
+\end{align}
+Its finite polynomial projections satisfy
+\[
+\norm{w_{\epsilon,T}-P_{\epsilon,T,d}(H)v_0}^2
+=Z_{\epsilon,T}-\sum_{j=0}^d|\beta_j(\epsilon,T)|^2\longrightarrow0.
+\]
+Their spectral measures are even.
+\end{proposition}
+\begin{proof}
+The radial isometry proves the mass identity. Equivalently, Plancherel gives
+$\int|B_{\epsilon,T}|^2=2\pi\int_0^T b_\epsilon^2$.
+The Fourier identity
+$\int_\R y(x^2+y^2)^{-1}e^{ix(t-u)}\dd x=\pi e^{-y|t-u|}$
+proves the scalar formula. Completeness gives the projection error. The even coefficients are real and the odd coefficients purely imaginary, proving parity.
+\end{proof}
+
+Compact orbit integration $\int b_\epsilon(t)U(t)v_0\dd t$ would give a different input: its spectral density retains an extra factor $w_{28}$. It cannot replace the direct radial construction in the displayed flat-Plancherel energy identity.
+
+\subsection{The unconditional finite compatibility identity}
+
+Define
+\begin{equation}\label{eq:finiteTheta}
+\Theta_{\epsilon,T}(z)
+=1-(a-iz)B_{\epsilon,T}(z)
+=\int_0^T k_\epsilon(t)e^{izt}\dd t+b_\epsilon(T)e^{izT}.
+\end{equation}
+The second equality is integration by parts. This is bounded analytic on $\Cp$, being the transform of a finite signed measure on $[0,T]$. Retain its boundary unitarity defect:
+\begin{equation}\label{eq:finiteunitarity}
+\mathcal U_{\epsilon,T}(y)
+=\frac y\pi\int_\R
+\frac{|\Theta_{\epsilon,T}(x)|^2-1}{x^2+y^2}\dd x.
+\end{equation}
+It is also a finite arithmetic quadratic expression. With
+$\dd\kappa_{\epsilon,T}=k_\epsilon(t)\mathbf1_{[0,T]}\dd t+b_\epsilon(T)\delta_T$,
+\[
+\mathcal U_{\epsilon,T}(y)+1
+=\int\!\int e^{-y|t-u|}\dd\kappa_{\epsilon,T}(t)\dd\kappa_{\epsilon,T}(u).
+\]
+The defect is signed.
+
+\begin{theorem}[Exact finite arithmetic period identity]\label{thm:finitearithidentity}
+For $0<\epsilon<1$, $T>0$, and $y>0$,
+\begin{equation}\label{eq:exactfinitecompat}
+\boxed{\displaystyle
+(y^2-a^2)q_{\epsilon,T}(y)
+=yZ_{\epsilon,T}
+-\frac{1-\Theta_{\epsilon,T}(iy)}{2\epsilon}
+-\frac{\mathcal U_{\epsilon,T}(y)}{4\epsilon}.}
+\end{equation}
+At the anchor,
+\begin{equation}\label{eq:finiteanchormass}
+Z_{\epsilon,T}
+=\frac{1-\Theta_{\epsilon,T}(ia)}{2a\epsilon}
++\frac{\mathcal U_{\epsilon,T}(a)}{4a\epsilon}.
+\end{equation}
+No RH hypothesis is used.
+\end{theorem}
+\begin{proof}
+On the boundary,
+\[
+|B_{\epsilon,T}(x)|^2
+=\frac{2(1-\Re\Theta_{\epsilon,T}(x))
++|\Theta_{\epsilon,T}(x)|^2-1}{x^2+a^2}.
+\]
+Apply Poisson to the bounded analytic function $\Theta_{\epsilon,T}$ and use partial fractions as in Theorem~\ref{thm:phaseexact}, retaining the last term. Its mass contribution gives \eqref{eq:finiteanchormass}. Eliminating the formal mass yields exactly $-\mathcal U_{\epsilon,T}(y)/(4\epsilon)$ in \eqref{eq:exactfinitecompat}. The anchor identity verifies the continuous interpretation at $y=a$.
+\end{proof}
+
+This is a finite period comparison for explicitly arithmetic inputs. The term whose cancellation remains to be proved is now a specified quadratic period defect.
+
+\subsection{An unconditional remainder estimate}
+
+For $0<\epsilon\le1/4$, the safe-half-plane transform tail satisfies
+\begin{equation}\label{eq:safetail}
+\sup_{3/2\le y\le7/4}|\Delta_{\epsilon,T}(y)|
+\le\frac{81}{4}e^{-T/2},
+\qquad
+\Delta_{\epsilon,T}(y)=\Theta_{\epsilon,T}(iy)-\Theta_\epsilon(iy).
+\end{equation}
+Indeed,
+$\Delta=(a+y)\int_T^\infty b_\epsilon(t)e^{-yt}\dd t$.
+Splitting the two beta-kernel terms gives
+\[
+\int_0^\infty|k_\epsilon(t)|e^{-t}\dd t
+\le
+\frac{\zeta(3/2-\epsilon)}{\zeta(3/2+\epsilon)}
+\pi^\epsilon
+\frac{\Gamma(7/4-\epsilon/2)}{\Gamma(7/4+\epsilon/2)}
+\left(1+\frac{2\epsilon}{1/2+\epsilon}\right)
+\le\frac{25}{2}.
+\]
+Use $\zeta(5/4)<5$, $\pi^{1/4}<3/2$, the gamma ratio at most one, and the last factor at most $5/3$. Convolution gives $\int|b_\epsilon|e^{-t}\dd t\le9$. Since $a+y\le9/4$ and $y-1\ge1/2$, \eqref{eq:safetail} follows.
+
+Let $C_\epsilon,A_\epsilon$ be the real ratios already defined in Appendix~\ref{sec:inputrule}, and put
+\begin{equation}\label{eq:centeredunitarity}
+\begin{gathered}
+\widetilde{\mathcal U}_{\epsilon,T}(y)
+=\mathcal U_{\epsilon,T}(y)
+-4\epsilon\left(\frac{Z_{\epsilon,T}}{C_\epsilon}-1\right)
+A_\epsilon(y+1/2),\\
+\bar q_{\epsilon,T}=\frac c{Z_{\epsilon,T}}q_{\epsilon,T},\qquad
+Q_\epsilon(y)=\frac{C_\epsilon y-A_\epsilon(y+1/2)}{y^2-a^2}.
+\end{gathered}
+\end{equation}
+Here $Q_\epsilon$ denotes a formal real expression; it is not identified with an infinite positive period without an additional hypothesis. Exact algebra gives
+\begin{equation}\label{eq:centeredexact}
+\bar q_{\epsilon,T}(y)-\frac c{C_\epsilon}Q_\epsilon(y)
+=\frac{c\{2\Delta_{\epsilon,T}(y)-\widetilde{\mathcal U}_{\epsilon,T}(y)\}}
+{4\epsilon Z_{\epsilon,T}(y^2-a^2)}.
+\end{equation}
+The positive-real estimates in Appendix~\ref{sec:inputrule} apply to the formal expression unconditionally. For $I=[3/2,7/4]$ and $0<\epsilon\le c/4$, this proves
+\begin{equation}\label{eq:unconditionalaritherror}
+\boxed{\displaystyle
+\sup_I|\bar q_{\epsilon,T}-F|
+\le\frac{35\epsilon}{139}
++\frac{c}{8\epsilon Z_{\epsilon,T}}
+\left(\frac{81}{2}e^{-T/2}
++\sup_I|\widetilde{\mathcal U}_{\epsilon,T}|\right).}
+\end{equation}
+Mass error and boundary error are centered together, so their possible cancellation is preserved.
+
+For a finite polynomial input, normalize $w_{\epsilon,T}$ to mass $c$, project and optionally round its coefficients to absolute Hilbert error at most $\delta$, and renormalize. The scalar change is at most $(8/3)\sqrt c\,\delta$ on $I$. Combining this with Theorem~\ref{thm:integerinput} gives the following bound for the remainder in \eqref{eq:arithmeticcompatibility}:
+\begin{equation}\label{eq:fullarithremainder}
+\begin{aligned}
+\norm r_{L^\infty(I)}
+\le\frac{45}{16}\bigg[&
+\frac{35\epsilon}{139}
++\frac{c}{8\epsilon Z_{\epsilon,T}}
+\left(\frac{81}{2}e^{-T/2}
++\norm{\widetilde{\mathcal U}_{\epsilon,T}}_{L^\infty(I)}\right)
++\frac83\sqrt c\,\delta\bigg]
++\frac{\log X+3}{X}.
+\end{aligned}
+\end{equation}
+All terms except the centered quadratic defect are controlled by elementary estimates and finite polynomial approximation. In particular, no claim that this defect tends to zero has been inserted into the proof.
+
+\subsection{A single arithmetic energy bound forces the exact limit}
+
+Define
+\[
+\mathcal E_\epsilon(T)=\int_0^T b_\epsilon(t)^2\dd t
+=\int_1^{e^T}\Psi_\epsilon(x)^2\frac{\dd x}{x^2}.
+\]
+
+\begin{theorem}[Arithmetic energy dichotomy]\label{thm:energydichotomy}
+For fixed $0<\epsilon<1$,
+\[
+\sup_{T>0}\mathcal E_\epsilon(T)<\infty
+\quad\Longleftrightarrow\quad
+\Theta_\epsilon\text{ is inner in }\Cp.
+\]
+If bounded, the exact limit is
+\begin{equation}\label{eq:exactenergylimit}
+\boxed{\displaystyle
+\mathcal E_\epsilon(\infty)
+=2\left(1-\frac{\xi(1-\epsilon)}{\xi(1+\epsilon)}\right)
+=2\epsilon C_\epsilon.}
+\end{equation}
+Otherwise $\mathcal E_\epsilon(T)\to+\infty$. For any sequence $\epsilon_j\downarrow0$, boundedness for every member of the sequence is equivalent to RH.
+\end{theorem}
+\begin{proof}
+Put $F_a(z)=1/(a-iz)$, an outer function in $H^2(\Cp)$. If $b_\epsilon\in L^2(0,\infty)$, its Laplace transform $B$ belongs to $H^2$. The safe-half-plane identity gives $\Theta_\epsilon F_a=F_a-B$, providing an analytic continuation of this product throughout $\Cp$. Its boundary modulus is $|F_a|$. Uniqueness of the outer factor in Hardy factorization implies that $\Theta_\epsilon$ is inner.
+
+Conversely, innerness makes $(1-\Theta_\epsilon)F_a\in H^2$. Its inverse transform is supported on $[0,\infty)$; Laplace uniqueness identifies it with the arithmetic $b_\epsilon$. Plancherel and Poisson give
+\[
+\int_0^\infty b_\epsilon(t)^2\dd t
+=\frac1{2\pi}\int_\R\frac{|1-\Theta_\epsilon(x)|^2}{x^2+a^2}\dd x
+=\frac{1-\Theta_\epsilon(ia)}a.
+\]
+At $a=1/2$ this is \eqref{eq:exactenergylimit}. Monotonicity proves the dichotomy.
+
+RH makes every quotient inner. Conversely, if $\rho=\beta+i\gamma$ is a zero with $\beta>1/2$, then for every sufficiently small $\epsilon_j$ the denominator of $\Theta_{\epsilon_j}$ vanishes at
+$z_j=-\gamma+i(\beta-1/2-\epsilon_j)\in\Cp$.
+The numerator is $\xi(\rho-2\epsilon_j)\ne0$ by isolation of $\rho$. This genuine pole contradicts innerness. This argument does not exclude possible cancellations at an arbitrary fixed shift.
+\end{proof}
+
+This is a resolvent-weighted version of the arithmetic causality and single-function $L^2$ criteria in \cite[Theorem 2.2 and Theorem A.1]{Suzuki12}. Its theta interpretation is exact: $\mathcal E_\epsilon(T)$ is $2\epsilon$ times the Petersson mass in Proposition~\ref{prop:arithnorms}. That interpretation does not establish its boundedness.
+
+\subsection{A fully finite arithmetic rule and its conditional error bound}
+
+Set
+\[
+\epsilon_N=\frac{c}{4(N+1)},\qquad
+\rho_N=\left(\frac{\epsilon_N}{2c}\right)^2,\qquad
+\delta_N=\frac{\epsilon_N}{8\sqrt c},\qquad X_N=(N+1)^2.
+\]
+Choose the least integer $T_N\ge N$ such that
+\begin{equation}\label{eq:energycutoffrule}
+\mathcal E_{\epsilon_N}(T_N)
+>2\epsilon_N C_{\epsilon_N}(1-\rho_N).
+\end{equation}
+This cutoff exists even without RH: the increasing energy tends either to $2\epsilon_NC_{\epsilon_N}$ or to infinity. Its rule uses the positive-real scalar $C_{\epsilon_N}$, but no resolvent samples or critical-line phase values. Any integer satisfying the strict inequality works; a dovetailed search with certified interval bounds avoids having to decide equality at an earlier integer. Normalize $w_{\epsilon_N,T_N}$ to mass $c$, choose the least degree giving projection error below $\delta_N/2$, and optionally use the dyadic rounding rule for the other $\delta_N/2$. Let $v_N^{\mathrm{arith}}$ be the resulting normalized finite theta vector.
+
+\begin{theorem}[Compatibility for the arithmetic rule under RH]\label{thm:arithruleRH}
+Assume RH, or assume the energy boundedness of Theorem~\ref{thm:energydichotomy} for the prescribed sequence. Then
+\begin{equation}\label{eq:arithruleF}
+\sup_{y\in I}\left|
+y\norm{(H-iy)^{-1}v_N^{\mathrm{arith}}}^2-F(y)\right|
+\le\epsilon_N.
+\end{equation}
+The actual finite inputs therefore satisfy \eqref{eq:arithmeticcompatibility} with
+\begin{equation}\label{eq:arithruleR}
+\boxed{\displaystyle
+\norm{r_N}_{L^\infty(I)}
+\le\frac{45c}{64(N+1)}
++\frac{2\log(N+1)+3}{(N+1)^2}.}
+\end{equation}
+Their mixed resolvent pairings have the full polarized limit.
+\end{theorem}
+\begin{proof}
+The energy bound gives the exact total mass, so \eqref{eq:energycutoffrule} leaves relative squared tail at most $\rho_N$. A normalized vector and its normalized orthogonal truncation have overlap $\sqrt{1-\rho}$. The difference of their rank-one projectors has trace zero and trace norm $2\sqrt\rho$. Centering the observable $0\le y(H^2+y^2)^{-1}\le y^{-1}I$ therefore shows that the mass-$c$ scalar change is at most
+\[
+\frac c y\sqrt\rho\le\frac{2c}{3}\sqrt{\rho_N}
+=\frac{\epsilon_N}{3}.
+\]
+The infinite arithmetic vector has the phase spectral density by Laplace uniqueness and Plancherel. Its normalized difference from $F$ is less than $\epsilon_N/3$ by \eqref{eq:normalizedphaseerror}. Polynomial projection, rounding, and normalization cost at most another $\epsilon_N/3$. This proves \eqref{eq:arithruleF}. Multiply by $y^2-1/4\le45/16$ and add the error $(\log X_N+3)/X_N$ from the integer norm identity to obtain \eqref{eq:arithruleR}. Evenness and the scalar criterion prove the polarized conclusion.
+\end{proof}
+
+Once $\epsilon_N,T_N$ are selected, the polynomial coefficients use only arithmetic coefficients up to $e^{T_N}$ and finite beta/Gaussian integrals. The proof of their limiting comparison still uses RH, or the equivalent energy estimate. It does not derive that estimate from the original higher-rank theta chain.
+
+\subsection{Why the existing chain identities do not yet close the estimate}
+
+The attached note places prime-power sums in finite valuations of CM-normalized periods (page 24). Archimedean norms, the product formula, and slope inequalities are compared. The CM cancellation on page 49, equation (4.5), uses a fixed $L'/L(1,\kappa)$. These are arithmetic height statements; the prime sums are not obtained there by differentiating the Rallis norm formula.
+
+For fixed theta data, the mixed Rallis formula evaluates the doubling integral at a dimension-dependent point \cite[Sections 11.5--11.7]{GQT}. Changing a Schwartz polynomial does not change the parabolic modulus exponent of its Siegel--Weil section. Moreover, replacing a holomorphic section extension $\Phi(s)$ by $(1+A(s-s_0))\Phi(s)$ leaves its value and norm formula at $s_0$ unchanged, while changing its logarithmic derivative by $A$. A first derivative therefore requires additional canonical data.
+
+The finite test space on page 28 uses one fixed archimedean vector, so in isotypic coordinates it is $\C v_\infty\otimes\mathcal M$. Compression gives
+\[
+P_W(H_\infty\otimes I)P_W
+=\ip{H_\infty v_\infty}{v_\infty}\,I_W
+\]
+when the vector is in the generator domain. This scalar is zero for our coherent lowest-type vector. The higher compact types required by \eqref{eq:arithmeticcoefficients} need additional arithmetic and integral control.
+
+Classical modular scattering supplies an endpoint check. With
+$\Lambda(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$ and
+$\varphi(w)=\Lambda(2w-1)/\Lambda(2w)$,
+\[
+\Theta_{1/2}(z)=\frac{z-i}{z+i}\,
+\varphi\left(\frac{1-iz}{2}\right).
+\]
+The rational factor removes the constant-eigenfunction pole. A standard unramified spherical intertwiner has factor $(1-p^{-r-1})/(1-p^{-r})$. Matching it to $(1-p^{-s-\epsilon})/(1-p^{-s+\epsilon})$ forces $2\epsilon=1$; changing the parameter moves the center, not the gap \cite{Casselman}. This rules out only the direct standard-spherical reparameterization. Burnol's adelic theta/Poisson construction likewise has a substantive remaining causality condition: orthogonality of its incoming and outgoing spaces is equivalent to RH for abelian $L$-functions \cite[Theorems 1.7 and 1.11]{Burnol}.
+
+Exact finite compatibility with $\mathcal N_X$ and zero remainder is impossible. At $y=1/2+u$, $-\mathcal N_X'/\mathcal N_X$ stays bounded while $\mathcal A(1+u)=u^{-1}+O(1)$, so the proposed finite resolvent target is $-u^{-2}+O(u^{-1})$. A genuine scalar self-adjoint resolvent is nonnegative and analytic for all $y>0$. Equality on an open interval would contradict analytic continuation. A finite correction restoring the missing pole cancellation is therefore necessary.
+
+The remaining arithmetic estimate is now explicit:
+\[
+\sup_{T>0}\int_1^{e^T}
+\left|1-\sum_{n\le x}a_{\epsilon_N}(n)
+\mathcal G_{\epsilon_N}(n/x)\right|^2\frac{\dd x}{x^2}<\infty
+\quad\text{for every }N.
+\]
+One may instead prove the centered-defect decay in \eqref{eq:unconditionalaritherror}. The inputs, finite period identity, safe transform tail, and quantitative transfer have been established. The indicated arithmetic cancellation has not been proved here.
+
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{Zhang} Robin Zhang, \emph{A Preliminary Note on Alp\"oge's Proposed Proof of the Generalized Riemann Hypothesis}, user-supplied 76-page PDF. Relevant locations: Section~2.1; pages~28--30; Section~4.4, pages~42--47; Section~4.5, pages~47--51. This note is an exposition of the proposed argument; the present analysis does not independently verify its large arithmetic inputs.
+\bibitem{Clark} Douglas N. Clark, \emph{One dimensional perturbations of restricted shifts}, J. Analyse Math. \textbf{25} (1972), 169--191. \url{https://doi.org/10.1007/BF02790036}.
+\bibitem{BL} Anton Baranov and Andrei Lishanskii, \emph{On S. Grivaux' example of a hypercyclic rank one perturbation of a unitary operator}, arXiv:1401.1934, especially Section~2.3 for upper-half-plane Clark measures. \url{https://arxiv.org/abs/1401.1934}.
+\bibitem{Suzuki25} Masatoshi Suzuki, \emph{On the Hilbert space derived from the Weil distribution}, Canadian Journal of Mathematics, published online 3 November 2025; arXiv:2301.00421v3. \url{https://arxiv.org/html/2301.00421v3}. See also the corrections identified in the next reference.
+\bibitem{Suzuki26} Masatoshi Suzuki, \emph{Weil's quadratic form via the screw function}, arXiv:2606.09096v4, version of 15 November 2026, especially Section~7.7. \url{https://arxiv.org/html/2606.09096v4}.
+\bibitem{Suzuki12} Masatoshi Suzuki, \emph{A canonical system of differential equations arising from the Riemann zeta-function}, arXiv:1204.1827v2, Section~1.4, equation~(1.7) and Proposition~1.2. \url{https://arxiv.org/html/1204.1827v2}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Section~25.5, equations (25.5.13)--(25.5.14), theta integral representation; Sections~25.2(iii) and 5.11(ii), Euler--Maclaurin expansions and positive-real digamma remainder bounds; Section~27.4, equations~(27.4.3) and~(27.4.12), Euler product and von Mangoldt series. \url{https://dlmf.nist.gov/25.5}; \url{https://dlmf.nist.gov/25.2}; \url{https://dlmf.nist.gov/5.11}; \url{https://dlmf.nist.gov/27.4}.
+\bibitem{GQT} Wee Teck Gan, Yannan Qiu, and Shuichiro Takeda, \emph{The regularized Siegel--Weil formula (the second term identity) and the Rallis inner product formula}, Inventiones Mathematicae \textbf{198} (2014), 739--831; arXiv:1207.4709v3, especially Section~11. \url{https://arxiv.org/abs/1207.4709}.
+\bibitem{Polya} G. P\'olya, \emph{Bemerkung \"uber die Integraldarstellung der Riemannschen $\xi$-Funktion}, Acta Mathematica \textbf{48} (1926), 305--317. English translation by Tim Hosgood: \url{https://translations.thosgood.net/AM-48-1926-305.pdf}.
+\bibitem{Okounkov} Andrei Okounkov, \emph{The magic of 8 and 24}, Proc. International Congress of Mathematicians 2022, Vol.~1, 492--545, Appendix~D.7. \url{https://doi.org/10.4171/ICM2022/203}.
+\bibitem{NT} Shoyu Nagaoka and Sho Takemori, \emph{On theta series attached to the Leech lattice}, arXiv:1412.7606v2, Example~2.2. \url{https://arxiv.org/abs/1412.7606}.
+\bibitem{Nakahama} Ryosuke Nakahama, \emph{Norm computation and analytic continuation of holomorphic discrete series}, Section~1. \url{https://www.math.sci.hokudai.ac.jp/coe/sympo/psrt/PSRT_34/7--p71-79.pdf}.
+\bibitem{Muic} Goran Mui\'c, \emph{On the Inner Product of Certain Automorphic Forms and Applications}, Journal of Lie Theory \textbf{22} (2012), 1091--1107, Section~2. \url{https://www.heldermann-verlag.de/jlt/jlt22/muicla2e.pdf}.
+\bibitem{Burnol} Jean-Fran\c cois Burnol, \emph{An adelic causality problem related to abelian $L$-functions}, Journal of Number Theory \textbf{87} (2001), 253--269; arXiv:math/0001013v3, Lemma~1.2 and Theorems~1.7, 1.11. \url{https://arxiv.org/abs/math/0001013}.
+\bibitem{Casselman} Bill Casselman, \emph{Truncation exercises}, pp.~3--4, \url{https://personal.math.ubc.ca/~cass/research/pdf/etruncation.pdf}; \emph{Introduction to the theory of admissible representations of $p$-adic reductive groups}, Proposition~9.3.2, \url{https://personal.math.ubc.ca/~cass/research/pdf/p-adic-book.pdf}.
+\end{thebibliography}
+\end{document}

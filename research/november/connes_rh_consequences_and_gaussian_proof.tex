@@ -1,0 +1,1212 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{booktabs,array,longtable}
+\usepackage{xcolor,xurl}
+\definecolor{inkblue}{RGB}{29,60,88}
+\usepackage[colorlinks=true,linkcolor=inkblue,citecolor=inkblue,urlcolor=inkblue]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Dom}{Dom}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Ker}{Ker}
+\title{\textcolor{inkblue}{Connes' program assuming RH}\\[5pt]
+\large and a Gaussian alternative to the final analytic implication}
+\author{Working mathematical note}
+\date{24 November 2026}
+\hypersetup{pdftitle={Connes' program assuming RH and a Gaussian alternative},
+pdfauthor={Working mathematical note}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two different uses of the current RH theorem are separated. First, assuming
+RH, the finite-window Weil operator is shown to be strictly positive; its
+Schur complements and the signed rank-two pole correction satisfy explicit
+strict inequalities. These conclusions do not establish the conjectured
+Fuchs-scale lower bounds, simple even ground state, or convergence of a
+specific geometric spectral model. Second, an alternative analytic proof
+is given that an upstream arithmetic estimate on arbitrarily large power
+windows implies RH. A Gaussian average with variance proportional to the
+logarithmic variable forces any off-line zero to produce a finite dominant
+oscillatory spectrum, contradicting that estimate. The arithmetic estimate
+is reused from the existing proof, not reproved here. The replacement is a
+complete mathematical implication on paper; a new Lean implementation and
+full transitive dependency audit have not been performed. No assertion of
+literature priority is made.
+\end{abstract}
+
+\section{The two questions and their dependencies}
+\label{sec:overview}
+
+The user asked which conjectures in Connes' program can be proved after
+accepting the current proof of RH, and whether ideas from that proof and
+our Weil-operator work yield a different proof. The current proof is treated
+as an available input theorem, consistently with the joint verification
+statement of the Lean FRO and Mathlib Initiative \cite{Verification2026}.
+The arguments below make the dependence on that input explicit.
+
+\begin{center}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}}
+\toprule
+Direction & Input retained & Outcome established here\\
+\midrule
+Consequences for Connes' program & RH and established explicit-formula and
+operator facts & Strict finite-window positivity; positive Schur complements;
+pole capacities and base inertia.\\[4pt]
+Alternative analytic completion & The original proof's arithmetic power-window
+estimate, without using RH as a premise & A complete Gaussian proof that the
+window estimate implies RH.\\[4pt]
+Fully independent arithmetic proof & An intrinsic arithmetic lower bound for
+the Weil Schur complement & A precise sufficient target, still unproved here.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first direction proves consequences of RH, not an independent proof of
+RH. The second has a different final analytic mechanism while sharing the
+arithmetic core. The third would provide the stronger independence sought
+in our earlier period and Gram-form investigations.
+
+The linked paper by Andrews, Connes and La Gatta \cite{ACL2026} is used to
+identify the remaining prolate and ground-state questions. Its numerical
+evidence is not used as a proof of any estimate below. The compact-resolvent
+framework comes from our base-operator construction \cite{BaseNote} and
+the established Weil-operator theory \cite{CCM2025}.
+
+\tableofcontents
+\bigskip
+
+% TeX fragment. Requires amsmath, amssymb, amsthm and the theorem,
+% proposition, lemma, corollary, remark environments supplied by the main file.
+% Bibliography keys: GoldstonGonek, CCM2007, Connes1999, ACL2026,
+% CCM2025, BaseNote. No preamble or document environment is included.
+
+\section{Consequences of RH for compact Weil windows}
+\label{sec:cc-consequences}
+
+In this section the Riemann Hypothesis is an input.  We combine it with the
+local operator decomposition of \cite{BaseNote} to obtain strict positivity
+on every fixed compact window, strict finite-dimensional Schur inequalities,
+and precise information about the signed pole perturbation.  These are
+consequences of RH and elementary operator theory, not an independent proof
+of RH.  No claim of priority is made for the deductions below.
+
+\subsection{Normalization and the closed form}
+
+Fix $\lambda>1$, put $L=\log\lambda$, and let
+\[
+ I_\lambda=(-L,L),\qquad
+ H_\lambda=L^2(I_\lambda,du),\qquad
+ \widehat f(z)=\int_{I_\lambda}f(u)e^{-izu}\,du.
+\]
+Inner products are linear in the first variable.  A tilde denotes extension
+by zero to $\mathbb R$, and $S_t\phi(u)=\phi(u-t)$.  Set
+\begin{align}
+ w(t)&=\frac{e^{t/2}}{2\sinh t},\qquad t>0,\notag\\
+ \mathcal E_\lambda(f)
+ &=\int_0^{2L}w(t)\|\widetilde f-S_t\widetilde f\|_2^2\,dt
+   +\sum_{p^m\leq\lambda^2}(\log p)p^{-m/2}
+       \|\widetilde f-S_{m\log p}\widetilde f\|_2^2,
+ \label{eq:cc-energy}\\
+ C_\lambda
+ &=2\bigl(\operatorname{artanh}(\lambda^{-1})
+                    +\arctan(\lambda^{-1})\bigr)
+   -\log(8\pi)-\gamma_E-\frac\pi2
+   -2\sum_{p^m\leq\lambda^2}(\log p)p^{-m/2}.
+ \label{eq:cc-scalar}
+\end{align}
+Here $p$ is prime, $m\geq1$, and $\gamma_E$ is Euler's constant.
+The base form and the full Weil form are respectively
+\begin{align}
+ b_\lambda(f)&=\mathcal E_\lambda(f)+C_\lambda\|f\|_2^2,
+ \label{eq:cc-baseform}\\
+ q_\lambda(f)&=b_\lambda(f)
+     +|\langle f,h_e\rangle|^2-|\langle f,h_o\rangle|^2,
+ \qquad
+ h_e(u)=\sqrt2\cosh(u/2),\quad
+ h_o(u)=\sqrt2\sinh(u/2).
+ \label{eq:cc-fullform}
+\end{align}
+Sesquilinear forms are obtained by polarization.  This is the pole-term
+normalization used in \cite{CCM2025,BaseNote}; the last two terms together
+are $2\operatorname{Re}(\widehat f(i/2)
+\overline{\widehat f(-i/2)})$.
+
+For clarity, the analytic facts needed about these forms are recorded here.
+Their common form domain is
+\begin{equation}
+ \mathcal D_\lambda=
+ \left\{f\in H_\lambda:
+   \int_{\mathbb R}\log(2+|\xi|)
+          |\widehat{\widetilde f}(\xi)|^2\,d\xi<\infty\right\}.
+ \label{eq:cc-domain}
+\end{equation}
+The forms are closed and bounded below, and the inclusion of
+$\mathcal D_\lambda$, with its form norm, in $H_\lambda$ is compact.
+Consequently they define selfadjoint operators $B_\lambda$ and $Q_\lambda$
+with compact resolvent.  None of these assertions requires RH.
+
+Here is a brief justification, including the approximation fact used below.
+Plancherel's formula writes \eqref{eq:cc-energy} as
+\[
+ \mathcal E_\lambda(f)=\frac1{2\pi}
+       \int_{\mathbb R}\psi_\lambda(\xi)
+                  |\widehat{\widetilde f}(\xi)|^2\,d\xi,
+\]
+where
+\[
+ \psi_\lambda(\xi)=2\int_0^{2L}w(t)(1-\cos(t\xi))\,dt
+       +2\sum_{p^m\leq\lambda^2}(\log p)p^{-m/2}
+                           (1-\cos(m\log p\,\xi)).
+\]
+Since $2w(t)=t^{-1}+O(1)$ near zero, the integral is
+$\log|\xi|+O_\lambda(1)$ as $|\xi|\to\infty$; the prime sum is bounded.
+This proves the domain statement and closedness.  A bounded set in this
+form norm has uniformly small Fourier tails.  Its zero extensions have
+common compact support and are uniformly continuous under translation in
+$L^2$, so the compactness criterion of Kolmogorov--Riesz applies.  The scalar
+and pole terms are bounded perturbations.
+
+Moreover, $C_c^\infty(I_\lambda)$ is a form core.  To see this, first replace
+the zero extension of $f$ by $f_a(u)=\widetilde f(u/a)$, with $a<1$ tending
+to one.  Dilation is strongly continuous in the weighted Fourier norm in
+\eqref{eq:cc-domain}: its Fourier action is
+$\widehat f_a(\xi)=a\widehat{\widetilde f}(a\xi)$, and the dilation
+operators are uniformly bounded in that norm for $a$ near one.  Strong
+continuity follows first on compactly supported continuous Fourier data
+and then by density.  The support of $f_a$ lies in $[-aL,aL]$.  Convolution
+with a smooth mollifier supported in an interval shorter than
+$(1-a)L$ now gives functions in $C_c^\infty(I_\lambda)$ and converges in
+the same norm, by dominated convergence on the Fourier side.
+
+\subsection{Strict positivity on every fixed window}
+
+\begin{theorem}[RH implies fixed-window coercivity]
+\label{thm:cc-coercivity}
+Assume RH.  For every $\lambda>1$ there is a number $c_\lambda>0$ such that
+\begin{equation}
+ q_\lambda(f)\geq c_\lambda\|f\|_2^2
+       \qquad(f\in\mathcal D_\lambda).
+ \label{eq:cc-coercivity}
+\end{equation}
+In particular $Q_\lambda$ has a bounded compact inverse.  This assertion
+does not supply a quantitative lower bound uniform in $\lambda$.
+\end{theorem}
+
+\begin{proof}
+Write the distinct nontrivial zeta zeros under RH as
+$\rho=\tfrac12+i\gamma$, with multiplicity $m_\gamma$.  The explicit
+formula, in the normalization above, gives for smooth compactly supported
+$f$
+\begin{equation}
+ q_\lambda(f)=\sum_{\gamma}m_\gamma|\widehat f(\gamma)|^2\geq0.
+ \label{eq:cc-zerosum}
+\end{equation}
+The sum is absolutely convergent on this test space.  The form-core
+approximation just established extends nonnegativity to
+$\mathcal D_\lambda$.  It also extends each inequality
+\begin{equation}
+ m_\gamma|\widehat f(\gamma)|^2\leq q_\lambda(f)
+ \label{eq:cc-evaluation-bound}
+\end{equation}
+to this domain: Fourier evaluation is continuous for the $L^2(I_\lambda)$
+norm, while the nonnegative form is continuous for its form norm.
+
+Suppose $q_\lambda(f)=0$.  Then \eqref{eq:cc-evaluation-bound} shows that
+$\widehat f(\gamma)=0$ at every distinct zero ordinate.  If $f\ne0$,
+$\widehat f$ is a nonzero entire function and
+\[
+ |\widehat f(z)|\leq(2L)^{1/2}\|f\|_2e^{L|\operatorname{Im}z|}.
+\]
+Jensen's formula, centered at a point where $\widehat f$ is nonzero,
+therefore bounds its number of zeros in $|z|\leq T$ by $O_f(T)$.
+
+On the other hand, RH and the multiplicity estimate of
+Goldston--Gonek \cite[Corollary~1]{GoldstonGonek} imply
+\[
+ m_\gamma\leq\left(\frac12+o(1)\right)
+          \frac{\log\gamma}{\log\log\gamma}
+          \qquad(\gamma\to+\infty).
+\]
+Together with the Riemann--von Mangoldt formula, this gives
+\[
+ \#\{\gamma\in(0,T]:\zeta(\tfrac12+i\gamma)=0\}
+       \gg T\log\log T.
+\]
+Indeed the counting function with multiplicity is asymptotic to
+$T\log T/(2\pi)$, whereas the maximum multiplicity up to $T$ is
+$O(\log T/\log\log T)$; finitely many low zeros do not affect this bound.
+This contradicts the Jensen bound.  Hence the form has zero kernel.
+
+Finally, $Q_\lambda$ is nonnegative and has compact resolvent.  Its lowest
+spectral value is an eigenvalue.  The absence of a kernel makes that
+eigenvalue strictly positive, proving \eqref{eq:cc-coercivity}.
+\end{proof}
+
+\begin{corollary}[Galerkin and Schur positivity]
+\label{cor:cc-schur}
+Assume RH.  Let $u_1,\ldots,u_n\in\mathcal D_\lambda$ be linearly
+independent, and let $M$ and $G$ be their form and $L^2$ Gram matrices.
+Then
+\[
+ M\geq c_\lambda G>0.
+\]
+Every Schur complement of a principal block of $M$ is strictly positive.
+For an orthonormal basis, a decomposition
+\begin{equation}
+ M=\begin{pmatrix}A&B^*\\ B&C\end{pmatrix}
+ \quad\hbox{gives}\quad
+ c_\lambda I\leq S:=A-B^*C^{-1}B\leq A.
+ \label{eq:cc-schur-matrix}
+\end{equation}
+In particular, if $A\leq\delta I$, then
+\begin{equation}
+ 0<S\leq\delta I,
+ \qquad B^*C^{-1}B\leq A,
+ \qquad \|C^{-1/2}B\|\leq\sqrt\delta.
+ \label{eq:cc-schur-mixed}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The Gram inequality is \eqref{eq:cc-coercivity} on the trial space.
+Completing the square gives
+\[
+ \langle Sx,x\rangle
+   =\min_y\left\langle M\binom{x}{y},\binom{x}{y}\right\rangle.
+\]
+In orthonormal coordinates the minimum is at least
+$c_\lambda\|x\|^2$, and choosing $y=0$ gives the upper bound by $A$.
+The remaining statements follow immediately.  Positive definiteness
+without orthonormality follows either by the same minimization or by an
+invertible change of coordinates.
+\end{proof}
+
+The same statement applies to elimination of an infinite-dimensional
+complement, without making an unwarranted bounded-block assumption.
+If $V\subset\mathcal D_\lambda$ is finite dimensional and
+$H_\lambda=V\oplus V^\perp$ is the $L^2$-orthogonal splitting, define
+\begin{equation}
+ s(v)=\inf_{w\in\mathcal D_\lambda\cap V^\perp}q_\lambda(v+w).
+ \label{eq:cc-form-schur}
+\end{equation}
+The complement is closed in the Hilbert space with norm
+$q_\lambda^{1/2}$, so this infimum has a unique minimizer.  Orthogonality
+and \eqref{eq:cc-coercivity} imply
+\[
+ c_\lambda\|v\|^2\leq s(v)\leq q_\lambda(v).
+\]
+When $V\subset\operatorname{Dom}(Q_\lambda)$, the usual block notation is
+legitimate: $A$ is the compression to $V$, $B=P_{V^\perp}Q_\lambda|_V$,
+and $C$ is the operator associated to the restriction of $q_\lambda$ to
+$\mathcal D_\lambda\cap V^\perp$.  Then $C\geq c_\lambda I$ and the
+operator representing \eqref{eq:cc-form-schur} is
+$S=A-B^*C^{-1}B$.  Thus the inequalities in
+\eqref{eq:cc-schur-mixed} also hold in this setting.
+
+\subsection{The pole perturbation and strict secular inequalities}
+
+Both operators commute with reflection.  Write $H_\lambda^+$ and
+$H_\lambda^-$ for the even and odd subspaces and use $+$ and $-$ to denote
+the corresponding restrictions.  For a vector $h$, the notation
+$h\otimes h$ means the operator $f\mapsto\langle f,h\rangle h$.
+Equation~\eqref{eq:cc-fullform} gives the exact identities
+\begin{equation}
+ Q_{\lambda,+}=B_{\lambda,+}+h_e\otimes h_e,
+ \qquad
+ Q_{\lambda,-}=B_{\lambda,-}-h_o\otimes h_o.
+ \label{eq:cc-parity-rankone}
+\end{equation}
+
+\begin{proposition}[Base inertia and odd capacity]
+\label{prop:cc-inertia}
+Assume RH.  For every $\lambda>1$, $B_{\lambda,-}>0$, and the number of
+negative eigenvalues of $B_{\lambda,+}$, counted with multiplicity, is at
+most one.  Moreover
+\begin{equation}
+ 0<m_{\lambda,-}(0):=
+       \langle B_{\lambda,-}^{-1}h_o,h_o\rangle<1.
+ \label{eq:cc-oddcapacity}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The odd identity gives
+$B_{\lambda,-}=Q_{\lambda,-}+h_o\otimes h_o\geq c_\lambda I$.
+Put
+$a_-:=\langle Q_{\lambda,-}^{-1}h_o,h_o\rangle>0$; here $h_o\ne0$
+because $L>0$.  The rank-one resolvent identity yields
+\[
+ \langle B_{\lambda,-}^{-1}h_o,h_o\rangle
+       =\frac{a_-}{1+a_-},
+\]
+which proves the strict inequalities.  In the even sector,
+$b_\lambda(f)=q_\lambda(f)>0$ for nonzero
+$f\in\mathcal D_\lambda\cap H_\lambda^+\cap h_e^\perp$.
+Any negative subspace of dimension at least two would meet this
+codimension-one subspace, a contradiction.
+\end{proof}
+
+\begin{lemma}[A negative even base direction for $\lambda\geq e$]
+\label{lem:cc-box}
+For every $\lambda\geq e$, the even function
+$f_0=\mathbf1_{(-1,1)}$, regarded as a member of $H_\lambda$, belongs to
+$\mathcal D_\lambda$ and satisfies $b_\lambda(f_0)<0$.
+This lemma does not assume RH.
+\end{lemma}
+
+\begin{proof}
+For $0\leq t\leq2$,
+$\|\widetilde f_0-S_t\widetilde f_0\|_2^2=2t$; for $t\geq2$ it equals
+$4$.  Since $w(t)\sim(2t)^{-1}$ at zero and the prime sum is finite,
+\eqref{eq:cc-energy} is finite.  This verifies membership in the form
+domain, including at $\lambda=e$.
+
+To compute the sign without subtracting large window-dependent scalars,
+use the equivalent local expression
+\begin{align*}
+ b_\lambda(f)&=-W_\infty(F_f)-\sum_pW_p(F_f),\\
+ F_f(t)&=\int_{\mathbb R}\widetilde f(u)
+                          \overline{\widetilde f(u-t)}\,du,\\
+ W_p(F)&=(\log p)\sum_{m\geq1}p^{-m/2}
+                         \bigl(F(m\log p)+F(-m\log p)\bigr),\\
+ W_\infty(F)&=(\log(4\pi)+\gamma_E)F(0)
+       +\int_0^\infty\bigl(F(t)+F(-t)-2e^{-t/2}F(0)\bigr)w(t)\,dt.
+\end{align*}
+This identity follows directly by expanding the squared differences in
+\eqref{eq:cc-energy}; it is the local decomposition of \cite{BaseNote}.
+For the present function, $F_{f_0}(t)=(2-|t|)_+$, so every prime term is
+nonnegative.  The archimedean term is
+\begin{align*}
+ W_\infty(F_{f_0})
+ &=2(\log(4\pi)+\gamma_E)-J+2\log(\tanh1),\\
+ J&=\int_0^2\bigl(2t-4(1-e^{-t/2})\bigr)w(t)\,dt.
+\end{align*}
+Indeed $4\int_2^\infty e^{-t/2}w(t)\,dt=-2\log(\tanh1)$.
+For $0<t\leq2$,
+\[
+ 0\leq2t-4(1-e^{-t/2})\leq\frac{t^2}{2},
+ \qquad w(t)\leq\frac e{2t},
+\]
+and consequently $J\leq e/2$.  It follows that
+\[
+ W_\infty(F_{f_0})
+ \geq2(\log(4\pi)+\gamma_E)-\frac e2+2\log(\tanh1)>0.
+\]
+For a completely elementary check of the last sign, use
+$\log(4\pi)>2$, $\gamma_E>0$, $e<3$, $\tanh1>1/2$, and $\log2<1$;
+the displayed lower bound is then greater than $1/2$.
+Thus $b_\lambda(f_0)<0$.  The local expression depends only on $f_0$,
+not on the containing window, so the same test works for every
+$\lambda\geq e$.
+\end{proof}
+
+\begin{corollary}[Exactly one even negative eigenvalue and even capacity]
+\label{cor:cc-even-capacity}
+Assume RH and $\lambda\geq e$.  The base operator has exactly one negative
+eigenvalue; it lies in the even sector and has multiplicity one.
+The even base operator is invertible, and
+\begin{equation}
+ m_{\lambda,+}(0):=
+       \langle B_{\lambda,+}^{-1}h_e,h_e\rangle<-1.
+ \label{eq:cc-evencapacity}
+\end{equation}
+The number $e$ is a sufficient explicit threshold, not a claim about the
+first parameter at which a negative eigenvalue appears.
+\end{corollary}
+
+\begin{proof}
+The preceding proposition and lemma give exactly one negative even
+eigenvalue and no negative odd eigenvalue.  To verify invertibility and
+the strict scalar inequality, set
+\[
+ a_+=\langle Q_{\lambda,+}^{-1}h_e,h_e\rangle,
+ \qquad v=Q_{\lambda,+}^{-1/2}h_e.
+\]
+The map $y=Q_{\lambda,+}^{1/2}f$ takes the even form domain bijectively
+onto $H_\lambda^+$, since $Q_{\lambda,+}\geq c_\lambda I$.  In these
+coordinates the base form is
+\[
+ b_\lambda(f)=\|y\|^2-|\langle y,v\rangle|^2.
+\]
+Its negative direction implies $\|v\|^2=a_+>1$.  Hence
+$I-v\otimes v$ is invertible, and the bounded inverse of the original
+operator is given by the rank-one formula
+\[
+ B_{\lambda,+}^{-1}
+ =Q_{\lambda,+}^{-1}
+   +\frac{(Q_{\lambda,+}^{-1}h_e)\otimes
+                  (Q_{\lambda,+}^{-1}h_e)}{1-a_+}.
+\]
+In particular zero is not an even base eigenvalue.  Taking the pairing
+with $h_e$ gives
+\[
+ m_{\lambda,+}(0)=\frac{a_+}{1-a_+}
+                =-1-\frac1{a_+-1}<-1.
+\]
+\end{proof}
+
+The scalar inequalities \eqref{eq:cc-oddcapacity} and
+\eqref{eq:cc-evencapacity} settle these particular zero-energy
+rank-one tests after RH has been supplied.  Using RH to obtain them and
+then using them to rederive Weil positivity would be a circular proof of RH.
+
+\subsection{What positivity gives for prolate near-radical spaces}
+
+The usefulness of RH here is not restricted to checking a sign.
+Positivity controls mixed terms as well as diagonal trial energies.
+The following statement applies to the prolate trial spaces and conditioned
+matrices discussed in \cite{ACL2026}, provided their stated trial-energy
+and conditioning estimates have been established.
+
+\begin{proposition}[Near-radical subspace estimate]
+\label{prop:cc-nearradical}
+Assume RH and choose linearly independent
+$u_1,\ldots,u_k\in\mathcal D_\lambda$.  Let
+$T:\mathbb C^k\to H_\lambda$ be the synthesis map
+$Ta=\sum_j a_ju_j$, and suppose
+\[
+ T^*T\geq gI\quad(g>0),\qquad
+ q_\lambda(u_j)\leq\eta_j.
+\]
+Put $V=\operatorname{Ran}T$ and
+$\delta=g^{-1}\sum_{j=1}^k\eta_j$.  Then
+\begin{align}
+ |q_\lambda(u_i,u_j)|&\leq\sqrt{\eta_i\eta_j},
+ \label{eq:cc-csentries}\\
+ c_\lambda\|v\|^2\leq q_\lambda(v)&\leq\delta\|v\|^2
+                      \qquad(v\in V).
+ \label{eq:cc-smallspace}
+\end{align}
+If $\mu_1(\lambda)\leq\mu_2(\lambda)\leq\cdots$ are the full operator's
+eigenvalues, repeated according to multiplicity, then
+\begin{equation}
+ 0<\mu_k(\lambda)\leq\delta.
+ \label{eq:cc-minmax}
+\end{equation}
+For every $r>0$ and $v\in V$,
+\begin{equation}
+ \bigl\|\mathbf1_{[r,\infty)}(Q_\lambda)v\bigr\|^2
+            \leq\frac\delta r\|v\|^2.
+ \label{eq:cc-spectraltail}
+\end{equation}
+If $\delta<r$, projection of $V$ onto the actual spectral space below
+$r$ is injective.  All these statements apply separately in either parity
+sector when the trial vectors lie in that sector.
+\end{proposition}
+
+\begin{proof}
+Cauchy--Schwarz for the positive form gives
+\eqref{eq:cc-csentries} and
+\[
+ q_\lambda(Ta)
+ \leq\left(\sum_j|a_j|\sqrt{\eta_j}\right)^2
+ \leq\left(\sum_j\eta_j\right)\|a\|^2
+ \leq\delta\|Ta\|^2.
+\]
+The lower bound is Theorem~\ref{thm:cc-coercivity}; the min--max principle
+gives \eqref{eq:cc-minmax}.  The spectral theorem gives
+\[
+ r\bigl\|\mathbf1_{[r,\infty)}(Q_\lambda)v\bigr\|^2
+ \leq\int_{[r,\infty)}t\,d\langle E_t v,v\rangle
+ \leq q_\lambda(v).
+\]
+If $\delta<r$, the projection onto $[0,r)$ has norm at least
+$\sqrt{1-\delta/r}\,\|v\|$ on $V$, proving injectivity.
+\end{proof}
+
+There is also a useful mixed-block conclusion after elimination of a
+complement.  If a positive Schur matrix is split into two blocks,
+\[
+ S=\begin{pmatrix}S_{11}&S_{12}\\S_{21}&S_{22}\end{pmatrix},
+\]
+then Cauchy--Schwarz for $S$ gives
+\begin{equation}
+ \|S_{12}\|\leq
+       \sqrt{\|S_{11}\|\,\|S_{22}\|}.
+ \label{eq:cc-schur-cs}
+\end{equation}
+Thus upper estimates on diagonal blocks automatically give mixed estimates
+once positivity is known.  In particular the low block satisfies the
+absolute two-sided bound $0<S\leq\delta I$ when its trial block does.
+This does not furnish a lower bound on the same scale as a proposed
+prolate eigenvalue asymptotic.
+
+\begin{remark}[A subspace statement is not a ground-vector theorem]
+\label{rem:cc-ground}
+If, for every fixed $k$, the prolate trials have $\delta_k(\lambda)\to0$,
+then \eqref{eq:cc-minmax} implies
+$\mu_k(\lambda)\to0$; the same implication holds within each parity
+sector.  This gives actual small spectral subspaces and the leakage
+estimate \eqref{eq:cc-spectraltail}.  It does not prove simplicity or
+evenness of the full ground state, convergence of a particular ground
+vector to a prolate vector, a spectral gap, or an asymptotic count for a
+number of modes growing with $\lambda$.  Those conclusions require
+additional information.  In particular the base operator's simple, even, strictly positive
+ground-state eigenfunction from \cite{BaseNote} cannot automatically be
+transferred across the signed perturbation \eqref{eq:cc-parity-rankone}.
+The corresponding hypotheses in the zeta spectral-triple construction
+\cite{CCM2025} remain separate assertions.
+\end{remark}
+
+\subsection{Global positivity, Hilbert completion, and historical scope}
+
+For completeness, the global Hilbert-space consequence can be expressed
+without imposing simplicity of zeta zeros.  Under RH the zero-side form
+\begin{equation}
+ \mathcal W(f,g)=\sum_\gamma m_\gamma\widehat f(\gamma)
+                                  \overline{\widehat g(\gamma)}
+ \label{eq:cc-globalweil}
+\end{equation}
+is a continuous positive semidefinite form on the logarithmic Schwartz
+space $\mathcal S(\mathbb R)$.  On $C_c^\infty(\mathbb R)$ it agrees
+with the arithmetic Weil form.  This defines a spectral extension to
+Schwartz space; no assertion that every prime-side expression converges
+for every Schwartz function is needed.  Its radical is exactly
+\[
+ \{f\in\mathcal S(\mathbb R):\widehat f(\gamma)=0
+                                      \text{ for every }\gamma\}.
+\]
+The quotient completion is the weighted sequence space
+\[
+ \ell^2(\{\gamma\},m_\gamma)
+   =\left\{(a_\gamma):\sum_\gamma m_\gamma|a_\gamma|^2<\infty\right\}.
+\]
+Indeed Fourier bumps supported in small disjoint neighborhoods of finitely
+many ordinates realize every finitely supported sequence; their inverse
+Fourier transforms are Schwartz.  Even compactly supported tests have
+dense image, by approximating those inverse transforms with smooth spatial
+cutoffs in the Schwartz topology and using the polynomial zero-counting
+bound to control the sampled norm.
+
+Translation acts in this completion by
+$a_\gamma\mapsto e^{-i\gamma t}a_\gamma$.  Dominated convergence proves
+strong continuity. Writing $U_t=e^{-itD}$, its selfadjoint generator is
+$(Da)_\gamma=\gamma a_\gamma$.  This is a valid selfadjoint spectral realization derived
+from RH.  In this cyclic model $m_\gamma$ is a weight in the norm; it does
+not create $m_\gamma$ independent eigenvectors.  Therefore this construction
+alone is not an ordinary-trace realization of the full zero multiplicities.
+
+The distinction matters when comparing with Connes' original spaces.
+The Sobolev spectral realization in \cite[Section~III]{Connes1999}
+allows nontrivial Jordan blocks at multiple zeros.  Reality of the zero
+ordinates does not remove such blocks or turn that original generator
+into a skew-adjoint operator.  Passing to the positive Weil-norm
+completion is a different construction.  Likewise, identifying its
+radical with a particular adelic image in a particular topology is an
+additional statement, not a consequence of the positivity inequality
+alone.
+
+The historical trace assertions should also be kept at their stated
+scope.  The semilocal trace formula in \cite{Connes1999} and the later
+cohomological Lefschetz formula in \cite[Theorem~6.1]{CCM2007} are
+constructions and identities available before RH.  The positivity
+criterion in \cite[Proposition~6.2 and Corollary~6.3]{CCM2007} becomes
+positive in the Riemann component when RH is supplied.  If Dirichlet GRH
+is supplied as well, the corresponding Dirichlet-character components
+over $\mathbb Q$ satisfy their Weil positivity criteria.  This does not
+assert GRH for all Hecke characters over arbitrary number fields.
+
+In the earlier cutoff formulation, \cite[Theorem~5]{Connes1999} is stated
+for global fields of positive characteristic; the discussion at the end
+of Section~VIII describes a prolate-cutoff analogue for $\mathbb Q$.
+The positive-characteristic theorem should not be quoted without that
+qualification as an all-number-fields cutoff theorem.  Nor does supplying
+RH establish every geometric identification or every convergence claim
+in the scaling-site and spectral-triple programs.  What is proved here
+is the positivity consequence and the explicit operator-theoretic
+conclusions above, with their dependence on RH stated throughout.
+
+% TeX fragment: requires amsmath, amssymb, hyperref; no custom theorem environments.
+% Written 24 November 2026. Root will incorporate and persist this fragment.
+
+\section{A Gaussian spectral proof from the upstream arithmetic window bound}
+\label{sec:gaussian-window}
+
+This section gives a complete analytic implication from an explicitly stated
+arithmetic estimate to RH.  It uses neither RH itself nor the Landau
+high-derivative argument in the existing formal development.  Its arithmetic
+input is nevertheless the difficult upstream estimate from that development;
+we do not provide a new proof of that input.  No claim of priority or of
+literature novelty is made for the Gaussian argument.
+
+\subsection{The arithmetic input and the unconditional kernel}
+
+For $x\geq1$, put
+\begin{equation}
+ G(x)=\sum_{n\leq x}\Lambda(n)\left(\frac{x}{n}-1\right)
+       -x\log x+(1+\gamma_E)x,
+ \label{eq:gw-G}
+\end{equation}
+where $\gamma_E$ is Euler's constant.  We use the following statement:
+\begin{quote}
+\textbf{Arithmetic window estimate (W).}
+For every $\eta>0$ and every $A\geq2$, there exists $Y\geq A$ such that
+\begin{equation}
+ G(x)\leq x^{1/2+\eta}\qquad\text{for every }x\in[Y,Y^{3/2}].
+ \tag{W}\label{eq:gw-W}
+\end{equation}
+\end{quote}
+This is the trivial-character specialization of the arithmetic estimate
+described in Proposition~1.2 of Robin Zhang's preliminary account~\cite{Zhang2026}.  The
+formal interfaces inspected in the original Lean source are recorded below.
+Here (W) is an input theorem, not an assumption that RH is true.
+
+Let $\mathcal Z$ denote the distinct nontrivial zeros of $\zeta$, with
+multiplicities $m_\rho$.  Define
+\[
+ \lambda_\rho=\rho-\tfrac12,
+ \qquad c_\rho=\frac{m_\rho}{\rho(1-\rho)}.
+\]
+The classical zero-counting bound $N(T)=O(T\log(T+2))$ implies
+\begin{equation}
+ C_*:=\sum_{\rho\in\mathcal Z}|c_\rho|<\infty.
+ \label{eq:gw-abs}
+\end{equation}
+Consequently
+\begin{equation}
+ K(t)=\sum_{\rho\in\mathcal Z}c_\rho e^{\lambda_\rho t},
+ \qquad t\in\mathbb R,
+ \label{eq:gw-Kzero}
+\end{equation}
+converges absolutely and uniformly on compact real intervals.  Conjugation
+and the functional equation show that $K$ is real and even.  Since
+$|\Re\lambda_\rho|<1/2$, we have the unconditional bound
+\begin{equation}
+ |K(t)|\leq C_*e^{|t|/2}.
+ \label{eq:gw-global}
+\end{equation}
+
+For $t\geq0$ the same function has the arithmetic expression
+\begin{equation}
+ K(t)=e^{-t/2}\left\{
+ G(e^t)-\log(2\pi)
+ +\sum_{n\geq1}\frac{e^{-2nt}}{2n(2n+1)}\right\}.
+ \label{eq:gw-Karith}
+\end{equation}
+Neither \eqref{eq:gw-Kzero} nor \eqref{eq:gw-Karith} assumes RH.  To check
+the normalization, the Mellin transform of
+$S(x)=\sum_{n\leq x}\Lambda(n)(x/n-1)$ is
+\[
+ \int_1^\infty S(x)x^{-s-1}\,dx
+       =-\frac{\zeta'(s)}{s(s-1)\zeta(s)},\qquad\Re s>1.
+\]
+The standard smoothed explicit formula, obtained by shifting this Perron
+integral, has respectively the contributions
+\[
+ x\log x-(1+\gamma_E)x,\qquad
+ \sum_{\rho\in\mathcal Z}\frac{m_\rho x^\rho}{\rho(1-\rho)},
+ \qquad \log(2\pi),\qquad
+ -\sum_{n\geq1}\frac{x^{-2n}}{2n(2n+1)}
+\]
+from $s=1$, the nontrivial zeros, $s=0$, and the trivial zeros.  Absolute
+convergence of the two zero sums gives the continuous formula also at
+integer $x$ and at $x=1$.  In particular
+$K(0)=2+\gamma_E-\log(4\pi)$.
+
+Let
+\[
+ A_*:=1+\log(2\pi)+\sum_{n\geq1}\frac1{2n(2n+1)}.
+\]
+From (W) and \eqref{eq:gw-Karith}, for every $\eta>0$ there are arbitrarily
+large $U$ for which
+\begin{equation}
+ K(u)\leq A_*e^{\eta u}\qquad(U\leq u\leq3U/2).
+ \label{eq:gw-logwindow}
+\end{equation}
+Only an upper bound is being used.  No lower bound or absolute-value
+estimate of this quality is assumed.
+
+\subsection{The Gaussian window theorem}
+
+\paragraph{Theorem.}
+\emph{The arithmetic window estimate (W), together with the classical
+unconditional properties of the Riemann zeta function used above, implies
+the Riemann Hypothesis.}
+
+\paragraph{Proof.}
+For $t>0$ and $\kappa>0$ define the Gaussian average with variance
+$2\kappa t$,
+\begin{equation}
+ H_\kappa(t)
+ =\frac1{\sqrt{4\pi\kappa t}}
+   \int_{\mathbb R}
+     \exp\left(-\frac{(u-t)^2}{4\kappa t}\right)K(u)\,du.
+ \label{eq:gw-heat}
+\end{equation}
+The growth estimate \eqref{eq:gw-global} makes this integral absolutely
+convergent.  The sum in \eqref{eq:gw-Kzero} can be interchanged with the
+integral: its absolute integral is bounded by a constant multiple of
+$C_*\exp(t/2+\kappa t/4)$.  The elementary Gaussian exponential integral
+therefore gives
+\begin{equation}
+ H_\kappa(t)=
+ \sum_{\rho\in\mathcal Z}c_\rho
+   \exp\left((\lambda_\rho+\kappa\lambda_\rho^2)t\right).
+ \label{eq:gw-heatspectrum}
+\end{equation}
+The growth of the smoothing time, $\kappa t$, is useful: it places the
+term $-\kappa(\Im\rho)^2$ in the \emph{exponential growth rate}, not only
+in a fixed prefactor.
+
+\paragraph{Step 1: an off-line zero creates a finite dominant spectrum.}
+Suppose RH is false.  By the functional equation there is a zero
+$\rho_0=1/2+a_0+i\gamma_0$ with $a_0>0$.  Choose
+\begin{equation}
+ 0<\kappa\leq
+ \min\left\{\frac1{400},\frac{a_0}{4(1+\gamma_0^2)}\right\}.
+ \label{eq:gw-kappa}
+\end{equation}
+For $\lambda_\rho=a_\rho+i\gamma_\rho$, write
+\[
+ r_\rho=\Re(\lambda_\rho+\kappa\lambda_\rho^2)
+       =a_\rho+\kappa a_\rho^2-\kappa\gamma_\rho^2,
+ \qquad
+ \omega_\rho=\gamma_\rho(1+2\kappa a_\rho).
+\]
+Then $r_{\rho_0}\geq3a_0/4>0$.  Since $|a_\rho|<1/2$ and
+the zeros are locally finite, $r_\rho\to-\infty$ as
+$|\gamma_\rho|\to\infty$.  Thus
+\[
+ M:=\max_{\rho\in\mathcal Z}r_\rho>0
+\]
+is attained on a finite nonempty set $\mathcal D$, and there is $\Delta>0$
+such that $r_\rho\leq M-\Delta$ outside $\mathcal D$.  Formula
+\eqref{eq:gw-heatspectrum} becomes
+\begin{equation}
+ H_\kappa(t)=e^{Mt}P(t)+R(t),\qquad
+ P(t)=\sum_{\rho\in\mathcal D}c_\rho e^{i\omega_\rho t},\qquad
+ |R(t)|\leq C_*e^{(M-\Delta)t}.
+ \label{eq:gw-dominant}
+\end{equation}
+
+Here $P$ is real and not identically zero.  Indeed, $\mathcal D$ is stable
+under conjugation.  The map $z\mapsto z+\kappa z^2$ is injective on
+$|\Re z|<1/2$ when $\kappa<1$: equality at distinct $z,w$ would require
+$z+w=-1/\kappa$, contrary to the bound on their real parts.  Hence the
+frequencies in $P$ are distinct, and their nonzero coefficients cannot
+cancel identically.
+
+There is no zero frequency.  The nontrivial zeros of $\zeta$ are not real:
+for $0<s<1$, the alternating Dirichlet series $\eta(s)$ is positive, while
+$1-2^{1-s}<0$, so $\zeta(s)=\eta(s)/(1-2^{1-s})<0$.
+Furthermore $1+2\kappa a_\rho>1-\kappa>0$.  Thus
+$\omega_\rho\ne0$ for every $\rho\in\mathcal D$.
+
+\paragraph{Step 2: the dominant part has positive peaks on every long interval.}
+Set $B=\sum_{\rho\in\mathcal D}|c_\rho|$ and
+$S=\sum_{\rho\in\mathcal D}|c_\rho|^2>0$.  Direct integration of the
+finite trigonometric polynomial gives, uniformly in the starting point $v$,
+\begin{equation}
+ \frac1L\int_v^{v+L}P(t)\,dt\longrightarrow0,
+ \qquad
+ \frac1L\int_v^{v+L}P(t)^2\,dt\longrightarrow S
+ \quad(L\to\infty).
+ \label{eq:gw-means}
+\end{equation}
+The second assertion uses conjugation of the distinct frequencies.
+Let $d_0=S/(4B)>0$.  If $P(t)\leq d_0$ throughout an interval, then
+$-B\leq P(t)\leq d_0$, and hence
+\[
+ P(t)^2\leq(d_0-B)P(t)+Bd_0.
+\]
+Averaging and using \eqref{eq:gw-means} would give $S\leq Bd_0=S/4$
+in the limit.  Uniformity in the interval's starting point shows that
+there exists $L_0<\infty$ such that every interval of length at least $L_0$
+contains a point with $P(t)>d_0$.  At such points, once $t$ is sufficiently
+large, \eqref{eq:gw-dominant} gives
+\begin{equation}
+ H_\kappa(t)\geq\tfrac12d_0e^{Mt}.
+ \label{eq:gw-lower}
+\end{equation}
+
+\paragraph{Step 3: the arithmetic upper bound survives the Gaussian average.}
+Choose $\eta>0$ so small that
+\[
+ q:=\eta+\kappa\eta^2<M.
+\]
+Let $[U,3U/2]$ be one of the arbitrarily large windows in
+\eqref{eq:gw-logwindow}, and take
+\[
+ t\in J_U:=[6U/5,13U/10].
+\]
+If $u$ lies outside $[U,3U/2]$, then
+$|u-t|\geq dt$, where $d=2/13$.  The contribution from inside the window
+is bounded above, by positivity of the Gaussian weight, by
+\[
+ \frac{A_*}{\sqrt{4\pi\kappa t}}
+   \int_{\mathbb R}e^{-(u-t)^2/(4\kappa t)}e^{\eta u}\,du
+ =A_*e^{qt}.
+\]
+For the outside contribution put $v=u-t$.  Using
+\eqref{eq:gw-global}, its absolute value is at most
+\[
+ \frac{C_*e^{t/2}}{\sqrt{4\pi\kappa t}}
+   \int_{|v|\geq dt}
+     \exp\left(-\frac{v^2}{4\kappa t}+\frac{|v|}{2}\right)\,dv.
+\]
+Since $\kappa\leq1/400<d/4$, on this integration region
+$|v|/2\leq v^2/(8\kappa t)$.  The elementary Gaussian tail bound then
+gives
+\begin{align*}
+ \text{outside contribution}
+ &\leq 2\sqrt2\,C_*
+       \exp\left(\left(\frac12-\frac{d^2}{8\kappa}\right)t\right)\\
+ &\leq2\sqrt2\,C_*e^{-t/2}.
+\end{align*}
+For the last inequality it suffices that $\kappa\leq d^2/8=1/338$, which
+follows from \eqref{eq:gw-kappa}.  Therefore, throughout $J_U$,
+\begin{equation}
+ H_\kappa(t)\leq A_*e^{qt}+2\sqrt2\,C_*e^{-t/2}.
+ \label{eq:gw-upper}
+\end{equation}
+
+\paragraph{Step 4: contradiction.}
+The length of $J_U$ is $U/10$, so it exceeds $L_0$ for sufficiently large
+windows.  Step~2 provides a point $t\in J_U$ satisfying
+\eqref{eq:gw-lower}.  Combining it with \eqref{eq:gw-upper} and dividing
+by $e^{Mt}$ yields
+\[
+ \tfrac12d_0
+ \leq A_*e^{-(M-q)t}+2\sqrt2\,C_*e^{-(M+1/2)t}.
+\]
+The right side tends to zero along arbitrarily large windows, a
+contradiction.  No zero can have real part greater than $1/2$; the
+functional equation excludes those with real part less than $1/2$.
+This proves RH from (W).\hfill$\square$
+
+\subsection{Spectral positivity as an output}
+
+The same argument establishes, without assuming RH at its start, that
+$\lambda_\rho=i\gamma_\rho$.  Consequently
+\[
+ K(t)=\sum_{\rho\in\mathcal Z}
+       \frac{m_\rho}{1/4+\gamma_\rho^2}e^{i\gamma_\rho t}.
+\]
+For every finite collection of real $t_j$ and complex $b_j$,
+\begin{equation}
+ \sum_{j,k}b_j\overline{b_k}K(t_j-t_k)
+ =\sum_{\rho\in\mathcal Z}\frac{m_\rho}{1/4+\gamma_\rho^2}
+    \left|\sum_j b_je^{i\gamma_\rho t_j}\right|^2\geq0.
+ \label{eq:gw-PD}
+\end{equation}
+Thus the weighted positive spectral measure and our resolvent Gram kernel
+are outputs of this alternative analytic argument.  Classical Weil
+positivity follows as well.  This is not a proof of the conjectural prolate
+lower bounds in the Andrews--Connes--La Gatta paper: those additional
+quantitative statements require further analysis.  Nor does it construct
+the original automorphic mixed-period identification sought in our earlier
+note.
+
+The route is partly independent of the established proof in a precise
+sense: it replaces its final Landau derivative/pole-detection argument by
+the Gaussian spectral argument above while retaining its arithmetic
+window estimate.  It does not replace the arithmetic core or yield a
+standalone new arithmetic proof of RH.
+
+\subsection{Source-level extraction of (W) and remaining formal verification}
+\begingroup\raggedright
+
+
+The following definitions and proof terms were read in the
+\texttt{original} branch of the
+\texttt{leanprover-community/riemann-hypothesis} repository~\cite{Alpoge2026}. The mapping
+to (W) includes the quantifier order, the exact exponent $3/2$, the whole
+closed real interval, and the normalization of $G$.
+
+\subsubsection*{The exact window scale.}
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Development/AutomorphicArithmetic/CharacterBoxes/SupplyChi.lean}{\texttt{SupplyChi.lean}}
+states
+\[
+ \texttt{supplyChi}:\quad
+ \forall\psi,\quad \texttt{VWinAt}\ \psi\ 401
+ \ \Longrightarrow\
+ \texttt{HostExW}\ (3/2)\ (\texttt{GChi}\ \psi).\texttt{req}.
+\]
+In
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Development/AutomorphicArithmetic/CharacterBoxes/EveryCharacter.lean}{\texttt{EveryCharacter.lean}},
+\texttt{plugWin} explicitly specializes
+\texttt{zeroFreeAll\_of\_topG} to \texttt{la := 3 / 2}, supplying
+\texttt{shape\_of (shapeWin \ldots)} and
+\texttt{supplyChi} for each character.  Thus $3/2$ is the actual supplied
+scale, not merely a possible choice of an unspecified number greater than
+one.  The extraction can stop before the final zero-free implication.
+
+\subsubsection*{Constants fixed before the exponent loss.}
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/TopWin.lean}{\texttt{TopWin.lean}}
+defines \texttt{ChebyshevInequalityAtWindowScale} with quantifiers
+\[
+ \exists e_D,e_L\in\mathbb R,\ \varepsilon_1>0\quad
+ \forall\,0<\varepsilon<\varepsilon_1\quad
+ \exists\,\mathrm{Fm}\quad\cdots .
+\]
+The supplied family has the required arithmetic hypotheses and
+$\mathrm{Fm.Windows}(3/2)$.  The same file's
+\texttt{exists\_small\_eps} lemma chooses $\varepsilon$ with
+$(e_D+e_L+7)\varepsilon\leq\eta$ for any prescribed $\eta>0$.
+
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Development/AutomorphicArithmetic/PrimitiveCosets/LevelGmLeOnFamilyScales.lean}{\texttt{LevelGmLeOnFamilyScales.lean}}
+proves \texttt{level\_gm\_le\_on\_family\_scales} from
+\texttt{windowInequality\_of\_artinInputs}, using the arithmetic estimate
+in
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Development/AutomorphicArithmetic/PrimitiveCosets/CoreGm.lean}{\texttt{CoreGm.lean}}.
+Applied to the supplied family, this gives a threshold $x_1$ such that
+\[
+ \Lambda.\mathrm{Gm}(x)
+ \leq x^{1/2+(e_D+e_L+7)\varepsilon}
+ \qquad(x\geq x_1,\ x\in\mathrm{Fm.Win}).
+\]
+The conversion from the constructed family to these hypotheses is visible
+in \texttt{hypV\_of\_cls} and \texttt{eFamC\_of\_cls} in
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Development/AutomorphicArithmetic/CharacterBoxes/ZeroFreeAllOfTopG.lean}{\texttt{ZeroFreeAllOfTopG.lean}}.
+
+\subsubsection*{Arbitrarily large whole real intervals.}
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/Window.lean}{\texttt{Window.lean}}
+defines
+\[
+ \texttt{HasWindows}(S,\ell)
+ \iff
+ \forall y\in\mathbb R\ \exists Y\in\mathbb R:\quad
+ y\leq Y,\quad
+ \forall x\in\mathbb R,
+ \ (Y\leq x\leq Y^\ell\Rightarrow x\in S).
+\]
+Both endpoints are included and $x$ ranges over real numbers.  Applying
+this definition with $y=\max\{A,x_1,1\}$ and $\ell=3/2$ gives
+$Y\geq A$ and the bound at every point of $[Y,Y^{3/2}]$.  Since $x\geq1$,
+\[
+ \Lambda.\mathrm{Gm}(x)
+ \leq x^{1/2+(e_D+e_L+7)\varepsilon}
+ \leq x^{1/2+\eta}.
+\]
+No \texttt{FormB} or Landau theorem is needed for this extraction.
+
+\subsubsection*{The trivial-character normalization.}
+Take $\Lambda=\texttt{Level.cyc}\ \texttt{PChar.one}$.
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Formalism/SharpRestriction/RamificationFrobenius/TotientGaloisClasses/ExplicitFormulaErrorOfHostConditions.lean}{\texttt{ExplicitFormulaErrorOfHostConditions.lean}}
+defines $\Lambda.\mathrm{Gm}$ as $\texttt{Formalism.Gz}$ plus a weighted
+sum over $\Lambda.\mathrm{KEPT}\setminus\{\mathbf1\}$.  Its definition
+of \texttt{Level.cyc} uses the subgroup generated by the character.
+For the trivial character modulo one this subgroup is $\{\mathbf1\}$;
+the inspected \texttt{PChar.of\_one} lemma identifies its primitive
+representative with \texttt{PChar.one}.  Thus
+$\Lambda.\mathrm{KEPT}=\{\mathbf1\}$, the extra sum is empty, and
+$\Lambda.\mathrm{Gm}=\texttt{Formalism.Gz}$.
+
+Finally,
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Formalism/StatementOC.lean}{\texttt{StatementOC.lean}}
+literally defines
+\[
+ \texttt{Sz}(x)=\sum_{n=1}^{\lfloor x\rfloor}
+       \Lambda(n)(x/n-1),\qquad
+ \texttt{Gz}(x)=\texttt{Sz}(x)-x\log x+(1+\gamma_E)x.
+\]
+These are exactly the function $G$ in \eqref{eq:gw-G}, establishing the
+source-level mapping to (W).  The singleton simplification was derived
+from the inspected definitions; no existing named lemma such as
+\texttt{Gm\_cyc\_one} was found or newly compiled.
+
+\subsubsection*{What the replacement avoids and what remains to verify.}
+The existing analytic tail in
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Development/AutomorphicArithmetic/PrimitiveCosets/Imports.lean}{\texttt{PrimitiveCosets/Imports.lean}}
+uses
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ZeroFreeOfRpowWindow.lean}{\texttt{Deduction.zeroFree\_of\_rpow\_window}},
+then \texttt{lemmaL} and
+\href{https://github.com/leanprover-community/riemann-hypothesis/blob/original/src/Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/landauWindow.lean}{\texttt{landau\_window}}.
+The Gaussian argument replaces that final analytic implication.
+
+We have not compiled a new standalone Lean theorem for (W), audited every
+transitive dependency of its arithmetic inputs, or formalized the Gaussian
+argument.  The source-level mathematical mapping to (W) is complete;
+formal packaging and a dependency check remain.  A formal hybrid proof
+should extract the trivial-character theorem without using the final
+RH/zero-free conclusion and then formalize the analytic replacement.
+This qualification concerns verification of the extraction, not a missing
+analytic estimate in the proof of $(\mathrm W)\Rightarrow\mathrm{RH}$ above.
+
+
+\par\endgroup
+\section{What a fully independent proof still needs}
+\label{sec:independent}
+
+The Gaussian theorem replaces the final analytic implication in the existing
+proof. It does not independently produce its prime estimate. A genuinely
+different arithmetic proof can instead target the finite-dimensional
+obstruction already isolated by our operator construction.
+
+For an increasing sequence of windows, suppose the Weil form admits a
+form-domain decomposition with finite-dimensional low space $E_\lambda$
+and complementary space $F_\lambda$,
+\[
+ Q_\lambda=
+ \begin{pmatrix}A_\lambda&T_\lambda^*\\
+                 T_\lambda&C_\lambda\end{pmatrix},
+ \qquad C_\lambda\geq c_\lambda I>0.
+\]
+Here the complementary coercivity must be proved from the unconditional
+base operator and a suitable spectral cutoff; it must not be borrowed from
+the RH-dependent positivity proved earlier. Assume the off-diagonal block
+is defined on the finite low space so that completion of the square is
+valid. The exact Schur complement is
+\[
+ S_\lambda=A_\lambda-T_\lambda^*C_\lambda^{-1}T_\lambda.
+\]
+
+\begin{proposition}[A sufficient independent arithmetic target]
+Suppose, along a cofinal sequence of windows, an argument not using RH or
+the original arithmetic window theorem proves
+\begin{equation}
+ S_\lambda\geq-\varepsilon_\lambda I,
+ \qquad \varepsilon_\lambda\longrightarrow0.
+ \label{eq:independent-target}
+\end{equation}
+Suppose also that the forms on nested windows are restrictions of the same
+global Weil form under extension by zero. Then the global Weil form is
+nonnegative on compactly supported smooth test functions, and RH follows
+by the Weil criterion.
+\end{proposition}
+
+\begin{proof}
+For $f=v+w$ with $v\in E_\lambda$ and $w\in F_\lambda$, completion of
+the square gives
+\[
+ q_\lambda(f)=
+ \left\|C_\lambda^{1/2}
+       (w+C_\lambda^{-1}T_\lambda v)\right\|^2
+ +\langle S_\lambda v,v\rangle
+ \geq-\varepsilon_\lambda\|f\|_2^2.
+\]
+Fix a compactly supported smooth test function. For all sufficiently large
+windows the left side is its fixed global Weil value. Taking the limit
+along the cofinal sequence proves that value is nonnegative.
+\end{proof}
+
+A stronger arithmetic identity of the form
+\[
+ S_\lambda=J_\lambda^*J_\lambda+R_\lambda,
+ \qquad R_\lambda\geq-\varepsilon_\lambda I,
+\]
+would suffice. The map $J_\lambda$ must be constructed from arithmetic
+periods or a comparable intrinsic object, and the error must include all
+mixed and pole terms. Defining $J_\lambda$ from zeta zeros after assuming
+RH would establish a representation, but would not prove the independent
+target. Our earlier period note \cite{PeriodNote} does not yet supply this
+arithmetic identification.
+
+\subsection{How the Gaussian kernel connects to the Weil form}
+
+The smoothed kernel in Section~\ref{sec:gaussian-window} is directly
+compatible with our resolvent viewpoint. For compactly supported smooth
+$f$, integration by parts in the unconditional zero expansion gives
+\begin{equation}
+ q(f)=\int_{\mathbb R}\int_{\mathbb R}K(t-s)
+ \left(f'(t)\overline{f'(s)}+\frac14 f(t)\overline{f(s)}\right)
+ \,dt\,ds.
+ \label{eq:kernel-weil}
+\end{equation}
+Indeed the differential factor multiplies the term indexed by $\rho$ by
+$1/4-(\rho-1/2)^2=\rho(1-\rho)$, cancelling its denominator. The
+distributional differentiation is legitimate on these smooth tests; the
+original kernel series converges absolutely on their compact support.
+Thus once the Gaussian argument puts the zeros on the critical line, both
+terms in \eqref{eq:kernel-weil} are positive quadratic forms of the kernel
+$K$, and Weil positivity follows. This supplies an alternative route to
+positivity, but does not establish the independent arithmetic map
+$J_\lambda$ above.
+
+\subsection{Verification and scope}
+
+The Gaussian implication has been checked for normalization, absolute
+convergence, interchange of its integral and sum, existence of a finite
+dominant spectrum, absence of cancellation and zero frequencies, recurring
+positive peaks, and the two Gaussian tails. The finite-window argument
+distinguishes distinct ordinates from zeros counted with multiplicity and
+uses compact resolvent only after excluding a zero eigenvector.
+
+These checks are mathematical checks within this working session. They are
+not an independent referee report, a Lean formalization of the new argument,
+or a verification of the entire arithmetic proof on which the reused window
+estimate depends. The note identifies complete proved implications and the
+specific arithmetic and formal verification work that remains.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{3pt}
+
+\bibitem{ACL2026}
+R. Andrews, A. Connes and A. La Gatta,
+\emph{The uncertainty operator, the Weil ground state and the zeros of zeta:
+a numerical study and conditional positivity of the Weil quadratic form},
+arXiv:2611.13129v1 (2026).
+\url{https://arxiv.org/abs/2611.13129}.
+
+\bibitem{CCM2025}
+A. Connes, C. Consani and H. Moscovici,
+\emph{Zeta Spectral Triples}, arXiv:2511.22755v1 (2025).
+\url{https://arxiv.org/abs/2511.22755}.
+
+\bibitem{Connes1999}
+A. Connes, \emph{Trace formula in noncommutative geometry and the zeros of
+the Riemann zeta function}, Selecta Mathematica, New Series \textbf{5}
+(1999), 29--106.
+\url{https://alainconnes.org/wp-content/uploads/selecta.ps-2.pdf}.
+
+\bibitem{CCM2007}
+A. Connes, C. Consani and M. Marcolli,
+\emph{The Weil proof and the geometry of the adeles class space}, author
+manuscript, especially Theorem 6.1, Proposition 6.2 and Corollary 6.3.
+\url{https://www.math.fsu.edu/~marcolli/Yuri70v2.pdf}.
+
+\bibitem{GoldstonGonek}
+D. A. Goldston and S. M. Gonek,
+\emph{A note on $S(T)$ and the zeros of the Riemann zeta-function},
+arXiv:math/0511092 (2005), Corollary 1.
+\url{https://arxiv.org/abs/math/0511092}.
+
+\bibitem{Verification2026}
+Lean FRO and Mathlib Initiative,
+\emph{Lean verification of the Riemann Hypothesis}, joint statement,
+21 November 2026.
+\url{https://leanprover-community.github.io/blog/posts/riemann-hypothesis/}.
+
+\bibitem{Alpoge2026}
+L. Alp\"oge, \emph{Riemann Hypothesis}, formal Lean development (2026),
+original source branch, accessed 24 November 2026.
+\url{https://github.com/leanprover-community/riemann-hypothesis/tree/original}.
+Specific arithmetic and analytic source files are linked in
+Section~\ref{sec:gaussian-window}.
+
+\bibitem{Zhang2026}
+R. Zhang, \emph{A preliminary note on Alp\"oge's proposed proof of the
+generalized Riemann hypothesis}, 22 November 2026, Proposition 1.2.
+This is a preliminary exposition, not a substitute for the formal proof.
+\url{https://www.ihes.fr/~rzhang/files/GRH%20note.pdf}.
+
+\bibitem{BaseNote}
+\emph{Base operator construction}, supplied
+research manuscript, file \nolinkurl{base_operator_journal_peer_review_cautious(2).tex}.
+The decomposition and form construction are used as prior working results;
+the consequences assuming RH are proved afresh in this note.
+
+\bibitem{PeriodNote}
+\emph{Period identity}, supplied research manuscript,
+\texttt{period\_identity.tex}, version 5. The arithmetic Gram identification
+in that manuscript remains an input to be established.
+
+\end{thebibliography}
+\end{document}

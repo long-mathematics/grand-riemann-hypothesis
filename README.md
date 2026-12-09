@@ -553,3 +553,5 @@ exclude closure arguments based only on positivity or large separation.
 The classical identities and explicit reductions here are not claimed as
 original discoveries. The purpose is to preserve a fully normalized attempt,
 proved bounds, and the precise places where attractive shortcuts fail.
+
+[November trace comparisons, polarized periods and Gaussian-model proof notes](research/november/). Each draft states its consistency inputs and the unresolved arithmetic comparisons.

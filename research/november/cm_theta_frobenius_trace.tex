@@ -1,0 +1,683 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,enumitem,xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!55!black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small An explicit CM theta trace}
+\fancyhead[R]{\small 27 November 2026}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Id}{\mathrm I}\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Fz}{F_{\zeta}}\newcommand{\Af}{\mathcal A_f}
+\newcommand{\Az}{\mathcal A_{\zeta}}
+\title{An Explicit CM Theta Chain\\[5pt]
+\large Mixed Frobenius traces, complete local factors,\\
+and a uniform obstruction to the Riemann completion}
+\author{Continuation of \emph{Polarized Arithmetic Theta Traces}}
+\date{27 November 2026}
+\begin{document}
+\maketitle\thispagestyle{empty}
+\begin{abstract}
+We fix the classical theta lift attached to the three ideal classes of
+$\Q(\sqrt{-23})$, including its source metric, target Petersson measure,
+and every translated column. Its mixed blocks and Frobenius compression
+are evaluated exactly. Retaining the translated labels gives
+$J^*\widetilde U_bJ=9\log(\alpha)U_b$, where
+$\alpha^3-\alpha-1=0$ and $\alpha>1$. The resulting prime-ideal trace is
+the logarithmic derivative of $L(s,\eta(\tau)\eta(23\tau))$.
+We compute its factor at $23$, its gamma factor, and an actual polarized
+Rankin--Selberg integral. This supplies an arithmetic instance of the finite
+trace identity, but it does not identify the completed Riemann resolvent.
+An inert-prime coefficient gives a rigorous obstruction: the fixed CM
+character family, supplemented by finitely many exceptional-prime and
+standard completion terms, cannot approach the Riemann logarithmic
+derivative uniformly on any real compact interval of positive length.
+The obstruction is for this specified family, not for every possible
+growing theta construction.
+\end{abstract}
+
+\section{The chain and all normalizations}
+
+Set $K=\Q(\sqrt{-23})$ and $A=\Cl(K)=\{e,a,a^{-1}\}\simeq C_3$.
+The three reduced positive binary forms are
+\[
+Q_e(x,y)=x^2+xy+6y^2,\quad
+Q_a(x,y)=2x^2+xy+3y^2,\quad
+Q_{a^{-1}}(x,y)=2x^2-xy+3y^2.
+\]
+They exhaust the reduced forms: the reduction bound gives a leading
+coefficient at most $\sqrt{23/3}<3$, and enumerating the coefficients
+$1,2$ gives precisely these classes.
+Write $q=e^{2\pi i\tau}$ and
+\[
+\theta_b(\tau)=\sum_{(x,y)\in\Z^2}q^{Q_b(x,y)}.
+\]
+Changing $y$ to $-y$ proves $\theta_a=\theta_{a^{-1}}$.
+The normalized cusp form is
+\begin{equation}\label{eq:f}
+f(\tau)=\frac{\theta_e(\tau)-\theta_a(\tau)}2
+=\eta(\tau)\eta(23\tau)
+=q-q^2-q^3+q^6+\cdots.
+\end{equation}
+It spans $S_1(\Gamma_0(23),\varepsilon)$, where
+$\varepsilon(n)=\bigl(\frac{-23}{n}\bigr)$; these classical identities
+and their Euler factors are recorded in \cite[pp.~42--43]{Zagier}.
+
+Use the source Hilbert space
+\[
+H_0=\left\{u:A\longrightarrow\C:\sum_{b\in A}u(b)=0\right\},
+\qquad
+\ip uv_A=\frac13\sum_{b\in A}\overline{u(b)}v(b).
+\]
+Choose $\psi(a)=\omega=e^{2\pi i/3}$. Then $\psi,\bar\psi$ form an
+orthonormal basis. The common theta map and the actual toric translates are
+\begin{equation}\label{eq:theta}
+\Theta u=\frac12\sum_{b\in A}u(b)\theta_b,
+\qquad (U_cu)(b)=u(bc),\qquad T_c=\Theta U_c.
+\end{equation}
+These formulas fix the classical theta normalization directly. All columns
+use the same lattice theta functions and the same target space
+$W=\C f$. Thus this is a specified one-step CM theta chain with retained
+toric labels, rather than a choice of prime labels attached to an abstract
+matrix.
+
+On the target use the ordinary Petersson integral, without division by
+the volume of the modular quotient:
+\[
+\ip gh_{\rm Pet}
+=\int_{\Gamma_0(23)\backslash\mathbb H}
+\overline{g(\tau)}h(\tau)y\,\frac{dx\,dy}{y^2}.
+\]
+Duke--Li give, with this measure,
+\begin{equation}\label{eq:kappa}
+\kappa:=\norm f_{\rm Pet}^2=3\log\alpha,
+\qquad \alpha>1,\quad \alpha^3-\alpha-1=0.
+\end{equation}
+See \cite[pp.~5,9,16--17]{DukeLi}. Numerically
+$\kappa=0.8435987229688855\ldots$.
+For $u\in H_0$, the equality of the two nonprincipal theta series gives
+\begin{equation}\label{eq:collapse}
+\Theta u=u(e)f,\qquad
+\Theta\psi=\Theta\bar\psi=f,\qquad
+\Theta^*\Theta
+=\kappa\begin{pmatrix}1&1\\1&1\end{pmatrix}.
+\end{equation}
+In particular the off-diagonal mixed period is present and is exactly
+$\kappa$.
+
+\section{Actual mixed blocks and the operator in the finite identity}
+
+In the character basis,
+$U_c=\operatorname{diag}(\psi(c),\bar\psi(c))$. Therefore every individual
+mixed block is explicit:
+\begin{equation}\label{eq:individual}
+T_c^*T_d
+=\kappa\begin{pmatrix}
+\psi(dc^{-1})&\bar\psi(cd)\\
+\psi(cd)&\psi(cd^{-1})
+\end{pmatrix}.
+\end{equation}
+Define the retained-label feature map with counting measure on $A$:
+\[
+J:H_0\longrightarrow\ell^2(A,W),\qquad (Ju)(c)=T_cu,
+\qquad (\widetilde U_bF)(c)=F(cb).
+\]
+
+\begin{theorem}[Exact translated-theta matching]\label{thm:matching}
+For every $b\in A$,
+\begin{align}
+J^*J&=3\kappa\Id,\label{eq:Jnorm}\\
+C_b:=\sum_{c\in A}T_c^*T_{cb}
+&=J^*\widetilde U_bJ=3\kappa U_b
+=9\log\alpha\,U_b.\label{eq:Cb}
+\end{align}
+Moreover $\widetilde U_bJ=JU_b$. Thus $J_0=(3\kappa)^{-1/2}J$ is an
+isometric intertwiner and $J_0^*\widetilde U_bJ_0=U_b$.
+\end{theorem}
+\begin{proof}
+Character orthogonality kills the off-diagonal terms in
+$\sum_cU_c^*\Theta^*\Theta U_c$ and leaves $3\kappa\Id$.
+Since $U_{cb}=U_cU_b$,
+$C_b=(\sum_cU_c^*\Theta^*\Theta U_c)U_b$.
+The pointwise identity
+$(\widetilde U_bJu)(c)=\Theta U_{cb}u=(JU_bu)(c)$ proves the remaining
+statements.
+\end{proof}
+
+The Fourier convention of the preceding addendum is also realized exactly.
+For $B_\chi=\sum_c\chi(c)T_c$,
+\[
+B_1=0,\qquad
+B_\psi=3\Theta P_{\bar\psi},\qquad
+B_{\bar\psi}=3\Theta P_\psi,
+\]
+where $P_\psi,P_{\bar\psi}$ are the orthogonal source projections.
+Consequently
+\begin{equation}\label{eq:Fourier}
+\frac13\sum_{\chi\in\widehat A}\overline{\chi(b)}B_\chi^*B_\chi
+=3\kappa U_b.
+\end{equation}
+For arbitrary $u,v\in H_0$, the polarized statement is
+\[
+\sum_c\ip{T_cu}{T_{cb}v}_{\rm Pet}
+=3\kappa\ip u{U_bv}_A.
+\]
+Thus both the mixed blocks and the relative displacement operators have
+been identified with actual theta maps.
+
+\subsection{Why retaining the label is essential}
+
+The map $\Theta$ alone loses a source direction. Since
+$\Theta(\psi-\bar\psi)=0$ while
+$\Theta U_a(\psi-\bar\psi)=i\sqrt3\,f$, no target operator $V$ satisfies
+$\Theta U_a=V\Theta$. More precisely,
+\begin{equation}\label{eq:sharp}
+\inf_V\frac{\norm{\Theta U_a-V\Theta}}{\norm\Theta}
+=\frac{\sqrt3}{2}.
+\end{equation}
+Indeed, on $e_-=(\psi-\bar\psi)/\sqrt2$ the error is
+$i\sqrt{3/2}\,f$, whereas $\norm\Theta=\sqrt2\norm f$.
+Taking $Vf=-f/2$ attains the bound, since the error vanishes on
+$e_+=(\psi+\bar\psi)/\sqrt2$.
+The same relative bound holds after every postcomposition $A_N\Theta$
+with $A_Nf\ne0$.
+
+This does not obstruct Theorem~\ref{thm:matching}. The enlarged map $J$
+retains all $\Theta U_c$ before passing through the quotient; it is not a
+postcomposition of $\Theta$. A descent obstruction for one collapsed map
+must not be mistaken for a failure of the retained-label identity.
+
+\section{Frobenius: prime ideals, residue degrees, and the exact trace}
+
+Under Artin reciprocity for the Hilbert class field of $K$, the Frobenius
+class of a prime ideal $\mathfrak p$ is its ideal class (fix this convention
+throughout). Define
+\begin{equation}\label{eq:LKop}
+\mathcal L_K(s)=\sum_{\mathfrak p}\sum_{k\ge1}
+(\log N\mathfrak p)(N\mathfrak p)^{-ks}U_{[\mathfrak p]}^k,
+\qquad \Re s>1.
+\end{equation}
+The series converges in operator norm. Let
+$\widetilde{\mathcal L}_K$ denote the same series with label shifts
+$\widetilde U$.
+On a source character $\chi$, the eigenvalue is
+$-L_K'(s,\chi)/L_K(s,\chi)$.
+Conjugating ideals gives
+$L_K(s,\psi)=L_K(s,\bar\psi)=L(s,f)$.
+Put $F_f(s)=-L'(s,f)/L(s,f)$. Then
+\begin{equation}\label{eq:actualtrace}
+\boxed{\begin{aligned}
+\mathcal L_K(s)&=F_f(s)\Id_{H_0},\\
+J^*\widetilde{\mathcal L}_K(s)J
+&=3\kappa F_f(s)\Id_{H_0},\\
+\Tr\bigl(J^*\widetilde{\mathcal L}_K(s)J\bigr)
+&=6\kappa F_f(s)=18\log\alpha\,F_f(s).
+\end{aligned}}
+\end{equation}
+For a unit source vector and $J_0$, the compressed scalar is exactly
+$F_f(s)$; the normalized trace $\frac12\Tr(J_0^*\widetilde{\mathcal L}_KJ_0)$
+is the same scalar.
+
+Regrouping by rational primes is essential. A split prime has two prime
+ideals of norm $p$, an inert prime has one of norm $p^2$, and the prime
+above $23$ has norm $23$ and principal ideal class. Hence the local
+operators are respectively
+\begin{align*}
+&\log p\sum_{k\ge1}p^{-ks}
+\bigl(U_{[\mathfrak p]}^k+U_{[\mathfrak p]}^{-k}\bigr),
+&&p\text{ split},\\
+&2\log p\sum_{k\ge1}p^{-2ks}\Id,
+&&p\text{ inert},\\
+&\log23\sum_{k\ge1}23^{-ks}\Id,
+&&p=23.
+\end{align*}
+Replacing these by one class shift with weight $(\log p)p^{-ks}$ for
+every rational prime changes the arithmetic.
+
+\subsection{Rational Hecke operators and prime powers}
+
+For $p\ne23$, the genuine Hecke operator on the source is
+\[
+\mathsf A_p=
+\begin{cases}
+U_{[\mathfrak p]}+U_{[\mathfrak p]}^{-1},&p\text{ split},\\
+0,&p\text{ inert},
+\end{cases}
+\qquad T_p\Theta=\Theta\mathsf A_p.
+\]
+It acts on $H_0$ by $a_p(f)=2,-1,0$ according as $p$ is split principal,
+split nonprincipal, or inert. At $23$, $U_{23}f=f$.
+For the Euler logarithmic derivative the relevant coefficients are Satake
+power sums, not powers of $T_p$ or the Fourier coefficients $a_{p^k}$:
+\[
+\mathsf S_{p,0}=2\Id,\quad
+\mathsf S_{p,1}=\mathsf A_p,\quad
+\mathsf S_{p,k}=\mathsf A_p\mathsf S_{p,k-1}
+-\varepsilon(p)\mathsf S_{p,k-2}.
+\]
+In particular $\mathsf S_{p,2}=\mathsf A_p^2-2\varepsilon(p)\Id$.
+At split primes it is $U_{[\mathfrak p]}^k+U_{[\mathfrak p]}^{-k}$;
+at inert primes it is $(1+(-1)^k)\Id$.
+This recovers exactly the rational regrouping above.
+
+\section{Every Euler factor and the archimedean completion}
+
+With $t=p^{-s}$, all local factors are as follows:
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Prime type & $L_p(s,f)$ & $F_{f,p}(s)=-L_p'/L_p$\\
+\midrule
+Split principal & $(1-t)^{-2}$ & $2\log p\,t/(1-t)$\\[2pt]
+Split nonprincipal & $(1+t+t^2)^{-1}$ & $-\log p\,(t+2t^2)/(1+t+t^2)$\\[2pt]
+Inert & $(1-t^2)^{-1}$ & $2\log p\,t^2/(1-t^2)$\\[2pt]
+$23$ & $(1-t)^{-1}$ & $\log23\,t/(1-t)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the complete exceptional-prime contribution is
+\begin{equation}\label{eq:bad}
+F_{f,23}(s)=\frac{\log23}{23^s-1}.
+\end{equation}
+There is no unresolved finite local constant in this specified classical
+model.
+
+The eta transformation gives
+\[
+f\!\left(-\frac1{23\tau}\right)=-i\sqrt{23}\,\tau f(\tau).
+\]
+Set $G(t)=f(it/\sqrt{23})$. Then $G(1/t)=tG(t)$, and Mellin integration
+gives
+\begin{equation}\label{eq:completedf}
+\Lambda_f(s):=\int_0^\infty G(t)t^{s-1}\,dt
+=\left(\frac{\sqrt{23}}{2\pi}\right)^s\Gamma(s)L(s,f),
+\qquad \Lambda_f(s)=\Lambda_f(1-s).
+\end{equation}
+The cusp decay at both ends makes this entire. With
+$\Psi=\Gamma'/\Gamma$, the exact archimedean/conductor term is
+\begin{equation}\label{eq:arch}
+\Af(s)=\frac12\log23-\log(2\pi)+\Psi(s),
+\qquad \frac{\Lambda_f'}{\Lambda_f}(s)=\Af(s)-F_f(s).
+\end{equation}
+This differs from the Riemann completion both in degree and in its pole
+terms. In particular it cannot be silently replaced by
+\[
+\Az(s)=\frac1s+\frac1{s-1}-\frac12\log\pi+\frac12\Psi(s/2).
+\]
+
+Even in the half-plane of absolute convergence, the prime insertion in
+\eqref{eq:actualtrace} is not positive in general. Since $a_2(f)=-1$,
+\[
+F_f(\sigma)=-\log2\,2^{-\sigma}+O(3^{-\sigma})<0
+\quad\text{for sufficiently large real }\sigma.
+\]
+Thus a positive theta Gram operator and an exactly matched unitary
+Frobenius family do not imply positivity of the logarithmic Euler
+insertion.
+
+\section{A genuine mixed Rankin--Selberg period}
+
+There is also a nontrivial analytic family of actual periods. Let
+\[
+E_\infty(\tau,s)
+=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma_0(23)}
+\Im(\gamma\tau)^s,
+\]
+where $\Gamma_\infty$ includes $\pm\Id$ and all integer translations.
+For $\Re s>1$, define
+\[
+I_{u,v}(s)=\int_{\Gamma_0(23)\backslash\mathbb H}
+E_\infty(\tau,s)\overline{\Theta u(\tau)}\Theta v(\tau)
+y\,\frac{dx\,dy}{y^2}.
+\]
+Unfolding to $0\le x<1$, $y>0$ and integrating the Fourier terms gives
+\[
+I_{u,v}(s)=\overline{u(e)}v(e)
+\frac{\Gamma(s)}{(4\pi)^s}D(s),
+\qquad D(s)=\sum_{n\ge1}\frac{a_n(f)^2}{n^s}.
+\]
+The local factors of $D$ are
+\[
+D_p(s)=
+\begin{cases}
+(1+t)/(1-t)^3,&p\text{ split principal},\\
+(1+t)/(1-t^3),&p\text{ split nonprincipal},\\
+(1-t^2)^{-1},&p\text{ inert},\\
+(1-t)^{-1},&p=23.
+\end{cases}
+\]
+For example, at a split nonprincipal prime the Fourier coefficients
+$a_{p^k}$ cycle through $1,-1,0$, so their squares have generating
+function $(1+t)/(1-t^3)$. The other rows follow just as directly from
+the local quadratic Euler denominator. Multiplying the factors gives
+the following exact polarized identity:
+\begin{equation}\label{eq:RS}
+\boxed{
+I_{u,v}(s)=\overline{u(e)}v(e)
+\frac{\Gamma(s)}{(4\pi)^s}
+\frac{\zeta(s)L(s,\varepsilon)L(s,f)}
+{\zeta(2s)(1+23^{-s})}.
+}
+\end{equation}
+The diagonal formula occurs in \cite[p.~16]{DukeLi}; the displayed
+polarization follows from the explicit map \eqref{eq:collapse}.
+
+This independently checks the measure normalization. Since the modular
+quotient has volume $8\pi$,
+$\operatorname*{Res}_{s=1}E_\infty=1/(8\pi)$. Hence
+\[
+\operatorname*{Res}_{s=1}D(s)=\frac\kappa2,\qquad
+\kappa=\frac{23}{2\pi^2}L(1,\varepsilon)L(1,f)=3\log\alpha.
+\]
+The archimedean factor of this \emph{period integral} is
+$\Gamma(s)/(4\pi)^s$, and its exceptional correction is
+$(1+23^{-s})^{-1}$. These differ from the standard completed
+$L(s,f)$ in \eqref{eq:completedf}; they answer two different normalization
+questions.
+
+\subsection{What exact extraction of the zeta term costs}
+
+Put $\mathcal I(s)=\Gamma(s)(4\pi)^{-s}D(s)$ and
+$F_\varepsilon=-L'/L(s,\varepsilon)$. Logarithmic differentiation of
+\eqref{eq:RS} yields
+\begin{equation}\label{eq:extraction}
+\begin{split}
+\Fz(s)={}&\Psi(s)-\log(4\pi)-\frac{\mathcal I'}{\mathcal I}(s)
+-F_\varepsilon(s)-F_f(s)\\
+&+2\Fz(2s)+\frac{\log23}{23^s+1}.
+\end{split}
+\end{equation}
+This is an exact arithmetic scalar identity in $\Re s>1$. It does not
+express the required subtraction as an orthogonal projection or a positive
+Schur complement. In particular it introduces other global Euler data
+and signed subtractions. The uniform obstruction below concerns the
+standard CM trace family; it does not apply to an enlarged span containing
+all the new terms in \eqref{eq:extraction}.
+
+The principal toric Fourier channel does not provide a shortcut:
+$B_1=0$ on $H_0$. On all class functions it lifts to the noncuspidal
+weight-one Eisenstein series with $L$-function
+$\zeta_K(s)=\zeta(s)L(s,\varepsilon)$. Its ordinary Petersson norm
+diverges, so this enlargement requires regularized periods as well as a
+justified removal of the quadratic factor.
+
+\section{A nonzero remainder that cannot become uniformly small}
+
+\subsection{The explicit missing good-prime coefficient}
+
+The prime $5$ is inert in $K$, since $-23\equiv2\pmod5$ is a
+non-square. Its prime ideal is $(5)$, of norm $25$, and its class is
+principal. For every ideal-class character $\chi$,
+\[
+F_{\chi,5}(s):=-\frac{L_{K,5}'}{L_{K,5}}(s,\chi)
+=\frac{2\log5}{5^{2s}-1}.
+\]
+By contrast $F_{\zeta,5}(s)=\log5/(5^s-1)$, so for our cusp trace
+\begin{equation}\label{eq:inertdefect}
+\boxed{F_{\zeta,5}(s)-F_{f,5}(s)
+=\frac{\log5}{5^s+1}\ne0.}
+\end{equation}
+Equivalently, the coefficient of $5^{-s}$ is $0$ in every $F_\chi$ and
+$\log5$ in $\Fz$. A correction at $23$ cannot change it. Neither
+positivity nor boundedness of the coefficients in a linear combination
+is relevant to this mismatch.
+
+\newpage
+\begin{theorem}[Fixed-family uniform obstruction]\label{thm:uniform}
+Let $V$ be a fixed finite-dimensional complex span of:
+\begin{enumerate}
+\item the functions $F_\chi=-L_K'/L_K(s,\chi)$ for $\chi\in\widehat A$;
+\item finitely many logarithmic Euler corrections supported at $23$;
+\item a fixed finite list of standard completion functions, consisting of
+constants, pole terms $(s-\beta)^{-1}$ and digammas $\Psi(as+b)$ with
+$a>0$.
+\end{enumerate}
+Work in a connected right half-plane where these functions are analytic.
+Then $\Fz\notin V$. For every compact real interval $I$ of positive
+length in that half-plane,
+\begin{equation}\label{eq:delta}
+\delta_I:=\inf_{v\in V}\sup_{s\in I}|\Fz(s)-v(s)|>0.
+\end{equation}
+Thus no varying linear combination in this fixed family has a remainder
+converging uniformly to zero on $I$.
+\end{theorem}
+\begin{proof}
+First ignore completion terms. Uniqueness of absolutely convergent
+Dirichlet series proves the assertion from the missing coefficient at
+$5^{-s}$.
+
+To include the completion, differentiate a hypothetical equality once.
+The function
+\[
+\Fz'(s)=-\sum_{n\ge2}\Lambda(n)\log n\,e^{-s\log n}
+\]
+is the Laplace transform of a discrete measure with atom
+$-(\log5)^2\delta_{\log5}$. No differentiated CM term has an atom
+there; the exceptional-prime atoms lie at $k\log23$.
+On the other hand,
+\begin{align*}
+\frac{d}{ds}\Psi(as+b)
+&=\int_0^\infty e^{-sx}
+\frac{x}{a}\frac{e^{-(b/a)x}}{1-e^{-x/a}}\,dx,\\
+\frac{d}{ds}\frac1{s-\beta}
+&=-\int_0^\infty xe^{\beta x}e^{-sx}\,dx.
+\end{align*}
+These are continuous densities on $x>0$; conductor constants disappear.
+At a sufficiently large real part all the exponentially weighted measures
+are finite. Uniqueness of their Fourier transforms, or equivalently of
+the Laplace transforms, forbids the unmatched atom at $\log5$.
+This proves $\Fz\notin V$.
+
+The restriction $V|_I$ is a finite-dimensional, hence closed, subspace of
+$C(I)$. If $\Fz|_I$ belonged to it, the identity theorem would imply an
+equality in the half-plane, already ruled out. Its distance to that
+closed subspace is therefore strictly positive.
+\end{proof}
+
+For the actual terms in Sections 3--5, excluding the additional global
+functions in \eqref{eq:extraction}, one may take $I=[2,9/4]$.
+If the completion functions and coefficients are real on this interval,
+the same positive distance holds in the real span. Allowing complex
+coefficients cannot reduce the best error for a real target and a real
+basis, since taking real parts only improves the approximation.
+
+For Euler terms alone there is a simple explicit bound on each vertical
+line. If
+$R(s)=\Fz(s)-\sum_\chi a_\chi F_\chi(s)-B_{23}(s)$, then
+\[
+\lim_{T\to\infty}\frac1{2T}\int_{-T}^T
+R(\sigma+it)e^{it\log5}\,dt
+=\frac{\log5}{5^\sigma},\qquad \sigma>1.
+\]
+Thus $\sup_t|R(\sigma+it)|\ge\log5/5^\sigma$, which is
+$0.0643775\ldots$ at $\sigma=2$.
+This vertical-line bound is distinct from the compact-interval separation
+in Theorem~\ref{thm:uniform}.
+
+\section{Comparison with the completed expression and residual kernel}
+
+Retain the previous target normalization
+\[
+\xi(s)=\tfrac12s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s),\qquad
+\Xi(z)=\xi(\tfrac12+iz),\qquad c_\zeta=2+\gamma_E-\log(4\pi),
+\]
+\[
+M(z)=\frac{-\Xi'(z)/\Xi(z)-c_\zeta z}{z^2+1/4}.
+\]
+Writing $s_z=\frac12-iz$, the previous expression (16) is
+\begin{equation}\label{eq:targetM}
+M(z)=\frac{i\Az(s_z)-i\Fz(s_z)-c_\zeta z}{z^2+1/4},
+\qquad \Im z>\tfrac12.
+\end{equation}
+The proposed residual Gram kernel in (18) is
+\begin{equation}\label{eq:targetK}
+K_M(z,w)=\frac{M(z)-\overline{M(w)}}{z-\bar w}.
+\end{equation}
+
+Suppose one completes the fixed CM trace family by functions $\mathcal A_N$
+and $E_N$, with $E_N$ a linear combination of its standard Euler traces
+and exceptional-prime terms, and $\mathcal A_N$ in one fixed finite span of
+completion functions. Enlarge $V$ to include that span and $\Az$;
+Theorem~\ref{thm:uniform} still applies. Put
+\[
+\widehat M_N(z)=
+\frac{i\mathcal A_N(s_z)-iE_N(s_z)-c_\zeta z}{z^2+1/4},
+\qquad
+v_N=E_N+\Az-\mathcal A_N\in V.
+\]
+Then the comparison error is exactly
+\begin{equation}\label{eq:Merror}
+M(z)-\widehat M_N(z)
+=-\frac{iR_N(s_z)}{z^2+1/4},
+\qquad R_N=\Fz-v_N.
+\end{equation}
+For real-type data and $z=iy$, $y\in[3/2,7/4]$, the induced diagonal
+kernel difference is therefore
+\begin{equation}\label{eq:Kerror}
+K_M(iy,iy)-K_{\widehat M_N}(iy,iy)
+=\frac{R_N(\frac12+y)}{y(y^2-1/4)}.
+\end{equation}
+Since $y(y^2-1/4)\le315/64$ on this interval, Theorem~\ref{thm:uniform}
+implies
+\begin{equation}\label{eq:Klower}
+\boxed{
+\sup_{3/2\le y\le7/4}
+\left|K_M(iy,iy)-K_{\widehat M_N}(iy,iy)\right|
+\ge\frac{64}{315}\delta_{[2,9/4]}>0.
+}
+\end{equation}
+In this specified class of completions, even the diagonal remainder cannot
+vanish uniformly. A locally uniform two-variable identity with (18)
+therefore cannot follow from these blocks and these corrections.
+
+The conclusion does not assert that $K_{\widehat M_N}$ is positive. It
+shows that the natural completed scalar comparison already fails,
+before one could identify it with a residual Gram operator. Adding new
+global Euler channels or allowing a genuinely growing representation
+family changes the hypotheses and requires a new analysis.
+
+\subsection{What the canonical positive resolvent actually gives}
+
+For the normalized isometry $J_0$, form
+\[
+H=\begin{pmatrix}0&J_0^*\\J_0&0\end{pmatrix},\qquad v=(u,0),
+\quad \norm u=1.
+\]
+Direct block inversion gives
+\[
+m_J(z)=v^*(H-z)^{-1}v=\frac{z}{1-z^2},
+\]
+and its exact positive Gram kernel is
+\[
+\frac{m_J(z)-\overline{m_J(w)}}{z-\bar w}
+=\frac{1+z\bar w}{(1-z^2)(1-\bar w^2)}.
+\]
+This identifies the positive resolvent furnished by this particular
+period matrix. It does not identify that resolvent with the nonrational
+function $M$.
+
+\section{Relation to the original higher-rank tower}
+
+The calculation above is a fully specified classical specialization.
+It does not fix the local data of the higher-rank repeated tower in the
+earlier research notes.
+For that tower, the reconstruction in \cite[\S4.1]{Zhang} displays
+\[
+\left.\Theta_\mu\Theta_\mu^*\right|_{W[B]}
+=\kappa_0\prod_{j=1}^m
+L^{S_\mu}\!\left(\frac{h+1}{2},B\otimes\mu_j^{-1}\right)\Id,
+\]
+with local factors
+$\prod_{\beta\in B_\mathfrak p}
+(1-\beta\mu_j(\mathfrak p)^{-1}q_\mathfrak p^{-s})^{-1}$.
+Their logarithmic coefficients are
+\[
+(\log q_\mathfrak p)\mu_j(\mathfrak p)^{-k}
+\sum_{\beta\in B_\mathfrak p}\beta^k.
+\]
+The formula at one specified critical argument does not itself construct
+a holomorphic family of period operators in $s$.
+Its constant $\kappa_0$ retains archimedean and level normalizations.
+
+There is also a distinction between Frobenius transporting the CM labels
+in divisibility estimates and the full local representation. In
+\cite[\S5.2]{Zhang}, the added Galois block is written
+\[
+\xi_1\oplus\xi_1\epsilon_\ell^{-1}\oplus\cdots
+\oplus\xi_1\epsilon_\ell^{-(h-1)}.
+\]
+At an unramified Frobenius the largest and smallest complex eigenvalue
+moduli differ by $q^{h-1}$. For $h\ge2$, no single scalar normalization
+makes this entire block unitary. Any comparison with finite unitary shifts
+must specify the projection or separate twists being used.
+
+Rubinstein's reconstruction \cite[\S III.7, (III.211)]{Rubinstein} records
+the mixed matrix-coefficient integral
+\[
+\ip{\theta(\phi_1,f_1)}{\theta(\phi_2,f_2)}
+=\operatorname{vol}(F)\int_{G(\mathbb A)}
+\ip{\omega(g)\phi_1}{\phi_2}\ip{g f_1}{f_2}\,dg,
+\]
+with the source's inner-product convention. The chosen local test vectors,
+Hecke transfer, bad-place integrals and real-place formal-degree factors
+must be inserted before it becomes the concrete two-variable comparison
+needed for (18).
+
+For a general local operator $F$, the exact Euler resolvent identity
+also displays what a unitary replacement would discard. With
+$R_s=(\Id-p^{-s}F)^{-1}$ and $E_s=R_s-\Id$,
+\begin{equation}\label{eq:defect}
+\begin{split}
+E_s+E_w^*
+={}&(1-p^{-s-\bar w})R_w^*R_s-\Id\\
+&+p^{-s-\bar w}R_w^*(\Id-F^*F)R_s.
+\end{split}
+\end{equation}
+Multiplying on the left and right by the two inverse denominators proves
+this without a normality assumption. The last term vanishes exactly in
+the unitary case; it is part of the local comparison otherwise.
+
+\textbf{Outcome.} The specified CM family supplies genuine mixed theta
+blocks, exact Frobenius compression, the exceptional factor, the gamma
+factor, and an independent polarized period integral. It also supplies
+a proved, uniformly nonvanishing obstruction to the proposed Riemann
+completion within that fixed family. No vanishing-remainder realization
+of (18) for the original higher-rank tower is established here.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}
+\bibitem{Zagier} D. Zagier, \emph{Elliptic Modular Forms and Their
+Applications}, in \emph{The 1-2-3 of Modular Forms}, especially
+pp.~42--43, equations (46)--(48) and Proposition 14.
+\url{https://www.its.caltech.edu/~matilde/Zagier123ModularForms.pdf}.
+\bibitem{DukeLi} W. Duke and Y. Li, \emph{Harmonic Maass Forms of Weight
+One}, preprint dated 2 March 2014, especially pp.~5,9,16--17 and (3.7).
+\url{https://www.math.ucla.edu/~wdduke/preprints/weight%20one.pdf}.
+\bibitem{Zhang} R. Zhang, \emph{A Preliminary Note on Alp\"oge's Proposed
+Proof of GRH}, version retrieved 27 November 2026, \S\S4.1,5.2.
+\url{https://hexagonmath.org/pdf/2611.00809v1}.
+\bibitem{Rubinstein} M. O. Rubinstein, project editor,
+\emph{The Alp\"oge--Claude Proof of the Riemann Hypothesis Explained for
+the Riemann Zeta Function}, version 2, working reconstruction,
+\S III.7, equations (III.209)--(III.211).
+\url{https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper_v2.pdf}.
+\end{thebibliography}
+}
+\end{document}
