@@ -411,7 +411,7 @@ gamma, finite-prime, and signed endpoint-pole terms, the note proves
 
 $$
 Q_{D,L}(G)\geq\kappa\Vert G\Vert_2^2,\qquad\kappa>0.635,
-\qquad 0<L\leq\frac{\log3}{2},\quad G\in C_c^\infty(-L,L),
+\qquad 0\lt L\leq\frac{\log3}{2},\quad G\in C_c^\infty(-L,L),
 $$
 
 uniformly for the whole family above. The precise constant is certified by
